@@ -227,11 +227,13 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
 
 
 @njit(parallel=True)
-def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
-                   N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1):
+def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
+               N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1):
     """
-    Run a Monte Carlo simulation of multiple games, evaluating success of a
-    predefined per-turn gameplan.
+    Run a Monte Carlo simulation of multiple games and return the per-game
+    results (success, failure turn/operation and mulligans performed).
+    `simulate_games` aggregates these; use this function directly when a
+    per-game breakdown is needed (e.g. success rate by number of mulligans).
     
     Each simulation applies the mulligan procedure, draws cards per turn, and
     attempts to play required card types according to the gameplan. Draw
@@ -267,13 +269,14 @@ def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
     
     Returns
     -------
-    success_rate : float
-        Percentage of games that successfully complete the gameplan.
-    fail_summary : np.ndarray
-        2D array (n_turns, max operations per turn) counting failures by turn
-        and operation index.
-    mulligan_stats : np.ndarray
-        Array recording the number of mulligans performed in each game.
+    successes : np.ndarray (bool)
+        True for each game that completes the gameplan.
+    fail_turns : np.ndarray (int32)
+        Turn index where each failed game failed (-1 if it succeeded).
+    fail_ops : np.ndarray (int32)
+        Operation index where each failed game failed (-1 if it succeeded).
+    mulligan_stats : np.ndarray (int64)
+        Number of mulligans performed in each game.
     """  
     
     # --- Input validation ---
@@ -368,15 +371,45 @@ def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
             fail_turns[i] = fail_turn
             fail_ops[i] = fail_op
     
+    return successes, fail_turns, fail_ops, mulligan_stats
+
+
+@njit
+def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
+                   N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1):
+    """
+    Run a Monte Carlo simulation of multiple games, evaluating success of a
+    predefined per-turn gameplan (see `play_games` for the game rules).
+
+    Parameters are the same as in `play_games`.
+
+    Returns
+    -------
+    success_rate : float
+        Percentage of games that successfully complete the gameplan.
+    fail_summary : np.ndarray
+        2D array (n_turns, max operations per turn) counting failures by turn
+        and operation index.
+    mulligan_stats : np.ndarray
+        Array recording the number of mulligans performed in each game.
+    """
+    successes, fail_turns, fail_ops, mulligan_stats = play_games(
+        N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan, N_mulligans, priority, seed)
+
+    max_ops = 1
+    for turn_i in range(len(gameplan)):
+        if len(gameplan[turn_i]) > max_ops:
+            max_ops = len(gameplan[turn_i])
+
     # --- Aggregate results ---
     success_rate = np.mean(successes) * 100
     fail_summary = np.zeros((len(gameplan), max_ops), dtype=np.int64)
-    
+
     for i in range(N_sim):
         if not successes[i]:
             t = fail_turns[i]
             o = fail_ops[i]
             if 0 <= t < len(gameplan) and 0 <= o < max_ops:
                 fail_summary[t, o] += 1
-    
+
     return success_rate, fail_summary, mulligan_stats
