@@ -39,7 +39,7 @@ def shuffle_deck(deck):
     
 #Mulligan
 @njit(inline='always')
-def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0, 3, 2, 1, 4)):
+def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0, 2, 4, 3, 1)):
     """
     Perform a London Mulligan procedure to attempt to satisfy minimum card
     requirements for the opening hand.
@@ -56,7 +56,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
     Example
     -------
     t_land=2, t_ramp=1, t_draw=0, t_bomb=0, attempt=3 (n_bottom=2), hand=(L,L,R,O,O,R,O),
-    priority=(O>R>B>L>D):
+    priority=(O>R>D>B>L):
       - Lock L, L, R as required.
       - Free pool: (O, O, R, O). Bottom 2 by priority → bottom O, O.
       - Final hand: (L, L, R, R, O). Bottom of deck: (..., O, O).
@@ -78,7 +78,8 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
         Maximum number of mulligans allowed (0 = no mulligans, keep first hand).
     priority : tuple of int, optional
         Card type order for bottoming, from most to least preferred to bottom.
-        Only applied to cards not locked in as required. Default: (0,3,2,1,4).
+        Only applied to cards not locked in as required. Default: (0,2,4,3,1),
+        i.e. O>R>D>B>L, the best priority found in the notebook.
 
     Returns
     -------
@@ -226,16 +227,17 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
 
 
 @njit(parallel=True)
-def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan, 
-                   N_mulligans, priority =(0,3,2,1,4)):
+def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
+                   N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1):
     """
     Run a Monte Carlo simulation of multiple games, evaluating success of a
     predefined per-turn gameplan.
     
     Each simulation applies the mulligan procedure, draws cards per turn, and
-    attempts to play required card types according to the gameplan. Optional Draw
-    cards are resolved by drawing additional cards from the deck. Failures are
-    tracked by turn and operation.
+    attempts to play required card types according to the gameplan. Draw
+    operations (code 4) are optional in any turn: if a Draw card is in hand it is
+    cast and replaced by the next card of the deck; if not, the plan continues.
+    Failures are tracked by turn and operation.
     
     Parameters
     ----------
@@ -256,101 +258,125 @@ def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
     N_mulligans : int
         Maximum number of mulligans allowed.
     priority : tuple of int, optional
-        Card priority order for bottoming during extra mulligans, default is (0,3,2,1,4).
+        Card priority order for bottoming during extra mulligans, default is
+        (0,2,4,3,1) (O>R>D>B>L).
+    seed : int, optional
+        If >= 0, makes the run reproducible: games are simulated in fixed chunks
+        and each chunk seeds its thread's PRNG with seed + chunk index, so the
+        result does not depend on the number of threads. Default -1 (no seeding).
     
     Returns
     -------
     success_rate : float
         Percentage of games that successfully complete the gameplan.
     fail_summary : np.ndarray
-        2D array counting failures by turn and operation index.
+        2D array (n_turns, max operations per turn) counting failures by turn
+        and operation index.
     mulligan_stats : np.ndarray
         Array recording the number of mulligans performed in each game.
     """  
     
+    # --- Input validation ---
+    if t_land < 0 or t_ramp < 0 or t_bomb < 0 or t_draw < 0:
+        raise ValueError("Opening-hand requirements must be non-negative")
+    if t_land + t_ramp + t_bomb + t_draw > 7:
+        raise ValueError("Opening-hand requirements add up to more than 7 cards")
+    if N_mulligans < 0:
+        raise ValueError("N_mulligans must be non-negative")
+
+    max_ops = 1
+    for turn_i in range(len(gameplan)):
+        if len(gameplan[turn_i]) > max_ops:
+            max_ops = len(gameplan[turn_i])
+
     # --- Arrays to record simulation results ---
     successes = np.zeros(N_sim, dtype=np.bool_) #1 indicates success, 0 indicates failure in each game
-    fail_turns = np.full(N_sim, -1, dtype=np.int8) #if failure, indicates the turn in which the plan failed
-    fail_ops = np.full(N_sim, -1, dtype=np.int8) #if failed, indicates the operation in which the plan failed
+    fail_turns = np.full(N_sim, -1, dtype=np.int32) #if failure, indicates the turn in which the plan failed
+    fail_ops = np.full(N_sim, -1, dtype=np.int32) #if failed, indicates the operation in which the plan failed
     mulligan_stats = np.full(N_sim, -1, dtype=np.int64) #number of mulligans performed at each game
 
-    # --- Game simulation (parallel) ---
-    for i in prange(N_sim):
-        deck, hand_size, N_mulligan_performed = mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority)
-        mulligan_stats[i] = N_mulligan_performed #Accumulate statistics about mulligan number
+    # --- Game simulation (parallel, in fixed-size chunks so seeding is reproducible) ---
+    chunk = 4096
+    n_chunks = (N_sim + chunk - 1) // chunk
+    for c in prange(n_chunks):
+        if seed >= 0:
+            np.random.seed(seed + c)  # seeds the PRNG of the thread running this chunk
+        for i in range(c * chunk, min((c + 1) * chunk, N_sim)):
+            deck, hand_size, N_mulligan_performed = mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority)
+            mulligan_stats[i] = N_mulligan_performed #Accumulate statistics about mulligan number
 
-        #Draw all cards that are seen until T4 included
-        hand = np.empty(7 + len(gameplan) + 1, dtype=np.uint8)  # 7 opening + 1/turn + 1 for T1 draw
-        hand[:hand_size] = deck[:hand_size]
-        deck_pos = hand_size
+            #Draw all cards that are seen until T4 included
+            hand = np.empty(7 + len(gameplan) + 1, dtype=np.uint8)  # 7 opening + 1/turn + 1 spare (Draw spells replace themselves)
+            hand[:hand_size] = deck[:hand_size]
+            deck_pos = hand_size
 
-        #Default values
-        success = True
-        fail_turn = -1
-        fail_op = -1
+            #Default values
+            success = True
+            fail_turn = -1
+            fail_op = -1
         
-        for turn_i in range(len(gameplan)): #Turn sequence
+            for turn_i in range(len(gameplan)): #Turn sequence
             
-            # Draw a card at start of turn
-            hand[hand_size] = deck[deck_pos]
-            hand_size += 1
-            deck_pos += 1
+                # Draw a card at start of turn
+                hand[hand_size] = deck[deck_pos]
+                hand_size += 1
+                deck_pos += 1
                
-            # Play operations in gameplan
-            for operation_idx in range(len(gameplan[turn_i])):
-                card_type = gameplan[turn_i][operation_idx]
+                # Play operations in gameplan
+                for operation_idx in range(len(gameplan[turn_i])):
+                    card_type = gameplan[turn_i][operation_idx]
                 
-                # --- Optional Draw card at T1 ---
-                if card_type == 4 and turn_i == 0: #turn 1 and draw spell in hand
+                    # --- Optional Draw card (any turn) ---
+                    if card_type == 4: #draw spell: cast it if there is one in hand
                     
-                    for j in range(hand_size): #loop through hand... 
-                        if hand[j] == 4: # ...to search for draw spell
-                            # Cast draw spell (remove it from hand)
+                        for j in range(hand_size): #loop through hand... 
+                            if hand[j] == 4: # ...to search for draw spell
+                                # Cast draw spell (remove it from hand)
+                                hand[j:hand_size-1] = hand[j+1:hand_size]
+                                hand_size -= 1
+                            
+                                # Resolve effect: Draw next card from deck
+                                if deck_pos < len(deck):
+                                    hand[hand_size] = deck[deck_pos]
+                                    hand_size += 1
+                                    deck_pos += 1
+                                break
+                        # Optional: skip regardless of whether Draw was found —
+                        # absence of a Draw spell is not a failure.
+                        continue
+                
+                    # --- Required card play ---
+                    found = False
+                    for j in range(hand_size): #loop through hand...
+                        if hand[j] == card_type: #... to play the required card of type card_type
                             hand[j:hand_size-1] = hand[j+1:hand_size]
                             hand_size -= 1
-                            
-                            # Resolve effect: Draw next card from deck
-                            if deck_pos < len(deck):
-                                hand[hand_size] = deck[deck_pos]
-                                hand_size += 1
-                                deck_pos += 1
+                            found = True
                             break
-                    # Optional: skip regardless of whether Draw was found —
-                    # absence of a Draw spell at T1 is not a failure.
-                    continue
                 
-                # --- Required card play ---
-                found = False
-                for j in range(hand_size): #loop through hand...
-                    if hand[j] == card_type: #... to play the required card of type card_type
-                        hand[j:hand_size-1] = hand[j+1:hand_size]
-                        hand_size -= 1
-                        found = True
-                        break
-                
-                if not found: #looked for required card and failed -> Gamplan failed
-                    success = False
-                    fail_turn = turn_i
-                    fail_op = operation_idx
-                    break  # stop this game
+                    if not found: #looked for required card and failed -> Gamplan failed
+                        success = False
+                        fail_turn = turn_i
+                        fail_op = operation_idx
+                        break  # stop this game
             
-            if not success:
-                break
+                if not success:
+                    break
 
-        # Save game results for later analysis
-        successes[i] = success
-        fail_turns[i] = fail_turn
-        fail_ops[i] = fail_op
+            # Save game results for later analysis
+            successes[i] = success
+            fail_turns[i] = fail_turn
+            fail_ops[i] = fail_op
     
     # --- Aggregate results ---
     success_rate = np.mean(successes) * 100
-    fail_summary = np.zeros((len(gameplan), 2), dtype=np.int64)  # assuming max 2 operations per turn
+    fail_summary = np.zeros((len(gameplan), max_ops), dtype=np.int64)
     
     for i in range(N_sim):
         if not successes[i]:
             t = fail_turns[i]
             o = fail_ops[i]
-            if 0 <= t < len(gameplan) and 0 <= o < 2:
+            if 0 <= t < len(gameplan) and 0 <= o < max_ops:
                 fail_summary[t, o] += 1
     
     return success_rate, fail_summary, mulligan_stats

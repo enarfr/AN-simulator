@@ -6,7 +6,15 @@ from pathlib import Path
 
 fs = (4, 2.25) #figsize for plots
 
-def print_simulation_report(result, fail_summary, mulligan_stats, N_sim, N_mulligans):
+CARD_NAMES = {0: "Other", 1: "Land", 2: "Ramp", 3: "Bomb", 4: "Draw"}
+
+def _operation_labels(gameplan):
+    """Build per-turn operation labels ("Play Land", ...) from a gameplan.
+    Draw operations are optional and never fail, so they are labelled but
+    skipped by the report."""
+    return [[f"Play {CARD_NAMES.get(int(c), str(int(c)))}" for c in turn] for turn in gameplan]
+
+def print_simulation_report(result, fail_summary, mulligan_stats, N_sim, N_mulligans, gameplan):
     """
     Print a formatted report of simulation results, including success rate,
     failure breakdown, and mulligan usage statistics.
@@ -23,6 +31,9 @@ def print_simulation_report(result, fail_summary, mulligan_stats, N_sim, N_mulli
         Total number of simulated games.
     N_mulligans : int
         Maximum number of mulligans allowed.
+    gameplan : list of np.ndarray
+        Gameplan used in the simulation; the failure breakdown labels are
+        built from it.
     """
     
     success_rate = result
@@ -40,16 +51,20 @@ def print_simulation_report(result, fail_summary, mulligan_stats, N_sim, N_mulli
         print(f"{m} mulligan(s): {count} games → {pct:.2f}%")
 
     # --- Failure breakdown ---
-    operation_labels = [["Play Land"], ["Play Land", "Play Ramp"], ["Play Land"], ["Play Land", "Play Bomb"]]
+    operation_labels = _operation_labels(gameplan)
 
     print("\n🔎 Failure breakdown by operation (as % of ALL games):")
     for turn in range(len(fail_summary)):
         for op in range(len(operation_labels[turn])):
+            if gameplan[turn][op] == 4:
+                continue  # optional Draw: never a failure
             print(f" Turn {turn+1} - {operation_labels[turn][op]}: {fail_summary[turn, op] / N_sim * 100:6.3f}%")
 
     print("\n📊 Conditional breakdown (as % of FAILED games):")
     for turn in range(len(fail_summary)):
         for op in range(len(operation_labels[turn])):
+            if gameplan[turn][op] == 4:
+                continue  # optional Draw: never a failure
             pct = 0.0
             if total_failures > 0:
                 pct = fail_summary[turn, op] / total_failures * 100
@@ -57,13 +72,13 @@ def print_simulation_report(result, fail_summary, mulligan_stats, N_sim, N_mulli
 
 def LRBD_grid_search(Lmin, Lmax, Rmin, Rmax, Bmin, Bmax, Dmin, Dmax,
                      N, t_land, t_ramp, t_bomb, t_draw, N_sim,
-                     gameplan, N_mulligans=1, priority_chars=('O','B','R','L','D')):
+                     gameplan, N_mulligans=1, priority_chars=('O','R','D','B','L')):
     """
     Perform a grid search over deck compositions, evaluating the success rate
     of each combination of Lands (L), Ramp (R), Bombs (B), and Draw cards (D).
 
     For each valid combination (total cards ≤ N), the function builds a deck, 
-    runs a Monte Carlo simulation using `simulate_games` from `sim_lib`, and 
+    runs a Monte Carlo simulation using `simulate_games` from `lib.simulation`, and 
     records the resulting success rate. Tracks the best-performing configuration.
 
     Parameters
@@ -122,6 +137,10 @@ def LRBD_grid_search(Lmin, Lmax, Rmin, Rmax, Bmin, Bmax, Dmin, Dmax,
 
                     combo_counter += 1
 
+                    # Skip configurations that do not fit in the deck
+                    if L + R + B + D > N:
+                        continue
+
                     # Build deck
                     base_deck = np.concatenate([
                         np.full(L, 1, dtype=np.uint8),
@@ -144,13 +163,15 @@ def LRBD_grid_search(Lmin, Lmax, Rmin, Rmax, Bmin, Bmax, Dmin, Dmax,
                         best_config = (L, R, B, D)
                         best_fail_summary = fail_summary
 
-                    if combo_counter % 500 == 0 or combo_counter == total_combos: #check best so far every 500 combinations
+                    if combo_counter % 500 == 0 and best_config is not None: #check best so far every 500 combinations
                         elapsed = time.time() - start_time
                         print(f"Checked {combo_counter}/{total_combos} configs "
                               f"(Best: L={best_config[0]}, R={best_config[1]}, B={best_config[2]}, D={best_config[3]} → {best_rate:.2f}%) "
                               f"Elapsed: {elapsed:.1f}s")
 
     elapsed = time.time() - start_time
+    if best_config is None:
+        raise ValueError("No configuration fits in a deck of N cards")
     print(f"\n✅ Optimization complete in {elapsed:.1f}s.")
     print(f"🔹 Best configuration: Lands={best_config[0]}, Ramp={best_config[1]}, Bombs={best_config[2]}, Draw={best_config[3]}")
     print(f"🔹 Success rate: {best_rate:.2f}%")
@@ -356,7 +377,7 @@ def analyze_single_variable(var_name, var_min, var_max,
 
     # --- Plot ---
     if show_plot:
-        fig, ax1 = plt.subplots(figsize=(4, 2.25))
+        fig, ax1 = plt.subplots(figsize=fs)
     
         # --- Left axis (winrate) ---
         color1 = "tab:blue"
