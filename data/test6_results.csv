@@ -1,0 +1,30 @@
+card,group,gain_real_lands,se_real_lands,gain_any_mana,se_any_mana
+Eye of Jace,usable,1.1964,0.0109,1.1603,0.0107
+Elven Farsight,usable,1.0672,0.0103,1.1987,0.0109
+Serum Visions,usable,0.996,0.01,1.2536,0.0112
+Glistener Seer,usable,0.9283,0.0096,1.1603,0.0107
+Mystic Speculation,usable,0.9102,0.0095,1.1379,0.0106
+Otherworldly Gaze,usable,0.9102,0.0095,1.1379,0.0106
+Candy Trail,usable,0.7821,0.0089,0.749,0.0088
+Giant's Boulder,usable,0.7821,0.0089,0.749,0.0088
+Iron Suitcase,usable,0.7821,0.0089,0.749,0.0088
+Consider,usable,0.6853,0.0083,0.8627,0.0093
+Rubblebelt Maverick,usable,0.6786,0.0083,0.749,0.0088
+Wild Hypothesis,usable,0.6786,0.0083,0.749,0.0088
+Faerie Seer,usable,0.6021,0.0079,0.749,0.0088
+Overwhelmed Apprentice,usable,0.6021,0.0079,0.749,0.0088
+Witching Well,usable,0.6021,0.0079,0.749,0.0088
+"Yuriko, Hope from the Shadows",usable,0.6021,0.0079,0.749,0.0088
+Condescend,conditional,0.6021,0.0079,0.749,0.0088
+Chain to Memory,conditional,0.6021,0.0079,0.749,0.0088
+Dazzling Lights,conditional,0.6021,0.0079,0.749,0.0088
+Inquisitive Puppet,usable,0.3921,0.0063,0.3765,0.0062
+Ransom Note,usable,0.3921,0.0063,0.3765,0.0062
+Sentinel Totem,usable,0.3921,0.0063,0.3765,0.0062
+Artificer's Assistant,usable,0.3886,0.0063,0.4804,0.007
+Federation Probe,usable,0.3029,0.0055,0.3765,0.0062
+Silver Raven,usable,0.3029,0.0055,0.3765,0.0062
+Wall of Runes,usable,0.3029,0.0055,0.3765,0.0062
+Fading Hope,conditional,0.3029,0.0055,0.3765,0.0062
+Lost in a Labyrinth,conditional,0.3029,0.0055,0.3765,0.0062
+Select for Inspection,conditional,0.3029,0.0055,0.3765,0.0062
