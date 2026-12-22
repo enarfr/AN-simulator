@@ -49,9 +49,9 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 from lib.cards import load_deck
 from lib.simulation import simulate_games
 
-cards, base_deck, card_types = load_deck()
+cards, base_deck, card_types, card_scry = load_deck()
 simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
-               N_mulligans, priority, seed, card_types)
+               N_mulligans, priority, seed, card_types, card_scry)
 ```
 
 `category` is the category of the card in the deck. `simulation_category` is what
@@ -62,6 +62,11 @@ the current model does with it:
 - FreeDraw: Gitaxian Probe, cast for free on any turn
 - RampLand: Tangled Florahedron, either a ramp piece or the turn-1 land drop. As
   a land it enters tapped, so no 1-mana draw spell can be cast that turn
+
+Scry and surveil of the simulated draw spells (Opt and Preordain) are resolved
+before drawing. Cards the gameplan still misses stay on top, in mulligan priority
+order; the rest go to the bottom or the graveyard. Ponder and Brainstorm are not
+scry and still count as plain "draw a card".
 
 ---
 

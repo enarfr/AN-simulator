@@ -107,6 +107,21 @@ def simulation_category(card):
     return "Other"
 
 
+def scry_amounts(card):
+    """Scry and surveil amounts of a card the simulator casts as a draw spell
+    (0, 0 for any other card, whose scry or surveil is not simulated)."""
+    if card["simulation_category"] not in ("Draw", "FreeDraw"):
+        return 0, 0
+    text = re.sub(r"\([^)]*\)", "", card["oracle_text"]).lower()   # without reminder text
+    amounts = []
+    for effect in ("scry", "surveil"):
+        match = re.search(effect + r" (\d+)", text)
+        if match and match.start() > text.find("draw"):
+            raise NotImplementedError(f"{card['name']}: {effect} after drawing is not modelled")
+        amounts.append(int(match[1]) if match else 0)
+    return tuple(amounts)
+
+
 def build_deck_cards(refresh=False):
     """Combine decklist, Scryfall data and categories, and save the result.
     Scryfall is only queried for a new decklist card or with refresh=True."""
@@ -128,6 +143,7 @@ def build_deck_cards(refresh=False):
         card["category"] = ("Commander" if "Commander" in entry["tags"]
                             else assign_category(entry["tags"], data["type_line"]))
         card["simulation_category"] = simulation_category(card)
+        card["scry"], card["surveil"] = scry_amounts(card)
         cards.append(card)
     DECK_CARDS.write_text(json.dumps(cards, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return cards
@@ -144,13 +160,17 @@ def load_deck():
         One card id per physical card, to be passed to the simulator.
     card_types : np.ndarray (uint8)
         Simulator type code of each card id.
+    card_scry : np.ndarray (uint8)
+        Scry or surveil amount of each card id. Both have the same effect on the
+        gameplan, so the simulator does not tell them apart.
     """
     import numpy as np
     cards = [c for c in json.loads(DECK_CARDS.read_text(encoding="utf-8"))
              if c["category"] != "Commander"]
     base_deck = np.repeat(np.arange(len(cards), dtype=np.uint8), [c["quantity"] for c in cards])
     card_types = np.array([CATEGORY_CODE[c["simulation_category"]] for c in cards], dtype=np.uint8)
-    return cards, base_deck, card_types
+    card_scry = np.array([c["scry"] + c["surveil"] for c in cards], dtype=np.uint8)
+    return cards, base_deck, card_types, card_scry
 
 
 if __name__ == "__main__":
@@ -163,6 +183,8 @@ if __name__ == "__main__":
             count[c[field]] += c["quantity"]
         print(field, dict(count))
     for c in deck:
+        if c["scry"] or c["surveil"]:
+            print(f"{c['name']}: scry {c['scry']}, surveil {c['surveil']}")
         tags = [t for t in CATEGORY_PRIORITY if t in c["tags"]]
         if len(tags) > 1:
             print(f"Several categories: {c['name']} {tags} -> {c['category']}")
