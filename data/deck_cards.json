@@ -1,0 +1,2214 @@
+[
+ {
+  "quantity": 1,
+  "name": "Adrix and Nev, Twincasters",
+  "tags": [
+   "Commander"
+  ],
+  "oracle_id": "12a6cad9-eb42-43bd-9e68-aaf862cd83db",
+  "scryfall_uri": "https://scryfall.com/card/mkc/198/adrix-and-nev-twincasters?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{G}{U}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Merfolk Wizard",
+  "oracle_text": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nIf one or more tokens would be created under your control, twice that many of those tokens are created instead.",
+  "keywords": [
+   "Ward"
+  ],
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "power": "2",
+  "toughness": "2",
+  "category": "Commander",
+  "simulation_category": "Commander",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Access Denied",
+  "tags": [
+   "Bomb",
+   "Removal"
+  ],
+  "oracle_id": "353dd446-2ea6-41c9-a10f-5a03e4de19b4",
+  "scryfall_uri": "https://scryfall.com/card/nec/11/access-denied?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. Create X 1/1 colorless Thopter artifact creature tokens with flying, where X is that spell's mana value.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Awaken the Woods",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "3cc79d36-1a24-4395-8ad1-915a65db8a60",
+  "scryfall_uri": "https://scryfall.com/card/bro/170/awaken-the-woods?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create X 1/1 green Forest Dryad land creature tokens. (They're affected by summoning sickness.)",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Deep Forest Hermit",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "80e9a42e-f4f4-4bfc-91a2-ad124737dca2",
+  "scryfall_uri": "https://scryfall.com/card/mh1/161/deep-forest-hermit?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "Vanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhen this creature enters, create four 1/1 green Squirrel creature tokens.\nSquirrels you control get +1/+1.",
+  "keywords": [
+   "Vanishing"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "1",
+  "toughness": "1",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Esika's Chariot",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "8e7b079d-9ede-421c-bd2b-f9a5126a8e6f",
+  "scryfall_uri": "https://scryfall.com/card/khm/169/esikas-chariot?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Artifact — Vehicle",
+  "oracle_text": "When Esika's Chariot enters, create two 2/2 green Cat creature tokens.\nWhenever Esika's Chariot attacks, create a token that's a copy of target token you control.\nCrew 4",
+  "keywords": [
+   "Crew"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "4",
+  "toughness": "4",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Hornet Queen",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "3b1f8108-6911-49e9-8f78-f950bb58cb6c",
+  "scryfall_uri": "https://scryfall.com/card/dsc/184/hornet-queen?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{4}{G}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Flying, deathtouch\nWhen this creature enters, create four 1/1 green Insect creature tokens with flying and deathtouch.",
+  "keywords": [
+   "Deathtouch",
+   "Flying"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "2",
+  "toughness": "2",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Invoke the Ancients",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "868b3c65-d753-4f32-b6ca-31e58782ea92",
+  "scryfall_uri": "https://scryfall.com/card/neo/193/invoke-the-ancients?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 4/5 green Spirit creature tokens. For each of them, put your choice of a reach counter, a vigilance counter, or a trample counter on it.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Multiple Choice",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "b4d23acf-ff1f-4a6a-9ede-2667a99e9665",
+  "scryfall_uri": "https://scryfall.com/card/stx/48/multiple-choice?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "If X is 1, scry 1, then draw a card.\nIf X is 2, you may choose a player. They return a creature they control to its owner's hand.\nIf X is 3, create a 4/4 blue and red Elemental creature token.\nIf X is 4 or more, do all of the above.",
+  "keywords": [
+   "Scry"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Nissa, Ascended Animist",
+  "tags": [
+   "Bomb",
+   "Finisher",
+   "Removal"
+  ],
+  "oracle_id": "9c8845d6-fa65-4731-b348-dc724fc2d285",
+  "scryfall_uri": "https://scryfall.com/card/one/175/nissa-ascended-animist?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}{G/P}{G/P}",
+  "cmc": 7.0,
+  "type_line": "Legendary Planeswalker — Nissa",
+  "oracle_text": "Compleated ({G/P} can be paid with {G} or 2 life. For each {G/P} paid with life, this planeswalker enters with two fewer loyalty counters.)\n+1: Create an X/X green Phyrexian Horror creature token, where X is Nissa's loyalty.\n−1: Destroy target artifact or enchantment.\n−7: Until end of turn, creatures you control get +1/+1 for each Forest you control and gain trample.",
+  "keywords": [
+   "Compleated"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "loyalty": "7",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Octomancer",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "1cf7e5a0-cc8f-4bf7-9767-2f3bcae26339",
+  "scryfall_uri": "https://scryfall.com/card/blc/37/octomancer?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{U}",
+  "cmc": 5.0,
+  "type_line": "Creature — Frog Druid",
+  "oracle_text": "Gift an Octopus (You may promise an opponent a gift as you cast this spell. If you do, when it enters, they create an 8/8 blue Octopus creature token.)\nAt the beginning of each end step, create a token that's a copy of target creature token that entered the battlefield this turn.",
+  "keywords": [
+   "Gift"
+  ],
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "power": "3",
+  "toughness": "3",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Pest Infestation",
+  "tags": [
+   "Bomb",
+   "Removal"
+  ],
+  "oracle_id": "1b704798-0c69-4c18-ac7e-42933ce90028",
+  "scryfall_uri": "https://scryfall.com/card/soc/282/pest-infestation?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{X}{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life.\"",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Quantum Misalignment",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "197582b9-4c86-41a3-ad0c-789a0db8e087",
+  "scryfall_uri": "https://scryfall.com/card/msc/152/quantum-misalignment?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{4}{U}",
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a token that's a copy of target creature you control, except it isn't legendary.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+  "keywords": [
+   "Rebound"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Scute Swarm",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "aa854d50-444c-49d9-bfb1-5476b33c1c0b",
+  "scryfall_uri": "https://scryfall.com/card/dsc/197/scute-swarm?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature — Insect",
+  "oracle_text": "Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.",
+  "keywords": [
+   "Landfall"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "1",
+  "toughness": "1",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Sicarian Infiltrator",
+  "tags": [
+   "Bomb",
+   "Draw"
+  ],
+  "oracle_id": "65db1ec4-70b9-45f9-a2c2-01f6c8e8fd89",
+  "scryfall_uri": "https://scryfall.com/card/40k/25/sicarian-infiltrator?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Human Soldier",
+  "oracle_text": "Flash\nSquad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)\nBenediction of the Omnissiah — When this creature enters, draw a card.",
+  "keywords": [
+   "Benediction of the Omnissiah",
+   "Flash",
+   "Squad"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "power": "1",
+  "toughness": "2",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Spell Swindle",
+  "tags": [
+   "Bomb",
+   "Removal"
+  ],
+  "oracle_id": "81fa8e6a-5fb8-43de-802f-df5b985c6a7d",
+  "scryfall_uri": "https://scryfall.com/card/moc/237/spell-swindle?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. Create X Treasure tokens, where X is that spell's mana value. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "keywords": [
+   "Treasure"
+  ],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Sylvan Offering",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "732aaa4b-22ea-49e2-b09f-e6169f726537",
+  "scryfall_uri": "https://scryfall.com/card/ncc/314/sylvan-offering?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{X}{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose an opponent. You and that player each create an X/X green Treefolk creature token.\nChoose an opponent. You and that player each create X 1/1 green Elf Warrior creature tokens.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Tendershoot Dryad",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "a336c10a-b5bd-47ff-ba2d-31e27af1e15a",
+  "scryfall_uri": "https://scryfall.com/card/soc/125/tendershoot-dryad?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{4}{G}",
+  "cmc": 5.0,
+  "type_line": "Creature — Dryad",
+  "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAt the beginning of each upkeep, create a 1/1 green Saproling creature token.\nSaprolings you control get +2/+2 as long as you have the city's blessing.",
+  "keywords": [
+   "Ascend"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "2",
+  "toughness": "2",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Vivien, Monsters' Advocate",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "7256b03e-4fd5-4a0a-9b20-7b88870edfec",
+  "scryfall_uri": "https://scryfall.com/card/iko/175/vivien-monsters-advocate?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Vivien",
+  "oracle_text": "You may look at the top card of your library any time.\nYou may cast creature spells from the top of your library.\n+1: Create a 3/3 green Beast creature token. Put your choice of a reach counter, a vigilance counter, or a trample counter on it.\n−2: When you next cast a creature spell this turn, search your library for a creature card with lesser mana value, put it onto the battlefield, then shuffle.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "loyalty": "3",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Brainstorm",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+  "scryfall_uri": "https://scryfall.com/card/frc/39/brainstorm?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw three cards, then put two cards from your hand on top of your library in any order.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Garruk, Primal Hunter",
+  "tags": [
+   "Draw",
+   "Finisher"
+  ],
+  "oracle_id": "298a7e1a-b254-442e-bc1d-2a3e5296d849",
+  "scryfall_uri": "https://scryfall.com/card/c21/190/garruk-primal-hunter?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{G}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Garruk",
+  "oracle_text": "+1: Create a 3/3 green Beast creature token.\n−3: Draw cards equal to the greatest power among creatures you control.\n−6: Create a 6/6 green Wurm creature token for each land you control.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "loyalty": "3",
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Gitaxian Probe",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "1d67f5ff-1fce-45e5-b6a1-416c569351e2",
+  "scryfall_uri": "https://scryfall.com/card/nph/35/gitaxian-probe?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U/P}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nLook at target player's hand.\nDraw a card.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "FreeDraw",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Growth Spiral",
+  "tags": [
+   "Draw",
+   "Ramp"
+  ],
+  "oracle_id": "34bcc217-dd91-45a0-90d7-a94d02f1f317",
+  "scryfall_uri": "https://scryfall.com/card/dsc/88/growth-spiral?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Draw a card. You may put a land card from your hand onto the battlefield.",
+  "keywords": [],
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Idol of Oblivion",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "c232d974-9c65-4bce-b045-e5a7cc0c62e0",
+  "scryfall_uri": "https://scryfall.com/card/tdc/319/idol-of-oblivion?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Draw a card. Activate only if you created a token this turn.\n{8}, {T}, Sacrifice this artifact: Create a 10/10 colorless Eldrazi creature token.",
+  "keywords": [],
+  "colors": [],
+  "color_identity": [],
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Ohran Frostfang",
+  "tags": [
+   "Draw",
+   "Evasion"
+  ],
+  "oracle_id": "b99ada26-9a61-4175-9fb8-15a106960220",
+  "scryfall_uri": "https://scryfall.com/card/soc/279/ohran-frostfang?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Snow Creature — Snake",
+  "oracle_text": "Attacking creatures you control have deathtouch.\nWhenever a creature you control deals combat damage to a player, draw a card.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "2",
+  "toughness": "6",
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Opt",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "713332c1-5bd8-400f-bfff-c1ca0697a043",
+  "scryfall_uri": "https://scryfall.com/card/tdc/158/opt?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
+  "keywords": [
+   "Scry"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 1,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Ponder",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "02090581-61aa-4348-ad57-451be8ee91c2",
+  "scryfall_uri": "https://scryfall.com/card/tdc/159/ponder?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Preordain",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "ac641490-ca14-48d7-8cc4-b69ce984befa",
+  "scryfall_uri": "https://scryfall.com/card/tdc/161/preordain?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "keywords": [
+   "Scry"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 2,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Rhystic Study",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "53236dd7-845a-444c-96d5-f41ed7325d8f",
+  "scryfall_uri": "https://scryfall.com/card/j22/114/rhystic-study?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Season of Weaving",
+  "tags": [
+   "Draw",
+   "Finisher",
+   "LateBomb"
+  ],
+  "oracle_id": "4b473a42-a0c5-43d5-93f9-c599e963a06b",
+  "scryfall_uri": "https://scryfall.com/card/blb/68/season-of-weaving?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{4}{U}{U}",
+  "cmc": 6.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose up to five {P} worth of modes. You may choose the same mode more than once.\n{P} — Draw a card.\n{P}{P} — Choose an artifact or creature you control. Create a token that's a copy of it.\n{P}{P}{P} — Return each nonland, nontoken permanent to its owner's hand.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Three Steps Ahead",
+  "tags": [
+   "Draw",
+   "Protection"
+  ],
+  "oracle_id": "282dfeaa-6243-4f92-838a-5cb54fa85184",
+  "scryfall_uri": "https://scryfall.com/card/otj/75/three-steps-ahead?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1}{U} — Counter target spell.\n+ {3} — Create a token that's a copy of target artifact or creature you control.\n+ {2} — Draw two cards, then discard a card.",
+  "keywords": [
+   "Spree"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Toski, Bearer of Secrets",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "a8e707ec-ce77-4bc5-8c76-5ea3e81e8c7f",
+  "scryfall_uri": "https://scryfall.com/card/mkc/191/toski-bearer-of-secrets?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Squirrel",
+  "oracle_text": "This spell can't be countered.\nIndestructible\nToski attacks each combat if able.\nWhenever a creature you control deals combat damage to a player, draw a card.",
+  "keywords": [
+   "Indestructible"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "1",
+  "toughness": "1",
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Up the Beanstalk",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "050f5733-7c0b-4991-9a6c-7ea12ccf0ca9",
+  "scryfall_uri": "https://scryfall.com/card/woe/195/up-the-beanstalk?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters and whenever you cast a spell with mana value 5 or greater, draw a card.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Combine Chrysalis",
+  "tags": [
+   "Evasion"
+  ],
+  "oracle_id": "a1cee8d7-f619-47b4-ba8c-faf3106d4e41",
+  "scryfall_uri": "https://scryfall.com/card/moc/319/combine-chrysalis?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "oracle_text": "Creature tokens you control have flying.\n{2}{G}{U}, {T}, Sacrifice a token: Create a 4/4 green Beast creature token. Activate only as a sorcery.",
+  "keywords": [],
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Somberwald Beastmaster",
+  "tags": [
+   "Evasion",
+   "LateBomb"
+  ],
+  "oracle_id": "df35bf19-4cbf-4624-925d-ceca6bff596e",
+  "scryfall_uri": "https://scryfall.com/card/j25/715/somberwald-beastmaster?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{6}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Human Ranger",
+  "oracle_text": "When this creature enters, create a 2/2 green Wolf creature token, a 3/3 green Beast creature token, and a 4/4 green Beast creature token.\nCreature tokens you control have deathtouch. (Any amount of damage they deal to a creature is enough to destroy it.)",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "1",
+  "toughness": "1",
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Concordant Crossroads",
+  "tags": [
+   "Finisher"
+  ],
+  "oracle_id": "ff01b408-6d17-40a3-9efd-a1b341ec1307",
+  "scryfall_uri": "https://scryfall.com/card/2x2/141/concordant-crossroads?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "World Enchantment",
+  "oracle_text": "All creatures have haste.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Craterhoof Behemoth",
+  "tags": [
+   "Finisher"
+  ],
+  "oracle_id": "8c52bd39-0586-48ca-b263-17210cf9feb6",
+  "scryfall_uri": "https://scryfall.com/card/tdm/138/craterhoof-behemoth?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Haste\nWhen this creature enters, creatures you control gain trample and get +X/+X until end of turn, where X is the number of creatures you control.",
+  "keywords": [
+   "Haste"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "5",
+  "toughness": "5",
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Cyclonic Rift",
+  "tags": [
+   "Finisher",
+   "Removal"
+  ],
+  "oracle_id": "d75b9c82-1b49-4c3e-a1b5-aeef57d6644b",
+  "scryfall_uri": "https://scryfall.com/card/rvr/40/cyclonic-rift?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Return target nonland permanent you don't control to its owner's hand.\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "keywords": [
+   "Overload"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Avenger of Zendikar",
+  "tags": [
+   "LateBomb"
+  ],
+  "oracle_id": "4ba5b3f6-503b-43e6-b66e-4f8c55cffed7",
+  "scryfall_uri": "https://scryfall.com/card/ecc/98/avenger-of-zendikar?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}",
+  "cmc": 7.0,
+  "type_line": "Creature — Elemental",
+  "oracle_text": "When this creature enters, create a 0/1 green Plant creature token for each land you control.\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+  "keywords": [
+   "Landfall"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "5",
+  "toughness": "5",
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Gruff Triplets",
+  "tags": [
+   "LateBomb"
+  ],
+  "oracle_id": "32de1b70-f993-4423-b0ef-0762c2b4d1b1",
+  "scryfall_uri": "https://scryfall.com/card/woe/172/gruff-triplets?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Satyr Warrior",
+  "oracle_text": "Trample\nWhen this creature enters, if it isn't a token, create two tokens that are copies of it.\nWhen this creature dies, put a number of +1/+1 counters equal to its power on each creature you control named Gruff Triplets.",
+  "keywords": [
+   "Trample"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "3",
+  "toughness": "3",
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Koma, Cosmos Serpent",
+  "tags": [
+   "LateBomb"
+  ],
+  "oracle_id": "6ba0656f-e0d2-4735-9c66-3a00afa9fc23",
+  "scryfall_uri": "https://scryfall.com/card/mkc/213/koma-cosmos-serpent?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}{U}{U}",
+  "cmc": 7.0,
+  "type_line": "Legendary Creature — Serpent",
+  "oracle_text": "This spell can't be countered.\nAt the beginning of each upkeep, create a 3/3 blue Serpent creature token named Koma's Coil.\nSacrifice another Serpent: Choose one —\n• Tap target permanent. Its activated abilities can't be activated this turn.\n• Koma gains indestructible until end of turn.",
+  "keywords": [],
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "power": "6",
+  "toughness": "6",
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Rampaging Baloths",
+  "tags": [
+   "LateBomb"
+  ],
+  "oracle_id": "2d3e6549-6cc6-434f-a189-ba3b55e64c34",
+  "scryfall_uri": "https://scryfall.com/card/eoc/104/rampaging-baloths?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{4}{G}{G}",
+  "cmc": 6.0,
+  "type_line": "Creature — Beast",
+  "oracle_text": "Trample\nLandfall — Whenever a land you control enters, create a 4/4 green Beast creature token.",
+  "keywords": [
+   "Trample",
+   "Landfall"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "6",
+  "toughness": "6",
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "An Offer You Can't Refuse",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "234a734b-ba28-4f1b-9d01-3c3e7d516590",
+  "scryfall_uri": "https://scryfall.com/card/fdn/160/an-offer-you-cant-refuse?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "keywords": [
+   "Treasure"
+  ],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Counterspell",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+  "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Heroic Intervention",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+  "scryfall_uri": "https://scryfall.com/card/cmm/295/heroic-intervention?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Mana Leak",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "c61fe162-2202-4e56-9ba0-393547f9875f",
+  "scryfall_uri": "https://scryfall.com/card/2x2/58/mana-leak?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {3}.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Negate",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+  "scryfall_uri": "https://scryfall.com/card/tmt/47/negate?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Parallel Lives",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "84dc94b2-95fb-4d53-aaa2-191cb645639f",
+  "scryfall_uri": "https://scryfall.com/card/isd/199/parallel-lives?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "oracle_text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Explore",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "b8f566ea-8283-4afa-9ac8-737e26419283",
+  "scryfall_uri": "https://scryfall.com/card/tle/259/explore?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "You may play an additional land this turn.\nDraw a card.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Fanatic of Rhonas",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "7973820b-fdaf-46ec-9e3e-d4c0e77b5067",
+  "scryfall_uri": "https://scryfall.com/card/mh3/152/fanatic-of-rhonas?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake Druid",
+  "oracle_text": "{T}: Add {G}.\nFerocious — {T}: Add {G}{G}{G}{G}. Activate only if you control a creature with power 4 or greater.\nEternalize {2}{G}{G} ({2}{G}{G}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Snake Druid with no mana cost. Eternalize only as a sorcery.)",
+  "keywords": [
+   "Ferocious",
+   "Eternalize"
+  ],
+  "produced_mana": [
+   "G"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "1",
+  "toughness": "4",
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Farseek",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "495e52e6-4c2b-4574-9474-eadbdcc8b4ac",
+  "scryfall_uri": "https://scryfall.com/card/msc/173/farseek?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Plains, Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Fertile Ground",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "cf14d4e5-5965-45ad-97f7-26facf2884b5",
+  "scryfall_uri": "https://scryfall.com/card/ecc/106/fertile-ground?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
+  "keywords": [
+   "Enchant"
+  ],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Ilysian Caryatid",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "5f2be3c2-060a-43e1-b63b-9cd3c78ffcb0",
+  "scryfall_uri": "https://scryfall.com/card/cmm/297/ilysian-caryatid?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Plant",
+  "oracle_text": "{T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead.",
+  "keywords": [],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "1",
+  "toughness": "1",
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Lotus Cobra",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "8ad91f64-ccab-4edc-bd54-b2ee9267d614",
+  "scryfall_uri": "https://scryfall.com/card/j25/685/lotus-cobra?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake",
+  "oracle_text": "Landfall — Whenever a land you control enters, add one mana of any color.",
+  "keywords": [
+   "Landfall"
+  ],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "2",
+  "toughness": "1",
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Nature's Lore",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+  "scryfall_uri": "https://scryfall.com/card/msc/177/natures-lore?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Planar Genesis",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "b368121b-9984-4a01-8d35-d1e4a8a87539",
+  "scryfall_uri": "https://scryfall.com/card/mh3/198/planar-genesis?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order.",
+  "keywords": [],
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Rampant Growth",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "8539f295-5d58-4436-a73a-b9277c4c7795",
+  "scryfall_uri": "https://scryfall.com/card/tdc/265/rampant-growth?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Sakura-Tribe Elder",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "e3afc704-220f-498f-9eaa-0821b17dc24c",
+  "scryfall_uri": "https://scryfall.com/card/soc/285/sakura-tribe-elder?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Creature — Snake Shaman",
+  "oracle_text": "Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "1",
+  "toughness": "1",
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Sol Ring",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+  "scryfall_uri": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}{C}.",
+  "keywords": [],
+  "produced_mana": [
+   "C"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Tangled Florahedron",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "53542c79-a62a-4d6a-97db-5296e9c68302",
+  "scryfall_uri": "https://scryfall.com/card/znr/211/tangled-florahedron-tangled-vale?utm_source=api",
+  "layout": "modal_dfc",
+  "cmc": 2.0,
+  "type_line": "Creature — Elemental // Land",
+  "keywords": [],
+  "produced_mana": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "card_faces": [
+   {
+    "name": "Tangled Florahedron",
+    "mana_cost": "{1}{G}",
+    "type_line": "Creature — Elemental",
+    "oracle_text": "{T}: Add {G}.",
+    "power": "1",
+    "toughness": "1"
+   },
+   {
+    "name": "Tangled Vale",
+    "mana_cost": "",
+    "type_line": "Land",
+    "oracle_text": "This land enters tapped.\n{T}: Add {G}."
+   }
+  ],
+  "category": "Ramp",
+  "simulation_category": "RampLand",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Three Visits",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e",
+  "scryfall_uri": "https://scryfall.com/card/msc/181/three-visits?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a Forest card, put it onto the battlefield, then shuffle.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Twitching Doll",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "fd6e1967-237a-41f6-bbf4-2c869f9447c8",
+  "scryfall_uri": "https://scryfall.com/card/dsk/201/twitching-doll?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Artifact Creature — Spider Toy",
+  "oracle_text": "{T}: Add one mana of any color. Put a nest counter on this creature.\n{T}, Sacrifice this creature: Create a 2/2 green Spider creature token with reach for each counter on this creature. Activate only as a sorcery.",
+  "keywords": [],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "2",
+  "toughness": "2",
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Beast Within",
+  "tags": [
+   "Removal"
+  ],
+  "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+  "scryfall_uri": "https://scryfall.com/card/msc/169/beast-within?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Ezuri's Predation",
+  "tags": [
+   "Removal"
+  ],
+  "oracle_id": "d0dd425b-fdba-41b4-b9e6-f5161610bd7e",
+  "scryfall_uri": "https://scryfall.com/card/dsc/178/ezuris-predation?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}{G}",
+  "cmc": 8.0,
+  "type_line": "Sorcery",
+  "oracle_text": "For each creature your opponents control, create a 4/4 green Phyrexian Beast creature token. Each of those tokens fights a different one of those creatures.",
+  "keywords": [
+   "Fight"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Kenrith's Transformation",
+  "tags": [
+   "Removal"
+  ],
+  "oracle_id": "a492a323-df8a-40fd-bff0-50091baa7700",
+  "scryfall_uri": "https://scryfall.com/card/afc/162/kenriths-transformation?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3. (It loses all other card types and creature types.)",
+  "keywords": [
+   "Enchant"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Rapid Hybridization",
+  "tags": [
+   "Removal"
+  ],
+  "oracle_id": "06692cd9-ac2f-4a32-8fd1-043ba3c0fe71",
+  "scryfall_uri": "https://scryfall.com/card/soc/198/rapid-hybridization?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Breeding Pool",
+  "tags": [],
+  "oracle_id": "20283c4a-f1f0-42f0-bc08-6da87474426b",
+  "scryfall_uri": "https://scryfall.com/card/trk/279/breeding-pool?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Island",
+  "oracle_text": "({T}: Add {G} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Command Tower",
+  "tags": [],
+  "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+  "scryfall_uri": "https://scryfall.com/card/frc/22/command-tower?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+  "keywords": [],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Dreamroot Cascade",
+  "tags": [],
+  "oracle_id": "dd8538e6-cd5f-4a88-aff5-eb5e76ce8ddb",
+  "scryfall_uri": "https://scryfall.com/card/sos/254/dreamroot-cascade?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or more other lands.\n{T}: Add {G} or {U}.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Exotic Orchard",
+  "tags": [],
+  "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+  "scryfall_uri": "https://scryfall.com/card/frc/70/exotic-orchard?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+  "keywords": [],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Flooded Grove",
+  "tags": [],
+  "oracle_id": "dc974eb4-72b9-4213-887b-8ee684b93420",
+  "scryfall_uri": "https://scryfall.com/card/soc/373/flooded-grove?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{G/U}, {T}: Add {G}{G}, {G}{U}, or {U}{U}.",
+  "keywords": [],
+  "produced_mana": [
+   "C",
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 11,
+  "name": "Forest",
+  "tags": [],
+  "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+  "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Forest",
+  "oracle_text": "({T}: Add {G}.)",
+  "keywords": [],
+  "produced_mana": [
+   "G"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Fountainport",
+  "tags": [],
+  "oracle_id": "94e8b0a9-44a1-4dce-8d44-78681ae638a1",
+  "scryfall_uri": "https://scryfall.com/card/blb/253/fountainport?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}, Sacrifice a token: Draw a card.\n{3}, {T}, Pay 1 life: Create a 1/1 blue Fish creature token.\n{4}, {T}: Create a Treasure token.",
+  "keywords": [
+   "Treasure"
+  ],
+  "produced_mana": [
+   "C"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Hinterland Harbor",
+  "tags": [],
+  "oracle_id": "fb5a3403-7f0b-406c-8c4f-d693be010ca6",
+  "scryfall_uri": "https://scryfall.com/card/msc/250/hinterland-harbor?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Forest or an Island.\n{T}: Add {G} or {U}.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 10,
+  "name": "Island",
+  "tags": [],
+  "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+  "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "keywords": [],
+  "produced_mana": [
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Littjara Mirrorlake",
+  "tags": [],
+  "oracle_id": "3b577179-10d0-43f1-ac17-9dd2d12c965d",
+  "scryfall_uri": "https://scryfall.com/card/ncc/412/littjara-mirrorlake?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{2}{G}{G}{U}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control, except it enters with an additional +1/+1 counter on it. Activate only as a sorcery.",
+  "keywords": [],
+  "produced_mana": [
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Mosswort Bridge",
+  "tags": [],
+  "oracle_id": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+  "scryfall_uri": "https://scryfall.com/card/tdc/379/mosswort-bridge?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {G}.\n{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+  "keywords": [
+   "Hideaway"
+  ],
+  "produced_mana": [
+   "G"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Myriad Landscape",
+  "tags": [],
+  "oracle_id": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+  "scryfall_uri": "https://scryfall.com/card/eoc/169/myriad-landscape?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+  "keywords": [],
+  "produced_mana": [
+   "C"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Rejuvenating Springs",
+  "tags": [],
+  "oracle_id": "d1620449-930a-4895-a143-fd2a0a3c8b17",
+  "scryfall_uri": "https://scryfall.com/card/msc/260/rejuvenating-springs?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {G} or {U}.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Vineglimmer Snarl",
+  "tags": [],
+  "oracle_id": "33f52df8-4b44-4422-8b0a-37fead9c894b",
+  "scryfall_uri": "https://scryfall.com/card/soc/420/vineglimmer-snarl?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "As this land enters, you may reveal a Forest or Island card from your hand. If you don't, this land enters tapped.\n{T}: Add {G} or {U}.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Yavimaya Coast",
+  "tags": [],
+  "oracle_id": "40b36bc6-c185-4bda-99e7-0118953c2c97",
+  "scryfall_uri": "https://scryfall.com/card/soc/425/yavimaya-coast?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {G} or {U}. This land deals 1 damage to you.",
+  "keywords": [],
+  "produced_mana": [
+   "C",
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ },
+ {
+  "quantity": 1,
+  "name": "Yavimaya, Cradle of Growth",
+  "tags": [],
+  "oracle_id": "8dd5f5af-d2d8-4356-8617-8381081b930c",
+  "scryfall_uri": "https://scryfall.com/card/mh2/261/yavimaya-cradle-of-growth?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Legendary Land",
+  "oracle_text": "Each land is a Forest in addition to its other land types.",
+  "keywords": [],
+  "produced_mana": [
+   "G"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0
+ }
+]

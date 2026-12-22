@@ -1,0 +1,11 @@
+{
+ "priority": "ORDBL",
+ "tied": [
+  "ORDBL",
+  "RODBL"
+ ],
+ "success_rate": 58.2318,
+ "N_mulligans": 2,
+ "N_sim": 1000000,
+ "seed": 2026
+}
