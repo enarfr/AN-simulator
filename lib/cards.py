@@ -6,6 +6,7 @@ data/decklist.txt to rebuild data/deck_cards.json.
 """
 import json
 import re
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -29,7 +30,8 @@ BATCH_PAUSE = 0.6    # seconds between requests (limit: 2 per second)
 CATEGORY_PRIORITY = ("Bomb", "Ramp", "Draw")
 
 # Numeric codes of lib.simulation
-CATEGORY_CODE = {"Other": 0, "Land": 1, "Ramp": 2, "Bomb": 3, "Draw": 4}
+CATEGORY_CODE = {"Other": 0, "Land": 1, "Ramp": 2, "Bomb": 3, "Draw": 4,
+                 "RampLand": 5, "FreeDraw": 6}
 
 # Gameplay fields kept from Scryfall (for the card and for each of its faces)
 CARD_FIELDS = ("oracle_id", "scryfall_uri", "layout", "mana_cost", "cmc", "type_line",
@@ -89,15 +91,19 @@ def assign_category(tags, type_line):
 
 
 def simulation_category(card):
-    """Category the current game model can use. The model only knows draw spells
-    that are cast on turn 1 and replace themselves, so any other Draw card
-    counts as Other until its own effect is implemented."""
+    """Category the current game model can use:
+      - RampLand: a Ramp card with a land on its back face (Tangled Florahedron).
+      - Draw: draw spells castable on turn 1 (mana value 1).
+      - FreeDraw: draw spells payable with life only (Gitaxian Probe).
+      - Any other Draw card counts as Other."""
+    if card["category"] == "Ramp" and "Land" in card["type_line"].partition(" // ")[2]:
+        return "RampLand"
     if card["category"] != "Draw":
         return card["category"]
     is_spell = "Instant" in card["type_line"] or "Sorcery" in card["type_line"]
     # Spree cards have mana value 1 but every mode costs extra mana
     if is_spell and card["cmc"] == 1 and "Spree" not in card["keywords"]:
-        return "Draw"
+        return "FreeDraw" if re.fullmatch(r"(\{\w/P\})+", card["mana_cost"]) else "Draw"
     return "Other"
 
 
@@ -149,7 +155,8 @@ def load_deck():
 
 if __name__ == "__main__":
     from collections import Counter
-    deck = build_deck_cards(refresh=True)
+    # Scryfall asks to cache its data; pass --refresh to download it again
+    deck = build_deck_cards(refresh="--refresh" in sys.argv)
     for field in ("category", "simulation_category"):
         count = Counter()
         for c in deck:

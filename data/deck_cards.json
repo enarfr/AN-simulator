@@ -544,7 +544,7 @@
    "U"
   ],
   "category": "Draw",
-  "simulation_category": "Draw"
+  "simulation_category": "FreeDraw"
  },
  {
   "quantity": 1,
@@ -1525,7 +1525,7 @@
    }
   ],
   "category": "Ramp",
-  "simulation_category": "Ramp"
+  "simulation_category": "RampLand"
  },
  {
   "quantity": 1,

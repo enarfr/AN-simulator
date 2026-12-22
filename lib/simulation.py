@@ -15,6 +15,45 @@ CARD_TYPE_MAP = {
 # of type codes (0-4) works as is. For a deck of individual cards, see lib/cards.py.
 TYPE_DECK = (0, 1, 2, 3, 4)
 
+# Extra type codes for individual cards with rules of their own
+RAMP_LAND = 5   # ramp piece that can be played instead as a tapped land (Tangled Florahedron)
+FREE_DRAW = 6   # draw spell without mana cost, castable on any turn (Gitaxian Probe)
+
+@njit(inline='always')
+def count_type(hand, hand_size, card_types, code):
+    """Number of cards of the given type code in hand[:hand_size]."""
+    n = 0
+    for j in range(hand_size):
+        if card_types[hand[j]] == code:
+            n += 1
+    return n
+
+@njit(inline='always')
+def play_card(hand, hand_size, card_types, code):
+    """Remove the first card of the given type code from the hand, if any.
+    Returns the new hand size and whether a card was found."""
+    for j in range(hand_size):
+        if card_types[hand[j]] == code:
+            hand[j:hand_size-1] = hand[j+1:hand_size]
+            return hand_size - 1, True
+    return hand_size, False
+
+@njit(inline='always')
+def cast_draw(hand, hand_size, deck, deck_pos, card_types, code):
+    """Cast draw spells of the given type code: one for a 1-mana Draw (code 4),
+    all of them for FREE_DRAW. Each is replaced by the next card of the deck.
+    Returns the new hand size and deck position."""
+    while True:
+        hand_size, found = play_card(hand, hand_size, card_types, code)
+        if not found:
+            return hand_size, deck_pos
+        if deck_pos < len(deck):
+            hand[hand_size] = deck[deck_pos]
+            hand_size += 1
+            deck_pos += 1
+        if code != FREE_DRAW:
+            return hand_size, deck_pos
+
 @njit(inline='always')
 def shuffle_deck(deck):
     """
@@ -85,7 +124,8 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
         Only applied to cards not locked in as required. Default: (0,2,4,3,1),
         i.e. O>R>D>B>L, the best priority found in the notebook.
     card_types : array or tuple of int, optional
-        Type code of each card id (0=Other, 1=Land, 2=Ramp, 3=Bomb, 4=Draw).
+        Type code of each card id (0=Other, 1=Land, 2=Ramp, 3=Bomb, 4=Draw,
+        5=RAMP_LAND, 6=FREE_DRAW).
         Default: card ids are the type codes themselves.
 
     Returns
@@ -158,26 +198,46 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
                 elif c == 4 and need_draw > 0:
                     is_required[k] = True
                     need_draw -= 1
+                elif c == FREE_DRAW and need_draw > 0:
+                    is_required[k] = True
+                    need_draw -= 1
+
+            # A RAMP_LAND covers whatever Land or Ramp is still missing
+            for k in range(7):
+                if card_types[hand7[k]] == RAMP_LAND and need_land + need_ramp > 0:
+                    is_required[k] = True
+                    if need_land > 0:
+                        need_land -= 1
+                    else:
+                        need_ramp -= 1
 
             # Phase 2: select n_bottom cards to bottom from the free pool only.
             # Walk the priority tuple; for each priority type, scan the hand for
             # the first free (non-required, not-yet-bottomed) matching card.
             # Track by index to handle duplicate card types correctly.
+            # FREE_DRAW goes right after Draw, and RAMP_LAND after both Land and Ramp.
             
             will_bottom = np.zeros(7, dtype=np.bool_)
             n_selected = 0
             
+            n_land_ramp = 0  # how many of Land and Ramp the priority has gone through
             for pcard in priority:
-                for k in range(7):
-                    if not is_required[k] and not will_bottom[k] and card_types[hand7[k]] == pcard:
-                        will_bottom[k] = True
-                        bottom_cards[n_selected] = hand7[k]
-                        n_selected += 1
+                special = -1
+                if pcard == 4:
+                    special = FREE_DRAW
+                elif pcard == 1 or pcard == 2:
+                    n_land_ramp += 1
+                    if n_land_ramp == 2:
+                        special = RAMP_LAND
+
+                for code in (pcard, special):
+                    for k in range(7):
                         if n_selected == n_bottom:
-                            break   # inner break — done selecting, exit inner loop
-                
-                if n_selected == n_bottom:
-                    break           # outer break — also exit outer loop
+                            break
+                        if not is_required[k] and not will_bottom[k] and card_types[hand7[k]] == code:
+                            will_bottom[k] = True
+                            bottom_cards[n_selected] = hand7[k]
+                            n_selected += 1
 
             # Safety fallback: if the free pool was exhausted before n_bottom cards
             # were selected (shouldn't happen with valid deck/requirements), fill
@@ -211,6 +271,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
         n_ramp = 0
         n_bomb = 0
         n_draw = 0
+        n_ramp_land = 0
 
         for k in range(hand_size):
             c = card_types[deck[k]]
@@ -220,11 +281,13 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
                 n_ramp += 1
             elif c == 3:
                 n_bomb += 1
-            elif c == 4:
+            elif c == 4 or c == FREE_DRAW:
                 n_draw += 1
+            elif c == RAMP_LAND:
+                n_ramp_land += 1
 
-        if (n_land >= t_land and
-                n_ramp >= t_ramp and
+        # Each RAMP_LAND can fill one missing Land or Ramp
+        if (max(t_land - n_land, 0) + max(t_ramp - n_ramp, 0) <= n_ramp_land and
                 n_bomb >= t_bomb and
                 n_draw >= t_draw):
             return deck, hand_size, attempt
@@ -247,6 +310,14 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
     operations (code 4) are optional in any turn: if a Draw card is in hand it is
     cast and replaced by the next card of the deck; if not, the plan continues.
     Failures are tracked by turn and operation.
+
+    Cards with rules of their own (only in decks of individual cards):
+      - FREE_DRAW is cast as soon as it is drawn, on any turn.
+      - RAMP_LAND is a ramp piece. On turn 1 it can be the land drop instead, and
+        then there is no mana for a 1-mana draw spell that turn (it enters
+        tapped). It is used as a land when there is no other land in hand, or
+        when there is another ramp piece and either fewer than 4 lands or no
+        draw spell to cast.
     
     Parameters
     ----------
@@ -335,6 +406,8 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
                 hand[hand_size] = deck[deck_pos]
                 hand_size += 1
                 deck_pos += 1
+                hand_size, deck_pos = cast_draw(hand, hand_size, deck, deck_pos, card_types, FREE_DRAW)
+                land_tapped = False
                
                 # Play operations in gameplan
                 for operation_idx in range(len(gameplan[turn_i])):
@@ -342,31 +415,26 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
                 
                     # --- Optional Draw card (any turn) ---
                     if card_type == 4: #draw spell: cast it if there is one in hand
-                    
-                        for j in range(hand_size): #loop through hand... 
-                            if card_types[hand[j]] == 4: # ...to search for draw spell
-                                # Cast draw spell (remove it from hand)
-                                hand[j:hand_size-1] = hand[j+1:hand_size]
-                                hand_size -= 1
-                            
-                                # Resolve effect: Draw next card from deck
-                                if deck_pos < len(deck):
-                                    hand[hand_size] = deck[deck_pos]
-                                    hand_size += 1
-                                    deck_pos += 1
-                                break
+                        if not land_tapped:
+                            hand_size, deck_pos = cast_draw(hand, hand_size, deck, deck_pos, card_types, 4)
+                            # The new card may be a free draw spell
+                            hand_size, deck_pos = cast_draw(hand, hand_size, deck, deck_pos, card_types, FREE_DRAW)
                         # Optional: skip regardless of whether Draw was found —
                         # absence of a Draw spell is not a failure.
                         continue
                 
                     # --- Required card play ---
                     found = False
-                    for j in range(hand_size): #loop through hand...
-                        if card_types[hand[j]] == card_type: #... to play the required card of type card_type
-                            hand[j:hand_size-1] = hand[j+1:hand_size]
-                            hand_size -= 1
-                            found = True
-                            break
+                    if card_type == 1 and turn_i == 0: #turn-1 land drop: consider RAMP_LAND
+                        n_land = count_type(hand, hand_size, card_types, 1)
+                        if n_land == 0 or (count_type(hand, hand_size, card_types, 2) > 0 and
+                                (n_land < 4 or count_type(hand, hand_size, card_types, 4) == 0)):
+                            hand_size, found = play_card(hand, hand_size, card_types, RAMP_LAND)
+                            land_tapped = found
+                    if not found:
+                        hand_size, found = play_card(hand, hand_size, card_types, card_type)
+                    if not found and card_type == 2: #no other ramp piece: RAMP_LAND
+                        hand_size, found = play_card(hand, hand_size, card_types, RAMP_LAND)
                 
                     if not found: #looked for required card and failed -> Gamplan failed
                         success = False
