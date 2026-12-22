@@ -11,6 +11,10 @@ CARD_TYPE_MAP = {
     'D': 4   # Draw
 }
 
+# Default card_types: every card id is its own type code, so a deck template made
+# of type codes (0-4) works as is. For a deck of individual cards, see lib/cards.py.
+TYPE_DECK = (0, 1, 2, 3, 4)
+
 @njit(inline='always')
 def shuffle_deck(deck):
     """
@@ -39,7 +43,8 @@ def shuffle_deck(deck):
     
 #Mulligan
 @njit(inline='always')
-def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0, 2, 4, 3, 1)):
+def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0, 2, 4, 3, 1),
+             card_types=TYPE_DECK):
     """
     Perform a London Mulligan procedure to attempt to satisfy minimum card
     requirements for the opening hand.
@@ -64,8 +69,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
     Parameters
     ----------
     base_deck : np.ndarray
-        The initial deck array encoding card types
-        (0=Other, 1=Land, 2=Ramp, 3=Bomb, 4=Draw).
+        The initial deck array, one card id per card.
     t_land : int
         Minimum number of Land cards required in the opening hand.
     t_ramp : int
@@ -80,6 +84,9 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
         Card type order for bottoming, from most to least preferred to bottom.
         Only applied to cards not locked in as required. Default: (0,2,4,3,1),
         i.e. O>R>D>B>L, the best priority found in the notebook.
+    card_types : array or tuple of int, optional
+        Type code of each card id (0=Other, 1=Land, 2=Ramp, 3=Bomb, 4=Draw).
+        Default: card ids are the type codes themselves.
 
     Returns
     -------
@@ -138,7 +145,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
             need_draw = t_draw
 
             for k in range(7):
-                c = hand7[k]
+                c = card_types[hand7[k]]
                 if c == 1 and need_land > 0:
                     is_required[k] = True
                     need_land -= 1
@@ -162,7 +169,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
             
             for pcard in priority:
                 for k in range(7):
-                    if not is_required[k] and not will_bottom[k] and hand7[k] == pcard:
+                    if not is_required[k] and not will_bottom[k] and card_types[hand7[k]] == pcard:
                         will_bottom[k] = True
                         bottom_cards[n_selected] = hand7[k]
                         n_selected += 1
@@ -206,7 +213,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
         n_draw = 0
 
         for k in range(hand_size):
-            c = deck[k]
+            c = card_types[deck[k]]
             if c == 1:
                 n_land += 1
             elif c == 2:
@@ -228,7 +235,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
 
 @njit(parallel=True)
 def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
-               N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1):
+               N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1, card_types=TYPE_DECK):
     """
     Run a Monte Carlo simulation of multiple games and return the per-game
     results (success, failure turn/operation and mulligans performed).
@@ -246,7 +253,8 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
     N_sim : int
         Number of simulated games.
     base_deck : np.ndarray
-        Deck template encoding card types (0=Other, 1=Land, 2=Ramp, 3=Bomb, 4=Draw).
+        Deck template, one card id per card. By default the ids are type codes
+        (0=Other, 1=Land, 2=Ramp, 3=Bomb, 4=Draw); see card_types.
     t_land : int
         Minimum number of Land cards required in the opening hand.
     t_ramp : int
@@ -266,6 +274,9 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
         If >= 0, makes the run reproducible: games are simulated in fixed chunks
         and each chunk seeds its thread's PRNG with seed + chunk index, so the
         result does not depend on the number of threads. Default -1 (no seeding).
+    card_types : array or tuple of int, optional
+        Type code of each card id, as returned by `lib.cards.load_deck` for a
+        deck of individual cards. Default: card ids are the type codes.
     
     Returns
     -------
@@ -305,7 +316,7 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
         if seed >= 0:
             np.random.seed(seed + c)  # seeds the PRNG of the thread running this chunk
         for i in range(c * chunk, min((c + 1) * chunk, N_sim)):
-            deck, hand_size, N_mulligan_performed = mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority)
+            deck, hand_size, N_mulligan_performed = mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority, card_types)
             mulligan_stats[i] = N_mulligan_performed #Accumulate statistics about mulligan number
 
             #Draw all cards that are seen until T4 included
@@ -333,7 +344,7 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
                     if card_type == 4: #draw spell: cast it if there is one in hand
                     
                         for j in range(hand_size): #loop through hand... 
-                            if hand[j] == 4: # ...to search for draw spell
+                            if card_types[hand[j]] == 4: # ...to search for draw spell
                                 # Cast draw spell (remove it from hand)
                                 hand[j:hand_size-1] = hand[j+1:hand_size]
                                 hand_size -= 1
@@ -351,7 +362,7 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
                     # --- Required card play ---
                     found = False
                     for j in range(hand_size): #loop through hand...
-                        if hand[j] == card_type: #... to play the required card of type card_type
+                        if card_types[hand[j]] == card_type: #... to play the required card of type card_type
                             hand[j:hand_size-1] = hand[j+1:hand_size]
                             hand_size -= 1
                             found = True
@@ -376,7 +387,7 @@ def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
 
 @njit
 def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
-                   N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1):
+                   N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1, card_types=TYPE_DECK):
     """
     Run a Monte Carlo simulation of multiple games, evaluating success of a
     predefined per-turn gameplan (see `play_games` for the game rules).
@@ -394,7 +405,7 @@ def simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
         Array recording the number of mulligans performed in each game.
     """
     successes, fail_turns, fail_ops, mulligan_stats = play_games(
-        N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan, N_mulligans, priority, seed)
+        N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan, N_mulligans, priority, seed, card_types)
 
     max_ops = 1
     for turn_i in range(len(gameplan)):

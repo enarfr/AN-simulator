@@ -19,3 +19,6 @@ Thumbs.db
 *.vtk
 
 
+
+# Full Scryfall answer (rebuilt with python -m lib.cards)
+data/scryfall_raw.json

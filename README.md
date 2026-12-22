@@ -31,8 +31,32 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
   - `3` → Bomb
   - `4` → Draw
 
+- The simulator can also run on the individual cards of the deck (see below)
+
 - Gameplan is defined as per-turn required card plays
 - Optional Draw cards can replace themselves when played
+
+---
+
+### Individual cards
+
+- `data/decklist.txt`: mainboard with its Moxfield tags (`1 Sol Ring #Ramp`)
+- `data/deck_cards.json`: the same cards with their Scryfall data and category
+- After editing the decklist, run `python -m lib.cards` to rebuild the JSON. It
+  queries the Scryfall API, which needs no account or key
+
+```python
+from lib.cards import load_deck
+from lib.simulation import simulate_games
+
+cards, base_deck, card_types = load_deck()
+simulate_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
+               N_mulligans, priority, seed, card_types)
+```
+
+`category` is the category of the card in the deck. `simulation_category` is what
+the current model does with it: only 1-mana draw spells act as Draw, and the
+other Draw cards count as Other.
 
 ---
 
