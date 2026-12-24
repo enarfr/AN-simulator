@@ -1,0 +1,10 @@
+part,deck,plan success,with cards left,a cheap counterspell in hand after turn 4,"the same, in the games that complete the plan"
+reference,recommended,71.9,56.4,37.7,35.4
+fewer answers,2 answers become a land and a ramp piece,74.9,57.0,32.0,29.9
+fewer answers,2 answers become Bombs,73.3,57.3,31.4,29.5
+fewer answers,"4 answers become a land, a ramp piece and 2 Bombs",76.3,57.9,25.0,23.4
+fewer answers,4 answers become Bombs,74.4,58.0,24.5,23.0
+more counterspells,3 expensive Others become counterspells,71.9,56.4,53.6,50.9
+more counterspells,3 cheap Others become counterspells,71.9,56.4,53.7,51.0
+more counterspells,without the 3 new Bombs: 3 more Others instead,68.9,54.3,37.7,35.1
+counterspells as Bombs,Access Denied and Spell Swindle are Others,70.0,55.1,37.7,35.2

@@ -1,0 +1,18 @@
+part,cards with two jobs,places,one of each by turn 5,"1 ramp, 2 draw, 2 answers by turn 7",need,worth,deck
+12/12/12 on paper,0,36,50.6,21.2,,,
+12/12/12 on paper,2,34,50.4,20.5,,,
+12/12/12 on paper,4,32,49.6,18.8,,,
+12/12/12 on paper,6,30,48.1,16.1,,,
+12/12/12 on paper,8,28,45.4,12.5,,,
+worth in cards with one job,2,,,,one of each by turn 5,1.94,
+worth in cards with one job,4,,,,one of each by turn 5,1.88,
+worth in cards with one job,8,,,,one of each by turn 5,1.68,
+worth in cards with one job,2,,,,"one ramp, two draw, two answers by turn 7",1.84,
+worth in cards with one job,4,,,,"one ramp, two draw, two answers by turn 7",1.73,
+worth in cards with one job,8,,,,"one ramp, two draw, two answers by turn 7",1.46,
+worth in cards with one job,2,,,,"one ramp, three draw, three answers by turn 10",1.75,
+worth in cards with one job,4,,,,"one ramp, three draw, three answers by turn 10",1.6,
+worth in cards with one job,8,,,,"one ramp, three draw, three answers by turn 10",1.32,
+36 places,,,50.6,21.2,,,"12/12/12, one job each"
+36 places,,,57.0,28.2,,,12/10/10 and 4 with two jobs
+36 places,,,61.5,32.9,,,12/8/8 and 8 with two jobs

@@ -1,0 +1,131 @@
+# Knowledge library
+
+Rules for building and playing the deck, taken from videos by other people. Each file in `videos/` covers one video: its rules, how far they were checked, and what they mean for this project. The author and a link to the exact minute are always given.
+
+## How to use it
+
+1. Find the topic in the first table and open the rules it points to.
+2. Look at `When` and `Limits` to see whether the rule applies, and at "Where the rules disagree" below. Look at `Basis` to see how solid it is. A checked calculation weighs more than a judgement.
+3. Before proposing a change in the deck, read "The owner's answers".
+4. When a rule supports a decision, cite its identifier (for example, `RL-RAMP-5`).
+
+These rules are general advice. When one disagrees with the simulator, find out what each of them measures before choosing.
+
+## Rules by topic
+
+| Topic | Rules |
+| --- | --- |
+| How many cards of each function | [RL-CUT-2, 3 and 7](videos/rebell-lily-cutting-cards.md), [RL-RATIO-1 and 2](videos/rebell-lily-ramp-draw-ratio.md), [RL-REMOVAL-2](videos/rebell-lily-how-much-removal.md), [RL-DRAW-6](videos/rebell-lily-card-draw.md) |
+| How many lands, and which | [RL-LAND-1 to 5](videos/rebell-lily-how-many-lands.md), [RL-RAMP-4 and 5](videos/rebell-lily-how-much-ramp.md), [RL-CUT-3](videos/rebell-lily-cutting-cards.md) |
+| Colours and dual lands | [RL-COLOR-1 to 6](videos/rebell-lily-dual-lands.md) |
+| How much ramp, and how much draw | [RL-RATIO-1 to 3](videos/rebell-lily-ramp-draw-ratio.md), [RL-RAMP-4, 5 and 9](videos/rebell-lily-how-much-ramp.md), [RL-CUT-6](videos/rebell-lily-cutting-cards.md), [RL-DRAW-6](videos/rebell-lily-card-draw.md) |
+| Which ramp to play | [RL-RAMP-1 to 3, 6 to 8 and 10 to 12](videos/rebell-lily-how-much-ramp.md), [RL-RATIO-4 and 6](videos/rebell-lily-ramp-draw-ratio.md) |
+| Which draw to play | [RL-DRAW-1 to 5](videos/rebell-lily-card-draw.md), [RL-RATIO-4 and 6](videos/rebell-lily-ramp-draw-ratio.md), [RL-GLUE-1](videos/rebell-lily-glue-cards.md) |
+| Mana curve | [RL-CURVE-1 to 5](videos/rebell-lily-mana-curve.md), [RL-RATIO-5](videos/rebell-lily-ramp-draw-ratio.md), [RL-CUT-4 and 9](videos/rebell-lily-cutting-cards.md) |
+| How much interaction, and which | [RL-REMOVAL-1 to 5](videos/rebell-lily-how-much-removal.md), [RL-COUNTER-2, 3, 5 and 11](videos/rebell-lily-how-many-counterspells.md), [RL-CUT-5](videos/rebell-lily-cutting-cards.md) |
+| Which counterspells to play | [RL-COUNTER-6 to 10](videos/rebell-lily-how-many-counterspells.md) |
+| Themes, and cards with several jobs | [RL-OVERLAP-1 to 5](videos/rebell-lily-overlap-cards.md), [RL-SCALE-1](videos/rebell-lily-escalation.md), [RL-CUT-9](videos/rebell-lily-cutting-cards.md) |
+| What to cut, and in which order | [RL-CUT-1 and 4 to 10](videos/rebell-lily-cutting-cards.md) |
+| The deck does not run well: what to repair | [RL-RATIO-3](videos/rebell-lily-ramp-draw-ratio.md), [RL-GLUE-1 to 4](videos/rebell-lily-glue-cards.md), [RL-DRAW-1](videos/rebell-lily-card-draw.md) |
+| During the game: what to stop, and when | [RL-COUNTER-1 and 4](videos/rebell-lily-how-many-counterspells.md), [RL-SCALE-2 to 4](videos/rebell-lily-escalation.md) |
+
+## Where the rules disagree
+
+All the rules are by the same author, so most of these are changes of mind or different ways of counting. "What to use" is for this deck.
+
+| Question | What they say | What to use |
+| --- | --- | --- |
+| How many lands | RL-LAND-2: 40. RL-RAMP-4: 36. RL-RATIO-1 and RL-CUT-3, the latest: 38 | 37 or 38. In this deck, 38 or 39 are the best number if they take the place of Others ([test](../tests/test_land_count/README.md)). If they take the place of a Bomb of 4 mana, 37 is a good middle point ([test](../tests/test_deck_changes/README.md)), and it is also the number of the report |
+| May a land leave for ramp or draw? | RL-RAMP-5 and RL-CUT-3: never. Frank Karsten, their source: one for every three or four cheap spells | Not one for one: in the [test](../tests/test_land_count/README.md) it loses with draw and gains nothing with ramp. Karsten's exchange breaks even with cheap draw, and gains about 3 points with ramp, because most of the places come from Others |
+| How many lands may enter tapped | RL-LAND-5: up to a quarter. Our [test](../tests/test_color_sources/README.md): each one costs about 1.2 points of plan success | As few as possible. Each one has to earn its place with what else it does. The three that always enter tapped do not: their owner never uses their abilities |
+| How many answers | RL-REMOVAL-2: 12 to 18. RL-COUNTER-2: about 12. RL-CUT-5: 8 to 12, and the first thing to cut | 12, which is where cutting stops paying ([test](../tests/test_templates/README.md)). The deck has 15, 4 of them also Bombs, so two or three can leave. The first ones are the removal for a single creature |
+| Will somebody else stop the threats? | RL-SCALE-4: at a casual table, do not count on it. The owner of this deck: the others do | At these tables, count on it. It is the reason why about 12 answers are enough |
+| More counterspells or fewer answers | RL-COUNTER-3: up to 8 counterspells. RL-CUT-5: cut answers first | Both fit: add counterspells in place of removal or of other Others, not of Bombs ([test](../tests/test_interaction_swaps/README.md)) |
+| How much draw | RL-DRAW-6: at least 8. RL-CUT-2: 12. RL-RATIO-2: from 8 to 16 | They count different things. 12 in all with a 4-mana commander, and 8 of them should draw more than once |
+| Is cheap draw good? | RL-DRAW-3 and RL-SCALE-2: it adds little. RL-GLUE-1: it saves bad hands | Both are true, at different moments: cheap draw is for the first turns, and engines for a long game. In this deck, ramp saves more hands than draw ([test](../tests/test_glue_cards/README.md)) |
+| Cards with two jobs | RL-CUT-9, RL-COUNTER-10 and RL-REMOVAL-4: prefer them. RL-OVERLAP-1: do not count them twice | Prefer them, and count each as one and a half ([test](../tests/test_overlap_cards/README.md)). The best ones do both jobs with the same play |
+| Which curve to follow | RL-CURVE-3 and RL-RATIO-5 give two different tables for the same commander | Each one for the cards that it counts. Neither is a reason to cut: this deck's curve does better than both ([test](../tests/test_mana_curve/README.md)) |
+
+## How the numbers have changed
+
+The author's template for a commander of 4 mana, by date. The latest row is the one to use.
+
+| Date | Lands | Ramp | Draw | Answers | Theme | From |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| January 2025 | 40 | | | | | RL-LAND-2 |
+| April 2025 | 40 | | 8 | | | RL-DRAW-6 |
+| May 2025 | 38 | 10 | 12 | 18 | 21 | RL-REMOVAL-2 |
+| July 2025 | 36 | 12 | 12 | 18 | 21 | RL-RAMP-4 |
+| March and April 2026 | 38 | 12 | 12 | 10 to 12 | 25 | RL-RATIO-1, RL-OVERLAP-2 |
+| October 2026 | 38 | 12 | 12 | 8 to 12 | 24 | RL-CUT-2 |
+| December 2026 | | | | about 12 | | RL-COUNTER-2 |
+| *This deck today* | 36 | 15 | 15 | 15 | 17 Bombs | |
+| *Recommended in the [report](../manuals/optimization-report.md)* | 37 | 11 | 14 | 15 | 20 Bombs | |
+| *Proposed with [the owner's answers](../tests/test_deck_changes/README.md)* | 37 | 13 | 15 | 13 | 22 Bombs | |
+
+In the last three rows some cards count twice. [test_templates](../tests/test_templates/README.md) plays each version with this deck: the later the template, the better the plan works.
+
+## Tests
+
+What the videos say, tried on this deck. Each folder has the program, the results and an explanation.
+
+| Question | Answer | Test |
+| --- | --- | --- |
+| How many lands? | 38 or 39, if they replace Others | [test_land_count](../tests/test_land_count/README.md) |
+| What do colours and tapped lands cost? Which dual lands are worth it? | 8 points of plan success. Of the seven dual lands that we tried, four are better than a basic, by 0.4 points each: Waterlogged Grove, Misty Rainforest, Willowrush Verge and Barkchannel Pathway | [test_color_sources](../tests/test_color_sources/README.md) |
+| Is the curve wrong? | No. It has many expensive cards, and that is not a fault | [test_mana_curve](../tests/test_mana_curve/README.md) |
+| 24 places: how much ramp and how much draw? | 12 and 12 if the games are long. More ramp if they end around turn 7 | [test_ramp_draw_split](../tests/test_ramp_draw_split/README.md) |
+| What does each template give? How many answers? | Each version is better than the one before. 12 answers | [test_templates](../tests/test_templates/README.md) |
+| What if answers leave, or become counterspells? | Each one that leaves gives 0.6 points if it becomes a Bomb, and 1.5 if it becomes a land or a ramp piece. Counterspells in place of Others cost nothing | [test_interaction_swaps](../tests/test_interaction_swaps/README.md) |
+| How much is a card with two jobs worth? | Almost two cards if there are few of them, and one and a half if there are many | [test_overlap_cards](../tests/test_overlap_cards/README.md) |
+| What do the bad hands lack? | A ramp piece, in about half of them | [test_glue_cards](../tests/test_glue_cards/README.md) |
+| What is a late ramp piece worth, if it triggers landfall? | It does it one time in seven. Counting it, 13 pieces are the best number, and from 12 to 14 it hardly changes | [test_landfall_ramp](../tests/test_landfall_ramp/README.md) |
+| Do the expensive cards arrive in time? | By turn 7, those of 6 mana in 81% of the games in which you draw them, those of 7 in 57% and those of 8 in 34% | [test_expensive_cards](../tests/test_expensive_cards/README.md) |
+| What changes with the owner's answers? | Ten cards. Plan success goes from 61.9 to 75.3, with colours and tapped lands | [test_deck_changes](../tests/test_deck_changes/README.md) |
+
+## The owner's answers
+
+The videos left six doubts that only the owner of the deck could settle. These are the answers, of 23 and 24 December 2026. The points are of plan success, measured step by step in [test_deck_changes](../tests/test_deck_changes/README.md).
+
+| Question | Answer | What it changes |
+| --- | --- | --- |
+| On which turn are the games decided? | On turn 6 or 7 | There is no time for nine cards of 6 or more mana: on turn 6, 41% of the games have one stuck in hand ([test](../tests/test_expensive_cards/README.md)). RL-COUNTER-3 asks for 8 counterspells, and the deck has 7 |
+| Which expensive cards are untouchable? | Avenger of Zendikar, Hornet Queen, Craterhoof Behemoth, Somberwald Beastmaster, Ezuri's Predation and Season of Weaving | Koma, Cosmos Serpent and Gruff Triplets can become Bombs of 4 mana: +4.0. Rampaging Baloths is not on the list either, but it is one of the three landfall cards |
+| How much removal do the tables demand? | The other players also stop threats | About 12 answers are enough. Kenrith's Transformation and Rapid Hybridization can become Bombs: +2.6 |
+| What is a spare ramp piece worth late in the game? | Ramp is there to bring lands, because of landfall. That is why there are no mana rocks | The first to leave are the ones that do not bring a land, Fertile Ground and Ilysian Caryatid: +0.4, and +1.4 with cards left. 13 pieces fit best ([test](../tests/test_landfall_ramp/README.md)) |
+| Are the abilities of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape used? | Never | The three can leave |
+| Would more untapped dual lands be welcome? | Yes: Willowrush Verge, Waterlogged Grove and Barkchannel Pathway in those three places, and Misty Rainforest instead of an Island | +4.9 with the four |
+
+Two more things to remember when choosing cards:
+
+- For the new Bombs, the owner prefers the best ones. Landfall is an extra.
+- Ezuri's Predation is a board wipe that leaves this deck ahead, because the commander doubles its tokens and only one of each two fights. Season of Weaving and Craterhoof Behemoth finish the game, and Somberwald Beastmaster makes blocking a bad idea.
+
+**Still for the owner to decide:** the ten changes themselves, how many ramp pieces to play, and which Bombs come in.
+
+## Videos
+
+| Video | Author | Published | Rules |
+| --- | --- | --- | --- |
+| [How To Build Your Landbase with MATH](https://www.youtube.com/watch?v=FIZ8Kerv3eA) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 2 January 2025 | [RL-LAND-1 to 5](videos/rebell-lily-how-many-lands.md) |
+| [How Many Dual Lands Should You Run?](https://www.youtube.com/watch?v=OZej1qGSfYk) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 9 January 2025 | [RL-COLOR-1 to 6](videos/rebell-lily-dual-lands.md) |
+| [Which Card Draw Spells Are Actually Good?](https://www.youtube.com/watch?v=TK35fgkHbEQ) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 10 April 2025 | [RL-DRAW-1 to 6](videos/rebell-lily-card-draw.md) |
+| [Why Commander Isn't About Value—It's About Escalation](https://www.youtube.com/watch?v=gzFKhwSer8o) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 24 April 2025 | [RL-SCALE-1 to 4](videos/rebell-lily-escalation.md) |
+| [How Much Removal Do You Need in Commander?](https://www.youtube.com/watch?v=e2KYdKjcXm0) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 8 May 2025 | [RL-REMOVAL-1 to 5](videos/rebell-lily-how-much-removal.md) |
+| [How Much Ramp Should You Play?](https://www.youtube.com/watch?v=N5MIB7TAwtw) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 31 July 2025 | [RL-RAMP-1 to 12](videos/rebell-lily-how-much-ramp.md) |
+| [Why Your Commander is Breaking Your Mana Curve](https://www.youtube.com/watch?v=n-lkO7rysVE) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 12 March 2026 | [RL-CURVE-1 to 5](videos/rebell-lily-mana-curve.md) |
+| [The Math Behind Your Ramp and Card Draw Ratio](https://www.youtube.com/watch?v=IQVw-XCrntQ) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 26 March 2026 | [RL-RATIO-1 to 6](videos/rebell-lily-ramp-draw-ratio.md) |
+| [Why Overlap Cards Are Killing Your Deck](https://www.youtube.com/watch?v=-AIaqN4N100) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 4 April 2026 | [RL-OVERLAP-1 to 5](videos/rebell-lily-overlap-cards.md) |
+| [Your Deck Keeps Breaking Without Glue Cards](https://www.youtube.com/watch?v=wU9uB1tXjCA) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 16 July 2026 | [RL-GLUE-1 to 4](videos/rebell-lily-glue-cards.md) |
+| [Forbidden Trick To Cutting Cards in Your Commander Deck](https://www.youtube.com/watch?v=IBdPiZOu9LI) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 15 October 2026 | [RL-CUT-1 to 10](videos/rebell-lily-cutting-cards.md) |
+| [How Many Counterspells Should You Actually Play?](https://www.youtube.com/watch?v=xkF17re51kI) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 3 December 2026 | [RL-COUNTER-1 to 11](videos/rebell-lily-how-many-counterspells.md) |
+
+## Adding videos
+
+In Claude Code, use the project's skill with one or more addresses:
+
+```text
+/video-to-rules https://www.youtube.com/watch?v=... https://www.youtube.com/watch?v=...
+```
+
+Each video gets its own file. The skill also relates the new rules to the ones above, and tests what matters for the deck.

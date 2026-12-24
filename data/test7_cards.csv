@@ -1,0 +1,38 @@
+card,type,mana,success with cards left,turns 5 and 6,standard error,plan success
+Hornet Queen,Bomb,7,-0.071,0.945,0.006,-0.282
+Deep Forest Hermit,Bomb,5,0.758,2.264,0.009,1.177
+Octomancer,Bomb,5,0.761,2.266,0.009,1.183
+Quantum Misalignment,Bomb,5,0.768,2.269,0.009,1.190
+"Nissa, Ascended Animist",Bomb,5,0.769,2.278,0.009,1.188
+Sicarian Infiltrator,Bomb,5,0.770,2.263,0.009,1.190
+Tendershoot Dryad,Bomb,5,0.772,2.266,0.009,1.190
+Spell Swindle,Bomb,5,0.773,2.277,0.009,1.189
+Pest Infestation,Bomb,5,0.774,2.278,0.009,1.197
+"Vivien, Monsters' Advocate",Bomb,5,0.775,2.263,0.009,1.189
+Access Denied,Bomb,5,0.776,2.268,0.009,1.190
+Invoke the Ancients,Bomb,5,0.795,2.276,0.009,1.208
+Sylvan Offering,Bomb,4,1.865,2.791,0.011,2.395
+Awaken the Woods,Bomb,4,1.880,2.795,0.011,2.397
+Multiple Choice,Bomb,4,1.885,2.783,0.011,2.401
+Scute Swarm,Bomb,3,1.887,2.825,0.011,2.402
+Esika's Chariot,Bomb,4,1.891,2.785,0.011,2.407
+Brainstorm,Draw,1,-0.134,0.754,0.007,0.533
+Gitaxian Probe,Draw,0,-0.130,0.847,0.009,0.902
+Ponder,Draw,1,-0.111,0.749,0.007,0.541
+Opt,Draw,1,0.027,0.888,0.009,0.835
+Preordain,Draw,1,0.174,1.010,0.010,1.116
+Explore,Ramp,2,-0.390,0.574,0.014,0.621
+Growth Spiral,Ramp,2,-0.380,0.584,0.014,0.644
+Fertile Ground,Ramp,2,-0.128,0.916,0.014,1.179
+Lotus Cobra,Ramp,2,-0.127,0.913,0.014,1.182
+Planar Genesis,Ramp,2,-0.122,0.916,0.014,1.180
+Nature's Lore,Ramp,2,-0.117,0.925,0.014,1.199
+Rampant Growth,Ramp,2,-0.117,0.900,0.014,1.190
+Ilysian Caryatid,Ramp,2,-0.106,0.915,0.014,1.177
+Three Visits,Ramp,2,-0.105,0.922,0.014,1.217
+Fanatic of Rhonas,Ramp,2,-0.095,0.922,0.014,1.193
+Twitching Doll,Ramp,2,-0.091,0.899,0.014,1.190
+Sakura-Tribe Elder,Ramp,2,-0.087,0.935,0.014,1.198
+Farseek,Ramp,2,-0.086,0.904,0.014,1.198
+Sol Ring,Ramp,1,1.068,1.709,0.017,3.700
+Tangled Florahedron,Ramp,2,1.212,1.039,0.017,2.026

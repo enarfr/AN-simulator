@@ -1,0 +1,25 @@
+part,deck,curve (1/2/3... mana),7 turns,10 turns
+curves,"Karsten (52 cards, scaled)",6/11/12/0/12/8,99.5,89.6
+curves,"video on the ratio (61 cards, without 12 ramp of 2 mana)",6/8/19/10/4/2,95.4,83.6
+curves,"video on the curve (39 cards, scaled)",5/13/14/9/7/1,96.2,83.8
+curves,this deck,8/9/4/6/13/3/4/2,97.6,90.8
+curves,"this deck, its 9 cards of 6 or more moved to 3 mana",8/9/13/6/13,96.9,84.8
+curves,"this deck, 4 of those 9 moved to 3 mana",8/9/8/6/13/3/2/0,98.4,88.7
+curves,"this deck, its 6 cards of 7 and 8 moved to 6 mana",8/9/4/6/13/9,98.5,90.5
+curves,best for 7 turns,4/10/11/0/12/9/3/0,100.0,93.3
+curves,best for 10 turns,0/0/10/0/14/11/9/5,95.2,100.0
+cards at the commander's cost,"3-mana commander, 0 cards of its cost",,100.0,
+cards at the commander's cost,"3-mana commander, 4 cards of its cost",,99.7,
+cards at the commander's cost,"3-mana commander, 8 cards of its cost",,99.2,
+cards at the commander's cost,"3-mana commander, 12 cards of its cost",,98.4,
+cards at the commander's cost,"3-mana commander, 16 cards of its cost",,97.3,
+cards at the commander's cost,"4-mana commander, 0 cards of its cost",,100.0,
+cards at the commander's cost,"4-mana commander, 4 cards of its cost",,99.8,
+cards at the commander's cost,"4-mana commander, 8 cards of its cost",,99.4,
+cards at the commander's cost,"4-mana commander, 12 cards of its cost",,98.6,
+cards at the commander's cost,"4-mana commander, 16 cards of its cost",,97.5,
+cards at the commander's cost,"5-mana commander, 0 cards of its cost",,100.0,
+cards at the commander's cost,"5-mana commander, 4 cards of its cost",,99.5,
+cards at the commander's cost,"5-mana commander, 8 cards of its cost",,98.8,
+cards at the commander's cost,"5-mana commander, 12 cards of its cost",,97.7,
+cards at the commander's cost,"5-mana commander, 16 cards of its cost",,96.2,

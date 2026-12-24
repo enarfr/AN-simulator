@@ -1,0 +1,67 @@
+"""Do the nine cards of 6 or more mana arrive in time, if the games end on turn 6 or 7? And the finishers?
+
+    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_expensive_cards/run.py
+
+A few seconds. It writes results.csv here. The games are those of test_landfall_ramp/late_game.py.
+"""
+import csv
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / "test_landfall_ramp"))
+from late_game import EXPENSIVE, MANA, late_deck, play_games
+
+N = 2_000_000
+COST = {"Gruff Triplets": 6, "Rampaging Baloths": 6, "Season of Weaving": 6, "Avenger of Zendikar": 7, "Hornet Queen": 7,
+        "Koma, Cosmos Serpent": 7, "Somberwald Beastmaster": 7, "Craterhoof Behemoth": 8, "Ezuri's Predation": 8}
+PROPOSED = dict(cut=["Koma, Cosmos Serpent", "Gruff Triplets", "Fertile Ground", "Ilysian Caryatid", "Kenrith's Transformation",
+                     "Rapid Hybridization"], add=[("B", 4, False)] * 5 + ["L"])             # see test_deck_changes
+# The three expensive finishers that the owner named, and a cheaper one in Koma's place
+FINISHERS = [EXPENSIVE.index(c) for c in ("Craterhoof Behemoth", "Season of Weaving", "Somberwald Beastmaster")]
+EXTRA = EXPENSIVE.index("Koma, Cosmos Serpent")
+pct = lambda x: round(100 * float(x.mean()), 1)
+rows = []
+for name, changes in (("today", {}), ("with the proposed changes", PROPOSED)):
+    out, seen, could = play_games(late_deck(**changes), N)
+    print(f"\n{name}\n   mana available (% of games):")
+    for mana in (4, 5, 6, 7, 8):
+        r = {"deck": name, "what": f"{mana} mana or more", "in hand by turn 7": "",
+             **{f"turn {t}": pct(out[:, MANA + t] >= mana) for t in (4, 5, 6, 7, 8)}}
+        rows.append(r)
+        print("  ", *list(r.values())[1:], sep=" | ")
+    print("   each card, when it is in hand by turn 7: how often there has been mana for it by turn...")
+    for k, card in enumerate(EXPENSIVE):
+        have = seen[:, k] <= 7
+        if not have.any():                   # not in this deck
+            continue
+        r = {"deck": name, "what": f"{card} ({COST[card]})", "in hand by turn 7": pct(have),
+             **{f"turn {t}": pct(could[have, k] <= t) for t in (4, 5, 6, 7)}, "turn 8": ""}
+        rows.append(r)
+        print("  ", *list(r.values())[1:], sep=" | ")
+    stuck = sum(((seen[:, k] <= 6) & (could[:, k] > 6)).astype(int) for k in range(len(EXPENSIVE)))
+    r = {"deck": name, "what": "one or more of them stuck in hand", "in hand by turn 7": "", "turn 4": "", "turn 5": "",
+         "turn 6": pct(stuck >= 1), "turn 7": pct(sum(((seen[:, k] <= 7) & (could[:, k] > 7)).astype(int) for k in range(len(EXPENSIVE))) >= 1),
+         "turn 8": ""}
+    rows.append(r)
+    print("  ", *list(r.values())[1:], sep=" | ")
+
+print("\nOne finisher or more, with mana for it (% of games)")
+for name, mana, wait in (("Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster", None, 0),
+                         ("and another one of 5 mana", 5, 0), ("and Garruk Wildspeaker: 4 mana, and he finishes a turn later", 4, 1)):
+    base, info, extra = late_deck()
+    if mana:
+        info.cost[extra.track == EXTRA] = mana
+    turns = play_games((base, info, extra), N)[2].astype(int)
+    could = turns[:, FINISHERS].min(axis=1)
+    if mana:
+        could = np.minimum(could, turns[:, EXTRA] + wait)
+    rows.append({"deck": "finishers", "what": name, "in hand by turn 7": "", **{f"turn {t}": pct(could <= t) for t in (4, 5, 6, 7, 8)}})
+    print("  ", *list(rows[-1].values())[1:], sep=" | ")
+
+with open(HERE / "results.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, rows[0])
+    writer.writeheader()
+    writer.writerows(rows)
