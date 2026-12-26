@@ -39,6 +39,31 @@ If each round an opponent tries to remove the commander with this probability (d
 | Shields that cost 2 | 64.1 | 52.8 |
 | Untapped spell-lands | 68.0 | 56.0 |
 
+**The spell-lands that the owner likes.** Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration and Turntimber Symbiosis enter untapped for 3 life. Each one takes the place of an Other. In today's deck, Barkchannel Pathway also takes the place of Myriad Landscape; the ten changes already have it.
+
+| Spell-lands | Plan, today's deck with the Pathway | With cards left | Plan, ten changes | With cards left |
+| --- | ---: | ---: | ---: | ---: |
+| None | 65.3 | 49.5 | 75.4 | 58.2 |
+| Sink into Stupor and Bridgeworks Battle | 68.4 | 52.3 | 77.9 | 60.2 |
+| The same, and Disciple of Freyalise | 70.0 | 53.7 | 79.1 | 61.2 |
+| The same, and Sea Gate Restoration | 71.2 | 54.8 | 80.1 | 61.9 |
+| Turntimber Symbiosis instead of Sea Gate Restoration | 71.4 | 55.0 | 80.1 | 62.0 |
+| All five | 72.6 | 56.0 | 81.1 | 62.8 |
+
+In place of an Island and not of Myriad Landscape, the Pathway gives +0.5.
+
+**The faces of 7 mana** (`late_faces.py`, 1 million games without colours, only those that hold the card and can pay for it):
+
+| Turn 6 | Today's deck | Ten changes |
+| --- | ---: | ---: |
+| There are 7 mana | 38% | 37% |
+| Turntimber Symbiosis sees a creature Bomb | 38.1% | 42.9% |
+| It sees a creature Bomb or a late threat | 62.9% | 59.5% |
+| The same, or Toski or Ohran Frostfang | 69.0% | 66.1% |
+| Cards that Sea Gate Restoration draws | 3.3 | 3.3 |
+
+Taking any 7 cards of 99 gives 36.4%, 60.7% and 66.8% in today's deck. On turn 8 Sea Gate Restoration draws 2.4, because the hand is emptier.
+
 **Conclusion**
 
 - **Untapped spell-lands are the best new category.** They help the plan like four more lands, without spending the hand.
@@ -47,4 +72,4 @@ If each round an opponent tries to remove the commander with this probability (d
 
 **Limits.** The model does not know what the Others that leave were worth, nor how good the spell face is, nor the 3 life that each untapped spell-land costs. The mulligan is not optimised again for the new cards, which is unfair to the landcyclers of 2 mana above all. A free shield is taken to stop any removal, and the removal rates are examples, not measurements.
 
-Run it with `python tests/test_new_categories/run.py` (add `1`, `2`, `3` or `4` to run only that part, in about two minutes).
+Run it with `python tests/test_new_categories/run.py` (add a number from `1` to `5` to run only that part, in about two minutes), and `python tests/test_new_categories/late_faces.py` (a minute).

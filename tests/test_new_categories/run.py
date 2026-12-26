@@ -2,7 +2,8 @@
 
     python tests/test_new_categories/run.py [parts]
 
-Parts: 1 today's deck, 2 the deck of test_deck_changes, 3 how many, 4 with opponents that remove the commander.
+Parts: 1 today's deck, 2 the deck of test_deck_changes, 3 how many, 4 with opponents that remove the commander,
+5 the spell-lands that the owner likes, with Barkchannel Pathway.
 Each one takes about two minutes and writes its rows in results_<part>.csv.
 """
 import csv
@@ -50,7 +51,7 @@ def test(label, deck, out=(), new=(), risk=0.0):
     print(*rows[-1].values(), sep=" | ", flush=True)
 
 
-for part in sys.argv[1:] or "1234":
+for part in sys.argv[1:] or "12345":
     rows.clear()
     print("deck", "risk", *COLUMNS, sep=" | ")
     if part in "12":
@@ -77,6 +78,19 @@ for part in sys.argv[1:] or "1234":
                 test(f"4 shields of {mana} mana for Others", CHANGED, OTHERS, [f"shield {mana}"] * 4, risk=risk)
             test("4 spell-lands for Others", CHANGED, OTHERS, GROUPS["4 spell-lands, untapped"], risk=risk)
             test("4 Bombs of 4 mana for Others", CHANGED, OTHERS, GROUPS["4 Bombs of 4 mana"], risk=risk)
+    if part == "5":
+        picks = {"Sink into Stupor": "untapped spell-land U", "Bridgeworks Battle": "untapped spell-land G",
+                 "Disciple of Freyalise": "untapped spell-land G", "Sea Gate Restoration": "untapped spell-land U",
+                 "Turntimber Symbiosis": "untapped spell-land G"}
+        more = OTHERS + ["Toski, Bearer of Secrets"]
+        pathway = ["Myriad Landscape"], ["Barkchannel Pathway"]
+        base = [("today's deck", TODAY), ("today's deck, Pathway", exchange(TODAY, *pathway)), ("ten changes", CHANGED)]
+        first = list(picks)[:3]
+        for name, deck in base:
+            test(name, deck)
+            for cards in (first[:2], first, first + ["Sea Gate Restoration"], first + ["Turntimber Symbiosis"], list(picks)):
+                test(name + ": " + ", ".join(cards), deck, more[:len(cards)], [picks[c] for c in cards])
+        test("today's deck, Pathway instead of an Island", TODAY, ["Island"], ["Barkchannel Pathway"])
     with open(HERE / f"results_{part}.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, rows[0])
         writer.writeheader()
