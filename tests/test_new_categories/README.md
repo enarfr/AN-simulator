@@ -1,0 +1,50 @@
+# Which new categories of cards help the plan?
+
+**Question.** The simulator knows lands, ramp, Bombs and draw spells. Is there another category that makes the plan work more often?
+
+**Test.** `model.py` is the program of [test_color_sources](../test_color_sources/README.md), with colours and tapped lands, and four new kinds of card. Without them it gives the same rates as the original. Four cards take the places of four Others, with the mulligan of the [report](../../manuals/optimization-report.md), in 400,000 games. *Plan* is the commander and a Bomb in play by turn 4. *With cards left* also asks for 3 or more useful cards in hand. The error is about 0.1 points.
+
+- **Spell-land:** a spell with a land on its other face. It is played as a land only when no real land does the same, and in hand it counts as a useful card. In the mulligan it counts as a land until there are three.
+- **Landcycler:** pays 1 or 2 mana to look for a Forest or an Island, Breeding Pool first.
+- **Tutor:** with spare mana, looks for a Bomb, or for ramp on turn 1 if there is none. Those of 1 mana are Worldly, Sylvan, Mystical and Personal Tutor, with what each one can find.
+- **Shield:** saves the commander if its mana is left when an opponent removes it.
+
+**Result**
+
+| Four Others become | Plan, today's deck | With cards left | Plan, with the [ten changes](../test_deck_changes/README.md) | With cards left |
+| --- | ---: | ---: | ---: | ---: |
+| *Nothing changes* | 63.4 | 48.0 | 75.4 | 58.2 |
+| **Spell-lands that can enter untapped** | **69.5** | **53.4** | **80.0** | **61.9** |
+| Landcyclers of 1 mana | 66.1 | 50.4 | 78.4 | 60.6 |
+| Spell-lands that always enter tapped | 64.1 | 48.7 | 76.6 | 58.7 |
+| Tutors of 1 mana | 64.2 | 48.1 | 76.3 | 58.4 |
+| Tutors of 3 mana | 63.5 | 48.0 | 75.5 | 58.2 |
+| Landcyclers of 2 mana | 59.3 | 45.3 | 69.8 | 54.0 |
+| *Basics* | 69.8 | 48.7 | 80.2 | 56.8 |
+| *Bombs of 4 mana* | 70.7 | 53.5 | 78.9 | 60.5 |
+| *Ramp of 2 mana* | 66.8 | 46.2 | 80.1 | 56.7 |
+| *Cantrips* | 64.5 | 47.2 | 76.7 | 57.1 |
+
+In place of four basics, the untapped spell-lands give 63.2 and 51.4 in today's deck: the same plan, and 3.4 points more with cards left.
+
+With the ten changes, each untapped spell-land in place of an Other adds between 1.0 and 1.3 points of plan success, up to the six that were tried (81.9 and 63.3).
+
+If each round an opponent tries to remove the commander with this probability (deck with the ten changes, plan success):
+
+| Four Others become | 15% | 30% |
+| --- | ---: | ---: |
+| *Nothing changes* | 64.1 | 52.8 |
+| Shields that cost 0 | 67.1 | 58.8 |
+| Shields that cost 1 | 64.2 | 52.9 |
+| Shields that cost 2 | 64.1 | 52.8 |
+| Untapped spell-lands | 68.0 | 56.0 |
+
+**Conclusion**
+
+- **Untapped spell-lands are the best new category.** They help the plan like four more lands, without spending the hand.
+- **Protection only helps the plan if it is free,** because turns 3 and 4 use all the mana.
+- **Tutors do not fit in the first turns.** The mana is already spent, and the mulligan leaves few hands without a Bomb.
+
+**Limits.** The model does not know what the Others that leave were worth, nor how good the spell face is, nor the 3 life that each untapped spell-land costs. The mulligan is not optimised again for the new cards, which is unfair to the landcyclers of 2 mana above all. A free shield is taken to stop any removal, and the removal rates are examples, not measurements.
+
+Run it with `python tests/test_new_categories/run.py` (add `1`, `2`, `3` or `4` to run only that part, in about two minutes).
