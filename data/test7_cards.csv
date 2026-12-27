@@ -1,38 +1,54 @@
 card,type,mana,success with cards left,turns 5 and 6,standard error,plan success
-Hornet Queen,Bomb,7,-0.071,0.945,0.006,-0.282
-Deep Forest Hermit,Bomb,5,0.758,2.264,0.009,1.177
-Octomancer,Bomb,5,0.761,2.266,0.009,1.183
-Quantum Misalignment,Bomb,5,0.768,2.269,0.009,1.190
-"Nissa, Ascended Animist",Bomb,5,0.769,2.278,0.009,1.188
-Sicarian Infiltrator,Bomb,5,0.770,2.263,0.009,1.190
-Tendershoot Dryad,Bomb,5,0.772,2.266,0.009,1.190
-Spell Swindle,Bomb,5,0.773,2.277,0.009,1.189
-Pest Infestation,Bomb,5,0.774,2.278,0.009,1.197
-"Vivien, Monsters' Advocate",Bomb,5,0.775,2.263,0.009,1.189
-Access Denied,Bomb,5,0.776,2.268,0.009,1.190
-Invoke the Ancients,Bomb,5,0.795,2.276,0.009,1.208
-Sylvan Offering,Bomb,4,1.865,2.791,0.011,2.395
-Awaken the Woods,Bomb,4,1.880,2.795,0.011,2.397
-Multiple Choice,Bomb,4,1.885,2.783,0.011,2.401
-Scute Swarm,Bomb,3,1.887,2.825,0.011,2.402
-Esika's Chariot,Bomb,4,1.891,2.785,0.011,2.407
-Brainstorm,Draw,1,-0.134,0.754,0.007,0.533
-Gitaxian Probe,Draw,0,-0.130,0.847,0.009,0.902
-Ponder,Draw,1,-0.111,0.749,0.007,0.541
-Opt,Draw,1,0.027,0.888,0.009,0.835
-Preordain,Draw,1,0.174,1.010,0.010,1.116
-Explore,Ramp,2,-0.390,0.574,0.014,0.621
-Growth Spiral,Ramp,2,-0.380,0.584,0.014,0.644
-Fertile Ground,Ramp,2,-0.128,0.916,0.014,1.179
-Lotus Cobra,Ramp,2,-0.127,0.913,0.014,1.182
-Planar Genesis,Ramp,2,-0.122,0.916,0.014,1.180
-Nature's Lore,Ramp,2,-0.117,0.925,0.014,1.199
-Rampant Growth,Ramp,2,-0.117,0.900,0.014,1.190
-Ilysian Caryatid,Ramp,2,-0.106,0.915,0.014,1.177
-Three Visits,Ramp,2,-0.105,0.922,0.014,1.217
-Fanatic of Rhonas,Ramp,2,-0.095,0.922,0.014,1.193
-Twitching Doll,Ramp,2,-0.091,0.899,0.014,1.190
-Sakura-Tribe Elder,Ramp,2,-0.087,0.935,0.014,1.198
-Farseek,Ramp,2,-0.086,0.904,0.014,1.198
-Sol Ring,Ramp,1,1.068,1.709,0.017,3.700
-Tangled Florahedron,Ramp,2,1.212,1.039,0.017,2.026
+Hornet Queen,Bomb,7,-0.070,0.817,0.006,-0.244
+Invoke the Ancients,Bomb,5,0.436,1.636,0.008,0.631
+Access Denied,Bomb,5,0.700,2.120,0.009,1.054
+Spell Swindle,Bomb,5,0.705,2.126,0.008,1.062
+"Vivien, Monsters' Advocate",Bomb,5,0.724,2.175,0.009,1.094
+Deep Forest Hermit,Bomb,5,0.733,2.173,0.009,1.108
+"Nissa, Ascended Animist",Bomb,5,0.738,2.189,0.009,1.110
+Octomancer,Bomb,5,0.746,2.219,0.009,1.128
+Quantum Misalignment,Bomb,5,0.746,2.205,0.009,1.133
+Pest Infestation,Bomb,5,0.748,2.213,0.009,1.136
+Sicarian Infiltrator,Bomb,5,0.749,2.210,0.009,1.137
+Tendershoot Dryad,Bomb,5,0.751,2.212,0.009,1.135
+Awaken the Woods,Bomb,4,1.866,2.707,0.011,2.290
+Sylvan Offering,Bomb,4,1.911,2.792,0.011,2.357
+Multiple Choice,Bomb,4,1.923,2.779,0.011,2.356
+Esika's Chariot,Bomb,4,1.928,2.779,0.011,2.367
+Scute Swarm,Bomb,3,2.062,2.862,0.012,2.515
+Gitaxian Probe,Draw,0,-0.006,0.955,0.009,0.941
+Opt,Draw,1,0.141,1.093,0.008,0.682
+Brainstorm,Draw,1,0.204,0.955,0.007,0.573
+Preordain,Draw,1,0.445,1.355,0.008,0.900
+Ponder,Draw,1,0.474,1.441,0.008,0.981
+Myriad Landscape,Land,0,-0.643,0.740,0.013,0.315
+Littjara Mirrorlake,Land,0,-0.407,0.968,0.013,0.565
+Mosswort Bridge,Land,0,-0.131,1.230,0.014,0.884
+Fountainport,Land,0,0.326,0.902,0.014,1.407
+Island,Land,0,0.562,1.136,0.015,1.737
+Vineglimmer Snarl,Land,0,0.579,1.469,0.015,1.767
+Dreamroot Cascade,Land,0,0.683,1.570,0.015,1.861
+Hinterland Harbor,Land,0,0.713,1.609,0.015,1.916
+Forest,Land,0,0.788,1.445,0.015,2.014
+"Yavimaya, Cradle of Growth",Land,0,0.839,1.506,0.015,2.039
+Exotic Orchard,Land,0,0.877,1.520,0.015,2.104
+Flooded Grove,Land,0,0.890,1.677,0.015,2.148
+Command Tower,Land,0,0.971,1.643,0.015,2.225
+Yavimaya Coast,Land,0,0.976,1.637,0.015,2.242
+Rejuvenating Springs,Land,0,0.989,1.650,0.015,2.243
+Breeding Pool,Land,0,1.660,2.233,0.017,3.129
+Planar Genesis,Ramp,2,-0.724,0.840,0.014,0.205
+Growth Spiral,Ramp,2,-0.410,0.486,0.014,0.469
+Lotus Cobra,Ramp,2,-0.395,0.059,0.014,0.769
+Explore,Ramp,2,-0.262,0.584,0.014,0.600
+Fanatic of Rhonas,Ramp,2,-0.069,0.935,0.014,1.081
+Fertile Ground,Ramp,2,0.072,1.136,0.014,1.251
+Ilysian Caryatid,Ramp,2,0.090,1.133,0.014,1.256
+Twitching Doll,Ramp,2,0.111,1.126,0.014,1.270
+Rampant Growth,Ramp,2,0.111,1.076,0.014,1.238
+Farseek,Ramp,2,0.146,1.132,0.014,1.276
+Sakura-Tribe Elder,Ramp,2,0.153,1.109,0.014,1.261
+Nature's Lore,Ramp,2,0.251,1.220,0.014,1.477
+Three Visits,Ramp,2,0.258,1.216,0.014,1.496
+Tangled Florahedron,Ramp,2,1.053,1.255,0.017,1.879
+Sol Ring,Ramp,1,1.527,1.653,0.017,3.722
