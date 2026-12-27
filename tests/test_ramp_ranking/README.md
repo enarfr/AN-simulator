@@ -183,6 +183,6 @@ The proportion, with the 15 places of today or with 13. The pieces enter in this
 - **Birds of Paradise is worth 222 without a wipe and 23 with it.** It is the best creature because it makes both colours. If only one game in four has a wipe, it is close to Utopia Sprawl.
 - **Four or five of 1 mana besides Sol Ring, with 15 pieces, and three or four with 13.** Each creature after that adds plan success, but takes away more when there is a wipe.
 
-**Limits.** That half of the games have a wipe after turn 5 is an assumption. Removal of one creature is not played. The mana that Fanatic of Rhonas and Ilysian Caryatid make with a big creature, the eternalize of the first one and the legendary Bombs of Delighted Halfling are not counted. Utopia Sprawl needs a Forest in play, and the first land is chosen for it. Arbor Elf counts like Llanowar Elves.
+**Limits.** That half of the games have a wipe after turn 5 is an assumption. The owner says that the opponents usually feel threatened after the first Bomb, but the owner would try to counter the wipe, and the simulator does not play that. So the ramp creatures may be better than the mean says. Removal of one creature is not played. The mana that Fanatic of Rhonas and Ilysian Caryatid make with a big creature, the eternalize of the first one and the legendary Bombs of Delighted Halfling are not counted. Utopia Sprawl needs a Forest in play, and the first land is chosen for it. Arbor Elf counts like Llanowar Elves.
 
 Run it with `python tests/test_ramp_ranking/one_and_two.py` (about 10 minutes on 4 cores).

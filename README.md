@@ -145,6 +145,9 @@ goes first (`BEST_FIRST`, in the order of [test_draw_ranking](tests/test_draw_ra
 Gitaxian Probe costs no mana, so it can wait: if the land of turn 1 pays for another draw card,
 that one is cast, and Probe is cast on turn 2. If not, Probe is cast on turn 1.
 
+The best ramp pieces of 1 and 2 mana are in
+[test_ramp_ranking](tests/test_ramp_ranking/README.md).
+
 It also knows 23 other cards, to try them in the deck: some draw first and scry later, take
 one of the next cards, bring their card on the next turn or fix the mana.
 The same test compares all of them. To add one more, put it in `data/candidates.txt` and run
