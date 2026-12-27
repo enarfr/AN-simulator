@@ -108,3 +108,81 @@ Plan success of the deck with one, two or three copies, in the place of Explore,
 **Conclusion.** Ramp goes first, and the draw card on turn 2 with the mana that is left. The two do not compete, except with Search for Tomorrow, which loses part of its value. The copies stand for similar cards, and the limits above hold: nobody kills the creatures, and Utopia Sprawl is somewhat overrated.
 
 Run it with `python tests/test_ramp_ranking/one_mana.py` (about 4 minutes on 4 cores).
+
+## One ranking for 1 and 2 mana, with board wipes, and how many of each
+
+**Question.** The owner wants one ranking with the pieces of 1 and 2 mana, and the proportion between them. Ramp creatures die in a board wipe and make the recovery slower, so the ones of 1 mana should bring something else, such as the colours of Birds of Paradise.
+
+**Test.** `one_and_two.py` plays each piece in the place of Explore, 1 million games in each of three scenes. In two of them the opponents destroy all the creatures after turn 5 or after turn 4: the threats, the commander (that costs 2 more), the ramp creatures and the land of Emergent Sequence. The game then lasts two turns more, and what was cast before only counts for the attacks that it made. The impact is the mean of a game without a wipe and one with it after turn 5, and Rampant Growth is 100. The error is about 1 point.
+
+| Piece | Mana | Dies in a wipe | Impact | No wipe | Wipe after turn 5 | Wipe after turn 4 | Wipe in 1 of 4 games |
+| --- | ---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| Sol Ring | 1 |  | **446** | 583 | 350 | 384 | 508 |
+| Wild Growth | 1 |  | **170** | 215 | 140 | 159 | 190 |
+| Arcane Signet | 2 |  | **151** | 173 | 135 | 139 | 161 |
+| Utopia Sprawl | 1 |  | **144** | 177 | 122 | 141 | 159 |
+| Search for Tomorrow | 1 |  | **119** | 137 | 106 | 115 | 127 |
+| Nature's Lore | 2 |  | **119** | 126 | 114 | 119 | 122 |
+| Three Visits | 2 |  | **119** | 126 | 114 | 119 | 122 |
+| Farseek | 2 |  | **105** | 105 | 104 | 105 | 105 |
+| Fertile Ground | 2 |  | **104** | 105 | 104 | 105 | 105 |
+| Birds of Paradise | 1 | yes | **103** | 222 | 23 | -10 | 156 |
+| Rampant Growth | 2 |  | **100** | 100 | 100 | 100 | 100 |
+| Shared Roots | 2 |  | **100** | 100 | 100 | 100 | 100 |
+| Into the North | 2 |  | **100** | 100 | 100 | 100 | 100 |
+| Sakura-Tribe Elder | 2 |  | **100** | 100 | 100 | 100 | 100 |
+| Shimmerwilds Growth | 2 |  | **96** | 95 | 97 | 97 | 96 |
+| Edge of Autumn | 2 |  | **92** | 95 | 90 | 93 | 93 |
+| Joraga Treespeaker | 1 | yes | **92** | 205 | 15 | 11 | 143 |
+| Delighted Halfling | 1 | yes | **90** | 197 | 17 | -13 | 138 |
+| Wolfwillow Haven | 2 |  | **89** | 80 | 96 | 98 | 85 |
+| Glimpse the Core | 2 |  | **88** | 78 | 95 | 99 | 84 |
+| Llanowar Elves | 1 | yes | **86** | 190 | 15 | -14 | 133 |
+| Wayfarer's Bauble | 1 |  | **76** | 63 | 85 | 87 | 70 |
+| Bloom Tender | 2 | yes | **68** | 178 | -7 | -43 | 117 |
+| Explore | 2 |  | **50** | 38 | 58 | 51 | 44 |
+| Studious First-Year | 1 |  | **49** | 25 | 65 | 67 | 38 |
+| Font of Fertility | 1 |  | **49** | 25 | 65 | 67 | 38 |
+| Diligent Farmhand | 1 |  | **49** | 25 | 65 | 67 | 38 |
+| Planar Genesis | 2 |  | **46** | 17 | 66 | 70 | 33 |
+| Sylvan Caryatid | 2 | yes | **39** | 105 | -5 | -41 | 69 |
+| Growth Spiral | 2 |  | **38** | 21 | 50 | 43 | 31 |
+| Emergent Sequence | 2 | yes | **36** | 100 | -8 | -44 | 65 |
+| Fanatic of Rhonas | 2 | yes | **26** | 80 | -10 | -42 | 50 |
+| Lotus Cobra | 2 | yes | **6** | 31 | -11 | -36 | 17 |
+
+The proportion, with the 15 places of today or with 13. The pieces enter in this order: Wild Growth, Utopia Sprawl, Search for Tomorrow, Birds of Paradise, Delighted Halfling and four Elves; the rest are the best ones of 2 mana that survive a wipe, and then Planar Genesis and Explore:
+
+| Ramp pieces | Of 1 mana | Plan success | With cards left | Pressure, no wipe | Pressure, wipe | Mean | Mana of turn 6 after the wipe |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 15, today | 0 | 63.1 | 45.6 | 11.88 | 11.61 | 11.75 | 5.96 |
+| 15 | 0 | 63.1 | 45.0 | 11.94 | 12.23 | 12.09 | 6.46 |
+| 15 | 1 | 64.9 | 46.4 | 12.11 | 12.32 | 12.22 | 6.54 |
+| 15 | 2 | 66.4 | 47.6 | 12.26 | 12.39 | 12.32 | 6.59 |
+| 15 | 3 | 67.1 | 48.1 | 12.32 | 12.41 | 12.36 | 6.61 |
+| 15 | 4 | 68.3 | 49.1 | 12.44 | 12.32 | 12.38 | 6.52 |
+| 15 | 5 | 69.2 | 49.9 | 12.52 | 12.23 | 12.38 | 6.42 |
+| 15 | 6 | 69.9 | 50.4 | 12.58 | 12.12 | 12.35 | 6.32 |
+| 15 | 7 | 70.5 | 50.9 | 12.64 | 12.03 | 12.34 | 6.23 |
+| 15 | 8 | 71.0 | 51.3 | 12.69 | 11.91 | 12.30 | 6.13 |
+| 15 | 9 | 71.4 | 51.6 | 12.73 | 11.78 | 12.25 | 6.02 |
+| 13 | 0 | 63.0 | 46.0 | 11.89 | 12.13 | 12.01 | 6.42 |
+| 13 | 1 | 64.5 | 47.4 | 12.02 | 12.19 | 12.10 | 6.46 |
+| 13 | 2 | 65.4 | 48.0 | 12.11 | 12.22 | 12.16 | 6.49 |
+| 13 | 3 | 65.9 | 48.5 | 12.15 | 12.24 | 12.19 | 6.50 |
+| 13 | 4 | 66.9 | 49.3 | 12.24 | 12.12 | 12.18 | 6.39 |
+| 13 | 5 | 67.6 | 49.9 | 12.32 | 12.01 | 12.17 | 6.30 |
+| 13 | 6 | 68.3 | 50.4 | 12.38 | 11.88 | 12.13 | 6.19 |
+| 13 | 7 | 68.8 | 50.8 | 12.42 | 11.74 | 12.08 | 6.08 |
+| 13 | 8 | 69.1 | 51.0 | 12.45 | 11.60 | 12.02 | 5.96 |
+| 13 | 9 | 69.4 | 51.2 | 12.47 | 11.44 | 11.95 | 5.84 |
+
+**Conclusion**
+
+- **The best pieces of 1 mana are the ones that survive:** Wild Growth, Utopia Sprawl and Search for Tomorrow.
+- **Birds of Paradise is worth 222 without a wipe and 23 with it.** It is the best creature because it makes both colours. If only one game in four has a wipe, it is close to Utopia Sprawl.
+- **Four or five of 1 mana besides Sol Ring, with 15 pieces, and three or four with 13.** Each creature after that adds plan success, but takes away more when there is a wipe.
+
+**Limits.** That half of the games have a wipe after turn 5 is an assumption. Removal of one creature is not played. The mana that Fanatic of Rhonas and Ilysian Caryatid make with a big creature, the eternalize of the first one and the legendary Bombs of Delighted Halfling are not counted. Utopia Sprawl now needs a Forest in play, and the land of turn 1 is chosen for it: the first version of `run.py` let it go on any land. Arbor Elf counts like Llanowar Elves.
+
+Run it with `python tests/test_ramp_ranking/one_and_two.py` (about 10 minutes on 4 cores).

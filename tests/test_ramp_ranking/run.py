@@ -32,12 +32,24 @@ from lib.mana import (GOLDEN, Board, _mix, cast_ramp, choose_ramp, count, fact, 
 from lib.optimization import (B, COST_BOMB, D, DIGS, FREE_DRAW, HAND_INDEX, L, O, R, RAMP_LAND, _draw_spell, _new_board, _open, _ramp_land,
                               _turn_1_draw, count_type, leave, rule_policy)
 
-TURNS, NEVER, MILLION = 6, 99, 1_000_000
-WEIGHTS = (0.0, 0.0, 1.8, 1.4, 1.0, 0.6, 0.2)
+NEVER, MILLION = 99, 1_000_000
+
+
+class Scene(NamedTuple):
+    """How long the game is, and what a threat counts if it is cast on each turn."""
+    turns: int
+    wipe: int               # the opponents destroy all the creatures after this turn, or 0
+    weights: np.ndarray
+
+
+QUIET = Scene(6, 0, np.array((0.0, 0.0, 1.8, 1.4, 1.0, 0.6, 0.2, 0.0, 0.0)))
+# After a board wipe the game lasts two turns more, and what was cast before only counts for the attacks that it made
+WIPE_5 = Scene(8, 5, np.array((0.0, 0.0, 1.2, 0.8, 0.4, 0.0, 1.0, 0.6, 0.2)))
+WIPE_4 = Scene(7, 4, np.array((0.0, 0.0, 0.8, 0.4, 0.0, 1.0, 0.6, 0.2, 0.0)))
 TODAY = rule_policy({"L": 2, "R": 1}, 5)
 # The last four are only for one_mana.py: what is cast first on turn 1 (1 the piece, 2 a draw card, if both are in hand and
-# Sol Ring is not), the lands in hand on turn 1, the other ramp pieces, and the draw cards of 1 mana
-DONE, COMMANDER, USEFUL4, PRESSURE, MINE, FIRST_CAST, LANDS1, RAMP1, DRAW1, COLUMNS = range(10)
+# Sol Ring is not), the lands in hand on turn 1, the other ramp pieces, and the draw cards of 1 mana. MANA6 is the mana of turn 6
+DONE, COMMANDER, USEFUL4, PRESSURE, MINE, FIRST_CAST, LANDS1, RAMP1, DRAW1, MANA6, COLUMNS = range(11)
 
 
 def search(cost, finds="basic", ready=False):
@@ -67,9 +79,19 @@ PIECES = {
     "Utopia Sprawl": (1, source("G", "GU", True)), "Birds of Paradise": (1, source("G", "GU", False)),
     "Llanowar Elves": (1, source("G", "G", False)), "Arcane Signet": (2, source("", "GU", True)),
     "Fertile Ground": (2, source("G", "GU", False)),
+    # only for one_and_two.py
+    "Wild Growth": (1, source("G", "G", True)), "Delighted Halfling": (1, source("G", "", False)),
+    "Joraga Treespeaker": (1, FIRST | {"cost": "G"}, (2, source("G", "G", True))),
+    "Sylvan Caryatid": (2, source("G", "GU", False)), "Bloom Tender": (2, source("G", "G", False)),
+    "Fanatic of Rhonas": (2, source("G", "G", False)), "Lotus Cobra": (2, {"cost": "G", "rule": "landfall", "makes": "GU", "ready": True}),
+    "Shimmerwilds Growth": (2, source("G", "U", False)), "Wolfwillow Haven": (2, source("G", "G", False)),
 }
-REFERENCE = list(PIECES)[21:]
-WAITS, BASIC_FOREST = {"Embodiment of Spring"}, {"Glimpse the Core", "Neverwinter Dryad"}    # {T} of a creature; not Breeding Pool
+REFERENCE = list(PIECES)[21:28]
+WAITS = {"Embodiment of Spring", "Joraga Treespeaker"}                      # {T} of a creature
+BASIC_FOREST = {"Glimpse the Core", "Neverwinter Dryad"}                    # not Breeding Pool
+# What dies in a board wipe. The land of Emergent Sequence is a creature. Sakura-Tribe Elder has already been sacrificed
+CREATURES = {"Birds of Paradise", "Llanowar Elves", "Delighted Halfling", "Joraga Treespeaker", "Sylvan Caryatid", "Bloom Tender",
+             "Fanatic of Rhonas", "Lotus Cobra", "Emergent Sequence", "Ilysian Caryatid", "Twitching Doll", "Tangled Florahedron"}
 
 
 class Ramp(NamedTuple):
@@ -81,51 +103,110 @@ class Ramp(NamedTuple):
     waits: np.ndarray       # it cannot be used until the next turn
     basic: np.ndarray       # it only finds basic lands of its type
     few_lands: np.ndarray   # it needs four lands or fewer
+    creature: np.ndarray    # its mana is lost in a board wipe
+    forest: np.ndarray      # it needs a Forest in play (Utopia Sprawl)
+    asleep: int             # a card that cannot be cast, for the piece that waits for a Forest
+    halfling: int           # Delighted Halfling: its mana has any colour for the commander
+    tender: int             # Bloom Tender: another mana with the commander in play
+    animated: int           # Emergent Sequence
     draw_first: bool        # with the piece and a draw card of 1 mana on turn 1, the draw card goes first
+    quest_card: int         # Khalni Heart Expedition and Search for Tomorrow, or -1
+    suspended_card: int
+    forest_card: int
 
 
 def special(piece):
     """What is not in PIECES."""
-    return piece in WAITS, piece in BASIC_FOREST, piece == "Edge of Autumn"
+    return tuple(piece in group for group in (WAITS, BASIC_FOREST, CREATURES)) + tuple(
+        piece == name for name in ("Edge of Autumn", "Utopia Sprawl", "Delighted Halfling", "Bloom Tender", "Emergent Sequence"))
 
 
-def make_deck(piece, cut="Explore", without=(), counts=True):
+def make_deck(piece, cut="Explore", without=(), counts=True, more=()):
     """The deck with a piece, or None for a card that does nothing, in the place of `cut`. The cards of `without` do nothing.
-    Without `counts`, the piece is not one of the ramp pieces that a hand needs to be kept."""
+    `more` are pairs of a card that leaves and the piece that takes its place. Without `counts`, the first piece is not one
+    of the ramp pieces that a hand needs to be kept."""
     def card(name, value, mana):
         return {"name": name, "cmc": value, "type_line": "", "simulation_category": "Ramp", "category": "Ramp", "tags": [], "mana": mana}
-    value, mana, *ability = PIECES[piece] if piece else (31, FIRST | {"cost": ""})
-    new = [card("the piece", value, mana), card("its ability", *(ability[0] if ability else (31, FIRST | {"cost": ""}))),
-           card("dead", 31, FIRST | {"cost": ""})]
-    real, spare = library.load_candidates, ["Counterspell", "Negate"]
+    nothing = (31, FIRST | {"cost": ""})
+    pieces = [piece] + [new for _, new in more]
+    names = [c["name"] for c in library.load_deck()[0]]
+    first = len(names)
+    # the pieces, the ability of each one that has it, and two cards that cannot be cast: only the first are in the deck
+    new = [card(f"piece {k}", *(PIECES[p][:2] if p else nothing)) for k, p in enumerate(pieces)]
+    with_ability = [k for k, p in enumerate(pieces) if p and len(PIECES[p]) > 2]
+    if 0 not in with_ability:
+        with_ability = [0] + with_ability
+    new += [card(f"ability {k}", *(PIECES[pieces[k]][2] if pieces[k] and len(PIECES[pieces[k]]) > 2 else nothing)) for k in with_ability]
+    new += [card("dead", *nothing), card("asleep", *nothing)]
+    gone = {cut, *without, *(old for old, _ in more)}
+    spare = [n for n in names if n not in gone and n not in ("Forest", "Island")][:len(new) - len(pieces)]
+    real = library.load_candidates
     library.load_candidates = lambda: real() | {c["name"]: c for c in new}
     try:
-        deck, info, extra = late_deck([cut, *spare, *without], ["the piece" if piece else "O", "its ability", "dead"] + ["O"] * len(without))
-        names = [c["name"] for c in library.load_deck()[0]]
+        add = [c["name"] for c in new]
+        if piece is None:
+            add[0] = "O"
+        deck, info, extra = late_deck([cut, *(old for old, _ in more), *spare, *without], add + ["O"] * len(without))
     finally:
         library.load_candidates = real
-    slot = len(names)
-    for k, name in enumerate(spare, 1):                    # the other two are not in the deck: only in the table of cards
-        deck[deck == slot + k] = names.index(name)
-    nothing = np.zeros(len(info.types), dtype=np.bool_)
-    ramp = Ramp(slot, -1, -1, slot + 2, np.full(len(nothing), -1), nothing.copy(), nothing.copy(), nothing.copy(), False)
-    if piece == "Sol Ring":
-        info.gives[slot] = 2
-    info.digs[slot] = piece in DIGS
-    if piece == "Khalni Heart Expedition":
-        ramp = ramp._replace(quest=slot + 1)
-    elif piece == "Search for Tomorrow":
-        ramp = ramp._replace(suspended=slot + 1)
-    elif ability:
-        ramp.ability[slot], ramp.waits[slot] = slot + 1, piece in WAITS
-    if ability:
-        info.gives[slot] = 0
-    ramp.basic[slot + bool(ability)] = piece in BASIC_FOREST
-    ramp.few_lands[slot] = piece == "Edge of Autumn"
+    ability_of = {k: first + len(pieces) + i for i, k in enumerate(with_ability)}
+    dead = first + len(new) - 2
+    for k, name in enumerate(spare, first + len(pieces)):
+        deck[deck == k] = names.index(name)
+    n = len(info.types)
+    flags = {f: np.zeros(n, dtype=np.bool_) for f in ("waits", "basic", "few_lands", "creature", "forest")}
+    ability, single = np.full(n, -1), dict.fromkeys(("quest", "suspended", "halfling", "tender", "animated"), -1)
+    for k, name in enumerate(names):
+        flags["creature"][k] = name in CREATURES
+        if name == "Bloom Tender":
+            raise NotImplementedError(name)
+    for k, p in enumerate(pieces):
+        slot = first + k
+        if p is None:
+            continue
+        info.gives[slot] = 0 if k in ability_of and len(PIECES[p]) > 2 else 2 if p == "Sol Ring" else 1
+        info.digs[slot] = p in DIGS
+        end = ability_of[k] if len(PIECES[p]) > 2 else slot
+        flags["basic"][end], flags["creature"][end] = p in BASIC_FOREST, p in CREATURES
+        flags["few_lands"][slot], flags["forest"][slot] = p == "Edge of Autumn", p == "Utopia Sprawl"
+        if p == "Joraga Treespeaker":
+            info.gives[end] = 2
+        if p == "Khalni Heart Expedition":
+            single["quest"] = end
+        elif p == "Search for Tomorrow":
+            single["suspended"] = end
+        elif end != slot:
+            ability[slot], flags["waits"][slot] = end, p in WAITS
+        for name, field in (("Delighted Halfling", "halfling"), ("Bloom Tender", "tender"), ("Emergent Sequence", "animated")):
+            if p == name:
+                single[field] = slot
+    # the suspended card and the one of Khalni Heart Expedition are the ones whose search is that
+    owner = {f: next((first + k for k, p in enumerate(pieces) if p == name), -1)
+             for f, name in (("quest", "Khalni Heart Expedition"), ("suspended", "Search for Tomorrow"))}
+    ramp = Ramp(first, single["quest"], single["suspended"], dead, ability, flags["waits"], flags["basic"], flags["few_lands"],
+                flags["creature"], flags["forest"], dead + 1, single["halfling"], single["tender"], single["animated"], False,
+                owner["quest"], owner["suspended"],
+                next((first + k for k, p in enumerate(pieces) if p == "Utopia Sprawl"), -1))
     types = info.types.copy()
     if not counts:
-        types[slot] = O
+        types[first] = O
     return deck, info._replace(types=types), info, extra, ramp
+
+
+@in_game
+def _only(column, bits, n, memory, or_all=True):
+    """Leave in `memory` only the lands that have some of those bits in a column. If there are none, all of them stay with `or_all`."""
+    kept, some = np.int64(0), False
+    for k in range(n):
+        some |= fact(memory.facts[memory.options[k, m.CARD]], column) & bits > 0
+    if or_all and not some:
+        return n
+    for k in range(n):
+        if fact(memory.facts[memory.options[k, m.CARD]], column) & bits > 0:
+            for i in range(m.SEARCHED + 1):
+                memory.options[kept, i] = memory.options[k, i]
+            kept += 1
+    return kept
 
 
 @in_game
@@ -134,28 +215,31 @@ def _find(c, deck, pos, board, ramp, memory):
     n = m._add_options(np.int64(0), np.int64(-1), c, not fact(memory.facts[c], m.READY), deck, pos, board, memory)
     if not ramp.basic[c]:
         return n
-    kept = np.int64(0)
-    for k in range(n):
-        if fact(memory.facts[memory.options[k, m.CARD]], m.BASIC):
-            for column in range(m.SEARCHED + 1):
-                memory.options[kept, column] = memory.options[k, column]
-            kept += 1
-    return kept
+    return _only(m.BASIC, 1, n, memory, False)
 
 
 @in_game
-def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out):
+def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, notes, out):
     """The turns of `_play` in tests/test_landfall_ramp/late_game.py, with the ramp pieces of `Ramp`."""
     types = cards.types
     pos, known = np.int64(7), np.int64(0)      # `known` is up to where the library is known, as in lib.optimization
     due = NEVER                                # turn when the last counter of Search for Tomorrow is removed
     waiting, quest = -1, -1                    # an ability that cannot be used until next turn, and counters of Khalni Heart Expedition
     out[DONE] = out[COMMANDER] = NEVER
-    for turn in range(1, TURNS + 1):
+    first, wiped, moving = NEVER, False, False              # the first time that the commander was cast; an Emergent Sequence
+    lost, lost_lands, cobras, halflings, tenders = 0, 0, 0, 0, 0      # what a board wipe would take
+    for turn in range(1, scene.turns + 1):
         late, place = turn > 4, LAST + 1
         now_, later_, rest_ = start_turn(board)
         owed = count(rest_, m.OWED)
         board = Board(now_, later_, rest_ - unit(m.OWED) * owed)
+        if scene.wipe > 0 and turn == scene.wipe + 1:
+            board = Board(board.now - lost, board.later, board.rest - unit(m.COBRAS) * cobras - unit(m.LANDS) * lost_lands)
+            first, wiped, halflings, tenders = out[COMMANDER], True, 0, 0
+            out[COMMANDER] = NEVER
+        for k in range(size):
+            if hand[k] == ramp.asleep:
+                hand[k] = ramp.forest_card
         for _ in range(1 + owed):
             hand[size] = deck[pos]
             size, pos = size + 1, pos + 1
@@ -183,7 +267,7 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
             lands = _find(ramp.suspended, deck, pos, board, ramp, memory)
             if lands > 0:
                 size, pos, board, pool, state = put_best_land(lands, hand, size, deck, pos, cards, board, pool, untouched,
-                                                              out[COMMANDER] < NEVER, state, memory)
+                                                              out[COMMANDER] < NEVER or wiped, state, memory)
                 state, known = shuffle_library(deck, pos, state), 0
         hold, both = False, False
         if turn == 1 and out[MINE] > 0 and cards.cost[ramp.slot] == 1:
@@ -211,12 +295,19 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
                 size += 1
         lands = 0 if played else lands_of_hand(hand, size, deck, pos, board, memory)
         played |= lands > 0
+        if lands > 0 and turn < 3 and not count(board.rest, m.LAND_TYPES) & (m.GREEN | m.YAVIMAYA):
+            for k in range(size):
+                if ramp.forest[hand[k]]:       # a Forest goes first, if there is one
+                    lands = _only(m.TYPES, m.GREEN, lands, memory)
+                    break
         while True:
             while lands > 0:
-                entered, before = count(board.rest, m.FALLS), pos
+                entered, before, had = count(board.rest, m.FALLS), pos, board.now + board.later
                 size, pos, board, pool, state = put_best_land(lands, hand, size, deck, pos, cards, board, pool, untouched,
-                                                              out[COMMANDER] < NEVER, state, memory)
+                                                              out[COMMANDER] < NEVER or wiped, state, memory)
                 lands, entered = 0, count(board.rest, m.FALLS) - entered
+                if moving:
+                    lost, lost_lands, moving = lost + board.now + board.later - had, lost_lands + 1, False
                 if pos > before and known > before:
                     state, known = shuffle_library(deck, pos, state), 0
                 if quest >= 0:
@@ -225,20 +316,34 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
                         quest, lands = -2, _find(ramp.quest, deck, pos, board, ramp, memory)
                 elif quest == -2:
                     quest, lands = -1, _find(ramp.quest, deck, pos, board, ramp, memory)
+            if untouched and turn == 6:
+                out[MANA6] = total(pool)
             if total(pool) == 0:
                 break
             untouched = False
             if out[COMMANDER] == NEVER:
-                rest = pay_commander(pool, cards)
+                tax = 2 if wiped and first < NEVER else 0
+                rest = pay(m.any_colour(pool) if halflings > 0 and pool.free > 0 else pool, m.COMMANDER_MANA + tax,
+                           cards.commander[0], cards.commander[1])
                 if rest.free >= 0:
                     out[COMMANDER] = turn
                     pool = rest
-                    out[PRESSURE] += WEIGHTS[turn] * m.COMMANDER_MANA
-            j, ready = -1, out[COMMANDER] <= turn
+                    out[PRESSURE] += scene.weights[turn] * m.COMMANDER_MANA
+                    board = Board(board.now, board.later + unit(m.RAMP + m.BLUE) * tenders, board.rest)
+                    lost += unit(m.RAMP + m.BLUE) * tenders
+            j, ready = -1, out[COMMANDER] <= turn or wiped       # after a board wipe, a Bomb does not wait for the commander
             if ready and not (late and sources(board) < COST_BOMB):
                 j = _threat(hand, size, cards, extra, pool, turn, False)
             # with mana to look for a Bomb and cast it, draw spells go before ramp
             look = out[COMMANDER] < turn and total(pool) > COST_BOMB and _draw_spell(hand, size, cards, board, pool) >= 0
+            if not count(board.rest, m.LAND_TYPES) & (m.GREEN | m.YAVIMAYA):
+                for k in range(size):
+                    if ramp.forest[hand[k]]:
+                        hand[k] = ramp.asleep
+            else:
+                for k in range(size):
+                    if hand[k] == ramp.asleep:
+                        hand[k] = ramp.forest_card
             if count(board.rest, m.LANDS) > 4:  # Edge of Autumn does nothing with five lands
                 for k in range(size):
                     if ramp.few_lands[hand[k]]:
@@ -259,7 +364,7 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
                 out[FIRST_CAST] = 2 if draws else 1
             if draws:
                 size, pos, known, board, state = cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn,
-                                                            out[COMMANDER] < NEVER, state, notes)
+                                                            out[COMMANDER] < NEVER or wiped, state, notes)
                 size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)
                 if not played:                 # it may have found the land drop
                     lands = lands_of_hand(hand, size, deck, pos, board, memory)
@@ -269,10 +374,10 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
             if types[c] == B or types[c] == O:
                 if types[c] == B:
                     out[DONE] = min(out[DONE], turn)
-                out[PRESSURE] += WEIGHTS[turn] * cost
-            elif ramp.quest >= 0 and c == ramp.slot:
+                out[PRESSURE] += scene.weights[turn] * cost
+            elif c == ramp.quest_card:
                 quest = 0
-            elif ramp.suspended >= 0 and c == ramp.slot:
+            elif c == ramp.suspended_card:
                 due = turn + 2
             elif ramp.ability[c] >= 0:         # what it leaves is another ramp piece, that costs its ability
                 if ramp.waits[c]:
@@ -283,15 +388,27 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
             elif ramp.basic[c]:
                 lands = _find(c, deck, pos, board, ramp, memory)
             else:
+                had, snakes = board.now + board.later, count(board.rest, m.COBRAS)
                 size, pos, board, pool, lands = cast_ramp(c, hand, size, deck, pos, board, pool, memory)
+                if c == ramp.animated:
+                    moving = lands > 0
+                elif ramp.creature[c]:
+                    lost += board.now + board.later - had
+                    cobras += count(board.rest, m.COBRAS) - snakes
+                    halflings += c == ramp.halfling
+                    if c == ramp.tender:
+                        tenders += 1
+                        if out[COMMANDER] < NEVER:
+                            board, lost = Board(board.now, board.later + unit(m.RAMP + m.BLUE), board.rest), lost + unit(m.RAMP + m.BLUE)
         if turn == 4:
             for j in range(size):
                 c = types[hand[j]]
                 out[USEFUL4] += c != L and c != R and c != RAMP_LAND
+    out[COMMANDER] = min(out[COMMANDER], first)
 
 
 @njit(parallel=True)
-def _games(n, base, opening, cards, extra, ramp, keep, bottom, seed):
+def _games(n, base, opening, cards, extra, ramp, keep, bottom, seed, scene=QUIET):
     """The results of each game. `opening` are the cards as the mulligan sees them."""
     out = np.zeros((n, COLUMNS), dtype=np.float32)
     chunk = 4096
@@ -303,7 +420,7 @@ def _games(n, base, opening, cards, extra, ramp, keep, bottom, seed):
             stream = _mix(root + np.uint64(i)) & ~np.uint64(15)
             size, _, _, state = _open(deck, base, opening, keep, bottom, HAND_INDEX, 0, stream, hand)
             state = shuffle(deck, 7, 7 + LIBRARY, state)
-            _play(deck, hand, size, cards, extra, ramp, _new_board(stream), state, memory, notes, out[i])
+            _play(scene, deck, hand, size, cards, extra, ramp, _new_board(stream), state, memory, notes, out[i])
     return out
 
 
@@ -352,7 +469,7 @@ if __name__ == "__main__":
     for version, options in VERSIONS.items():
         if len(sys.argv) > 1 and version not in sys.argv[1:]:
             continue
-        found = measure(list(PIECES), 2 if version == "today's deck" else 1, **options)
+        found = measure(list(PIECES)[:28], 2 if version == "today's deck" else 1, **options)
         unit_ = found["Rampant Growth"]["pressure"]
         print(version)
         for p, row in sorted(found.items(), key=lambda x: -x[1]["pressure"]):
