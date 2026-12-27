@@ -25,12 +25,13 @@ def version(path):
     return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
 
-def paid_mana():
+def paid_mana(cards):
     """Mana that some cards need in practice, from lib/optimization.py (read as text, because
-    importing it needs numba)."""
+    importing it needs numba). An X spell is cast with the X that makes it cost 5 in all."""
     source = (ROOT / "lib/optimization.py").read_text(encoding="utf-8")
     costs = ast.literal_eval(re.search(r"^BOMB_MANA = (\{.*?\})", source, re.M | re.S)[1])
-    return {**costs, "Three Steps Ahead": 3}
+    x_spells = {c["name"]: 5 for c in cards if "{X}" in (c.get("mana_cost") or "")}
+    return {**costs, **x_spells, "Three Steps Ahead": 3}
 
 
 def roles(card):
@@ -46,7 +47,7 @@ def roles(card):
 
 def load():
     cards = json.loads((ROOT / "data/deck_cards.json").read_text(encoding="utf-8"))
-    paid = paid_mana()
+    paid = paid_mana(cards)
     for card in cards:
         card["roles"], card["paid"] = roles(card), paid.get(card["name"], int(card["cmc"]))
     return [c for c in cards if c["category"] != "Commander"]

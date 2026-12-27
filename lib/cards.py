@@ -211,12 +211,23 @@ def rules_text(card):
     return re.sub(r"\([^)]*\)", "", card.get("oracle_text", "")).lower().strip()
 
 
+def printed_cost(card):
+    """The symbols of the mana cost of a card, or of its front face: ["X", "G", "G"]."""
+    return re.findall(r"\{([^}]+)\}", card.get("mana_cost") or card.get("card_faces", [{}])[0].get("mana_cost", ""))
+
+
+def x_totals(card):
+    """All the mana that an X spell costs with X = 1, 2... 5, from its printed cost: 3, 5, 7, 9 and 11 for {X}{X}{G}. It is
+    empty for the cards without an X."""
+    n = printed_cost(card).count("X")
+    return [int(card["cmc"]) + n * x for x in range(1, 6)] if n else []
+
+
 def coloured_cost(card):
     """Coloured mana needed to cast a card, as letters: "GU" for {2}{G}{U}. Phyrexian mana is paid with
     life, and a symbol of both colours counts as generic, because any coloured source pays for it."""
-    cost = card.get("mana_cost") or card.get("card_faces", [{}])[0].get("mana_cost", "")
     letters = ""
-    for symbol in re.findall(r"\{([^}]+)\}", cost):
+    for symbol in printed_cost(card):
         if symbol in COLOURS:
             letters += symbol
         elif not (symbol.isdigit() or symbol in ("X", "S") or symbol.endswith("/P") or set(symbol.split("/")) == set(COLOURS)):

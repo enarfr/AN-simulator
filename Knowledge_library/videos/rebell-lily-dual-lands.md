@@ -7,7 +7,7 @@ published: 2025-01-09
 duration: 10:55
 read: 2026-12-23
 deck: f23f7eaf
-report: 3fb3402e
+report: 7853f59f
 topics: colours, dual lands, lands
 cards:
 - Dauthi Slayer

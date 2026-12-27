@@ -134,7 +134,7 @@ def the_flow(name):
     down(s, middle, 748, 776, "yes")
     s.process(x, 776, w, 40, 9, "Aggregate the games", "rows into percentages", "summary()")
     s.text(note, 789, "Plan success: 63.1%", size=8.3, weight="bold")
-    s.text(note, 804, "Success with cards left: 45.5%", size=8.3, weight="bold")
+    s.text(note, 804, "Success with cards left: 45.6%", size=8.3, weight="bold")
     down(s, middle, 816, 830)
     s.terminator(middle - 40, 830, 80, 20, "End")
     s.types(note, 842, gap=12)
@@ -356,7 +356,7 @@ def paying(name):
     steps = [("The sources", "One green, three blue, and two that make either colour", ()),
              ("1. Coloured mana, from the sources of one colour", "The Forest pays for one of the two green mana", (0,)),
              ("2. The colour that is missing, from the others", "Dreamroot Cascade pays for the other green mana", (0, 4)),
-             ("3. The rest, from the sources of one colour first", "The three Islands. Fertile Ground is left, for any other spell",
+             ("3. The generic mana: colourless, green, blue, both", "No green is left, so the three Islands pay",
               (0, 1, 2, 3, 4))]
     for k, (title, body, used) in enumerate(steps):
         y = 32 + 62 * k

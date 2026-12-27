@@ -23,7 +23,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 
 The first two are the main ones, and each can be read without the other. *Tests and results* starts
 with a one-page summary. After a change in them, `python manuals/figures/make_figures.py` draws their
-figures again, and `python manuals/make_pdf.py` makes their PDFs.
+figures again, and `python manuals/make_pdf.py` makes the three PDFs.
 
 ---
 
@@ -94,8 +94,11 @@ follows the real text of the four (see [Draw spells](#draw-spells)).
 spell with the lands and the ramp in play:
 
 - Each spell needs its amount of mana and its colors
+- An X spell costs 5 mana in all. On turn 4, with exactly 4 mana to spend, it is cast for 4
+- Generic mana comes from green sources before blue ones, to leave blue mana for a counterspell
 - A land that enters tapped gives no mana until the next turn. Some depend on what is in
-  play or in hand, such as Dreamroot Cascade or Vineglimmer Snarl
+  play or in hand, such as Dreamroot Cascade or Vineglimmer Snarl. The Snarl shows no card on
+  turn 1 if there is nothing to cast for 1 mana
 - If there are several lands in hand, it plays the one that helps most in this turn and
   the next two
 

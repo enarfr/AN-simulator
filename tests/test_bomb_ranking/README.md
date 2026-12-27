@@ -142,16 +142,16 @@ The pressure says what a card does when it is cast, but not how often it can be 
 
 | Deck | Plan success | With cards left | Plan by turn 5 | Second Bomb by turn 6 |
 | --- | ---: | ---: | ---: | ---: |
-| Today | 63.06 | 45.47 | 82.31 | 58.74 |
-| Sicarian Infiltrator becomes a Bomb of {3}{G} | 64.09 | 46.4 | 82.72 | 59.15 |
-| Sicarian Infiltrator becomes a Bomb of {3}{U} | 64.09 | 46.4 | 82.72 | 59.15 |
-| Sicarian Infiltrator becomes a Bomb of {4} | 64.09 | 46.4 | 82.72 | 59.16 |
-| Sicarian Infiltrator becomes a Bomb of {2}{G}{U} | 64.09 | 46.4 | 82.72 | 59.15 |
-| Sicarian Infiltrator becomes a Bomb of {2}{G}{G} | 64.03 | 46.35 | 82.67 | 59.09 |
-| Sicarian Infiltrator becomes a Bomb of {2}{U}{U} | 63.85 | 46.21 | 82.6 | 58.97 |
+| Today | 63.09 | 45.59 | 81.3 | 57.79 |
+| Sicarian Infiltrator becomes a Bomb of {3}{G} | 64.11 | 46.52 | 81.85 | 58.17 |
+| Sicarian Infiltrator becomes a Bomb of {3}{U} | 64.11 | 46.53 | 81.85 | 58.17 |
+| Sicarian Infiltrator becomes a Bomb of {4} | 64.11 | 46.52 | 81.85 | 58.18 |
+| Sicarian Infiltrator becomes a Bomb of {2}{G}{U} | 64.11 | 46.52 | 81.85 | 58.17 |
+| Sicarian Infiltrator becomes a Bomb of {2}{G}{G} | 64.06 | 46.48 | 81.8 | 58.11 |
+| Sicarian Infiltrator becomes a Bomb of {2}{U}{U} | 63.88 | 46.34 | 81.71 | 57.99 |
 
 - **Each Bomb of 5 that becomes one of 4 adds about 1 point,** and the colours hardly matter: with two blue mana it adds 0.8.
-- **Awaken the Woods, Springleaf Parade and Sylvan Offering can also be cast for 4.** With X=2 the first two have a pressure of 17.1, and with X=3 the third one has 17.3, almost the same as the 7th of 4 mana.
+- **Awaken the Woods, Springleaf Parade and Sylvan Offering can also be cast for 4.** The owner only does it on turn 4, when there is no more mana. With X=2 the first two have a pressure of 17.1, and with X=3 the third one has 17.3, almost the same as the 7th of 4 mana.
 - **The first seven are clearly the best.** The 7th has 17.4 and the 8th 14.5. The owner has commented on all of them, and has not commented on the 8th, the 9th, or those from the 13th on, except Urza.
 - With the real mana base (see the last of the next steps) even the 20th, with 10.3, is above four Bombs of 5 of the deck: Garruk, Primal Hunter (9.8), Invoke the Ancients (9.7), Multiple Choice (8.3) and Sicarian Infiltrator (5.3).
 

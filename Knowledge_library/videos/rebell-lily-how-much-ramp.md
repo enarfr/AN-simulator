@@ -7,7 +7,7 @@ published: 2025-07-31
 duration: 11:38
 read: 2026-12-22
 deck: f23f7eaf
-report: 3fb3402e
+report: 7853f59f
 topics: ramp, lands, mulligan
 cards:
 - Ad Nauseam
@@ -187,7 +187,7 @@ Ramp buys time, so choose first which card it has to bring forward, usually the 
 
 ## Applied to this project
 
-The deck is the one in `data/decklist.txt` on 22 December 2026: 36 lands and 15 ramp pieces, counting Tangled Florahedron as both. Sections refer to the [optimization report](../../manuals/optimization-report.md), in its version of 26 December, with the real mana base and the real text of the draw spells. *Success with cards left* is its name for completing the plan by turn 4 with 3 or more useful cards still in hand.
+The deck is the one in `data/decklist.txt` on 22 December 2026: 36 lands and 15 ramp pieces, counting Tangled Florahedron as both. Sections refer to the [optimization report](../../manuals/optimization-report.md), in its version of 27 December, with the real mana base, the real text of the draw spells and the owner's decisions about X spells. *Success with cards left* is its name for completing the plan by turn 4 with 3 or more useful cards still in hand.
 
 | Rule | In this deck |
 | --- | --- |

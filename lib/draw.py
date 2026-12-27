@@ -36,7 +36,7 @@ from numba import njit
 
 from lib.compiled import in_game
 from lib.mana import (BLUE, EITHER, FILTERS, FINDS, GOLDEN, GREEN, GROVE, LAND_TYPES, NEEDS_BLUE, NEEDS_GREEN, OFFERS, OWED, RAMP,
-                      STARS, VERGE, YAVIMAYA, Board, _below, count, enchant_land, sources, total, unit)
+                      SHORT_TURN, STARS, VERGE, YAVIMAYA, Board, _below, count, enchant_land, sources, total, unit)
 from lib.simulation import FREE_DRAW, RAMP_LAND, leave
 
 O, L, R, B, D = range(5)                      # type codes of lib.simulation
@@ -62,11 +62,11 @@ LATER = 0.3                                   # what a Bomb is worth if it comes
 CARDS_LEFT, TIE = 3, 1e-6                     # useful cards to have left, and what they are worth: only to break ties
 
 # Kinds of card for the decision. The first four are lands, by the colours that they make, as bits: none, green, blue
-# or both. FINDER are the ramp pieces that look for a land, and so shuffle the library. In the part of the library that is
-# not known, they and Sol Ring count as one more ramp piece
-PIECE, CHEAP, DEAR, REST, FINDER, SOL_RING = range(EITHER + 1, EITHER + 7)
+# or both. X_SPELL are the Bombs that cost 5 mana, or 4 on turn 4. FINDER are the ramp pieces that look for a land, and so
+# shuffle the library. In the part of the library that is not known, they and Sol Ring count as one more ramp piece
+PIECE, CHEAP, X_SPELL, DEAR, REST, FINDER, SOL_RING = range(EITHER + 1, EITHER + 8)
 IN_LIBRARY = REST + 1
-GIVE_UP = (0, GREEN, BLUE, EITHER, PIECE, FINDER, SOL_RING, CHEAP, DEAR, REST)        # the first ones are missed least
+GIVE_UP = (0, GREEN, BLUE, EITHER, PIECE, FINDER, SOL_RING, CHEAP, X_SPELL, DEAR, REST)       # the first ones are missed least
 COUNT, MANY = 7, 127                          # bits of each kind in the integer of the library, and the most that fits
 
 # A spot in the table: what is worth, and the three integers that tell it apart from the others (see `chance`)
@@ -90,6 +90,7 @@ class Spot(NamedTuple):
 class Notes(NamedTuple):
     """What the decisions keep from one game to the next."""
     kinds: np.ndarray       # kind of each card
+    late: np.ndarray        # the same after turn 4, when an X spell costs 5 mana
     spots: np.ndarray       # the table of spots
 
 
@@ -121,15 +122,17 @@ def kind(cards, c):
     if code == R or code == RAMP_LAND:
         return SOL_RING if cards.gives[c] > 1 else FINDER if cards.mana[c, FINDS] > 0 else PIECE
     if code == B and cards.cost[c] <= 5:
-        return CHEAP if cards.cost[c] <= 4 else DEAR
+        return X_SPELL if cards.short[c] else CHEAP if cards.cost[c] <= 4 else DEAR
     return REST
 
 
 @njit
 def new_notes(cards):
-    notes = Notes(np.zeros(len(cards.types), dtype=np.int64), np.zeros(1 << TABLE, dtype=NOTE))
-    for c in range(len(cards.types)):
-        notes.kinds[c] = kind(cards, c)
+    n = len(cards.types)
+    notes = Notes(np.zeros(n, dtype=np.int64), np.zeros(n, dtype=np.int64), np.zeros(1 << TABLE, dtype=NOTE))
+    for c in range(n):
+        k = kind(cards, c)
+        notes.kinds[c], notes.late[c] = k, DEAR if k == X_SPELL else k
     return notes
 
 
@@ -137,6 +140,12 @@ def new_notes(cards):
 def change(s, k, n):
     """The same spot with `n` more cards of that kind in hand."""
     return Spot(s.turns, s.sources, s.mana, s.drop, s.commander, s.colours, s.owed, s.hand + n * unit(k))
+
+
+@in_game
+def useful(hand):
+    """How many useful cards there are: the Bombs and the REST."""
+    return count(hand, CHEAP) + count(hand, X_SPELL) + count(hand, DEAR) + count(hand, REST)
 
 
 @in_game
@@ -166,7 +175,8 @@ def finish_turn(s):
             hand, mana, fixed = hand - unit(SOL_RING), mana + 1, fixed + 2
         if not commander and colours == EITHER and mana >= 4:
             commander, mana = 1, mana - 4
-        if commander and (count(hand, CHEAP) > 0 and mana >= 4 or count(hand, DEAR) > 0 and mana >= 5):
+        if commander and (count(hand, CHEAP) > 0 and mana >= 4 or count(hand, X_SPELL) > 0 and mana >= 4 + (turns != 1)
+                          or count(hand, DEAR) > 0 and mana >= 5):
             bomb = 1
             break
         if count(hand, PIECE) + count(hand, FINDER) == 0 or not colours & GREEN or mana < 2:
@@ -180,13 +190,16 @@ def finish_turn(s):
 
 
 @in_game
+def move(integer, old, new, width):
+    """The cards of a hand or of a library, with the ones of the kind `old` as if they were of the kind `new`."""
+    return integer + (integer >> width * old & (1 << width) - 1) * ((1 << width * new) - (1 << width * old))
+
+
+@in_game
 def not_missing(integer, colour, width):
     """The cards of a hand or of a library, when that colour is not missing: the lands that make it are like the ones that
     do not."""
-    for k in (colour, EITHER):
-        n = integer >> width * k & (1 << width) - 1
-        integer += n * ((1 << width * (k - colour)) - (1 << width * k))
-    return integer
+    return move(move(integer, colour, 0, width), EITHER, EITHER - colour, width)
 
 
 @in_game
@@ -204,14 +217,17 @@ def simplest(s, library):
     for colour in (GREEN, BLUE):
         if have & colour:
             library = not_missing(library, colour, COUNT)
-    hand += (unit(PIECE) - unit(FINDER)) * count(hand, FINDER)
-    # one Bomb is enough, and the others only count as useful cards
-    cheap, dear = count(hand, CHEAP), count(hand, DEAR)
-    useful = cheap + dear + count(hand, REST)
-    hand -= unit(CHEAP) * cheap + unit(DEAR) * dear + unit(REST) * count(hand, REST)
-    hand += unit(REST) * min(useful, CARDS_LEFT + 1)
-    if cheap + dear > 0:
-        hand += unit(CHEAP if cheap > 0 else DEAR) - unit(REST)
+    hand = move(hand, FINDER, PIECE, 5)
+    # one Bomb is enough, the one that can be cast first, and the others only count as useful cards
+    best, many = REST, min(useful(hand), CARDS_LEFT + 1)
+    for k in (REST, DEAR, X_SPELL, CHEAP):
+        n = count(hand, k)
+        if n > 0:
+            best, hand = k, hand - unit(k) * n
+    if many > 0:
+        hand += unit(best) + unit(REST) * (many - 1)
+    for k in range(best, REST):                         # so do the ones of the library that are not better
+        library = move(library, k, REST, COUNT)
     return Spot(s.turns, min(s.sources, enough), min(s.mana, 15), s.drop, s.commander, s.colours, s.owed, hand), library
 
 
@@ -232,7 +248,7 @@ def chance(n, s, first, second, third, library, notes):
             continue
         bomb, shuffled, after = finish_turn(s)
         if bomb and s.turns > 0:                        # the Bomb itself is still counted
-            return 1.0 + TIE * (count(s.hand, CHEAP) + count(s.hand, DEAR) + count(s.hand, REST) > CARDS_LEFT)
+            return 1.0 + TIE * (useful(s.hand) > CARDS_LEFT)
         if bomb or s.turns == 0:
             return LATER * bomb
         if shuffled:
@@ -443,6 +459,8 @@ def cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn
     size, the position in the deck, `known`, the board and the random state."""
     c, now, later, rest = hand[j], board.now, board.later, board.rest
     rule, n, takes = cards.draw[c], np.int64(cards.scry[c]), cards.takes[c]
+    if turn > SHORT_TURN:
+        notes = Notes(notes.late, notes.late, notes.spots)
     size = leave(hand, size, j)
     if rule == LATER_CARD or rule == FILTER_ONCE:
         rest += unit(OWED) + unit(STARS) * (rule == FILTER_ONCE)

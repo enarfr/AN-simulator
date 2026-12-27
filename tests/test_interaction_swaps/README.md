@@ -8,14 +8,14 @@
 
 | Change | Plan success | With cards left | Cheap counterspell in hand |
 | --- | ---: | ---: | ---: |
-| None | 66.4 | 52.7 | 37.9 |
-| 2 answers become a land and a ramp piece | 69.5 | 53.5 | 32.2 |
-| 2 answers become Bombs | 67.8 | 53.6 | 31.6 |
-| 4 answers become a land, a ramp piece and 2 Bombs | 70.9 | 54.4 | 25.1 |
-| 4 answers become Bombs | 68.8 | 54.3 | 24.6 |
-| 3 Others become counterspells of 2 mana | 66.4 | 52.7 | 54.0 |
-| The 3 new Bombs become Others | 63.5 | 50.7 | 37.9 |
-| Access Denied and Spell Swindle do not count as Bombs | 64.7 | 51.6 | 37.9 |
+| None | 66.4 | 52.8 | 37.9 |
+| 2 answers become a land and a ramp piece | 69.5 | 53.7 | 32.2 |
+| 2 answers become Bombs | 67.8 | 53.7 | 31.5 |
+| 4 answers become a land, a ramp piece and 2 Bombs | 70.9 | 54.5 | 25.1 |
+| 4 answers become Bombs | 68.9 | 54.4 | 24.6 |
+| 3 Others become counterspells of 2 mana | 66.4 | 52.8 | 54.0 |
+| The 3 new Bombs become Others | 63.6 | 50.8 | 37.9 |
+| Access Denied and Spell Swindle do not count as Bombs | 64.8 | 51.7 | 37.9 |
 
 The answers taken out are Ezuri's Predation and Negate, and then Mana Leak and Kenrith's Transformation. With three cheap Others instead of three expensive ones, the row of the counterspells hardly changes.
 

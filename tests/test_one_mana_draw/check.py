@@ -29,6 +29,7 @@ np.seterr(over="ignore")                              # the random numbers overf
 sim.HORIZON = 6
 NAMES = [c["name"] for c in load_deck()[0]]
 FINDERS = {"Farseek", "Nature's Lore", "Three Visits", "Rampant Growth", "Sakura-Tribe Elder"}
+X_SPELLS = {"Awaken the Woods", "Multiple Choice", "Sylvan Offering"}       # 5 mana, but 4 are enough on turn 4
 SCRY = {"Opt": 1, "Preordain": 2}
 RULE = rule_policy({"L": 2, "R": 1}, 5)
 GOOD_ENOUGH = 1e-8
@@ -43,6 +44,8 @@ def group(cards, c):
         return "sol"
     if kind in (R, RAMP_LAND):
         return "search" if NAMES[c] in FINDERS else "ramp"
+    if NAMES[c] in X_SPELLS:
+        return "bombX"
     if kind == B and cards.cost[c] <= 5:
         return "bomb4" if cards.cost[c] <= 4 else "bomb5"
     return "nothing"
@@ -64,8 +67,8 @@ def play(start, draws, known, goal):
                 now, base = now + 1, base + 2
             if not commander and green and now >= 4:
                 commander, now = True, now - 4
-            if commander and (hand["bomb4"] and now >= 4 or hand["bomb5"] and now >= 5):
-                left = hand["bomb4"] + hand["bomb5"] + hand["nothing"] - 1
+            if commander and (hand["bomb4"] and now >= 4 or hand["bomb5"] and now >= 5 or hand["bombX"] and now >= (4 if turn == 4 else 5)):
+                left = hand["bomb4"] + hand["bombX"] + hand["bomb5"] + hand["nothing"] - 1
                 return 1 + 1e-6 * (left >= 3) if turn <= goal else 0.3
             if not (hand["ramp"] or hand["search"]) or not green or now < 2:
                 break

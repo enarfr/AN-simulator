@@ -32,9 +32,10 @@ from lib import draw, mana
 from lib.compiled import WATCHED, digest, in_game, on_disk, recall, remember
 from lib.draw import (BEST_FIRST, DRAW_RULES, LAST, LATER_CARD, LIBRARY, PLAN, cast_free, cast_spell, new_notes, shuffle,
                       shuffle_library)
-from lib.mana import (BASICS, EIGHT_LANDS, FILTERS, GOLDEN, LANDS, MAKES, NEEDS_BASIC, OFFERS, OWED, RIVALS, STARS, Board, _below,
-                      _mix, bits, cast_ramp, choose_ramp, count, dearest, lands_of_hand, mana_table, mana_with_land, new_memory,
-                      pay_card, pay_commander, put_best_land, sources, start_turn, total, turn_mana, unit, worst_land)
+from lib.mana import (BASICS, EIGHT_LANDS, FILTERS, GOLDEN, LANDS, MAKES, NEEDS_BASIC, OFFERS, OWED, RIVALS, SHORT_MANA, STARS,
+                      TURN, Board, _below, _mix, bits, cast_ramp, choose_ramp, count, dearest, lands_of_hand, mana_table,
+                      mana_with_land, new_memory, pay_card, pay_commander, put_best_land, sources, start_turn, total, turn_mana,
+                      unit, worst_land)
 from lib.simulation import FREE_DRAW, RAMP_LAND, count_type, leave, resolve_draw
 
 O, L, R, B, D = range(5)          # same codes as lib.simulation
@@ -383,6 +384,7 @@ class Cards(NamedTuple):
     """What the Monte Carlo knows about each card id."""
     types: np.ndarray     # type code of lib.simulation
     cost: np.ndarray      # mana to cast it
+    short: np.ndarray     # whether it is an X spell that can also be cast for 4 mana, on turn 4 (lib.mana.price)
     gives: np.ndarray     # mana a ramp piece adds
     digs: np.ndarray      # ramp that draws a card and puts a land from hand (Explore)
     scry: np.ndarray      # cards that a draw spell looks at before drawing
@@ -421,7 +423,7 @@ def _cards(types, scry=None, answer=None):
     cost[types == O] = other_costs(int(np.sum(types == O)))
     scry = np.zeros(n, dtype=np.uint8) if scry is None else np.asarray(scry, dtype=np.uint8)
     plain = [_generic({RAMP_LAND: "R", FREE_DRAW: "D"}.get(t, "OLRBDRD"[t])) for t in types]
-    return Cards(types, cost, np.ones(n, dtype=np.int64), np.zeros(n, dtype=np.int64),
+    return Cards(types, cost, np.zeros(n, dtype=np.int64), np.ones(n, dtype=np.int64), np.zeros(n, dtype=np.int64),
                  scry, np.zeros(n, dtype=np.uint8), np.zeros(n, dtype=np.int64), np.zeros(n, dtype=np.int64),
                  _order(types, scry),
                  np.zeros(n, dtype=np.int64) if answer is None else np.asarray(answer, dtype=np.int64),
@@ -461,12 +463,22 @@ def type_deck(deck, scry=0, answers=0):
     return np.arange(len(types), dtype=np.uint8), _cards(types, np.where(types == D, scry, 0), answer)
 
 
-# Mana for which a Bomb is worth casting, where it is not its mana value: X spells with
-# X = 3 (X = 2 for Awaken the Woods and Pest Infestation), Sicarian Infiltrator paying squad
-# once (for less it makes no tokens), and Nissa paying life
-BOMB_MANA = {"Multiple Choice": 4, "Sylvan Offering": 4, "Awaken the Woods": 4,
-             "Pest Infestation": 5, "Sicarian Infiltrator": 5, "Nissa, Ascended Animist": 5}
+# Mana for which a Bomb is worth casting, where it is not its mana value: Sicarian Infiltrator paying
+# squad once (for less it makes no tokens), and Nissa paying life. For the X spells, see `bomb_cost`
+BOMB_MANA = {"Sicarian Infiltrator": 5, "Nissa, Ascended Animist": 5}
 DIGS = ("Explore", "Growth Spiral")
+
+
+def bomb_cost(card):
+    """The mana for which a Bomb is worth casting, and whether it can also be cast for 4. An X spell is cast with the X that
+    makes it cost 5 in all, or as near as it can be. But on turn 4, if there are 4 mana and no more, it is cast with the X that
+    makes it cost 4 (lib.mana.price). With {X}{X}{G} that cannot be."""
+    from lib.cards import x_totals
+    totals = x_totals(card)
+    if not totals:
+        return BOMB_MANA.get(card["name"], int(card["cmc"])), False
+    cost = max((t for t in totals if t <= COST_BOMB), default=totals[0])
+    return cost, cost > SHORT_MANA and SHORT_MANA in totals
 
 
 def is_card(card, word):
@@ -485,7 +497,7 @@ def real_deck(cut=(), add="", real_costs=False, colours=None, tapped=None, texts
     of the deck or of data/candidates.txt, and generic cards with their mana, ("B", 4, "GU").
     The generic lands are a Forest, an Island, a Forest...
 
-    With real_costs, Bombs need the mana of BOMB_MANA or their mana value, Sol Ring costs 1
+    With real_costs, Bombs need the mana of `bomb_cost`, Sol Ring costs 1
     and gives 2, and Explore and Growth Spiral need a land. Otherwise every ramp piece costs
     2 and gives 1, and every Bomb costs 5, as in the type deck.
 
@@ -523,7 +535,7 @@ def real_deck(cut=(), add="", real_costs=False, colours=None, tapped=None, texts
         elif types[i] == O:
             info.cost[i] = _spell_cost(c)
         elif real_costs and types[i] == B:
-            info.cost[i] = BOMB_MANA.get(c["name"], int(c["cmc"]))
+            info.cost[i], info.short[i] = bomb_cost(c)
         elif real_costs and types[i] == R:
             info.cost[i] = int(c["cmc"])
             info.gives[i] = 2 if c["name"] == "Sol Ring" else 1
@@ -635,7 +647,8 @@ def _draw_spell(hand, size, cards, board, pool):
     for j in range(size):
         c = hand[j]
         if cards.types[c] == D and (best < 0 or cards.first[c] < cards.first[hand[best]]):
-            if pay_card(pool, cards, c).free >= 0 and (count(board.rest, BASICS) > 0 or not cards.mana[c, NEEDS_BASIC]):
+            if (pay_card(pool, cards, c, count(board.rest, TURN)).free >= 0
+                    and (count(board.rest, BASICS) > 0 or not cards.mana[c, NEEDS_BASIC])):
                 best = j
     return best
 
@@ -647,7 +660,7 @@ def _next_play(hand, size, cards, deck, pos, board, turn, pool, commander, memor
     commander in play. With mana to look for a Bomb and cast it, draw spells go first."""
     if commander < turn and total(pool) > COST_BOMB and _draw_spell(hand, size, cards, board, pool) >= 0:
         return -1
-    other = dearest(hand, size, cards, O, pool) if turn > 4 and commander <= turn else -1
+    other = dearest(hand, size, cards, O, pool, turn) if turn > 4 and commander <= turn else -1
     if other >= 0 and sources(board) >= COST_BOMB:
         return other
     j = choose_ramp(hand, size, cards, deck, pos, board, pool, commander < NEVER, memory)
@@ -675,7 +688,7 @@ def _turn_1_draw(hand, size, deck, pos, cards, board, memory):
     if n == 0:
         return LAST + 1
     after, pool = mana_with_land(n, hand, size, deck, pos, cards, board, memory)
-    j = _draw_spell(hand, size, cards, after, pool) if dearest(hand, size, cards, R, pool) < 0 else -1
+    j = _draw_spell(hand, size, cards, after, pool) if dearest(hand, size, cards, R, pool, 1) < 0 else -1
     return cards.first[hand[j]] if j >= 0 else LAST + 1
 
 
@@ -736,12 +749,12 @@ def _play(turns, deck, hand, size, cards, plan, priority, board, state, memory, 
                 if paid.free >= 0:
                     out[COMMANDER] = turn
                     pool = paid
-            j = dearest(hand, size, cards, B, pool) if out[COMMANDER] <= turn else -1
+            j = dearest(hand, size, cards, B, pool, turn) if out[COMMANDER] <= turn else -1
             if j < 0:
                 j = _next_play(hand, size, cards, deck, pos, board, turn, pool, out[COMMANDER], memory)
             if j >= 0:
                 c = hand[j]
-                pool = pay_card(pool, cards, c)
+                pool = pay_card(pool, cards, c, turn)
                 size = leave(hand, size, j)
                 if types[c] == B:
                     spent += cards.cost[c]
@@ -755,7 +768,7 @@ def _play(turns, deck, hand, size, cards, plan, priority, board, state, memory, 
             j = _draw_spell(hand, size, cards, board, pool)
             if j < 0:
                 break
-            pool = pay_card(pool, cards, hand[j])
+            pool = pay_card(pool, cards, hand[j], turn)
             out[DRAW_TURN] = min(out[DRAW_TURN], turn)
             if cards.draw[hand[j]] == PLAN:
                 size, pos = resolve_draw(j, hand, size, deck, pos, types, cards.scry, plan, step, int(turn < 4), priority)

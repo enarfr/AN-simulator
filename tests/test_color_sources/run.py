@@ -18,7 +18,7 @@ import numpy as np
 HERE, ROOT = Path(__file__).parent, Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from lib.cards import load_commander, load_deck
-from lib.optimization import B, BOMB_MANA, D, L, O, R, real_deck, rule_policy, simulate, summary
+from lib.optimization import B, D, L, O, R, bomb_cost, real_deck, rule_policy, simulate, summary
 
 SEVEN = [{"L": 2, "R": 1, "B": 1}, {"L": 3, "Lmax": 4, "R": 1, "Rmax": 1}]
 RULE = rule_policy((SEVEN, SEVEN, [{"L": 2, "R": 1}, {"L": 3, "B": 1}], [{"L": 2}, {"L": 1, "R": 1}], {}),
@@ -120,7 +120,7 @@ if "2" in PARTS:
     rows = []
     for c in cards + [load_commander()]:
         green, blue = (c["mana"].get("cost", "").count(x) for x in "GU")
-        cost = {**BOMB_MANA, "Three Steps Ahead": 3}.get(c["name"], int(c["cmc"]))
+        cost = 3 if c["name"] == "Three Steps Ahead" else bomb_cost(c)[0]
         if green + blue == 0:
             continue
         gold = green > 0 and blue > 0

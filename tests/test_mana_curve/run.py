@@ -35,14 +35,15 @@ print(f"1. Karsten's best deck for a 4-mana commander gives {top:.2f}. Of the de
       f"{len(better)} are better, by {max(better, default=0):.2f}% at most. The worst one loses {-worst:.2f}%")
 
 # --- 2. The curves, with 38 lands and 12 ramp pieces ------------------------------------------
-curves = {                                   # 49 cards that are neither lands nor ramp, by cost 1, 2, 3...
+# 49 cards that are neither lands nor ramp, by cost 1, 2, 3... The four X spells of the deck cost 5, as they are cast
+curves = {
     "Karsten (52 cards, scaled)": (6, 11, 12, 0, 12, 8),
     "video on the ratio (61 cards, without 12 ramp of 2 mana)": (6, 8, 19, 10, 4, 2),
     "video on the curve (39 cards, scaled)": (5, 13, 14, 9, 7, 1),
-    "this deck": (8, 9, 4, 6, 13, 3, 4, 2),
-    "this deck, its 9 cards of 6 or more moved to 3 mana": (8, 9, 13, 6, 13),
-    "this deck, 4 of those 9 moved to 3 mana": (8, 9, 8, 6, 13, 3, 2, 0),
-    "this deck, its 6 cards of 7 and 8 moved to 6 mana": (8, 9, 4, 6, 13, 9),
+    "this deck": (8, 9, 4, 3, 16, 3, 4, 2),
+    "this deck, its 9 cards of 6 or more moved to 3 mana": (8, 9, 13, 3, 16),
+    "this deck, 4 of those 9 moved to 3 mana": (8, 9, 8, 3, 16, 3, 2, 0),
+    "this deck, its 6 cards of 7 and 8 moved to 6 mana": (8, 9, 4, 3, 16, 9),
 }
 
 

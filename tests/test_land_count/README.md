@@ -14,19 +14,19 @@
    | 11 cards | 62.1% | 64.9% | 67.6% | 72.6% | 79.3% |
    | 11 cards and a free mulligan | 80.7% | 82.7% | 84.5% | 87.7% | 91.5% |
 
-2. Karsten's formula (31.42 + 3.13 × mean mana value − 0.28 × cheap ramp and draw) asks for 35.8 lands in today's deck, which has 35.4, and for 37.4 in the recommended one, which has 36.4. Tangled Florahedron counts as 0.38 of a land.
+2. Karsten's formula (31.42 + 3.13 × mean mana value − 0.28 × cheap ramp and draw) asks for 35.8 lands in today's deck, which has 35.4, and for 37.4 in the recommended one, which has 36.4. Tangled Florahedron counts as 0.38 of a land. That is with the mana values as printed, where X is 0. With the 5 mana for which the owner casts the four X spells, it asks for 36.5 and 38.2.
 
 3. The recommended deck, with more lands in place of Others:
 
    | Lands | Plan success | With cards left | Second Bomb | 3 or more spare lands |
    | ---: | ---: | ---: | ---: | ---: |
-   | 36 | 64.6 | 51.9 | 70.1 | 3.0 |
-   | 37 (recommended) | 66.4 | 52.7 | 71.6 | 3.5 |
-   | 38 | 67.9 | 53.0 | 72.7 | 4.0 |
-   | 39 | 69.6 | 53.6 | 74.0 | 4.7 |
-   | 40 | 70.9 | 53.6 | 74.9 | 5.4 |
-   | 41 | 72.4 | 53.8 | 76.0 | 6.1 |
-   | 43 | 74.9 | 53.2 | 77.9 | 8.0 |
+   | 36 | 64.6 | 52.0 | 69.0 | 3.0 |
+   | 37 (recommended) | 66.5 | 52.8 | 70.6 | 3.5 |
+   | 38 | 67.9 | 53.2 | 71.7 | 4.0 |
+   | 39 | 69.6 | 53.7 | 73.1 | 4.6 |
+   | 40 | 70.9 | 53.7 | 74.1 | 5.3 |
+   | 41 | 72.4 | 53.9 | 75.3 | 6.1 |
+   | 43 | 74.9 | 53.4 | 77.3 | 7.9 |
 
 4. Exchanges, with everything else equal:
    - One land for one cheap draw spell loses 1.5 points of plan success. Three for three lose 4.4. If the spell also chooses the card, as Preordain does, one for one loses 1.0.
@@ -34,19 +34,19 @@
 
      | One land and some Others become... | Plan success | With cards left |
      | --- | ---: | ---: |
-     | *Nothing changes* | 66.4 | 52.7 |
-     | 3 spells that only draw a card | 65.6 | 51.6 |
-     | 4 spells that only draw a card | 66.0 | 51.5 |
-     | 3 copies of Preordain | 66.9 | 53.1 |
-     | 4 copies of Preordain | 67.5 | 53.5 |
-     | 3 ramp pieces | 68.6 | 52.8 |
-     | 4 ramp pieces | 69.6 | 52.6 |
+     | *Nothing changes* | 66.5 | 52.8 |
+     | 3 spells that only draw a card | 65.7 | 51.8 |
+     | 4 spells that only draw a card | 66.0 | 51.7 |
+     | 3 copies of Preordain | 66.9 | 53.3 |
+     | 4 copies of Preordain | 67.6 | 53.7 |
+     | 3 ramp pieces | 68.6 | 52.9 |
+     | 4 ramp pieces | 69.6 | 52.8 |
 
-   - With 48 lands and ramp pieces in total, the best split is 37 and 11 (66.5 and 52.7, in the grid of the report, which plays fewer games). With 38 and 10 it is almost the same (66.3 and 52.5), with 36 and 12 it loses a point (65.4 and 52.1), and it is clearly worse at both ends: 61.0 with 33/15 and 62.3 with 41/7.
+   - With 48 lands and ramp pieces in total, the best split is 37 and 11 (66.5 and 52.8, in the grid of the report). With 38 and 10 it is almost the same (66.3 and 52.6), with 36 and 12 it loses a point (65.5 and 52.2), and it is clearly worse at both ends: 61.0 with 33/15 and 62.3 with 41/7.
 
 **Conclusion**
 
-- **38 or 39 lands are a good number for this deck** if they replace Others. Success with cards left hardly changes between 39 and 41, and the 40 of RL-LAND-2 is already just above the report's limit of 5.3% of games with 3 or more spare lands.
+- **38 or 39 lands are a good number for this deck** if they replace Others. Success with cards left hardly changes between 39 and 41, and the 40 of RL-LAND-2 already reaches the report's limit of 5.3% of games with 3 or more spare lands.
 - **"Do not cut lands for draw" is right one for one.** It loses between 1.0 and 1.5 points of plan success: a land also brings the colours, and a draw spell needs them.
 - **Karsten's slower exchange depends on the spell.** With spells that only draw a card it loses between 0.5 and 0.8 points, and 1 point of success with cards left. With copies of Preordain, which stand for spells that also choose the card, it gains between 0.4 and 1.1. The gain comes from the Others that leave, not from the land.
 - **"Do not cut lands for ramp" is right one for one too.** From 37 lands down, each land that becomes a ramp piece loses about a point, and more below 35. Karsten's exchange does gain here, 2 or 3 points of plan success, because it brings two or three more ramp pieces in place of Others. Success with cards left stays the same.

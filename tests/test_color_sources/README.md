@@ -4,7 +4,7 @@
 
 **Test.** The simulator (`lib/optimization.py`) pays for every spell with its coloured mana, and a land that enters tapped gives none until the next turn. The rules are in `lib/mana.py`. They were checked in three ways:
 
-- `check.py` repeats 4,500 games with its own table of the cards, written by hand, and the plain rules of Magic. It finds no illegal play, and no spell left in hand that could be paid. It also tries more than a million payments against every way of tapping the lands, and all of them agree.
+- `check.py` repeats 6,000 games with its own table of the cards, written by hand, the plain rules of Magic and three decisions of the owner: when an X spell costs 4 mana, when Vineglimmer Snarl shows a card, and that as much blue mana as possible stays untapped. It finds no illegal play, and no spell left in hand that could be paid. It also tries almost a million payments against every way of tapping the lands, and all of them agree.
 - Without colours, tapped lands and the text of the draw spells, the simulator plays the same games as before it had them, one by one. There are only two differences: an error corrected on 26 December (from turn 4 on, a scry sent away the Bombs), and Gitaxian Probe, which may now wait on turn 1.
 - Karsten's table of sources, which the video uses, comes out again: 17 of its 19 numbers are the same, and the other two differ by one source.
 
@@ -14,25 +14,25 @@ The deck is today's, with the mulligan recommended in the [report](../../manuals
 
 | Today's deck | Plan success | With cards left | Commander on turn 3 |
 | --- | ---: | ---: | ---: |
-| No colours, no tapped lands | 72.8 | 55.8 | 86.5 |
-| Only tapped lands | 68.2 | 52.3 | 83.3 |
-| Only colours | 68.9 | 53.0 | 82.9 |
-| **Both, as in a real game** | **64.4** | **49.1** | **79.6** |
+| No colours, no tapped lands | 72.8 | 55.9 | 86.5 |
+| Only tapped lands | 68.3 | 52.4 | 83.4 |
+| Only colours | 68.9 | 53.1 | 82.9 |
+| **Both, as in a real game** | **64.4** | **49.3** | **79.6** |
 
 | Changes in the lands, with both | Plan success | With cards left |
 | --- | ---: | ---: |
-| No dual lands: basics instead of the 9 | 59.5 | 45.3 |
-| 6 dual lands | 64.2 | 49.0 |
-| **9 dual lands (today)** | **64.4** | **49.1** |
-| 12 dual lands, the new ones untapped | 65.2 | 49.8 |
-| 15 dual lands, the new ones untapped | 66.0 | 50.4 |
-| 21 dual lands, the new ones untapped | 66.7 | 51.0 |
-| 30 dual lands, the new ones untapped, and no basics | 55.9 | 42.7 |
-| 15 dual lands, the new ones **tapped** | 56.5 | 42.8 |
-| Basics instead of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape | 67.8 | 52.0 |
-| The same, and 15 dual lands | 69.3 | 53.3 |
-| 13 Forests and 8 Islands, instead of 11 and 10 | 64.7 | 49.4 |
-| 9 Forests and 12 Islands | 63.6 | 48.4 |
+| No dual lands: basics instead of the 9 | 59.5 | 45.4 |
+| 6 dual lands | 64.2 | 49.1 |
+| **9 dual lands (today)** | **64.4** | **49.3** |
+| 12 dual lands, the new ones untapped | 65.2 | 49.9 |
+| 15 dual lands, the new ones untapped | 66.0 | 50.6 |
+| 21 dual lands, the new ones untapped | 66.7 | 51.2 |
+| 30 dual lands, the new ones untapped, and no basics | 55.9 | 42.8 |
+| 15 dual lands, the new ones **tapped** | 56.5 | 43.0 |
+| Basics instead of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape | 67.8 | 52.1 |
+| The same, and 15 dual lands | 69.4 | 53.4 |
+| 13 Forests and 8 Islands, instead of 11 and 10 | 64.7 | 49.6 |
+| 9 Forests and 12 Islands | 63.6 | 48.6 |
 
 With 30 dual lands the plan gets worse because the ramp has nothing to find: Rampant Growth and Sakura-Tribe Elder look for basics.
 
@@ -40,7 +40,7 @@ The new dual lands of that table are ideal ones: they always enter untapped and 
 
 | Dual land | Plan success | With cards left | What it does |
 | --- | ---: | ---: | --- |
-| None: basics instead of those three | 67.8 | 52.0 | |
+| None: basics instead of those three | 67.8 | 52.1 | |
 | Waterlogged Grove | +0.4 | +0.3 | It makes both colours and always enters untapped |
 | Misty Rainforest | +0.3 | +0.3 | It finds Breeding Pool, or a basic of the colour that is missing |
 | Willowrush Verge | +0.4 | +0.3 | It makes green once there is a Forest or an Island in play |
@@ -52,9 +52,9 @@ The new dual lands of that table are ideal ones: they always enter untapped and 
 
 | The same deck, with several of them | Plan success | With cards left |
 | --- | ---: | ---: |
-| Willowrush Verge, Waterlogged Grove and Barkchannel Pathway instead of the three that enter tapped | 68.6 | 52.6 |
-| **The same, and Misty Rainforest instead of an Island** | **68.8** | **52.9** |
-| Waterlogged Grove in those four places | 68.9 | 52.9 |
+| Willowrush Verge, Waterlogged Grove and Barkchannel Pathway instead of the three that enter tapped | 68.6 | 52.7 |
+| **The same, and Misty Rainforest instead of an Island** | **68.9** | **53.0** |
+| Waterlogged Grove in those four places | 68.9 | 53.0 |
 
 Which ramp piece costs the least? Each one leaves, and a Bomb of 5 mana comes in. The deck has those four lands:
 
@@ -65,14 +65,14 @@ Which ramp piece costs the least? Each one leaves, and a Bomb of 5 mana comes in
 | Explore | +0.4 | +1.0 | It needs another land in hand |
 | Lotus Cobra | +0.2 | +1.1 | It gives nothing in a turn without a land |
 | Fanatic of Rhonas | −0.1 | +0.7 | It only makes green |
-| Any other spell or creature of 2 mana | −0.2 to −0.5 | +0.5 to +0.7 | |
-| Tangled Florahedron | −1.0 | −0.5 | It is also a land |
+| Any other spell or creature of 2 mana | −0.2 to −0.5 | +0.5 to +0.6 | |
+| Tangled Florahedron | −1.0 | −0.6 | It is also a land |
 | Sol Ring | −2.6 | −0.5 | |
 
 Two more results:
 
-- **Mulligan.** If the hands of 7 cards also need a land that makes green, plan success goes from 64.4 to 65.1, and success with cards left from 49.1 to 49.3. Asking for both colours is no better: 64.8 and 48.1.
-- **Recommended deck.** It gives 66.4 and 52.7, still better than today's. Which ramp leaves matters: with Explore, Growth Spiral, Rampant Growth and Farseek out, as the report said when any land paid for anything, it would give 64.7 and 51.2.
+- **Mulligan.** If the hands of 7 cards also need a land that makes green, plan success goes from 64.4 to 65.1, and success with cards left from 49.3 to 49.4. Asking for both colours is no better: 64.8 and 48.2.
+- **Recommended deck.** It gives 66.4 and 52.8, still better than today's. Which ramp leaves matters: with Explore, Growth Spiral, Rampant Growth and Farseek out, as the report said when any land paid for anything, it would give 64.8 and 51.3.
 
 Karsten's table is for 41 lands, and with fewer lands fewer sources are enough. Repeating his calculation with the 36 of this deck, only two cards lack sources:
 
@@ -93,4 +93,4 @@ The commander needs 16 of each colour and has 29.1 and 24.2. The complete list i
 
 **Limits.** It does not see what the lands with abilities do later in the game, and Myriad Landscape is never activated, because it would take the mana of a whole turn. What the text of the cards leaves open is decided in `lib/mana.py`: a table of four, Breeding Pool always untapped, Exotic Orchard with each colour in 7 of 8 games, and opponents with eight lands from turn 4 on. The generic cards of the recommended deck are Forests and Bombs with one green mana.
 
-Run it with `python tests/test_color_sources/run.py` (about a minute and a half; add a number from `1` to `5` to run only that part). `check.py` takes less than a minute. `colors.py` is the first version of these rules, from before they were in the simulator, and no test uses it any more.
+Run it with `python tests/test_color_sources/run.py` (about a minute and a half; add a number from `1` to `5` to run only that part). `check.py` takes less than a minute. `colors.py` is the first version of these rules, from before they were in the simulator, and no test uses it any more. It does not have the three decisions of the owner: for it, an X spell always costs 5.

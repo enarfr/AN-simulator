@@ -33,6 +33,7 @@ RULE = rule_policy({"L": 2, "R": 1}, 5)
 FIVE = ["Gitaxian Probe", "Preordain", "Opt", "Ponder", "Brainstorm"]
 DECK = {c["name"]: c for c in load_deck()[0]}
 SEARCHES = {"Farseek", "Nature's Lore", "Three Visits", "Rampant Growth", "Sakura-Tribe Elder"}
+X_SPELLS = {"Awaken the Woods", "Multiple Choice", "Sylvan Offering"}       # 5 mana, but 4 are enough on turn 4
 with open(Path(__file__).parent / "results.csv", newline="") as f:          # points of plan success if it is cast on turn 1
     WORTH = {r["card"]: (float(r["plan success, if cast"]), float(r["error of plan success, if cast"]))
              for r in csv.DictReader(f) if r["part"] == "1"}
@@ -63,6 +64,8 @@ def group(card, cost):
         return "sol"
     if "Ramp" in card.get("tags", ()):
         return "search" if name in SEARCHES else "ramp"
+    if name in X_SPELLS:
+        return "bombX"
     if card.get("category") == "Bomb" and cost <= 5:
         return "bomb4" if cost <= 4 else "bomb5"
     return "nothing"
@@ -90,8 +93,8 @@ def play(start, owed, draws, known, goal):
                 now, base = now + 1, base + 2
             if not commander and colours >= {"G", "U"} and now >= 4:
                 commander, now = True, now - 4
-            if commander and (hand["bomb4"] and now >= 4 or hand["bomb5"] and now >= 5):
-                left = hand["bomb4"] + hand["bomb5"] + hand["nothing"] - 1
+            if commander and (hand["bomb4"] and now >= 4 or hand["bomb5"] and now >= 5 or hand["bombX"] and now >= (4 if turn == 4 else 5)):
+                left = hand["bomb4"] + hand["bombX"] + hand["bomb5"] + hand["nothing"] - 1
                 return 1 + 1e-6 * (left >= 3) if turn <= goal else 0.3
             if not (hand["ramp"] or hand["search"]) or "G" not in colours or now < 2:
                 break
@@ -400,7 +403,7 @@ def watch_order(names, done, wrong):
 
     def new_choose(hand, size, cards, board, pool):
         j = choose(hand, size, cards, board, pool)
-        able = [names[c] for c in hand[:size] if names[c] in CARDS and mana.pay_card(pool, cards, c).free >= 0
+        able = [names[c] for c in hand[:size] if names[c] in CARDS and mana.pay_card(pool, cards, c, turn[0]).free >= 0
                 and (mana.count(board.rest, mana.BASICS) or names[c] != "Arcum's Astrolabe")]
         if (j >= 0) != bool(able):
             wrong.append(("a draw card that can be paid", able, j))

@@ -5,9 +5,11 @@ lib.cards reads these facts from the text of the cards. Here they become a table
 (`mana_table`) and the rules of the game that depend on them, for the Monte Carlo of
 lib.optimization:
 
-  - `pay`: a spell needs its total mana and its coloured mana. Sources of one colour are spent
-    before the ones that make both, and it is left open which of them paid for generic mana.
-    So a spell is rejected only if there is no way of tapping the sources that pays for it.
+  - `pay`: a spell needs its total mana and its coloured mana. Generic mana comes first from the
+    colourless sources, then from the green ones, then from the blue ones, and at the end from the
+    ones that make both. So as much blue mana as possible is left for a counterspell. But no spell is
+    lost for that: if a later one needs the green mana, it was a blue source that paid. A spell is
+    rejected only if there is no way of tapping the sources that pays for it.
   - `put_land`: a land that enters tapped gives mana from the next turn on.
   - `put_best_land`: when there are several lands to choose from (in hand, or in the library for
     a spell that looks for one), it is the one that lets the cards in hand do most this turn and
@@ -31,6 +33,7 @@ from lib.simulation import RAMP_LAND, leave
 
 L, R, B, D = 1, 2, 3, 4                       # type codes of lib.simulation
 COMMANDER_MANA = 4
+SHORT_TURN, SHORT_MANA = 4, 4                 # when an X spell is cast for less than usual, and for how much (see `price`)
 
 # Colours of a source, as bits (0 is colourless). A search finds a land type, or any basic land
 GREEN, BLUE, EITHER, ANY_BASIC = 1, 2, 3, 4
@@ -49,10 +52,11 @@ WAYS = ("untapped", "tapped", "untapped with 2+ other lands", "untapped with 2 o
         "untapped with a type in hand")
 (UNTAPPED, TAPPED, TWO_OTHERS, FEW_OTHERS, TWO_BASICS, RICH_OPPONENTS, TYPE_IN_PLAY, TYPE_IN_HAND) = range(len(WAYS))
 
-# For the choice of a land, each card is an integer (see `fact`): its position in hand, the columns of the table and four
-# more, which are its type, its mana, what it gives if it is a ramp piece, and its place in the order in which spells are cast
-CODE, COST, GIVES, ORDER = range(KIND + 1, KIND + 5)
-WIDTHS = (3, 3, 1, 2, 4, 3, 2, 2, 1, 3, 1, 2, 6, 3, 5, 4, 7)        # bits of each one
+# For the choice of a land, each card is an integer (see `fact`): its position in hand, the columns of the table and five
+# more, which are its type, its mana, what it gives if it is a ramp piece, its place in the order in which spells are cast,
+# and whether it is an X spell that can be cast for SHORT_MANA
+CODE, COST, GIVES, ORDER, SHORT = range(KIND + 1, KIND + 6)
+WIDTHS = (3, 3, 1, 2, 4, 3, 2, 2, 1, 3, 1, 2, 6, 3, 5, 4, 7, 1)     # bits of each one
 POSITION = 6                                                        # bits of the position
 SHIFTS = tuple(POSITION + sum(WIDTHS[:k]) for k in range(len(WIDTHS)))
 # The land that a search is expected to find: a basic one of a colour, or a dual one
@@ -69,11 +73,13 @@ COBRAS, LANDS, FALLS, BASICS, LAND_TYPES, TURN, RIVALS, DUALS, FILTERS, STARS, O
 YAVIMAYA = 4                                                        # in LAND_TYPES: every land is a Forest too
 EIGHT_LANDS = 4                                                     # in RIVALS, with the colours of Exotic Orchard
 
-# Look-ahead: turns after this one, what each thing is worth, and how much less it is worth a turn later. The last two
-# only decide between lands that allow the same: first the ones that enter tapped, and then the ones that make both colours
+# Look-ahead: turns after this one, what each thing is worth, and how much less it is worth a turn later. The last three
+# only decide between lands that allow the same: first the ones that enter tapped, and then the ones that make both colours.
+# If Vineglimmer Snarl enters tapped on turn 1, it goes between the two. It may enter untapped later, so another tapped land
+# goes first, even if it was going to come next turn: that is worth 0.05 / 2, and Snarl 0.02 + 0.0025
 DEPTH, DISCOUNT = np.int64(2), 0.5
 FIRST_BOMB, MORE_BOMBS, COMMANDER_VALUE, FIRST_RAMP, MORE_RAMP, DRAW_SPELL = 10.0, 1.0, 10.0, 3.0, 1.0, 0.3
-TAPPED_FIRST, DUAL_FIRST = 0.05, 0.02
+TAPPED_FIRST, DUAL_FIRST, SNARL_FIRST = 0.05, 0.02, 0.0025
 
 
 # --------------------------------------------------------------------------------------
@@ -151,8 +157,8 @@ class Pool(NamedTuple):
     """Mana that can still be spent this turn."""
     free: int       # colourless
     single: int     # from sources that make only one colour
-    low: int        # how many of those are green, at least and at most: it depends on
-    high: int       # which ones paid for generic mana
+    low: int        # how many of those are green: `low` if the green ones paid for the generic mana, which is the rule,
+    high: int       # and `high` if the blue ones did, because a spell that comes later needs the green mana
     either: int     # from sources that make both colours
 
 
@@ -162,6 +168,13 @@ CANNOT = Pool(-1, 0, 0, 0, 0)
 @in_game
 def total(pool):
     return pool.free + pool.single + pool.either
+
+
+@in_game
+def untapped(pool):
+    """The sources that are still untapped: colourless, green, blue and the ones that make both. The green ones have paid
+    before the blue ones, so there is as much blue mana as possible."""
+    return pool.free, pool.low, pool.single - pool.low, pool.either
 
 
 @in_game
@@ -198,7 +211,7 @@ def any_colour(pool):
 @in_game
 def pay(pool, cost, green, blue):
     """What is left after paying `cost` mana, `green` and `blue` of them coloured, or CANNOT
-    (its `free` is negative)."""
+    (its `free` is negative). `untapped` says which sources they are."""
     free, single, low, high, either = pool
     if cost > free + single + either:
         return CANNOT
@@ -213,7 +226,7 @@ def pay(pool, cost, green, blue):
             return CANNOT
         single -= from_green + from_blue
         low = high = greens - from_green
-    generic = max(cost - green - blue, 0)
+    generic = max(cost - green - blue, 0)               # colourless, green, blue, and then the ones that make both
     n = min(generic, free)
     free, generic = free - n, generic - n
     n = min(generic, single)
@@ -222,8 +235,15 @@ def pay(pool, cost, green, blue):
 
 
 @in_game
-def pay_card(pool, cards, c):
-    return pay(pool, cards.cost[c], cards.mana[c, NEEDS_GREEN], cards.mana[c, NEEDS_BLUE])
+def price(pool, cards, c, turn):
+    """The mana that a card costs now. An X spell waits until there is mana for a good X, but on turn 4 the plan needs a Bomb:
+    if exactly 4 mana are left, it is cast for 4."""
+    return SHORT_MANA if cards.short[c] and turn == SHORT_TURN and total(pool) == SHORT_MANA else cards.cost[c]
+
+
+@in_game
+def pay_card(pool, cards, c, turn):
+    return pay(pool, price(pool, cards, c, turn), cards.mana[c, NEEDS_GREEN], cards.mana[c, NEEDS_BLUE])
 
 
 @in_game
@@ -314,6 +334,16 @@ def enchant_land(board):
 
 
 @in_game
+def nothing_to_cast(plays):
+    """Whether one mana of any colour would not cast any spell of the hand."""
+    for i in range(plays.n_spells):
+        card = plays.spells[i]
+        if fact(card, COST) == 1 and not fact(card, NEEDS_BASIC):
+            return False
+    return True
+
+
+@in_game
 def enters_tapped(card, board, used, plays):
     """Whether a land would enter tapped now. `plays` has the lands in hand, and `used` are the cards of the hand that are
     no longer there, as bits."""
@@ -332,6 +362,9 @@ def enters_tapped(card, board, used, plays):
     if way == TYPE_IN_PLAY:
         types = count(rest, LAND_TYPES)
         return not (types | (GREEN if types & YAVIMAYA else 0)) & asks
+    # Vineglimmer Snarl shows a card of the hand to enter untapped. On turn 1, only if its mana is for something
+    if count(rest, TURN) == 1 and nothing_to_cast(plays):
+        return True
     for i in range(plays.n_lands):
         if not used & mark(plays.lands[i]) and fact(plays.lands[i], TYPES) & asks:
             return False
@@ -398,14 +431,16 @@ def expected(board, pool, card):
 # --------------------------------------------------------------------------------------
 
 @in_game
-def dearest(hand, size, cards, code, pool):
-    """Position in hand of the most expensive card of that type that can be paid, or -1."""
-    best = -1
+def dearest(hand, size, cards, code, pool, turn):
+    """Position in hand of the most expensive card of that type that can be paid, or -1. If two cost the same, an X spell
+    goes last, because it can be cast for more later."""
+    best, most = -1, -1
     for j in range(size):
         c = hand[j]
-        if cards.types[c] == code and (best < 0 or cards.cost[c] > cards.cost[hand[best]]):
-            if pay_card(pool, cards, c).free >= 0:
-                best = j
+        if cards.types[c] == code:
+            worth = 2 * price(pool, cards, c, turn) - cards.short[c]
+            if worth > most and pay_card(pool, cards, c, turn).free >= 0:
+                best, most = j, worth
     return best
 
 
@@ -445,12 +480,19 @@ class Plays(NamedTuple):
 def all_facts(cards, c):
     """A card as an integer. What does not fit is cut to the most that does."""
     code, score, facts = np.int64(cards.types[c]), ramp_score(cards, c), 0
-    order = 100 + cards.cost[c] if code == B else 1 if code == D else 50 + score if score >= 0 else 0
-    for column in range(ORDER + 1):
+    order = 90 + 2 * cards.cost[c] - cards.short[c] if code == B else 1 if code == D else 50 + score if score >= 0 else 0
+    for column in range(SHORT + 1):
         value = (cards.mana[c, column] if column <= KIND else code if column == CODE else cards.cost[c] if column == COST else
-                 cards.gives[c] if column == GIVES else order)
+                 cards.gives[c] if column == GIVES else order if column == ORDER else cards.short[c])
         facts |= min(value, (1 << WIDTHS[column]) - 1) << SHIFTS[column]
     return facts
+
+
+@in_game
+def for_less(card):
+    """An X spell as a card that costs SHORT_MANA. It is still behind the others that cost the same (see `dearest`)."""
+    less = fact(card, COST) - SHORT_MANA
+    return card - (less << SHIFTS[COST]) - (2 * less << SHIFTS[ORDER])
 
 
 @njit
@@ -464,21 +506,23 @@ def new_memory(cards):
 
 @in_game
 def find_plays(hand, size, cards, memory):
-    """The spells of the hand, in the order in which they are cast, and the lands."""
+    """The spells of the hand, in the order in which they are cast, and the lands. An X spell is there twice: with its usual
+    cost, and with the one that it has on turn 4 if there is no more mana."""
     spells, lands, n_spells, n_lands = memory.spells, memory.lands, 0, 0
     for j in range(size):
         card = memory.facts[hand[j]] | j
-        order = fact(card, ORDER)
         if fact(card, CODE) == L:
             lands[n_lands] = card
             n_lands += 1
-        elif order > 0:
-            i = n_spells
-            while i > 0 and fact(spells[i - 1], ORDER) < order:
-                spells[i] = spells[i - 1]
-                i -= 1
-            spells[i] = card
-            n_spells += 1
+        elif fact(card, ORDER) > 0:
+            for again in range(1 + fact(card, SHORT)):
+                card = for_less(card) if again else card
+                i = n_spells
+                while i > 0 and fact(spells[i - 1], ORDER) < fact(card, ORDER):
+                    spells[i] = spells[i - 1]
+                    i -= 1
+                spells[i] = card
+                n_spells += 1
     return Plays(spells, lands, n_spells, n_lands, cards.commander[0], cards.commander[1])
 
 
@@ -504,6 +548,9 @@ def _cast_all(board, pool, commander, used, plays):
         if used & mark(card) or (code == B and not commander) or (
                 code == D and (draws > 0 or (fact(card, NEEDS_BASIC) and not count(board.rest, BASICS)))):
             continue
+        if fact(card, SHORT) and fact(card, COST) == SHORT_MANA and not (
+                count(board.rest, TURN) == SHORT_TURN and total(pool) == SHORT_MANA):
+            continue                                   # an X spell for less, when it has its usual cost (see `price`)
         rest = pay(pool, fact(card, COST), fact(card, NEEDS_GREEN), fact(card, NEEDS_BLUE))
         if rest.free < 0:
             continue
@@ -544,7 +591,7 @@ def look_ahead(depth, board, pool, commander, used, plays):
             else:
                 tapped = enters_tapped(card, board, used | mark(card), plays)
                 after = put_land(board, pool, card, colours(card, option, board), tapped)[0]
-            best = max(best, tapped * TAPPED_FIRST
+            best = max(best, (tapped and fact(card, ENTERS) != TYPE_IN_HAND) * TAPPED_FIRST
                        + look_ahead(depth - 1, after, turn_mana(after), commander, used | mark(card), plays))
     if best < 0:                                       # without lands in hand, one will come, but its colour is not sure
         after = Board(board.now + unit(0), board.later, board.rest + unit(LANDS) + unit(FALLS))
@@ -633,7 +680,8 @@ def best_land(n, hand, size, deck, pos, cards, board, pool, untouched, commander
             after, rest = put_land(board, pool, card, makes, tapped)
             if untouched:
                 rest = turn_mana(after)
-            value = tapped * TAPPED_FIRST + (makes == EITHER) * DUAL_FIRST
+            snarl = fact(card, ENTERS) == TYPE_IN_HAND and count(board.rest, TURN) == 1
+            value = tapped * (SNARL_FIRST if snarl else TAPPED_FIRST) + (makes == EITHER) * DUAL_FIRST
             value += look_ahead(DEPTH, after, rest, commander, used, plays)
             if value > best_value:
                 best, best_value = k, value
@@ -671,11 +719,11 @@ def put_best_land(n, hand, size, deck, pos, cards, board, pool, untouched, comma
 def choose_ramp(hand, size, cards, deck, pos, board, pool, commander, memory):
     """Position in hand of the ramp piece to cast, or -1. Among the ones with the best score, the one that helps
     most to cast the rest of the hand."""
-    best, best_score, kinds, seen = -1, -1, 0, 0
+    best, best_score, kinds, seen, turn = -1, -1, 0, 0, count(board.rest, TURN)
     for j in range(size):
         c = hand[j]
         score = ramp_score(cards, c)
-        if score >= 0 and score >= best_score and pay_card(pool, cards, c).free >= 0:
+        if score >= 0 and score >= best_score and pay_card(pool, cards, c, turn).free >= 0:
             if score > best_score:
                 best, best_score, kinds, seen = j, score, 0, 0
             kinds += not (seen >> cards.mana[c, KIND]) & 1
@@ -687,7 +735,7 @@ def choose_ramp(hand, size, cards, deck, pos, board, pool, commander, memory):
         c = hand[j]
         if ramp_score(cards, c) == best_score and (seen >> cards.mana[c, KIND]) & 1:
             seen ^= 1 << cards.mana[c, KIND]
-            after, rest = expected(board, pay_card(pool, cards, c), memory.facts[c])
+            after, rest = expected(board, pay_card(pool, cards, c, turn), memory.facts[c])
             value = look_ahead(DEPTH, after, rest, commander, 1 << j, plays)
             if value > best_value:
                 best, best_value = j, value
