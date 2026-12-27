@@ -3,6 +3,8 @@ import time
 import matplotlib.pyplot as plt
 from numba import njit, prange
 
+from lib.compiled import in_game, on_disk
+
 CARD_TYPE_MAP = {
     'O': 0,  # Other
     'L': 1,  # Land
@@ -31,14 +33,20 @@ def count_type(hand, hand_size, card_types, code):
             n += 1
     return n
 
+@in_game
+def leave(hand, hand_size, j):
+    """The card hand[j] leaves the hand. Returns the new hand size."""
+    for k in range(j, hand_size - 1):
+        hand[k] = hand[k + 1]
+    return hand_size - 1
+
 @njit(inline='always')
 def play_card(hand, hand_size, card_types, code):
     """Remove the first card of the given type code from the hand, if any.
     Returns the new hand size and whether a card was found."""
     for j in range(hand_size):
         if card_types[hand[j]] == code:
-            hand[j:hand_size-1] = hand[j+1:hand_size]
-            return hand_size - 1, True
+            return leave(hand, hand_size, j), True
     return hand_size, False
 
 @njit
@@ -57,10 +65,7 @@ def scry(n, hand, hand_size, deck, deck_pos, card_types, gameplan, turn_i, opera
     the deck runs out. Returns the new deck position.
     """
     n = min(n, len(deck) - deck_pos)
-    top = deck[deck_pos:deck_pos + n].copy()
-    keep = np.empty(n, dtype=np.uint8)
-    used = np.zeros(n, dtype=np.bool_)
-    n_keep = 0
+    n_keep = 0   # cards that stay: they are put first, and at the end next to the rest of the deck
 
     for p in range(len(priority) - 1, -1, -1):
         code = priority[p]
@@ -73,17 +78,36 @@ def scry(n, hand, hand_size, deck, deck_pos, card_types, gameplan, turn_i, opera
             for o in range(len(gameplan[t])):
                 if (t > turn_i or o > operation_idx) and gameplan[t][o] == code:
                     missing += 1
-        for k in range(n):
-            c = card_types[top[k]]
-            if missing > 0 and not used[k] and (c == code or (code == 2 and c == RAMP_LAND)):
-                used[k] = True
-                keep[n_keep] = top[k]
+        for k in range(deck_pos + n_keep, deck_pos + n):
+            card = deck[k]
+            c = card_types[card]
+            if missing > 0 and (c == code or (code == 2 and c == RAMP_LAND)):
+                for i in range(k, deck_pos + n_keep, -1):
+                    deck[i] = deck[i - 1]
+                deck[deck_pos + n_keep] = card
                 n_keep += 1
                 missing -= 1
 
-    deck_pos += n - n_keep
-    deck[deck_pos:deck_pos + n_keep] = keep[:n_keep]
-    return deck_pos
+    for k in range(n_keep - 1, -1, -1):
+        deck[deck_pos + n - n_keep + k] = deck[deck_pos + k]
+    return deck_pos + n - n_keep
+
+@njit(inline='always')
+def resolve_draw(j, hand, hand_size, deck, deck_pos, card_types,
+                 card_scry, gameplan, turn_i, operation_idx, priority):
+    """Cast the draw spell hand[j]: it resolves its scry or surveil, if any, and is
+    then replaced by the next card of the deck. Returns the new hand size and deck
+    position."""
+    n_scry = card_scry[hand[j]]
+    hand_size = leave(hand, hand_size, j)
+    if n_scry > 0:
+        deck_pos = scry(n_scry, hand, hand_size, deck, deck_pos, card_types,
+                        gameplan, turn_i, operation_idx, priority)
+    if deck_pos < len(deck):
+        hand[hand_size] = deck[deck_pos]
+        hand_size += 1
+        deck_pos += 1
+    return hand_size, deck_pos
 
 @njit(inline='always')
 def cast_draw(hand, hand_size, deck, deck_pos, card_types, code,
@@ -99,16 +123,8 @@ def cast_draw(hand, hand_size, deck, deck_pos, card_types, code,
                 best = j
         if best < 0:
             return hand_size, deck_pos
-        n_scry = card_scry[hand[best]]
-        hand[best:hand_size-1] = hand[best+1:hand_size]
-        hand_size -= 1
-        if n_scry > 0:
-            deck_pos = scry(n_scry, hand, hand_size, deck, deck_pos, card_types,
-                            gameplan, turn_i, operation_idx, priority)
-        if deck_pos < len(deck):
-            hand[hand_size] = deck[deck_pos]
-            hand_size += 1
-            deck_pos += 1
+        hand_size, deck_pos = resolve_draw(best, hand, hand_size, deck, deck_pos, card_types,
+                                           card_scry, gameplan, turn_i, operation_idx, priority)
         if code != FREE_DRAW:
             return hand_size, deck_pos
 
@@ -354,7 +370,7 @@ def mulligan(base_deck, t_land, t_ramp, t_bomb, t_draw, N_mulligans, priority=(0
     return deck, hand_size, attempt
 
 
-@njit(parallel=True)
+@on_disk
 def play_games(N_sim, base_deck, t_land, t_ramp, t_bomb, t_draw, gameplan,
                N_mulligans, priority=(0, 2, 4, 3, 1), seed=-1, card_types=TYPE_DECK,
                card_scry=NO_SCRY):

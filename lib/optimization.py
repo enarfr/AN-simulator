@@ -8,8 +8,10 @@ turn 3, Bomb on turn 4), and two calculators share it:
   - Exact. The probability of completing the plan on turn 4 with u useful cards left in
     hand, by enumerating every draw. It has no simulation noise, and it gives the best
     decision for every opening hand by backward induction (`best_policy`).
-  - Monte Carlo. The same game continued to turn 8 with a simple mana model, for what
-    happens after turn 4 (`simulate`). It also runs the deck of individual cards.
+  - Monte Carlo. The same game continued to turn 8, for what happens after turn 4
+    (`simulate`). It also runs the deck of individual cards, with the colours of its mana and
+    the lands that enter tapped (lib.mana). In a deck given by its counts, any mana pays for
+    anything, and every land can be used at once.
 
 "Useful" cards are the ones that are neither lands nor ramp: Others, Bombs and Draw.
 
@@ -17,20 +19,29 @@ A mulligan policy is a pair of tables indexed by number of mulligans taken and 7
 hand: whether to keep it, and which cards to bottom. `rule_policy` builds the tables of a
 rule that can be followed at the table ("2+ lands, 1+ ramp, 1+ Bomb").
 """
-from itertools import combinations_with_replacement
+import re
+from copy import deepcopy
+from itertools import combinations_with_replacement, cycle
 from math import comb
 from typing import NamedTuple
 
 import numpy as np
 from numba import njit, prange
 
-from lib.simulation import FREE_DRAW, RAMP_LAND, cast_draw, count_type, play_card
+from lib import draw, mana
+from lib.compiled import WATCHED, digest, in_game, on_disk, recall, remember
+from lib.draw import (BEST_FIRST, DRAW_RULES, LAST, LATER_CARD, LIBRARY, PLAN, cast_free, cast_spell, new_notes, shuffle,
+                      shuffle_library)
+from lib.mana import (BASICS, EIGHT_LANDS, FILTERS, GOLDEN, LANDS, MAKES, NEEDS_BASIC, OFFERS, OWED, RIVALS, STARS, Board, _below,
+                      _mix, bits, cast_ramp, choose_ramp, count, dearest, lands_of_hand, mana_table, mana_with_land, new_memory,
+                      pay_card, pay_commander, put_best_land, sources, start_turn, total, turn_mana, unit, worst_land)
+from lib.simulation import FREE_DRAW, RAMP_LAND, count_type, leave, resolve_draw
 
 O, L, R, B, D = range(5)          # same codes as lib.simulation
 DECK_SIZE = 99
 MAX_MULLIGANS = 6                 # the sixth leaves 2 cards
 HORIZON = 8                       # last simulated turn
-COST_RAMP, COST_COMMANDER, COST_BOMB = 2, 4, 5
+COST_RAMP, COST_BOMB = 2, 5
 PRIORITY = (O, R, D, B, L)        # bottoming order of Tests 1 and 3
 
 
@@ -289,7 +300,7 @@ def _keep_hand(deck, utility, hand, bottoms, values):
                 values[j] = _value(kept, library, utility)
 
 
-@njit(parallel=True)
+@on_disk
 def _keep_values(deck, utility, hands, bottoms):
     values = np.full((len(hands), len(bottoms)), -1.0)
     for i in prange(len(hands)):
@@ -316,7 +327,7 @@ class Exact:
         return float(policy_value(self.values, self.weights, policy))
 
 
-@njit(parallel=True)
+@on_disk
 def _grid_policy(decks, weights, utility, keep, bottom, hands):
     out = np.zeros(len(decks))
     for d in prange(len(decks)):
@@ -332,7 +343,7 @@ def _grid_policy(decks, weights, utility, keep, bottom, hands):
     return out
 
 
-@njit(parallel=True)
+@on_disk
 def _grid_best(decks, weights, utility, n_mulligans, hands, bottoms, n_bottoms):
     out = np.zeros(len(decks))
     for d in prange(len(decks)):
@@ -374,20 +385,52 @@ class Cards(NamedTuple):
     cost: np.ndarray      # mana to cast it
     gives: np.ndarray     # mana a ramp piece adds
     digs: np.ndarray      # ramp that draws a card and puts a land from hand (Explore)
-    scry: np.ndarray      # scry or surveil before drawing
+    scry: np.ndarray      # cards that a draw spell looks at before drawing
+    draw: np.ndarray      # what a draw spell does with them (DRAW_RULES of lib.draw)
+    takes: np.ndarray     # types of card that a draw spell can take, as bits, and the types that each card is
+    is_a: np.ndarray
+    first: np.ndarray     # place of a draw card in the order in which they are cast, from the lowest one
     answer: np.ndarray    # cheap protection or removal
+    mana: np.ndarray      # table of lib.mana: colours, how a land enters, what ramp brings
+    commander: np.ndarray # green and blue mana of the commander
+
+
+# What lib.cards would say of a card that is only a type: a Forest, a Bomb with one green mana, a
+# ramp piece that makes any colour and a blue draw spell
+GENERIC = {"O": {"cost": "G"}, "L": {"makes": "G", "types": "G"}, "R": {"cost": "G", "rule": "source", "makes": "GU"},
+           "B": {"cost": "G"}, "D": {"cost": "U"}}
+
+
+def _generic(kind, cost=None, colours=None):
+    """A card that is only a type. Its mana value is the usual one of its type, or `cost`, and `colours` its
+    coloured mana ("GU"), or the colour of a basic land."""
+    data = dict(GENERIC[kind])
+    if colours is not None:
+        data |= {"makes": colours, "types": colours} if kind == "L" else {"cost": colours}
+    return {"name": f"new {kind}", "code": "OLRBD".index(kind), "paid": cost, "mana": data,
+            "type_line": "Basic Land" if kind == "L" else ""}
 
 
 def _cards(types, scry=None, answer=None):
-    """Cards of the type model: ramp costs 2 and gives 1, every Bomb costs 5."""
+    """Cards of the type model: ramp costs 2 and gives 1, every Bomb costs 5, any mana pays
+    for anything and every land can be used at once."""
     types = np.asarray(types, dtype=np.uint8)
     n = len(types)
     cost = np.select([(types == R) | (types == RAMP_LAND), types == B, types == D],
                      [COST_RAMP, COST_BOMB, 1], 0).astype(np.int64)
     cost[types == O] = other_costs(int(np.sum(types == O)))
+    scry = np.zeros(n, dtype=np.uint8) if scry is None else np.asarray(scry, dtype=np.uint8)
+    plain = [_generic({RAMP_LAND: "R", FREE_DRAW: "D"}.get(t, "OLRBDRD"[t])) for t in types]
     return Cards(types, cost, np.ones(n, dtype=np.int64), np.zeros(n, dtype=np.int64),
-                 np.zeros(n, dtype=np.uint8) if scry is None else np.asarray(scry, dtype=np.uint8),
-                 np.zeros(n, dtype=np.int64) if answer is None else np.asarray(answer, dtype=np.int64))
+                 scry, np.zeros(n, dtype=np.uint8), np.zeros(n, dtype=np.int64), np.zeros(n, dtype=np.int64),
+                 _order(types, scry),
+                 np.zeros(n, dtype=np.int64) if answer is None else np.asarray(answer, dtype=np.int64),
+                 mana_table(plain, types, colours=False, tapped=False), np.zeros(2, dtype=np.int64))
+
+
+def _order(types, sees):
+    """Order of the draw cards without their text: first the ones that see most cards, and at the end the free ones."""
+    return np.where(types == FREE_DRAW, LAST, LAST - 1 - np.asarray(sees, dtype=np.int64))
 
 
 def _is_answer(card):
@@ -426,26 +469,58 @@ BOMB_MANA = {"Multiple Choice": 4, "Sylvan Offering": 4, "Awaken the Woods": 4,
 DIGS = ("Explore", "Growth Spiral")
 
 
-def real_deck(cut=(), add="", real_costs=False):
-    """The real decklist, for `simulate`. `cut` are names of cards to remove, and `add` is a
-    string with the types that take their place ("LLB"). The new cards are generic.
+def is_card(card, word):
+    """Whether a card, or a generic one, is of that type: "creature", "land", "colorless", "permanent"..."""
+    line = card["type_line"].split(" // ")[0]
+    if word == "colorless":
+        return not card["mana"].get("cost") and not card.get("colors")
+    if word == "permanent":
+        return "code" not in card and not re.search("Instant|Sorcery", line) or card.get("code") == L
+    return word.title() in line
+
+
+def real_deck(cut=(), add="", real_costs=False, colours=None, tapped=None, texts=None):
+    """The real decklist, for `simulate`. `cut` are names of cards to remove, and `add` what takes
+    their place: types for generic cards ("LLB"), or a list where there may also be names of cards,
+    of the deck or of data/candidates.txt, and generic cards with their mana, ("B", 4, "GU").
+    The generic lands are a Forest, an Island, a Forest...
 
     With real_costs, Bombs need the mana of BOMB_MANA or their mana value, Sol Ring costs 1
     and gives 2, and Explore and Growth Spiral need a land. Otherwise every ramp piece costs
-    2 and gives 1, and every Bomb costs 5, as in the type deck."""
-    from lib.cards import load_deck
+    2 and gives 1, and every Bomb costs 5, as in the type deck.
+
+    With real_costs, the mana base is also the real one (see lib.mana), and so is the text of the draw
+    spells (see lib.draw), unless they are left out: without `colours`, any mana pays for anything;
+    without `tapped`, every land can be used at once and ramp gives its mana from the next turn on;
+    without `texts`, Ponder and Brainstorm only draw a card, and the scry of the others keeps what the
+    gameplan lacks. Without the three, it is the model of the first version of Test 7, except that a
+    scry no longer sends away the Bombs from turn 4 on, and that Gitaxian Probe may wait on turn 1."""
+    from lib.cards import CATEGORY_CODE, load_candidates, load_commander, load_deck
     cards, deck, types, scry = load_deck()
     deck, names = list(deck), [c["name"] for c in cards]
     if len(cut) != len(add):
         raise ValueError("Cut and added cards must be the same number")
     for k, name in enumerate(cut):                  # same position: comparable shuffles
         deck[deck.index(names.index(name))] = len(cards) + k
-    types = np.concatenate([types, ["OLRBD".index(t) for t in add]]).astype(np.uint8)
-    info = _cards(types, np.concatenate([scry, np.zeros(len(add), dtype=np.uint8)]),
-                  [_is_answer(c) for c in cards] + [False] * len(add))
-    info.cost[types == O] = np.median([_spell_cost(c) for c, t in zip(cards, types) if t == O])
+    known, basics = load_candidates() | dict(zip(names, cards)), cycle("GU")
+    for a in add:
+        if a in known:
+            cards.append(known[a])
+        elif a == "L":
+            cards.append(_generic("L", None, next(basics)))
+        elif a[0] in GENERIC and (len(a) == 1 or not isinstance(a, str)):
+            cards.append(_generic(*a))
+        else:
+            raise ValueError(f"{a} is not in the deck or in data/candidates.txt (see lib/cards.py)")
+    types = np.array([c["code"] if "code" in c else CATEGORY_CODE[c["simulation_category"]] for c in cards],
+                     dtype=np.uint8)
+    info = _cards(types, [c.get("scry", 0) + c.get("surveil", 0) for c in cards],
+                  ["code" not in c and _is_answer(c) for c in cards])
+    info.cost[types == O] = np.median([_spell_cost(c) for c, t in zip(cards, types) if t == O and "code" not in c])
     for i, c in enumerate(cards):
-        if types[i] == O:
+        if "code" in c:
+            info.cost[i] = info.cost[i] if c["paid"] is None else c["paid"]
+        elif types[i] == O:
             info.cost[i] = _spell_cost(c)
         elif real_costs and types[i] == B:
             info.cost[i] = BOMB_MANA.get(c["name"], int(c["cmc"]))
@@ -453,6 +528,29 @@ def real_deck(cut=(), add="", real_costs=False):
             info.cost[i] = int(c["cmc"])
             info.gives[i] = 2 if c["name"] == "Sol Ring" else 1
             info.digs[i] = c["name"] in DIGS
+    if real_costs if texts is None else texts:
+        for i, c in enumerate(cards):
+            if "draw" in c:
+                info.scry[i], info.draw[i] = c["draw"]["cards"], DRAW_RULES.index(c["draw"]["rule"])
+        words = sorted({w for c in cards for w in c.get("draw", {}).get("takes", ())})
+        for i, c in enumerate(cards):
+            info.takes[i] = sum(1 << k for k, w in enumerate(words) if w in c.get("draw", {}).get("takes", ()))
+            info.is_a[i] = sum(1 << k for k, w in enumerate(words) if is_card(c, w))
+        info.first[:] = _order(types, info.scry)
+        for i, c in enumerate(cards):
+            if c["name"] in BEST_FIRST:
+                info.first[i] = 1 + BEST_FIRST.index(c["name"])
+            elif types[i] == FREE_DRAW and info.draw[i] == LATER_CARD:       # to wait would delay its card
+                info.first[i] = 0
+    else:
+        info.draw[:] = PLAN
+    if real_costs:
+        colours, tapped = colours is None or colours, tapped is None or tapped
+        needs = load_commander()["mana"]["cost"] if colours else ""
+        info = info._replace(mana=mana_table(cards, types, (info.cost, info.gives), colours, tapped),
+                             commander=np.array([needs.count("G"), needs.count("U")], dtype=np.int64))
+    elif colours or tapped:
+        raise ValueError("Colours and tapped lands need the real costs")
     return np.array(deck, dtype=np.uint8), info
 
 
@@ -460,209 +558,220 @@ def real_deck(cut=(), add="", real_costs=False):
 # Monte Carlo up to turn 8
 # --------------------------------------------------------------------------------------
 
-GOLDEN = np.uint64(0x9E3779B97F4A7C15)
 _PLAN = tuple(np.array(t, dtype=np.uint8) for t in ([1, 4], [1, 2], [1], [1, 3]))
 
 # Columns of the per-game results
-COLUMNS = 14
+COLUMNS = 16
 (DONE, HAND, LANDS4, RAMP4, USEFUL4, BOMBS6, MANA58, IDLE58, USEFUL8, COMMANDER,
- MULLIGANS, ANSWERS4, BOMBS4, KEPT) = range(COLUMNS)
+ MULLIGANS, ANSWERS4, BOMBS4, KEPT, DRAW_SEEN, DRAW_TURN) = range(COLUMNS)
 NEVER = 99
 
 
-@njit(inline='always')
-def _mix(x):
-    x = (x ^ (x >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
-    x = (x ^ (x >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
-    return x ^ (x >> np.uint64(31))
+@in_game
+def _counts_as(code, as_type):
+    """The type of a card for the mulligan: Tangled Florahedron can be a land or ramp, and the free draw cards are draw."""
+    return as_type if code == RAMP_LAND else D if code == FREE_DRAW else np.int64(code)
 
 
-@njit(inline='always')
-def _below(state, n):
-    """Random integer in 0..n-1."""
-    return np.int64(((_mix(state) >> np.uint64(32)) * np.uint64(n)) >> np.uint64(32))
-
-
-@njit(inline='always')
-def _shuffle(deck, start, stop, state):
-    """Fisher-Yates from the top, only for positions start..stop-1."""
-    for j in range(start, stop):
-        state += GOLDEN
-        r = j + _below(state, len(deck) - j)
-        deck[j], deck[r] = deck[r], deck[j]
-    return state
-
-
-@njit
-def _open(deck, base_deck, types, keep, bottom, hand_index, stream, hand):
+@in_game
+def _open(deck, base_deck, cards, keep, bottom, hand_index, need, stream, hand):
     """Mulligan with a policy. Leaves the kept cards in `hand` and the library in
     deck[7:]. Returns the hand size, the number of mulligans, the row of HANDS with the
-    seven cards seen and the random state."""
+    seven cards seen and the random state. `need` are the colours that the lands of a hand
+    of 7 must bring, as bits."""
+    types = cards.types
     for a in range(len(keep)):
         state = _mix(stream + np.uint64(a))    # own stream: comparable between decks
-        deck[:] = base_deck
-        state = _shuffle(deck, 0, 7, state)
+        for k in range(len(deck)):
+            deck[k] = base_deck[k]
+        state = shuffle(deck, 0, 7, state)
         # Tangled Florahedron counts as a land if there is another ramp piece and as ramp if
         # there is none; if that hand is not a keep, the other way round
         other_ramp = False
         for k in range(7):
             other_ramp |= types[deck[k]] == R
         for as_type in ((L, R) if other_ramp else (R, L)):
-            n = np.zeros(5, dtype=np.int64)
-            flexible = 0
+            n = flexible = 0                   # `n` has how many there are of each type, three bits each
             for k in range(7):
-                c = types[deck[k]]
-                if c == RAMP_LAND:
-                    c = as_type
-                    flexible += 1
-                elif c == FREE_DRAW:
-                    c = D
-                n[c] += 1
-            i = hand_index[n[O], n[L], n[R], n[B]]
+                n += 1 << 3 * _counts_as(types[deck[k]], as_type)
+                flexible += types[deck[k]] == RAMP_LAND
+            i = hand_index[n & 7, n >> 3 * L & 7, n >> 3 * R & 7, n >> 3 * B & 7]
             if keep[a, i] or flexible == 0:
                 break
-        if keep[a, i]:
+        offers = 0
+        for k in range(7):
+            if _counts_as(types[deck[k]], as_type) == L:
+                offers |= cards.mana[deck[k], OFFERS]
+        if keep[a, i] and (a > 1 or offers & need == need):
             break
-    left = bottom[a, i].copy()
-    away = np.zeros(7, dtype=np.bool_)
+    left = away = np.int64(0)                  # what is still to be bottomed, like `n`, and the cards that already are, as bits
+    for t in range(5):
+        left += bottom[a, i, t] << 3 * t
+    while left >> 3 * L & 7:                   # lands: the ones that are missed least
+        k = worst_land(deck, away, cards)
+        if k < 0:
+            break
+        away |= 1 << k
+        left -= 1 << 3 * L
     for special in (False, True):              # plain cards go before the special ones
         for k in range(7):
             c = types[deck[k]]
-            if (c == RAMP_LAND or c == FREE_DRAW) == special:
-                if c == RAMP_LAND:
-                    c = as_type
-                elif c == FREE_DRAW:
-                    c = D
-                if left[c] > 0:
-                    left[c] -= 1
-                    away[k] = True
+            t = _counts_as(c, as_type)
+            if (c == RAMP_LAND or c == FREE_DRAW) == special and not away >> k & 1 and left >> 3 * t & 7:
+                away |= 1 << k
+                left -= 1 << 3 * t
     size = 0
     for k in range(7):
-        if not away[k]:
+        if not away >> k & 1:
             hand[size] = deck[k]
             size += 1
     return size, a, i, state
 
 
-@njit
-def _dearest(hand, size, cards, code, mana):
-    """Index in hand of the most expensive card of that type that can be paid, or -1."""
+@in_game
+def _draw_spell(hand, size, cards, board, pool):
+    """Position in hand of the 1-mana draw spell to cast, or -1: the first one in the order of `Cards.first`."""
     best = -1
     for j in range(size):
-        if cards.types[hand[j]] == code and cards.cost[hand[j]] <= mana:
-            if best < 0 or cards.cost[hand[j]] > cards.cost[hand[best]]:
+        c = hand[j]
+        if cards.types[c] == D and (best < 0 or cards.first[c] < cards.first[hand[best]]):
+            if pay_card(pool, cards, c).free >= 0 and (count(board.rest, BASICS) > 0 or not cards.mana[c, NEEDS_BASIC]):
                 best = j
     return best
 
 
-@njit
-def _best_ramp(hand, size, cards, mana):
-    """Index in hand of the ramp piece to cast, or -1: the one that gives most mana first,
-    then the ones that always work, and Tangled Florahedron last."""
-    best, best_score = -1, -1
-    for j in range(size):
-        c = hand[j]
-        if (cards.types[c] == R or cards.types[c] == RAMP_LAND) and cards.cost[c] <= mana:
-            score = 0 if cards.types[c] == RAMP_LAND else 2 * cards.gives[c] - cards.digs[c]
-            if score > best_score:
-                best, best_score = j, score
-    return best
-
-
-@njit
-def _next_play(hand, size, cards, turn, mana, commander, sources):
-    """Index in hand of the next ramp piece or Other to cast, or -1. Ramp goes first while
+@in_game
+def _next_play(hand, size, cards, deck, pos, board, turn, pool, commander, memory):
+    """Position in hand of the next ramp piece or Other to cast, or -1. Ramp goes first while
     there would not be mana for a Bomb next turn. Others are only cast from turn 5, with the
     commander in play. With mana to look for a Bomb and cast it, draw spells go first."""
-    if commander < turn and mana > COST_BOMB and count_type(hand, size, cards.types, D) > 0:
+    if commander < turn and total(pool) > COST_BOMB and _draw_spell(hand, size, cards, board, pool) >= 0:
         return -1
-    j = _best_ramp(hand, size, cards, mana) if sources < COST_BOMB else -1
-    if j < 0 and turn > 4 and commander <= turn:
-        j = _dearest(hand, size, cards, O, mana)
-    if j < 0:
-        j = _best_ramp(hand, size, cards, mana)
-    return j
+    other = dearest(hand, size, cards, O, pool) if turn > 4 and commander <= turn else -1
+    if other >= 0 and sources(board) >= COST_BOMB:
+        return other
+    j = choose_ramp(hand, size, cards, deck, pos, board, pool, commander < NEVER, memory)
+    return other if j < 0 else j
 
 
-@njit
-def _play(deck, hand, size, cards, plan, priority, out):
-    """Play turns 1 to 8. Up to turn 4 it is the gameplan of lib.simulation; a plan that is
+@in_game
+def _ramp_land(hand, size, types):
+    """Position in hand of Tangled Florahedron if it is the land of turn 1, with the same use of it as play_games, or -1."""
+    n_land = count_type(hand, size, types, L)
+    if n_land == 0 or (count_type(hand, size, types, R) > 0 and (n_land < 4 or count_type(hand, size, types, D) == 0)):
+        for j in range(size):
+            if types[hand[j]] == RAMP_LAND:
+                return j
+    return -1
+
+
+@in_game
+def _turn_1_draw(hand, size, deck, pos, cards, board, memory):
+    """Place in the order of the draw spell that the land of turn 1 pays for, before playing it, or more than LAST if there
+    is none. Tangled Florahedron enters tapped, and Sol Ring goes before."""
+    if count_type(hand, size, cards.types, D) == 0 or _ramp_land(hand, size, cards.types) >= 0:
+        return LAST + 1
+    n = lands_of_hand(hand, size, deck, pos, board, memory)
+    if n == 0:
+        return LAST + 1
+    after, pool = mana_with_land(n, hand, size, deck, pos, cards, board, memory)
+    j = _draw_spell(hand, size, cards, after, pool) if dearest(hand, size, cards, R, pool) < 0 else -1
+    return cards.first[hand[j]] if j >= 0 else LAST + 1
+
+
+@in_game
+def _play(turns, deck, hand, size, cards, plan, priority, board, state, memory, notes, out):
+    """Play turns 1 to `turns`. Up to turn 4 it is the gameplan of lib.simulation; a plan that is
     late goes on instead of failing. The order of each turn is land, commander, Bombs, ramp
-    and Others (see `_next_play`), and 1-mana draw spells with what is left."""
-    types, scry = cards.types, cards.scry
-    pos = 7
-    lands = ramp = 0
-    out[DONE] = out[COMMANDER] = NEVER
-    for turn in range(1, HORIZON + 1):
+    and Others (see `_next_play`), and 1-mana draw spells with what is left. `board` has what
+    is known before the game: the colours of Exotic Orchard and the lands of the opponents.
+    `known` is up to where the player knows the library, from a draw spell."""
+    types = cards.types
+    pos, known, stars = np.int64(7), np.int64(0), np.int64(0)
+    out[DONE] = out[COMMANDER] = out[DRAW_TURN] = NEVER
+    for turn in range(1, turns + 1):
         step = min(turn - 1, 3)
-        hand[size] = deck[pos]
-        size += 1
-        pos += 1
-        size, pos = cast_draw(hand, size, deck, pos, types, FREE_DRAW, scry, plan, step, -1, priority)
+        now, later, rest = start_turn(board)
+        before, stars, owed = stars, count(rest, STARS), count(rest, OWED)
+        rest += unit(FILTERS) * (stars - before) - unit(STARS) * stars - unit(OWED) * owed    # the filters of `before` are over
+        board = Board(now, later, rest)
+        for _ in range(1 + owed):
+            hand[size] = deck[pos]
+            size += 1
+            pos += 1
+        free, place = count_type(hand, size, types, FREE_DRAW), LAST + 1
+        if turn == 1:
+            out[DRAW_SEEN] = free + count_type(hand, size, types, D)
+            if free > 0:                       # the free ones that go after the draw spell of turn 1 wait for turn 2
+                place = _turn_1_draw(hand, size, deck, pos, cards, board, memory)
+        if free > 0:
+            out[DRAW_TURN] = min(out[DRAW_TURN], turn)
+            size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)
 
         # --- Land drop ---
-        played = tapped = False
-        if turn == 1:                          # same use of Tangled Florahedron as play_games
-            n_land = count_type(hand, size, types, L)
-            if n_land == 0 or (count_type(hand, size, types, R) > 0 and
-                               (n_land < 4 or count_type(hand, size, types, D) == 0)):
-                size, tapped = play_card(hand, size, types, RAMP_LAND)
-                played = tapped
-        if not played:
-            size, played = play_card(hand, size, types, L)
-        lands += played
-        mana = lands + ramp - tapped
-
+        played = False
+        if turn == 1:
+            j = _ramp_land(hand, size, types)
+            if j >= 0:
+                board = Board(board.now, board.later + unit(cards.mana[hand[j], MAKES]), board.rest + unit(LANDS))
+                size = leave(hand, size, j)
+                played = True
         # --- Spells ---
-        new_ramp = spent = 0
+        pool, untouched, spent = turn_mana(board), True, 0
+        lands = 0 if played else lands_of_hand(hand, size, deck, pos, board, memory)
+        played |= lands > 0
         while True:
-            if out[COMMANDER] == NEVER and mana >= COST_COMMANDER:
-                out[COMMANDER] = turn
-                mana -= COST_COMMANDER
-            j = _dearest(hand, size, cards, B, mana) if out[COMMANDER] <= turn else -1
+            if lands > 0:                      # to choose from: the ones in hand, or the ones that a ramp piece finds
+                start = pos
+                size, pos, board, pool, state = put_best_land(lands, hand, size, deck, pos, cards, board, pool, untouched,
+                                                              out[COMMANDER] < NEVER, state, memory)
+                lands = 0
+                if pos > start and known > start:              # it comes from the library, which is shuffled
+                    state, known = shuffle_library(deck, pos, state), 0
+            if total(pool) == 0:
+                break
+            untouched = False
+            if out[COMMANDER] == NEVER:
+                paid = pay_commander(pool, cards)
+                if paid.free >= 0:
+                    out[COMMANDER] = turn
+                    pool = paid
+            j = dearest(hand, size, cards, B, pool) if out[COMMANDER] <= turn else -1
             if j < 0:
-                j = _next_play(hand, size, cards, turn, mana, out[COMMANDER], lands + ramp + new_ramp)
+                j = _next_play(hand, size, cards, deck, pos, board, turn, pool, out[COMMANDER], memory)
             if j >= 0:
                 c = hand[j]
-                mana -= cards.cost[c]
-                hand[j:size - 1] = hand[j + 1:size]
-                size -= 1
+                pool = pay_card(pool, cards, c)
+                size = leave(hand, size, j)
                 if types[c] == B:
                     spent += cards.cost[c]
                     out[DONE] = min(out[DONE], turn)
                     out[BOMBS6] += turn <= 6
                 elif types[c] == O:
                     spent += cards.cost[c]
-                elif cards.digs[c]:                     # Explore: a card and an extra land drop
-                    hand[size] = deck[pos]
-                    size += 1
-                    pos += 1
-                    size, found = play_card(hand, size, types, L)
-                    lands += found
-                    mana += found
-                elif cards.gives[c] > 1 and turn > 1:   # Sol Ring: its mana is there at once
-                    ramp += cards.gives[c]
-                    mana += cards.gives[c]
                 else:
-                    new_ramp += cards.gives[c]
+                    size, pos, board, pool, lands = cast_ramp(c, hand, size, deck, pos, board, pool, memory)
                 continue
-            if mana >= 1 and count_type(hand, size, types, D) > 0:
-                size, pos = cast_draw(hand, size, deck, pos, types, D, scry, plan, step, 1, priority)
-                size, pos = cast_draw(hand, size, deck, pos, types, FREE_DRAW, scry, plan, step, 1, priority)
-                mana -= 1
-                if not played:                          # it may have found the land drop
-                    size, played = play_card(hand, size, types, L)
-                    lands += played
-                    mana += played
-                continue
-            break
-        ramp += new_ramp
+            j = _draw_spell(hand, size, cards, board, pool)
+            if j < 0:
+                break
+            pool = pay_card(pool, cards, hand[j])
+            out[DRAW_TURN] = min(out[DRAW_TURN], turn)
+            if cards.draw[hand[j]] == PLAN:
+                size, pos = resolve_draw(j, hand, size, deck, pos, types, cards.scry, plan, step, int(turn < 4), priority)
+            else:
+                size, pos, known, board, state = cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn,
+                                                            out[COMMANDER] < NEVER, state, notes)
+            size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)
+            if not played:                     # it may have found the land drop
+                lands = lands_of_hand(hand, size, deck, pos, board, memory)
+                played = lands > 0
 
         # --- Records ---
         if turn > 4:
             out[MANA58] += spent
             out[IDLE58] += spent == 0
-        if turn == 4 or turn == HORIZON:
+        if turn == 4 or turn == turns:
             useful = answers = 0
             for j in range(size):
                 c = types[hand[j]]
@@ -677,40 +786,89 @@ def _play(deck, hand, size, cards, plan, priority, out):
                 out[USEFUL8] = useful
 
 
-@njit(parallel=True)
-def _simulate(n_sim, base_deck, cards, keep, bottom, hand_index, plan, priority, seed):
+@in_game
+def _new_board(stream):
+    """What is known before the game. Exotic Orchard makes each colour in 7 of 8 games, and the
+    opponents have eight lands on turn 3 in half of them (see lib.mana)."""
+    x = _mix(stream + np.uint64(8))
+    rivals = (x & np.uint64(7) != np.uint64(0)) + 2 * (x >> np.uint64(8) & np.uint64(7) != np.uint64(0))
+    return Board(0, 0, unit(RIVALS) * (rivals + EIGHT_LANDS * np.int64(x >> np.uint64(16) & np.uint64(1))))
+
+
+@on_disk
+def _simulate(n_sim, turns, base_deck, cards, keep, bottom, hand_index, need, plan, priority, seed):
     out = np.zeros((n_sim, COLUMNS), dtype=np.int16)
     chunk = 4096
     root = _mix(np.uint64(seed) * GOLDEN)
     for c in prange((n_sim + chunk - 1) // chunk):
         deck = np.empty_like(base_deck)
         hand = np.empty(48, dtype=base_deck.dtype)
+        memory, notes = new_memory(cards), new_notes(cards)
         for i in range(c * chunk, min((c + 1) * chunk, n_sim)):
             stream = _mix(root + np.uint64(i)) & ~np.uint64(15)
-            size, mulligans, seen, state = _open(deck, base_deck, cards.types, keep, bottom, hand_index, stream, hand)
+            size, mulligans, seen, state = _open(deck, base_deck, cards, keep, bottom, hand_index, need, stream, hand)
             out[i, HAND] = size
             out[i, MULLIGANS] = mulligans
             out[i, KEPT] = seen
-            _shuffle(deck, 7, 7 + 32, state)
-            _play(deck, hand, size, cards, plan, priority, out[i])
+            state = shuffle(deck, 7, 7 + LIBRARY, state)
+            _play(turns, deck, hand, size, cards, plan, priority, _new_board(stream), state, memory, notes, out[i])
     return out
 
 
-def simulate(deck, policy, n_sim=1_000_000, seed=2026):
-    """Per-game results (columns DONE, HAND, ...). `deck` is a row of counts or the output
-    of `type_deck` or `real_deck`.
+class Games:
+    """The table of results of `simulate`: a row per game, with the columns DONE, HAND, ... It is used like an array, but the
+    games are only played when their results are needed. `summary` does not need them if it finds the rates on the disk."""
+
+    def __init__(self, n_sim, base_deck, cards, policy, need, seed):
+        # a copy, because the deck may be changed before the games are played
+        base_deck, cards, policy = deepcopy((base_deck, cards, policy))
+        self._arguments = n_sim, HORIZON, base_deck, cards, *policy, HAND_INDEX, need, _PLAN, PRIORITY, seed
+        self.name = digest(n_sim, HORIZON, base_deck, *cards, *policy, need, *_PLAN, PRIORITY, seed)
+        self._table = _simulate(*self._arguments) if WATCHED else None
+
+    def __array__(self, dtype=None, copy=None):
+        if self._table is None:
+            self._table = _simulate(*self._arguments)
+        return np.array(self._table, dtype=dtype, copy=copy)
+
+    def __len__(self):
+        return self._arguments[0]
+
+    def __getitem__(self, index):
+        return np.asarray(self)[index]
+
+    def __getattr__(self, name):               # the rest of what an array has: shape, mean...
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(np.asarray(self), name)
+
+
+def _rules():
+    """The numbers with a name of lib/mana.py and lib/draw.py. The compiled code has them inside."""
+    return [(k, v) for module in (mana, draw) for k, v in vars(module).items() if k.isupper() and isinstance(v, (int, float))]
+
+
+_RULES = _rules()
+
+
+def simulate(deck, policy, n_sim=1_000_000, seed=2026, need=""):
+    """The games of a deck (see `Games`). `deck` is a row of counts or the output
+    of `type_deck` or `real_deck`. `need` are the colours that the lands of a hand of 7 must
+    bring to keep it, besides what the policy says: "G", "U" or "GU".
 
     Game i of a seed sees the same random numbers whatever the deck and the policy, so
     differences between two calls are much more precise than each result."""
+    if _rules() != _RULES and not WATCHED:
+        raise RuntimeError("the compiled code would not see a rule that is changed from a program: change it in the file of lib/")
     base_deck, cards = deck if isinstance(deck, tuple) else type_deck(deck)
-    return _simulate(n_sim, base_deck, cards, policy[0], policy[1], HAND_INDEX, _PLAN, PRIORITY, seed)
+    return Games(n_sim, base_deck, cards, policy, bits(need), seed)
 
 
 HAND_METRICS = ("T4g3", "T5", "B2", "T4")     # last axis of hand_values
 
 
-@njit(parallel=True)
-def _hand_values(n_sim, cards, hands, bottoms, wanted, plan, priority, seed):
+@on_disk
+def _hand_values(n_sim, turns, cards, hands, bottoms, wanted, plan, priority, seed):
     values = np.full((*wanted.shape, 4), -1.0)
     n_cards = len(cards.types)
     n_type = np.zeros(5, dtype=np.int64)
@@ -726,6 +884,7 @@ def _hand_values(n_sim, cards, hands, bottoms, wanted, plan, priority, seed):
         pool = np.empty(n_cards, dtype=np.uint8)
         hand = np.empty(48, dtype=np.uint8)
         result = np.empty(COLUMNS, dtype=np.int16)
+        memory, notes = new_memory(cards), new_notes(cards)
         for b in range(wanted.shape[0]):
             for j in range(wanted.shape[2]):
                 kept = hands[i] - bottoms[b, j]
@@ -750,9 +909,9 @@ def _hand_values(n_sim, cards, hands, bottoms, wanted, plan, priority, seed):
                             else:
                                 deck[pos] = pool[a]
                                 pos += 1
-                    _shuffle(deck, 7, 7 + 32, state)
+                    state = shuffle(deck, 7, 7 + LIBRARY, state)
                     result[:] = 0
-                    _play(deck, hand, size, cards, plan, priority, result)
+                    _play(turns, deck, hand, size, cards, plan, priority, Board(0, 0, 0), state, memory, notes, result)
                     total[0] += result[DONE] <= 4 and result[USEFUL4] >= 3
                     total[1] += result[DONE] <= 5
                     total[2] += result[BOMBS6] >= 2
@@ -773,7 +932,7 @@ def hand_values(deck, max_bottom=3, n_sim=10_000, seed=7, tables=None):
             n_bottom = int(t[0].sum())
             wanted[n_bottom, np.arange(len(HANDS)), _choice(n_bottom, t)] = True
     _base, cards = type_deck(deck)
-    return _hand_values(n_sim, cards, HANDS, _BOTTOMS, wanted, _PLAN, PRIORITY, seed)
+    return _hand_values(n_sim, HORIZON, cards, HANDS, _BOTTOMS, wanted, _PLAN, PRIORITY, seed)
 
 
 # --------------------------------------------------------------------------------------
@@ -797,6 +956,7 @@ METRICS = {
     "empty8": ("No useful card left on turn 8 (%)", lambda g: g[:, USEFUL8] == 0),
     "mulls": ("Mean mulligans", lambda g: g[:, MULLIGANS]),
 }
+_ORIGINAL = dict(METRICS)                      # the ones that `summary` keeps on disk. A program may change the others
 
 
 def per_game(games, key):
@@ -806,4 +966,10 @@ def per_game(games, key):
 
 
 def summary(games, keys=tuple(METRICS)):
-    return {k: float(np.mean(per_game(games, k))) for k in keys}
+    """Mean of each metric. If the games are the ones of `simulate`, it is kept on disk for the next time."""
+    lasting = [k for k in keys if isinstance(games, Games) and METRICS[k] is _ORIGINAL.get(k)]
+    known = recall(games.name) if lasting else {}
+    rates = {k: known[k] if k in lasting and k in known else float(np.mean(per_game(games, k))) for k in keys}
+    if any(k not in known for k in lasting):
+        remember(games.name, known | {k: rates[k] for k in lasting})
+    return rates

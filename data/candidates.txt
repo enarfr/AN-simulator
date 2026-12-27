@@ -1,0 +1,41 @@
+# Cards that are not in the deck, to try them with real_deck() in lib/optimization.py. Same format as decklist.txt:
+# after adding one, run `python -m lib.cards`.
+# The changes proposed in tests/test_deck_changes
+1 Willowrush Verge
+1 Waterlogged Grove
+1 Barkchannel Pathway
+1 Misty Rainforest
+1 Applied Geometry #Bomb
+1 Biowaste Blob #Bomb
+1 Garruk Wildspeaker #Bomb
+1 Rite of Replication #Bomb
+1 Irenicus's Vile Duplication #Bomb
+# Other dual lands of tests/test_color_sources
+1 Botanical Sanctum
+1 Sodden Verdure
+1 Turbulent Wilderness
+1 Simic Guildgate
+# The draw cards of 0 and 1 mana of tests/test_draw_ranking
+1 Consider #Draw
+1 Serum Visions #Draw
+1 Elven Farsight #Draw
+1 Mishra's Bauble #Draw
+1 Urza's Bauble #Draw
+1 Conjurer's Bauble #Draw
+1 Chromatic Star #Draw
+1 Arcum's Astrolabe #Draw
+1 Reach Through Mists #Draw
+1 Sleight of Hand #Draw
+1 Portent #Draw
+1 Careful Study #Draw
+1 Abundant Growth #Draw
+1 Abundant Harvest #Draw
+1 Adventurous Impulse #Draw
+1 Commune with Beavers #Draw
+1 Commune with Dinosaurs #Draw
+1 Commune with Spirits #Draw
+1 Commune with Nature #Draw
+1 Oath of Nissa #Draw
+1 Ancient Stirrings #Draw
+1 Seed of Hope #Draw
+1 Insist #Draw

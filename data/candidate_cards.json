@@ -1,0 +1,1176 @@
+[
+ {
+  "quantity": 1,
+  "name": "Willowrush Verge",
+  "tags": [],
+  "oracle_id": "c52eaa87-9251-4a47-83fd-04e582ade612",
+  "scryfall_uri": "https://scryfall.com/card/dft/270/willowrush-verge?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {U}.\n{T}: Add {G}. Activate only if you control a Forest or an Island.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "U",
+   "enters": "untapped",
+   "types": "",
+   "rule": "second colour",
+   "asks": "GU"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Waterlogged Grove",
+  "tags": [],
+  "oracle_id": "70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa",
+  "scryfall_uri": "https://scryfall.com/card/mh1/249/waterlogged-grove?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {G} or {U}.\n{1}, {T}, Sacrifice this land: Draw a card.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "GU",
+   "enters": "untapped",
+   "types": ""
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Barkchannel Pathway",
+  "tags": [],
+  "oracle_id": "59d22de5-e310-44d7-89cf-ef3529e40cef",
+  "scryfall_uri": "https://scryfall.com/card/khm/251/barkchannel-pathway-tidechannel-pathway?utm_source=api",
+  "layout": "modal_dfc",
+  "cmc": 0.0,
+  "type_line": "Land // Land",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "card_faces": [
+   {
+    "name": "Barkchannel Pathway",
+    "mana_cost": "",
+    "type_line": "Land",
+    "oracle_text": "{T}: Add {G}."
+   },
+   {
+    "name": "Tidechannel Pathway",
+    "mana_cost": "",
+    "type_line": "Land",
+    "oracle_text": "{T}: Add {U}."
+   }
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "GU",
+   "enters": "untapped",
+   "types": "",
+   "rule": "one of two"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Misty Rainforest",
+  "tags": [],
+  "oracle_id": "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+  "scryfall_uri": "https://scryfall.com/card/mh2/250/misty-rainforest?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle.",
+  "keywords": [],
+  "colors": [],
+  "color_identity": [],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "",
+   "enters": "untapped",
+   "types": "",
+   "rule": "search",
+   "finds": "GU"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Applied Geometry",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "88fc179c-055b-47c2-b830-1fd2b1377147",
+  "scryfall_uri": "https://scryfall.com/card/sos/172/applied-geometry?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{G}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a token that's a copy of target non-Aura permanent you control, except it's a 0/0 Fractal creature in addition to its other types. Put six +1/+1 counters on it.",
+  "keywords": [],
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "GU"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Biowaste Blob",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "7fa8647a-7668-4db9-a77d-87e004b160e1",
+  "scryfall_uri": "https://scryfall.com/card/cmr/219/biowaste-blob?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Creature — Ooze",
+  "oracle_text": "Oozes you control get +1/+1.\nAt the beginning of your upkeep, if you control a commander, create a token that's a copy of this creature.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "0",
+  "toughness": "0",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "GG"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Garruk Wildspeaker",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "186b4def-4fff-4a2b-bcbf-5318b0ac5fa9",
+  "scryfall_uri": "https://scryfall.com/card/cmd/157/garruk-wildspeaker?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{G}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Planeswalker — Garruk",
+  "oracle_text": "+1: Untap two target lands.\n−1: Create a 3/3 green Beast creature token.\n−4: Creatures you control get +3/+3 and gain trample until end of turn.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "loyalty": "3",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "GG"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Rite of Replication",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "fb60739e-1dc3-481d-a056-ad72e665c680",
+  "scryfall_uri": "https://scryfall.com/card/soc/202/rite-of-replication?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Kicker {5} (You may pay an additional {5} as you cast this spell.)\nCreate a token that's a copy of target creature. If this spell was kicked, create five of those tokens instead.",
+  "keywords": [
+   "Kicker"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "UU"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Irenicus's Vile Duplication",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "a3faf698-1dac-45ef-9c43-c8cead489ffc",
+  "scryfall_uri": "https://scryfall.com/card/clb/78/irenicuss-vile-duplication?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Botanical Sanctum",
+  "tags": [],
+  "oracle_id": "88f8f683-738e-48f3-afff-c8f73f1033a2",
+  "scryfall_uri": "https://scryfall.com/card/otj/267/botanical-sanctum?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {G} or {U}.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "GU",
+   "enters": "untapped with 2 or fewer other lands",
+   "types": ""
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Sodden Verdure",
+  "tags": [],
+  "oracle_id": "0070db93-142b-4d04-afd3-836792dc134b",
+  "scryfall_uri": "https://scryfall.com/card/msc/267/sodden-verdure?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Island",
+  "oracle_text": "({T}: Add {G} or {U}.)\nThis land enters tapped unless you control two or more basic lands.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "GU",
+   "enters": "untapped with 2+ basics",
+   "types": "GU"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Turbulent Wilderness",
+  "tags": [],
+  "oracle_id": "bd8adca6-4f16-45f8-994a-fe55bd573bd0",
+  "scryfall_uri": "https://scryfall.com/card/soc/59/turbulent-wilderness?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Forest Island",
+  "oracle_text": "({T}: Add {G} or {U}.)\nThis land enters tapped unless your opponents control eight or more lands.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "GU",
+   "enters": "untapped if opponents have 8+ lands",
+   "types": "GU"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Simic Guildgate",
+  "tags": [],
+  "oracle_id": "e8705df9-6439-4930-91b6-229f818559af",
+  "scryfall_uri": "https://scryfall.com/card/fdn/695/simic-guildgate?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Gate",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G} or {U}.",
+  "keywords": [],
+  "produced_mana": [
+   "G",
+   "U"
+  ],
+  "colors": [],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "category": "Land",
+  "simulation_category": "Land",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "makes": "GU",
+   "enters": "tapped",
+   "types": ""
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Consider",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+  "scryfall_uri": "https://scryfall.com/card/tle/157/consider?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\nDraw a card.",
+  "keywords": [
+   "Surveil"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 1,
+  "draw": {
+   "rule": "scry",
+   "cards": 1
+  },
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Serum Visions",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "56956afd-db53-4542-816b-490c8b0bbcf7",
+  "scryfall_uri": "https://scryfall.com/card/otc/112/serum-visions?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw a card. Scry 2.",
+  "keywords": [
+   "Scry"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "then scry",
+   "cards": 2
+  },
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Elven Farsight",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "04b35e95-2963-4a0a-bd1c-d516cda2dd37",
+  "scryfall_uri": "https://scryfall.com/card/ltr/161/elven-farsight?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 3, then you may reveal the top card of your library. If a creature card is revealed this way, draw a card.",
+  "keywords": [
+   "Scry"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "creature",
+   "cards": 3,
+   "takes": [
+    "creature"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Mishra's Bauble",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+  "scryfall_uri": "https://scryfall.com/card/2xm/274/mishras-bauble?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.",
+  "keywords": [],
+  "colors": [],
+  "color_identity": [],
+  "category": "Draw",
+  "simulation_category": "FreeDraw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "later",
+   "cards": 1
+  },
+  "mana": {
+   "cost": ""
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Urza's Bauble",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24",
+  "scryfall_uri": "https://scryfall.com/card/me1/170/urzas-bauble?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Look at a card at random in target player's hand. You draw a card at the beginning of the next turn's upkeep.",
+  "keywords": [],
+  "colors": [],
+  "color_identity": [],
+  "category": "Draw",
+  "simulation_category": "FreeDraw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "later",
+   "cards": 0
+  },
+  "mana": {
+   "cost": ""
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Conjurer's Bauble",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "4fd493b3-63f9-4633-8f88-8755e489da32",
+  "scryfall_uri": "https://scryfall.com/card/5dn/112/conjurers-bauble?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Put up to one target card from your graveyard on the bottom of your library. Draw a card.",
+  "keywords": [],
+  "colors": [],
+  "color_identity": [],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": ""
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Chromatic Star",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "fedbd40b-e3a5-449c-a8a3-b42e9da191a9",
+  "scryfall_uri": "https://scryfall.com/card/tsr/263/chromatic-star?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}",
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color.\nWhen this artifact is put into a graveyard from the battlefield, draw a card.",
+  "keywords": [],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "filter once",
+   "cards": 0
+  },
+  "mana": {
+   "cost": ""
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Arcum's Astrolabe",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "ec463bde-dadf-4044-8e41-71338fd4d62f",
+  "scryfall_uri": "https://scryfall.com/card/mh1/220/arcums-astrolabe?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{S}",
+  "cmc": 1.0,
+  "type_line": "Snow Artifact",
+  "oracle_text": "({S} can be paid with one mana from a snow source.)\nWhen this artifact enters, draw a card.\n{1}, {T}: Add one mana of any color.",
+  "keywords": [],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [],
+  "color_identity": [],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "filter",
+   "cards": 0
+  },
+  "mana": {
+   "cost": "",
+   "snow": true
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Reach Through Mists",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+  "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Instant — Arcane",
+  "oracle_text": "Draw a card.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Sleight of Hand",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "05a039ad-1689-4d13-b393-6c1219583b5d",
+  "scryfall_uri": "https://scryfall.com/card/woe/67/sleight-of-hand?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 2
+  },
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Portent",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "e744dbb6-2d56-462a-8d49-d79c73944048",
+  "scryfall_uri": "https://scryfall.com/card/dsc/74/portent?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of target player's library, then put them back in any order. You may have that player shuffle.\nDraw a card at the beginning of the next turn's upkeep.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "any order, later",
+   "cards": 3
+  },
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Careful Study",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "32e9aa23-fc0a-4b82-82f9-1659c304428c",
+  "scryfall_uri": "https://scryfall.com/card/ody/70/careful-study?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{U}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Draw two cards, then discard two cards.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "discard",
+   "cards": 2
+  },
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Abundant Growth",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "947a2665-2f4d-4193-8768-118f85334549",
+  "scryfall_uri": "https://scryfall.com/card/ecc/97/abundant-growth?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhen this Aura enters, draw a card.\nEnchanted land has \"{T}: Add one mana of any color.\"",
+  "keywords": [
+   "Enchant"
+  ],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "fix",
+   "cards": 0
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Abundant Harvest",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "34841228-31ac-48ac-b6d6-486b5e1e07dd",
+  "scryfall_uri": "https://scryfall.com/card/cmm/269/abundant-harvest?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Choose land or nonland. Reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and the rest on the bottom of your library in a random order.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "land or nonland",
+   "cards": 0
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Adventurous Impulse",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "5bf49f39-b3d5-4148-8dc2-b5b5011769d2",
+  "scryfall_uri": "https://scryfall.com/card/j25/621/adventurous-impulse?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 3,
+   "takes": [
+    "creature",
+    "land"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Commune with Beavers",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "9108fffb-90f4-444e-8d3e-46a3d4ff3681",
+  "scryfall_uri": "https://scryfall.com/card/fin/182/commune-with-beavers?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. You may reveal an artifact, creature, or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 3,
+   "takes": [
+    "artifact",
+    "creature",
+    "land"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Commune with Dinosaurs",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "27ca27f0-95a5-4292-b30b-1db3e9d639f8",
+  "scryfall_uri": "https://scryfall.com/card/msc/814/commune-with-dinosaurs?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of your library. You may reveal a Dinosaur or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 5,
+   "takes": [
+    "dinosaur",
+    "land"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Commune with Spirits",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "68f8ed23-024e-414f-bbb2-ab73fbe21b69",
+  "scryfall_uri": "https://scryfall.com/card/neo/180/commune-with-spirits?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top four cards of your library. You may reveal an enchantment or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 4,
+   "takes": [
+    "enchantment",
+    "land"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Commune with Nature",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "d4ed4260-5f38-4b55-ba6e-9f54f04d2360",
+  "scryfall_uri": "https://scryfall.com/card/woe/166/commune-with-nature?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 5,
+   "takes": [
+    "creature"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Oath of Nissa",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "c4efdbab-711d-4269-9b24-b05d36f7e5c7",
+  "scryfall_uri": "https://scryfall.com/card/ogw/140/oath-of-nissa?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Legendary Enchantment",
+  "oracle_text": "When Oath of Nissa enters, look at the top three cards of your library. You may reveal a creature, land, or planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\nYou may spend mana as though it were mana of any color to cast planeswalker spells.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 3,
+   "takes": [
+    "creature",
+    "land",
+    "planeswalker"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Ancient Stirrings",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "82f18e7d-5c42-47c4-8e74-3fccc9b7b1f0",
+  "scryfall_uri": "https://scryfall.com/card/2xm/151/ancient-stirrings?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top five cards of your library. You may reveal a colorless card from among them and put it into your hand. Then put the rest on the bottom of your library in any order.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 5,
+   "takes": [
+    "colorless"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Seed of Hope",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "863d6607-912b-4186-9874-87d5473ec481",
+  "scryfall_uri": "https://scryfall.com/card/mom/204/seed-of-hope?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "oracle_text": "Mill two cards. You may put a permanent card from among the milled cards into your hand. You gain 2 life. (To mill two cards, put the top two cards of your library into your graveyard.)",
+  "keywords": [
+   "Mill"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "draw": {
+   "rule": "take",
+   "cards": 2,
+   "takes": [
+    "permanent"
+   ]
+  },
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Insist",
+  "tags": [
+   "Draw"
+  ],
+  "oracle_id": "518684d9-467a-4936-a3d9-17d23db4622c",
+  "scryfall_uri": "https://scryfall.com/card/tor/127/insist?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "The next creature spell you cast this turn can't be countered.\nDraw a card.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Draw",
+  "simulation_category": "Draw",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "G"
+  }
+ }
+]
