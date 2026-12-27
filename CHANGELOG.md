@@ -1,5 +1,19 @@
 # Changelog
 
+## Ranking of ramp pieces of 1 and 2 mana (2026-12-27)
+
+New test, [tests/test_ramp_ranking](tests/test_ramp_ranking/README.md), with what the owner asks of ramp: 2 mana or
+less, and lands from the library if possible. `lib/` does not change, nor does the decklist.
+
+- **Ranking**: 33 cards, with and without a board wipe that destroys the ramp creatures. After Sol
+  Ring, the best ones are Wild Growth, Utopia Sprawl, Search for Tomorrow, Nature's Lore and Three
+  Visits. Explore, Growth Spiral and Planar Genesis give half of what Rampant Growth
+  gives, or less.
+- **Order on turn 1**: with ramp and a draw card of 1 mana in hand, ramp goes first. The two do not
+  compete.
+- **Proportion**: with 15 pieces, Sol Ring, four of 1 mana and ten of 2 take the plan from 63.1% to
+  68.3%. The owner will change the deck later.
+
 ## X spells do not wait for a fifth mana (2026-12-27)
 
 ### Simulator
