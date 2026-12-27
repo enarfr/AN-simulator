@@ -7,7 +7,7 @@ published: 2026-07-16
 duration: 8:51
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: mulligan, consistency, card selection
 cards:
 - Heraldic Banner
@@ -27,7 +27,7 @@ By Rebell Lily, published on YouTube on 16 July 2026: <https://www.youtube.com/w
 
 If one half of the deck wants to win early and the other half late, you will often draw a bit of each and be able to use neither. The remedy is not a more powerful card but *glue*: cheap cards that are good with any hand, because they find what is missing or serve both halves. To know which glue your deck needs, ask each bad hand which card would have saved it.
 
-**For this deck:** we asked its bad hands, and the most common answer is a ramp piece. Cheap draw, the usual glue, helps it less than ramp, lands or Bombs do.
+**For this deck:** we asked its bad hands, and the most common answer is a ramp piece. Cheap draw, the usual glue, also helps if it chooses the card, but lands and ramp help more.
 
 ## Rules
 
@@ -57,7 +57,7 @@ If one half of the deck wants to win early and the other half late, you will oft
 - **When:** You know which kind of glue the deck needs.
 - **Do:** Exchange eight of the more expensive cards, around 4 and 5 mana, for eight cheaper ones. Play test hands, look at your mulligans and adjust.
 - **Why:** Those are the first costs that fill up with cards.
-- **Limits:** In this deck, eight cheap draw spells are not the best use of eight places (see Checks).
+- **Limits:** In this deck, cheap draw spells are not the best use of those eight places (see Checks).
 - **Basis:** Judgement
 - **Source:** [7:25](https://www.youtube.com/watch?v=wU9uB1tXjCA&t=445s), [7:40](https://www.youtube.com/watch?v=wU9uB1tXjCA&t=460s)
 
@@ -72,7 +72,7 @@ If one half of the deck wants to win early and the other half late, you will oft
 | A Bomb, or a Bomb or a land | 19% | 11% |
 | Two changes | 17% | 16% |
 
-**Does cheap draw work as glue?** A little. Eight of those spells, in place of the most expensive Others of the recommended deck, add 2.9 points of plan success and take 1.1 from success with cards left. Two lands, two ramp pieces and four Bombs in the same places add 8.4 and 1.8.
+**Does cheap draw work as glue?** A little, and more if it also chooses the card. Eight spells that only draw one, in place of the most expensive Others of the recommended deck, add 2.4 points of plan success and take 1.2 from success with cards left. Eight copies of Preordain would add 5.1 and 2.4, at least as much as eight Bombs of 5 mana (3.9 and 2.4), although a real deck can only have one. Two lands, two ramp pieces and four Bombs in the same places add 8.6 and 2.6.
 
 **It disagrees with two earlier videos only in appearance.** RL-DRAW-3 and RL-SCALE-2 say that cheap card selection gives little. They talk about the whole game, and this one about the first hand.
 

@@ -7,7 +7,7 @@ published: 2026-03-12
 duration: 24:32
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: mana curve, commander cost
 cards:
 - Meren of Clan Nel Toth
@@ -98,4 +98,4 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 | RL-CURVE-2 and 3 | It has 22 cards of 5 mana or more where the table has 7. In Karsten's model this is better than the table, both in games of 7 turns and in games of 10. In short games, four of the most expensive cards could cost less, for a gain of 0.8%. In long games the change makes it worse |
 | RL-CURVE-4 | Adrix and Nev, Twincasters needs nothing before it, except mana. It needs token makers *after* it. That is why the deck can do with few cards of 3 mana: turn 2 is for ramp and turn 3 for the commander |
 
-**So the curve does not say which cards to cut.** What the expensive cards do, and whether they arrive in time, matters more. The games are decided on turn 6 or 7. By turn 7 there has been mana for a card of 6 in 85% of games, for one of 7 in 63% and for one of 8 in 39% ([test_expensive_cards](../../tests/test_expensive_cards/README.md)). The owner keeps those that finish the game or fill the board, and gives up Koma, Cosmos Serpent and Gruff Triplets.
+**So the curve does not say which cards to cut.** What the expensive cards do, and whether they arrive in time, matters more. The games are decided on turn 6 or 7. By turn 7 there has been mana for a card of 6 in 81% of games, for one of 7 in 58% and for one of 8 in 34% ([test_expensive_cards](../../tests/test_expensive_cards/README.md)). The owner keeps those that finish the game or fill the board, and gives up Koma, Cosmos Serpent and Gruff Triplets.

@@ -7,7 +7,7 @@ published: 2025-05-08
 duration: 13:05
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: removal, interaction, board wipes, template
 cards:
 - Ancient Animus
@@ -122,7 +122,7 @@ The deck has 15 answers, counted in the same way as in the other entries. Some c
 | Suppression | Cyclonic Rift, Ezuri's Predation, Pest Infestation |
 
 - **The number.** The deck pushes its own plan, so the rule gives 12. Access Denied, Spell Swindle, Pest Infestation and Nissa, Ascended Animist are also Bombs, so only 11 places are just for answers. The first three stop something and make tokens with the same spell, so counting them twice is not the trap of RL-OVERLAP-1. At the owner's tables the others also stop threats, so the total can come closer to 12: without Kenrith's Transformation and Rapid Hybridization it is 13 ([test_deck_changes](../../tests/test_deck_changes/README.md)).
-- **What each answer costs.** In [test_templates](../../tests/test_templates/README.md), going from 18 to 12 gives 3.8 points of plan success. From 12 to 8 it gives only 1.3, and the chance of having an answer by turn 5 falls from 81% to 66%.
+- **What each answer costs.** In [test_templates](../../tests/test_templates/README.md), going from 18 to 12 gives 3.7 points of plan success. From 12 to 8 it gives only 1.3, and the chance of having an answer by turn 5 falls from 81% to 66%.
 - **The mix is right.** Few cards suppress the board, and that is what the rule asks of a deck like this one.
 - **RL-REMOVAL-4 is this deck's best tool.** Its four Bombs with an answer included cost no place at all. The author's example for token decks, Sundering Growth, cannot be played here because it is also white.
 - **RL-REMOVAL-5.** Nissa, Ascended Animist is the only one that repeats, against artifacts and enchantments.

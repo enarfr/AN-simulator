@@ -7,7 +7,7 @@ published: 2026-10-15
 duration: 11:44
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: cuts, template, mana curve, lands, interaction, draw, ramp
 cards:
 - Magma Opus
@@ -176,7 +176,7 @@ These are the cards left without lands, ramp and the five draw spells, with the 
 - **At 5 and above, the two references disagree.** By the author's table the deck has three times as many as it should. By Karsten's calculation the number is right, and we tested it: this deck keeps 97.6% of the best result in 7 turns, and the author's table 96.2% ([test_mana_curve](../../tests/test_mana_curve/README.md)). So the curve is no reason to cut.
 - **What neither of them has is cards above 6 mana.** The deck has six: Avenger of Zendikar, Craterhoof Behemoth, Ezuri's Predation, Hornet Queen, Somberwald Beastmaster and Koma, Cosmos Serpent. The other three of the nine cost 6: Gruff Triplets, Rampaging Baloths and Season of Weaving.
 - **At 3, they agree: there are few.** It is partly on purpose. With ramp on turn 2, turn 3 is for Adrix and Nev, Twincasters.
-- **The report also prefers cheaper Bombs, with another measure.** The best card to add is a Bomb that costs 4 (section 5), and putting one in place of Hornet Queen adds 1.5 points of plan success (section 6).
+- **The report also prefers cheaper Bombs, with another measure.** The best card to add is a Bomb that costs 4 (section 5), and putting one in place of Hornet Queen would add 1.9 points of plan success (section 6).
 
 ### Which card meets both conditions?
 
@@ -188,15 +188,15 @@ The owner keeps it, for a reason that no count can see. With the commander it ma
 
 | Change to the recommended deck | Lands / ramp / Bombs | Plan success | Success with cards left |
 | --- | --- | ---: | ---: |
-| None | 37 / 11 / 20 | 71.9% | 56.4% |
-| 2 interaction cards → 1 land and 1 ramp piece | 38 / 12 / 20 | 74.9% | 57.0% |
-| 2 interaction cards → 2 Bombs | 37 / 11 / 22 | 73.3% | 57.3% |
-| 4 interaction cards → 1 land, 1 ramp piece and 2 Bombs | 38 / 12 / 22 | 76.3% | 57.9% |
-| 4 interaction cards → 4 Bombs | 37 / 11 / 24 | 74.4% | 58.0% |
+| None | 37 / 11 / 20 | 66.4% | 52.7% |
+| 2 interaction cards → 1 land and 1 ramp piece | 38 / 12 / 20 | 69.5% | 53.5% |
+| 2 interaction cards → 2 Bombs | 37 / 11 / 22 | 67.8% | 53.6% |
+| 4 interaction cards → 1 land, 1 ramp piece and 2 Bombs | 38 / 12 / 22 | 70.9% | 54.4% |
+| 4 interaction cards → 4 Bombs | 37 / 11 / 24 | 68.8% | 54.3% |
 
 - **What it costs.** If Ezuri's Predation is one of them, two cuts leave 9 cheap interaction cards (3 mana or less) instead of 10, and four cuts leave 7. The chance of having seen one by turn 5 goes from 74% to 70% or 61%.
 - **It does not prove that interaction is what should go.** The simulator has no opponents and treats all the Others alike, so any of them gives the same result.
-- **The 38 and 12 appear in the report too.** With six Others fewer, its best deck has 38 lands, 12 ramp pieces and 24 Bombs (section 4). The methods are different, so this is a hint and not a proof.
+- **The 38 lands appear in the report too.** With six Others fewer, its best deck has 38 lands, 11 ramp pieces and 25 Bombs (section 4). The methods are different, so this is a hint and not a proof.
 
 ### Does it contradict the video on counterspells?
 

@@ -7,7 +7,7 @@ published: 2026-12-03
 duration: 15:48
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: counterspells, interaction, protection
 cards:
 - An Offer You Can't Refuse
@@ -179,9 +179,9 @@ The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* a
 
 | Recommended deck | Plan success | Success with cards left | A cheap counterspell in hand at the end of turn 4 |
 | --- | ---: | ---: | ---: |
-| As it is, with 5 | 71.9% | 56.4% | 37.7% |
-| 3 Others → 3 counterspells of 2 mana | 71.9% | 56.4% | 53.6% |
-| Without the 3 new Bombs, with 3 more Others in their place | 68.9% | 54.3% | 37.7% |
+| As it is, with 5 | 66.4% | 52.7% | 37.9% |
+| 3 Others → 3 counterspells of 2 mana | 66.4% | 52.7% | 54.0% |
+| Without the 3 new Bombs, with 3 more Others in their place | 63.5% | 50.7% | 37.9% |
 
 The Others taken out in the test were Ezuri's Predation, Avenger of Zendikar and Gruff Triplets, and taking out three cheap ones instead gave the same rates. The simulator does not know what is lost with them. Of those three, the owner only gives up Gruff Triplets, and its place goes to a Bomb. The changes proposed in [test_deck_changes](../../tests/test_deck_changes/README.md) leave the seven counterspells as they are and take the places from removal.
 
@@ -209,7 +209,7 @@ So the first 5-mana Bomb has no protection on turn 4. It also means that the two
 
 ### A limit of the simulator that this video shows
 
-Access Denied and Spell Swindle count as Bombs that can be cast on turn 4 at will. In a real game they need an opponent's spell, and one that costs enough to make many tokens. If they are counted as Others, plan success falls from 71.9% to 70.0% and success with cards left from 56.4% to 55.1%. The real value is somewhere between the two.
+Access Denied and Spell Swindle count as Bombs that can be cast on turn 4 at will. In a real game they need an opponent's spell, and one that costs enough to make many tokens. If they are counted as Others, plan success falls from 66.4% to 64.7% and success with cards left from 52.7% to 51.6%. The real value is somewhere between the two.
 
 ### What could be tested
 

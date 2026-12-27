@@ -7,7 +7,7 @@ published: 2025-04-24
 duration: 8:52
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: pace of the game, scaling, threat assessment
 cards:
 - Coalition Victory

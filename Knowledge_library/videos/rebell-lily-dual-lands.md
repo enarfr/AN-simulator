@@ -7,7 +7,7 @@ published: 2025-01-09
 duration: 10:55
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: colours, dual lands, lands
 cards:
 - Dauthi Slayer
@@ -108,17 +108,17 @@ Do not share the lands evenly between the colours, or in proportion to the cards
 
 ## Applied to this project
 
-*Plan success* is the rate of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4. Its simulator ignores colours, so this was tested apart, in [test_color_sources](../../tests/test_color_sources/README.md).
+*Plan success* is the rate of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4. Its simulator counts the colours of the mana and the lands that enter tapped, and these tests are in [test_color_sources](../../tests/test_color_sources/README.md).
 
 | Rule | In this deck |
 | --- | --- |
 | RL-COLOR-1 and 4 | Its plan needs green on turn 2 for the ramp, both colours on turn 3 for the commander, and whatever the Bomb asks for on turn 4, usually green |
 | RL-COLOR-2 | With its 36 lands, only two cards lack sources: Counterspell on turn 2 (it needs 28 blue and there are 20) and Invoke the Ancients (32 green, and there are 29). Counterspell is not a real problem: turn 2 is for ramp, and by turn 4 it needs about 23 and there are 24 |
 | RL-COLOR-5 | Adrix and Nev, Twincasters needs 16 of each colour. It has 29 green and 24 blue, counting the ramp |
-| RL-COLOR-6 | 22 of the 35 lands make green and 20 make blue, with 9 that make both. 42 of the 64 spells need green and 24 need blue, so there is room to lean towards green: with 13 Forests and 8 Islands plan success is 63.8, and it is 63.4 with today's 11 and 10 |
+| RL-COLOR-6 | 22 of the 35 lands make green and 20 make blue, with 9 that make both. 42 of the 64 spells need green and 24 need blue, so there is room to lean towards green: with 13 Forests and 8 Islands plan success is 64.7, and it is 64.4 with today's 11 and 10 |
 
-**How many dual lands?** With colours and tapped lands in the calculation, plan success is 58.8 without any, 63.4 with today's 9, 65.2 with 15 and 66.0 with 21. After that they add nothing. This only holds for ideal dual lands, which always enter untapped: six more that enter tapped lower it to 55.2.
+**How many dual lands?** Plan success is 59.5 without any, 64.4 with today's 9, 66.0 with 15 and 66.7 with 21. With 30 and no basics it falls to 55.9, because the ramp has nothing to find. This only holds for ideal dual lands, which always enter untapped: six more that enter tapped lower it to 56.5.
 
-**Which ones?** Waterlogged Grove, Misty Rainforest, Willowrush Verge and Barkchannel Pathway add 0.4 points each in place of an Island. Turbulent Wilderness, Sodden Verdure and Botanical Sanctum do no better than a basic. They depend on what is in play and often enter tapped on turn 3, when the commander needs the mana. The owner chose the first four. Three of them take the places of the lands that always enter tapped, and with all four the plan goes from 63.4 to 68.3.
+**Which ones?** Waterlogged Grove, Misty Rainforest, Willowrush Verge and Barkchannel Pathway add 0.3 to 0.4 points each in place of an Island. Turbulent Wilderness, Sodden Verdure and Botanical Sanctum do little better than a basic. They depend on what is in play and often enter tapped on turn 3, when the commander needs the mana. The owner chose the first four. Three of them take the places of the lands that always enter tapped, and with all four the plan goes from 64.3 to 68.8.
 
-**What it does not change.** The deck that the report recommends is still better than today's when colours count. But the ramp pieces to take out are different: Fanatic of Rhonas and Planar Genesis are better cuts than Rampant Growth and Farseek, which make the colour that is missing.
+**What it changes in the report.** Not the numbers of cards that it recommends, which are the same as when any land paid for anything. But it does change the ramp pieces to take out: Planar Genesis, Growth Spiral, Lotus Cobra and Explore. Rampant Growth and Farseek stay, because they find the colour that is missing.

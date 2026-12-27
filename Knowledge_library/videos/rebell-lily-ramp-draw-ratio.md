@@ -7,7 +7,7 @@ published: 2026-03-26
 duration: 22:38
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: ramp, draw, lands, mana curve, template
 cards:
 - Divination
@@ -115,6 +115,6 @@ Ramp and draw share 24 places, over at least 38 lands. What decides the split is
 | Ramp and draw | 24 | 30 | 25 |
 
 - **The report goes in the author's direction** in the three groups, with a different method.
-- **Is 11 or 12 ramp enough?** This video and our model say yes for long games, and that more is better if the games are decided around turn 7. The owner says that they are, on turn 6 or 7. Counting also what late ramp does with landfall, the best number is 13 ([test_landfall_ramp](../../tests/test_landfall_ramp/README.md)). In both cases the difference between 12 and 16 pieces is small: between 1 and 2% of the mana in play. The report takes ramp out for Bombs and a land, not for draw, so this alone does not close its question.
-- **RL-RATIO-6 misleads in this deck.** By that count, Explore and Growth Spiral are worth twice as much as a Rampant Growth. In the report they are the two worst ramp pieces (appendix C), because they only put a land into play if you have a spare one in hand.
+- **Is 11 or 12 ramp enough?** This video and our model say yes for long games, and that more is better if the games are decided around turn 7. The owner says that they are, on turn 6 or 7. Counting also what late ramp does with landfall, the best number is 12 or 13 ([test_landfall_ramp](../../tests/test_landfall_ramp/README.md)). In both cases the difference between 12 and 16 pieces is small: between 1 and 2% of the mana in play. The report takes ramp out for Bombs and a land, not for draw, so this alone does not close its question.
+- **RL-RATIO-6 misleads in this deck.** By that count, Explore and Growth Spiral are worth twice as much as a Rampant Growth. In the report they are two of the three worst ramp pieces (appendix C), because they only put a land into play if you have a spare one in hand.
 - **RL-RATIO-4 is met.** All the ramp costs 2 or less, below the 4 of Adrix and Nev, Twincasters.

@@ -7,7 +7,7 @@ published: 2025-04-10
 duration: 8:46
 read: 2026-12-23
 deck: f23f7eaf
-report: 40053160
+report: 3fb3402e
 topics: draw, engines
 cards:
 - Archmage Emeritus
@@ -116,6 +116,6 @@ The deck has 15 cards with the Draw tag. By the types of RL-DRAW-2:
 
 - **RL-DRAW-5 is met.** The engines reward creating tokens (Idol of Oblivion), attacking with many creatures (Toski, Bearer of Secrets and Ohran Frostfang) and casting expensive spells (Up the Beanstalk). It is what the deck does.
 - **RL-DRAW-6 is not.** There are five engines, or six with Garruk, Primal Hunter. The chance of having seen one by turn 6 is 51% or 58%, instead of 69%.
-- **The simulator has nothing to say about engines.** The report only counts the five cheapest spells as draw, and the rest are Others. Its plan ends on turn 4, before an engine pays for itself. That those five add little (section 5 of the [report](../../manuals/optimization-report.md)) does not mean that the deck needs less draw.
+- **The simulator has nothing to say about engines.** The report only counts the five cheapest spells as draw, and the rest are Others. Its plan ends on turn 4, before an engine pays for itself. Those five add 4.4 points of plan success (section 1 of the [report](../../manuals/optimization-report.md)), and two of them would be enough for it (section 4). Neither figure says how much draw the deck needs in a long game.
 
 **What could be tested.** The number of engines, with a simulator that plays up to turn 8 or 10.
