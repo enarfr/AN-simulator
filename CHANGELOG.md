@@ -1,5 +1,64 @@
 # Changelog
 
+## X spells, Vineglimmer Snarl and blue mana (2026-12-27)
+
+### Simulator
+
+`lib/optimization.py` follows three decisions of the owner about how the deck is played:
+
+- **X spells** are cast for 5 mana in all. On turn 4, with exactly 4 mana to spend, they are cast
+  for 4. With 4 mana on a later turn they wait, and until now they did not. Pest Infestation always
+  costs 5, because its X counts twice and it cannot cost 4.
+- **Vineglimmer Snarl** shows no card and enters tapped on turn 1, if there is no draw spell of 1
+  mana and no Sol Ring in hand. In any other case it enters untapped, if there is a Forest or an
+  Island to show.
+- **Blue mana** is left for a counterspell whenever it can be. The generic part of a cost is paid
+  with colorless mana, then green, then blue, and at the end with the sources that make both. No
+  spell of the same turn is lost because of it.
+- **Checks**: `tests/test_color_sources/check.py` follows the three rules in 6,000 games, and finds
+  no illegal play and no payment that could have left more blue mana. Without the three rules, 1.5
+  million games are the same as before, one by one. A million games take 3% longer.
+
+### Results
+
+The notebook of Test 7 and the tests that use the simulator were run again. The table has the same
+two rates as in the entries below, and then the plan completed by turn 5 and a second Bomb cast by
+turn 6:
+
+| Version | Before | Now | Turns 5 and 6, before | Turns 5 and 6, now |
+|---|---|---|---|---|
+| Today's deck and mulligan | 63.1 / 45.5 | 63.1 / 45.6 | 82.3 / 58.7 | 81.3 / 57.8 |
+| Recommended deck and mulligan | 66.4 / 52.7 | 66.4 / 52.8 | 87.8 / 71.6 | 86.6 / 70.5 |
+| The ten changes of `tests/test_deck_changes` | 74.9 / 58.8 | 75.0 / 58.9 | 91.4 / 79.5 | 90.8 / 78.5 |
+
+- No recommendation changes: the numbers of cards, the mulligan and the cards to take out are the
+  same.
+- Turns 5 and 6 fall by about a point because of the X spells that wait with 4 mana. Vineglimmer
+  Snarl hardly matters, and the order of the mana changes no rate, because the simulator has no
+  opponents.
+- X spells count as 5 in the curve, so the deck has 25 cards of 5 mana or more, not 22
+  (`test_mana_curve`). Karsten's formula asks then for 36.5 lands in today's deck and 38.2 in the
+  recommended one (`test_land_count`).
+
+### Documentation
+
+- The rules and the numbers are new in the three documents of `manuals/`, in their figures and in
+  the knowledge library.
+- `manuals/make_pdf.py` also makes the PDF of the optimization report.
+
+### Changes that affect existing code
+
+- `BOMB_MANA` only has Sicarian Infiltrator and Nissa. The new `bomb_cost` gives the mana of any
+  Bomb, and says if it can also be cast for 4. It takes the X from the printed cost, with
+  `printed_cost` and `x_totals` of `lib/cards.py`.
+- `Cards` has one more field, `short`: the cards that can be cast for 4 on turn 4.
+- `pay_card` and `dearest` of `lib/mana.py` need the turn, because the cost of a card depends on it
+  (`price`). `untapped` says which sources are left after paying.
+- In `lib/draw.py`, the X spells are a kind of card of their own, `X_SPELL`, and `Notes` has one
+  more field, `late`, with the kinds after turn 4.
+- `tests/test_landfall_ramp/late_game.py` and `tests/test_one_mana_draw/independent.py` follow the
+  same rules.
+
 ## Manuals for technical Commander players (2026-12-27)
 
 Neither the simulator nor the results change.

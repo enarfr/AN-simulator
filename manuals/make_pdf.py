@@ -1,9 +1,9 @@
 """
-Makes the PDF of simulation-manual.md and test-results.md, next to each one.
+Makes the PDF of the three documents of this folder, next to each one.
 
 With the environment active, from the main folder of the repository:
 
-    python manuals/make_pdf.py                       # the two documents, in a few seconds
+    python manuals/make_pdf.py                       # the three documents, in a few seconds
     python manuals/make_pdf.py simulation-manual     # only one of them
 
 Mistune, which comes with JupyterLab, turns the Markdown into a web page, and Chrome or Chromium prints it. The environment
@@ -21,10 +21,10 @@ from pathlib import Path
 import mistune
 
 HERE = Path(__file__).resolve().parent
-DOCUMENTS = ("simulation-manual", "test-results")
+DOCUMENTS = ("simulation-manual", "test-results", "optimization-report")
 BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
 # Size and line height of the text. These are the ones that leave the fewest blank parts at the end of the pages
-TEXT = {"simulation-manual": "9.7pt/1.47", "test-results": "9.6pt/1.44"}
+TEXT = {"simulation-manual": "9.7pt/1.47", "test-results": "9.6pt/1.44", "optimization-report": "9.9pt/1.47"}
 # How much of the page a figure can take, for the ones that are not as wide as the text
 SIZES = {"manual-01-flow": "max-height:205mm", "results-02-the-story": "width:94%", "results-12-ten-changes": "width:86%"}
 
@@ -78,7 +78,7 @@ def web_page(name):
     body = re.sub(r'<td style="text-align:right">([^<]{1,14})</td>', r'<td style="text-align:right;white-space:nowrap">\1</td>', body)
     for image, size in SIZES.items():
         body = re.sub(rf'(<img [^>]*{image}[^>]*?)( ?/?>)', rf'\1 style="{size}"\2', body)
-    body = body.replace('src="figures/', f'src="{HERE.as_uri()}/figures/')
+    body = re.sub(r'src="(?!\w+:)', f'src="{HERE.as_uri()}/', body)
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
             f'<style>{STYLE.replace("TEXT", TEXT[name])}</style></head><body>{body}</body></html>')
 

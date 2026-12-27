@@ -67,7 +67,7 @@ The program has nine steps, and the section with the same number explains each o
 
 **After the games**
 
-9. **Aggregate the games.** Each metric is the average of a condition over the rows. Today's deck has a plan success of 63.1%, and 45.5% with cards left.
+9. **Aggregate the games.** Each metric is the average of a condition over the rows. Today's deck has a plan success of 63.1%, and 45.6% with cards left.
 
 Steps 3 to 8 are the function `_simulate` in `lib/optimization.py`, which is compiled.
 
@@ -126,16 +126,18 @@ If the text of a land, a ramp piece or a draw spell does not match any pattern, 
 
 ### 1.2 Costs
 
-Each card costs what is printed on it, with its colours. The cards that can be cast for different amounts have a fixed total:
+Each card costs what is printed on it, with its colours. For the cards that can be cast for different amounts, the total is fixed:
 
 | Card | Mana | What it pays for |
 | --- | :---: | --- |
-| Sylvan Offering, Multiple Choice | 4 | X = 3 |
-| Awaken the Woods | 4 | X = 2 |
+| Sylvan Offering, Multiple Choice | 5, or 4 on turn 4 | X = 4, or X = 3 |
+| Awaken the Woods | 5, or 4 on turn 4 | X = 3, or X = 2 |
 | Pest Infestation | 5 | X = 2 |
 | Sicarian Infiltrator | 5 | Its *squad* cost once. Without it, there are no tokens |
 | Nissa, Ascended Animist | 5 | {3}{G}{G}, with the two Phyrexian mana paid with 4 life |
 | Three Steps Ahead | 3 | One mode: the counterspell, or the draw |
+
+**An X spell costs five mana, except on turn 4 with exactly four mana to spend.** That happens when the land drop is missed but there is a ramp piece. The spell is then cast for four, because completing the plan is worth more than a bigger X. With four mana on any later turn, it waits. Pest Infestation has {X} twice, so it can only cost an odd amount, and it is always cast for five.
 
 Three Steps Ahead is modal. Besides those two modes, it can copy an artifact or a creature other than the commander, which is legendary. It counts as an Other: it can be protection, card draw or one more threat, but it is not part of the plan.
 
@@ -177,7 +179,7 @@ During a game, each mulligan decision is a lookup in these tables. A rule can al
 
 For each position, `shuffle` takes a random card from the ones that are left, and swaps it into place. It only goes as far as a game can reach: seven positions for each hand and, when a hand is kept, the next **40 positions of the library**.
 
-**Stopping at 40 does not change the result.** Each of those positions takes its card from the whole library, not only from the top 40, so the order is the same as in a full shuffle that is cut there. And 40 is more than enough. In its eight turns, a game uses 11 cards of the library on average, counting draws, draw spells and searches, and never more than 24 in three million games of today's deck. The cards that search for a land still look at the whole library, including the part that is not shuffled.
+**Stopping at 40 does not change the result.** Each of those positions takes its card from the whole library, not only from the top 40, so the order is the same as in a full shuffle that is cut there. And 40 is more than enough. In its eight turns, a game uses 11 cards of the library on average, counting draws, draw spells and searches, and never more than 24 in ten million games of today's deck. The cards that search for a land still look at the whole library, including the part that is not shuffled.
 
 ### 3.2 A random stream for each part of the game
 
@@ -277,12 +279,14 @@ On turn 2, a Forest is worth 10.50: it pays for Fertile Ground this turn (3), fo
 | Littjara Mirrorlake, Mosswort Bridge, Myriad Landscape | Always tapped |
 | Dreamroot Cascade | Untapped with two or more other lands in play |
 | Hinterland Harbor | Untapped with a Forest or an Island in play |
-| Vineglimmer Snarl | Untapped with a Forest or an Island in hand to reveal |
+| Vineglimmer Snarl | Untapped with a Forest or an Island in hand to reveal. Tapped on turn 1 if there is nothing to cast for one mana |
 | Rejuvenating Springs | Always untapped, because there are three opponents |
 | Breeding Pool | Always untapped: the 2 life are always paid |
 | The other 27 | Always untapped |
 
 That is why Dreamroot Cascade waits until turn 3 in game 311: with two other lands in play, it enters untapped and helps to pay for the commander.
+
+**On turn 1, Vineglimmer Snarl only reveals a card if there is a one-mana spell to cast:** a draw spell or Sol Ring. Otherwise its mana would not be used, so it enters tapped, and the opponents do not see the hand. On any other turn it needs to enter untapped, and it reveals a Forest or an Island whenever there is one. When it enters tapped on turn 1 and several lands allow the same plays, the ones that always enter tapped go before it, because Vineglimmer Snarl can still enter untapped later.
 
 ### 6.3 Lands with their own rules
 
@@ -302,7 +306,7 @@ The other abilities of the lands, such as making tokens or searching for more la
 While there is mana left, the simulator goes down the questions of Figure 5 and casts the first spell that can be paid for. Then it starts again from the top:
 
 1. **The commander.**
-2. **A Bomb,** if the commander is in play. If several can be paid for, the most expensive one goes first.
+2. **A Bomb,** if the commander is in play. If several can be paid for, the most expensive one goes first. Between two that cost the same, an X spell goes last, because it can be bigger later.
 3. **A ramp piece.** From turn 5 on, with the commander in play, also an **Other**, the most expensive one first.
 4. **A one-mana draw spell.** If it finds a land and none has been played this turn, the land is played.
 
@@ -319,7 +323,7 @@ The sources in play make one colour, either of the two, or colourless mana. The 
 
 1. **The coloured mana, from the sources of one colour.** The Forest pays for one of the two green mana of Nissa.
 2. **The colour that is missing, from the sources of both colours.** Dreamroot Cascade pays for the other one.
-3. **The generic mana, from the most limited sources:** first the colourless ones, then the ones of one colour, and at the end the ones of both colours. The three Islands pay for it.
+3. **The generic mana, leaving blue for the end:** first the colourless sources, then the green ones, then the blue ones, and at last the ones of both colours. The counterspells are blue, so blue is what should stay untapped. Here there is no green source left, and the three Islands pay for it.
 
 ![Paying for Nissa with six sources, in three steps, and a second spell that the same six sources cannot pay for](figures/manual-07-paying.png)
 
@@ -327,7 +331,7 @@ The sources in play make one colour, either of the two, or colourless mana. The 
 
 Fertile Ground is left, and it can still pay for a green or a blue spell.
 
-In the third step, sometimes several sources of one colour could pay, and the best choice depends on the next spell. If a Forest and two Islands are left, and one of them has to pay, `pay` does not choose. It keeps an interval: there may be one green source left, or none. The next payment only has to fit in that interval, so **a spell is rejected only if no way of tapping the sources pays for it.** In the box of Figure 7, Invoke the Ancients costs five mana and there are six sources, but only three of them make green, and it needs four.
+In the third step, the best choice can depend on the next spell. If a Forest and two Islands are left, and one of them has to pay, the Forest should do it, unless another spell of the same turn needs green. So `pay` does not choose yet. It keeps an interval: there may be one green source left, or none. The next payment only has to fit in that interval, so **a spell is rejected only if no way of tapping the sources pays for it.** What is still open at the end of the turn is decided in favour of blue. In the box of Figure 7, Invoke the Ancients costs five mana and there are six sources, but only three of them make green, and it needs four.
 
 ### 7.3 Ramp pieces
 
@@ -365,11 +369,11 @@ From turn 5 on, the mana that is left goes to Others. The simulator does not kno
 
 Each spell chooses the option with **the best chance of casting a Bomb by turn 4.** The function `chance` calculates it as an expected value over the next cards of the library, in a simplified game: every land enters untapped, and the only thing that counts about colours is having one source of each. A Bomb by turn 4 is worth 1, and one that comes a turn late, 0.3. If two options are equal, the one that is more likely to leave three useful cards in hand is taken.
 
-![Ponder shows three cards in game 311. Putting them back is worth 1.000, and shuffling them away 0.907. Below, what is expected on each turn if they stay](figures/manual-08-ponder.png)
+![Ponder shows three cards in game 311. Putting them back is worth 1.000, and shuffling them away 0.906. Below, what is expected on each turn if they stay](figures/manual-08-ponder.png)
 
 *Figure 8. The decision with Ponder on turn 1 of game 311.*
 
-In game 311, Ponder shows Nissa, Fertile Ground and Sylvan Offering (Figure 8). If they stay on top, they are drawn by turn 3, and the cards in hand are enough for the plan: Fertile Ground on turn 2, the commander on turn 3 and Sylvan Offering on turn 4. The value is 1, in any of the six orders. After a shuffle, the plan would have to work with Tangled Florahedron as the ramp piece and Sicarian Infiltrator as the Bomb. It would be done by turn 4 with a probability of 0.876, and on turn 5 with 0.102, so its value is 0.876 + 0.3 × 0.102 = 0.907. The three cards stay, and Ponder draws Nissa.
+In game 311, Ponder shows Nissa, Fertile Ground and Sylvan Offering (Figure 8). If they stay on top, they are drawn by turn 3, and the cards in hand are enough for the plan: Fertile Ground on turn 2, the commander on turn 3 and Sylvan Offering on turn 4. The value is 1, in any of the six orders. After a shuffle, the plan would have to work with Tangled Florahedron as the ramp piece and Sicarian Infiltrator as the Bomb. It would be done by turn 4 with a probability of 0.876, and on turn 5 with 0.101, so its value is 0.876 + 0.3 × 0.101 = 0.906. The three cards stay, and Ponder draws Nissa.
 
 Three more details:
 
@@ -408,7 +412,7 @@ If something never happens, its turn is 99. `DONE` and `USEFUL4` decide the two 
 
 > **Input:** a row for each game. **Output:** the percentages, with their margins. **Code:** `METRICS` and `summary`, in `lib/optimization.py`.
 
-Each metric is the average of a condition over all the rows. In a million games of today's deck, 631,042 rows have `DONE` ≤ 4, so plan success is **63.1%**. In 454,876 of them `USEFUL4` ≥ 3 as well, so success with cards left is **45.5%**. `summary` calculates these two and another 13, which are in [appendix A](#appendix-a-metrics).
+Each metric is the average of a condition over all the rows. In a million games of today's deck, 631,315 rows have `DONE` ≤ 4, so plan success is **63.1%**. In 456,082 of them `USEFUL4` ≥ 3 as well, so success with cards left is **45.6%**. `summary` calculates these two and another 13, which are in [appendix A](#appendix-a-metrics).
 
 The margin at 95% confidence of a percentage *p* with *N* games is
 
@@ -417,7 +421,7 @@ The margin at 95% confidence of a percentage *p* with *N* games is
 | Games | Plan success | Margin |
 | ---: | ---: | ---: |
 | 100 | 59.0 | ± 9.6 |
-| 1,000 | 61.6 | ± 3.0 |
+| 1,000 | 61.7 | ± 3.0 |
 | 10,000 | 62.7 | ± 0.9 |
 | 100,000 | 63.0 | ± 0.3 |
 | 1,000,000 | 63.1 | ± 0.1 |
@@ -444,12 +448,12 @@ These are the million games, compared one by one:
 
 | The plan is completed... | Games |
 | --- | ---: |
-| With both decks | 625,220 |
-| With neither of them | 345,026 |
-| Only with the Forest | 23,932 |
-| Only with Combine Chrysalis | 5,822 |
+| With both decks | 625,492 |
+| With neither of them | 344,769 |
+| Only with the Forest | 23,916 |
+| Only with Combine Chrysalis | 5,823 |
 
-In 97% of the games, the swap does not change the outcome. The gain comes from the other 3%: (23,932 − 5,822) / 1,000,000 = **+1.81 points**.
+In 97% of the games, the swap does not change the outcome. The gain comes from the other 3%: (23,916 − 5,823) / 1,000,000 = **+1.81 points**.
 
 ### 10.2 Precision
 
@@ -461,7 +465,7 @@ Figure 10 shows it with the same swap, measured 20 times in each way, with 100,0
 
 *Figure 10. The gain of the same swap, measured 20 times with the same shuffles for both decks and 20 times with separate ones.*
 
-Both ways estimate the same gain, and neither has a bias: with enough games they reach the same value, which is +1.82 with 20 million. What changes is how far each measurement falls from it. With the same shuffles, the standard deviation is 0.05 instead of 0.22. So each measurement, and also the average of several, is usually closer to the real gain. In Figure 10, the averages are 1.79 and 1.75. **That is why every comparison in this project uses the same shuffles.**
+Both ways estimate the same gain, and neither has a bias: with enough games they reach the same value, which is +1.81 with 20 million. What changes is how far each measurement falls from it. With the same shuffles, the standard deviation is 0.05 instead of 0.21. So each measurement, and also the average of several, is usually closer to the real gain. In Figure 10, the averages are 1.79 and 1.74. **That is why every comparison in this project uses the same shuffles.**
 
 The same applies to two mulligan rules, because the hands of each game do not depend on the rule.
 
@@ -542,17 +546,17 @@ The main checks do not use the simulator's own code. They read the cards and mak
 
 | Question | Check | Result |
 | --- | --- | --- |
-| Is every play legal? | `tests/test_color_sources/check.py` replays 4,500 games with its own table of cards, and looks at every land and every payment | No illegal play, and no spell left in hand that could be paid for |
-| Is it right about what can be paid for? | The same program compares `pay` with every way of tapping the sources, in more than a million payments | They always agree |
-| Do the draw spells follow their text, and is the best option chosen? | `tests/test_one_mana_draw/check.py` values each option in another way, in about 100,000 games | No wrong text, and no wrong choice |
+| Is every play legal? | `tests/test_color_sources/check.py` replays 6,000 games with its own table of cards, and looks at every land and every payment | No illegal play, and no spell left in hand that could be paid for |
+| Is it right about what can be paid for? | The same program compares `pay` with every way of tapping the sources, in about a million payments | They always agree, and none leaves more blue mana |
+| Do the draw spells follow their text, and is the best option chosen? | `tests/test_one_mana_draw/check.py` values each option in another way, in more than 80,000 games | No wrong text, and no wrong choice |
 | And the other draw cards that can be tried? | `tests/test_draw_ranking/check.py` does the same with 28 cards | No wrong text, and no wrong choice |
-| Does an independent simulator give the same percentages? | `tests/test_one_mana_draw/independent.py` plays the plan without colours | 71.2% and 71.1%, the same within the margin |
+| Does an independent simulator give the same percentages? | `tests/test_one_mana_draw/independent.py` plays the plan without colours | 71.2% in both, and 66.0% without the five draw cards |
 | Does it agree with the exact calculator? | Both calculate the same simplified deck (section 11) | 60.84% and 60.90%, within the margin |
 | Are the games still the same after a change that should not affect them? | `tests/test_run_time/run.py` compares 1,080,000 games of 18 decks with the stored ones | All of them are the same |
 | Can an old result be used after a change? | `tests/test_run_time/check.py` changes a rule in each file, and the cost of a card | The percentages are always the new ones |
 | Is the example of this manual a real game? | `manuals/figures/example_game.py` compares its game with the one of the compiled simulator | The same row |
 
-To verify that the first check can find errors, some rules were broken on purpose, and 200 games were replayed. If tapped lands give mana at once, it finds 174 illegal plays. If Dreamroot Cascade asks for one other land instead of two, it finds 5. If the commander needs no blue mana, it finds 3.
+To verify that the first check can find errors, some rules were broken on purpose, one at a time, and 1,200 games were replayed. If tapped lands give mana at once, it finds 3,791 illegal plays. If X spells are cast for four on any turn, it finds 294. If Vineglimmer Snarl always reveals a card, 77. If the commander needs no blue mana, 66. And if Dreamroot Cascade asks for one other land instead of two, 35.
 
 ## 15. Usage
 
@@ -574,7 +578,7 @@ deck = real_deck(real_costs=True)              # today's deck, with its costs, c
 keep = rule_policy({"L": 2, "R": 1}, 5)        # 2+ lands and 1+ ramp, up to 5 mulligans
 games = simulate(deck, keep)                   # a million games, with the seed 2026
 
-print(summary(games, ("T4", "T4g3")))          # {'T4': 63.1042, 'T4g3': 45.4876}
+print(summary(games, ("T4", "T4g3")))          # {'T4': 63.1315, 'T4g3': 45.6082}
 print(games[311])                              # the row of game 311
 ```
 
@@ -622,7 +626,7 @@ rule = rule_policy((seven, seven, six, five, {}), n_mulligans=4,
                    priority=(R, L, O, D, B),                   # what goes to the bottom first
                    hold={"L": 3, "R": 1, "B": 1})              # what stays in hand, if it can
 
-print(summary(simulate(deck, rule), ("T4", "T4g3")))           # {'T4': 64.2881, 'T4g3': 49.0804}
+print(summary(simulate(deck, rule), ("T4", "T4g3")))           # {'T4': 64.3162, 'T4g3': 49.2167}
 ```
 
 `Lmax` and `Rmax` are the most lands and ramp pieces that the hand can have. A list means that any of its conditions is enough, and `{}` accepts any hand.
@@ -635,7 +639,8 @@ After the change, run the checks in [section 14](#14-validation). If the games a
 
 | What to change | Where |
 | --- | --- |
-| How much mana a Bomb needs | `BOMB_MANA`, in `lib/optimization.py` |
+| How much mana a Bomb needs | `BOMB_MANA` and `bomb_cost`, in `lib/optimization.py` |
+| When an X spell is cast for four | `price`, in `lib/mana.py` |
 | How a text is read | `ENTERS`, `DRAW_TEXTS`, `land_mana` and `ramp_mana`, in `lib/cards.py`. Then `python -m lib.cards` |
 | The values of `look_ahead` | The constants at the start of `lib/mana.py` |
 | What a draw spell does | `lib/draw.py` |
@@ -666,18 +671,18 @@ Everything that `summary` returns, with the columns of [section 8](#8-record-the
 | Name | What it is | How it is calculated | Today |
 | --- | --- | --- | ---: |
 | `T4` | **Plan success** | `DONE` ≤ 4 | 63.1% |
-| `T4g3` | **Success with cards left** | and `USEFUL4` ≥ 3 | 45.5% |
-| `T4g2`, `T4g4` | The same, with 2 or 4 useful cards | and `USEFUL4` ≥ 2, or ≥ 4 | 57.1%, 27.4% |
+| `T4g3` | **Success with cards left** | and `USEFUL4` ≥ 3 | 45.6% |
+| `T4g2`, `T4g4` | The same, with 2 or 4 useful cards | and `USEFUL4` ≥ 2, or ≥ 4 | 57.2%, 27.6% |
 | `answer` | Plan success with a cheap answer in hand | and `ANSWERS4` ≥ 1 | 37.5% |
-| `T5` | Plan done by turn 5 | `DONE` ≤ 5 | 82.3% |
-| `B2` | Second Bomb cast by turn 6 | `BOMBS6` ≥ 2 | 58.8% |
+| `T5` | Plan done by turn 5 | `DONE` ≤ 5 | 81.3% |
+| `B2` | Second Bomb cast by turn 6 | `BOMBS6` ≥ 2 | 57.8% |
 | `C3` | Commander cast by turn 3 | `COMMANDER` ≤ 3 | 84.1% |
 | `flood` | Three or more lands in hand at the end of turn 4 | `LANDS4` ≥ 3 | 4.2% |
-| `spare` | One or more ramp pieces in hand at the end of turn 4 | `RAMP4` ≥ 1 | 42.2% |
+| `spare` | One or more ramp pieces in hand at the end of turn 4 | `RAMP4` ≥ 1 | 42.3% |
 | `hand` | Cards in the opening hand | mean of `HAND` | 6.6 |
-| `mana58` | Mana spent on Bombs and Others on turns 5 to 8 | mean of `MANA58` | 17.6 |
+| `mana58` | Mana spent on Bombs and Others on turns 5 to 8 | mean of `MANA58` | 17.8 |
 | `idle` | How many of those turns had no Bomb and no Other | mean of `IDLE58` | 0.54 |
-| `empty8` | No useful card in hand at the end of turn 8 | `USEFUL8` = 0 | 50.6% |
+| `empty8` | No useful card in hand at the end of turn 8 | `USEFUL8` = 0 | 49.8% |
 | `mulls` | Mulligans taken | mean of `MULLIGANS` | 0.87 |
 
 ## Appendix B. Files
@@ -699,4 +704,4 @@ Everything that `summary` returns, with the columns of [section 8](#8-record-the
 | `tests/test_mana_curve/goldfish.py`, `tests/test_landfall_ramp/late_game.py` | Two other models that some tests need, explained in [Tests and results](test-results.md) | |
 | `main-simulator.ipynb`, `test1` to `test7` | The introduction, and the main studies | 15 |
 | `manuals/figures/` | The figures, and `make_figures.py` to draw them | |
-| `manuals/make_pdf.py` | Makes the PDFs of the two documents | |
+| `manuals/make_pdf.py` | Makes the PDFs of the three documents in `manuals/` | |
