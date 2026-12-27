@@ -42,9 +42,9 @@ log = []                                                # what happens, in order
 now = {"values": None}                                  # what a function is doing meanwhile
 
 
-def todays_deck():
+def todays_deck(cut=(), add=()):
     """The deck and the mulligan rule of the example: two lands and a ramp piece, and up to five mulligans."""
-    return real_deck(real_costs=True), rule_policy({"L": 2, "R": 1}, 5)
+    return real_deck(cut, add, real_costs=True), rule_policy({"L": 2, "R": 1}, 5)
 
 
 def names(cards, start=0, stop=None):
@@ -206,11 +206,13 @@ def turns_of(plays, hand):
     return turns
 
 
-def tell(game=GAME, seed=SEED):
+def tell(game=GAME, seed=SEED, cut=(), add=()):
     """Play a game and return its story: the hands that were seen, the cards that went to the bottom, the library, a list of
-    turns and the row of results. The lines that follow are the ones of `_simulate` in lib/optimization.py for one game."""
+    turns and the row of results. The lines that follow are the ones of `_simulate` in lib/optimization.py for one game.
+    `cut` and `add` are cards to swap, by their names, as in `real_deck`."""
     np.seterr(over="ignore")                            # the random numbers overflow on purpose
-    (base_deck, cards), (keep, bottom) = todays_deck()
+    (base_deck, cards), (keep, bottom) = todays_deck(cut, add)
+    NAMES[len(CARDS):] = add                            # the new cards go after the ones of the deck
     deck, hand = np.empty_like(base_deck), np.empty(48, dtype=base_deck.dtype)
     row = np.zeros(sim.COLUMNS, dtype=np.int16)
     log.clear()

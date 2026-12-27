@@ -146,7 +146,7 @@ def what_stops_the_plan(name):
     left.bar(range(6), allowed, width=0.62, color=[STUDY] * 5 + [ACCENT])
     for k, value in enumerate(allowed):
         left.annotate(f"{value:.1f}", (k, value), (0, 3), textcoords="offset points", ha="center", weight="bold" if k == 5 else "normal")
-    left.set(ylim=(0, 72), title="Mulligans help, but only up to a point", xlabel="Maximum number of mulligans", ylabel="Plan success (%)")
+    left.set(ylim=(0, 72), title="Plan success (%)", xlabel="Maximum number of mulligans")
     left.set_xticks(range(6))
     left.grid(axis="y")
     no_frame(left, "left")

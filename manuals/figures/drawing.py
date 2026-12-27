@@ -102,6 +102,34 @@ class Sheet:
         if number is not None:
             self.badge(x + 2, y + 2, number)
 
+    def terminator(self, x, y, w, h, title):
+        """The start or the end of a flowchart."""
+        self.ax.plot((x + h / 2, x + w - h / 2), (y + h / 2, y + h / 2), color=INK, linewidth=0.72 * h, solid_capstyle="round", zorder=3)
+        self.text(x + w / 2, y + h / 2, title, size=8.5, weight="bold", color="white", ha="center", inside=(x, y, w, h))
+
+    def process(self, x, y, w, h, number, title, body="", code="", fill="#ffffff", edge="#b9c4d0"):
+        """A step of a flowchart: its number, its title, the function that does it on the right, and what it does below."""
+        self.shape(x, y, w, h, fill, edge, radius=5)
+        left, lines = x + (30 if number else 12), body.count("\n") + 1 if body else 0
+        top = y + h / 2 - 7 * lines
+        if number:
+            self.badge(x + 15, top if lines < 2 else top + 1, number)
+        self.text(left, top, title, size=9, weight="bold", inside=(x, y, w, h))
+        if code:
+            self.text(x + w - 9, top, code, size=7.2, color=SOFT, mono=True, ha="right", inside=(x, y, w, h))
+        if body:
+            self.text(left, top + 8 + 7 * lines, body, size=8.2, inside=(x, y, w, h))
+
+    def decision(self, x, y, w, h, title, more="", size=8.5, mono=False):
+        """A question of a flowchart: a diamond. Below the question, a condition or the table that answers it."""
+        self.ax.add_patch(Polygon([(x, y + h / 2), (x + w / 2, y), (x + w, y + h / 2), (x + w / 2, y + h)], closed=True,
+                                  facecolor=ACCENT_SOFT, edgecolor=ACCENT, linewidth=1, zorder=2))
+        middle = y + h / 2
+        self.text(x + w / 2, middle - (6.5 if more else 0), title, size=size, weight="bold", ha="center", inside=(x + 5, y, w - 10, h))
+        if more:
+            self.text(x + w / 2, middle + 7.5, more, size=7.2 if mono else size - 0.3, color=SOFT if mono else INK, mono=mono, ha="center",
+                      inside=(x + 5, y, w - 10, h))
+
     def data(self, x, y, w, h, title, body="", size=8.5):
         """A file or a table: a white sheet with a folded corner."""
         fold = 9
@@ -114,17 +142,6 @@ class Sheet:
         self.text(x + w / 2, middle - 7.5 * lines, title, size=size, weight="bold", ha="center", inside=(x, y, w, h))
         if body:
             self.text(x + w / 2, middle + 7.5, body, size=size - 0.5, color=SOFT, ha="center", inside=(x, y, w, h))
-
-    def question(self, x, y, w, h, title, code="", size=8.5):
-        """A decision: a box with two pointed sides."""
-        p = 11
-        self.ax.add_patch(Polygon([(x, y + h / 2), (x + p, y), (x + w - p, y), (x + w, y + h / 2), (x + w - p, y + h), (x + p, y + h)],
-                                  closed=True, facecolor=ACCENT_SOFT, edgecolor=ACCENT, linewidth=1, zorder=2))
-        self.text(x + w / 2, y + h / 2 - (7 if code else 0), title, size=size, weight="bold", ha="center", inside=(x + 5, y, w - 10, h))
-        if code:
-            lines = title.count("\n")
-            self.text(x + w / 2, y + h / 2 + 8 + 6 * lines, code, size=size - 1.2, color=SOFT, mono=True, ha="center",
-                      inside=(x + 5, y, w - 10, h))
 
     def arrow(self, *points, label="", at=None, ha="center", color=LINE, width=1.4, dashed=False, size=8):
         """A line through some points that ends in an arrow. The label goes at `at`, or in the middle of the first stretch."""

@@ -4,7 +4,7 @@ Draws the figures of simulation-manual.md and test-results.md, and leaves them i
 With the environment active, from the main folder of the repository:
 
     python manuals/figures/make_figures.py              # all of them, in about a minute
-    python manuals/figures/make_figures.py map turn     # only the ones with these words in their name
+    python manuals/figures/make_figures.py flow turn    # only the ones with these words in their name
 
 The manual's figures are in manual_figures.py, the ones for the results in results_figures.py, and their style in drawing.py.
 """
