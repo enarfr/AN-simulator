@@ -1,0 +1,113 @@
+version,piece,group,impact,error of impact,a reason to keep a hand,pressure,"pressure, if in hand",plan success,"plan success, if in hand",with cards left,"with cards left, if in hand",commander on turn 3,"commander on turn 3, if in hand"
+today's deck,Sol Ring,ranking,669.777,1.803,True,0.647,5.453,3.069,23.75,1.099,10.302,1.82,14.337
+today's deck,Utopia Sprawl,to compare,252.418,1.102,True,0.244,1.963,2.29,19.909,1.212,14.345,1.543,13.251
+today's deck,Birds of Paradise,to compare,221.53,1.062,True,0.214,1.816,2.01,18.547,0.985,13.252,1.373,12.505
+today's deck,Llanowar Elves,to compare,190.256,1.049,True,0.184,1.552,1.764,16.287,0.777,11.335,1.125,10.251
+today's deck,Arcane Signet,to compare,172.797,1.013,True,0.167,1.349,1.194,10.91,0.163,5.578,0.986,8.844
+today's deck,Search for Tomorrow,ranking,136.582,1.029,True,0.132,1.182,1.085,10.267,0.256,6.665,0.428,4.161
+today's deck,Nature's Lore,ranking,125.962,0.947,True,0.122,0.973,0.967,8.919,0.064,4.717,0.675,6.131
+today's deck,Three Visits,ranking,125.962,0.947,True,0.122,0.973,0.967,8.919,0.064,4.717,0.675,6.131
+today's deck,Farseek,ranking,105.253,0.93,True,0.102,0.828,0.756,7.085,-0.055,3.688,0.585,5.355
+today's deck,Fertile Ground,to compare,104.722,0.927,True,0.101,0.827,0.744,6.999,-0.099,3.301,0.564,5.197
+today's deck,Rampant Growth,ranking,100.0,0.927,True,0.097,0.783,0.729,6.837,-0.07,3.557,0.577,5.281
+today's deck,Shared Roots,ranking,100.0,0.927,True,0.097,0.783,0.729,6.837,-0.07,3.557,0.577,5.281
+today's deck,Emergent Sequence,ranking,100.0,0.927,True,0.097,0.783,0.729,6.837,-0.07,3.557,0.577,5.281
+today's deck,Into the North,ranking,100.0,0.927,True,0.097,0.783,0.729,6.837,-0.07,3.557,0.577,5.281
+today's deck,Sakura-Tribe Elder,ranking,100.0,0.927,True,0.097,0.783,0.729,6.837,-0.07,3.557,0.577,5.281
+today's deck,Edge of Autumn,ranking,94.798,0.924,True,0.092,0.762,0.735,6.865,-0.066,3.576,0.577,5.281
+today's deck,Glimpse the Core,ranking,78.102,0.93,True,0.075,0.599,0.539,5.081,-0.237,2.014,0.3,2.722
+today's deck,Wayfarer's Bauble,ranking,62.576,0.957,True,0.06,0.453,-0.064,-0.632,-0.648,-1.947,-0.149,-1.452
+today's deck,Explore,to compare,37.351,0.947,True,0.036,0.239,0.287,2.604,-0.3,1.173,-0.047,-0.476
+today's deck,Studious First-Year,ranking,24.622,0.931,True,0.024,0.146,-0.3,-2.821,-0.847,-3.794,-0.481,-4.614
+today's deck,Font of Fertility,ranking,24.622,0.931,True,0.024,0.146,-0.3,-2.821,-0.847,-3.794,-0.481,-4.614
+today's deck,Diligent Farmhand,ranking,24.622,0.931,True,0.024,0.146,-0.3,-2.821,-0.847,-3.794,-0.481,-4.614
+today's deck,Dawntreader Elk,ranking,21.42,0.315,False,0.021,0.19,-0.113,-1.998,-1.378,-15.985,-0.153,-2.724
+today's deck,Growth Spiral,to compare,21.012,0.951,True,0.02,0.104,0.157,1.396,-0.429,-0.0,-0.197,-1.893
+today's deck,Planar Genesis,ranking,16.847,0.983,True,0.016,0.049,-0.178,-1.783,-0.784,-3.252,-0.621,-6.012
+today's deck,Neverwinter Dryad,ranking,12.192,0.939,True,0.012,0.036,-0.371,-3.522,-0.913,-4.442,-0.601,-5.761
+today's deck,Embodiment of Spring,ranking,-7.129,0.324,False,-0.007,-0.109,-0.348,-5.9,-1.517,-18.287,-0.324,-5.578
+today's deck,Khalni Heart Expedition,ranking,-11.834,0.194,False,-0.011,-0.158,-0.134,-2.275,-1.395,-16.209,-0.164,-2.878
+recommended mulligan,Sol Ring,ranking,539.499,2.173,True,0.638,6.22,3.31,28.764,1.154,12.694,2.237,21.987
+recommended mulligan,Utopia Sprawl,to compare,209.494,1.344,True,0.248,2.29,2.526,24.66,1.261,17.976,1.925,20.77
+recommended mulligan,Birds of Paradise,to compare,185.243,1.302,True,0.219,2.143,2.265,23.357,1.036,16.829,1.768,20.02
+recommended mulligan,Llanowar Elves,to compare,159.669,1.286,True,0.189,1.837,2.02,20.737,0.823,14.536,1.519,17.372
+recommended mulligan,Arcane Signet,to compare,152.45,1.257,True,0.18,1.694,1.615,16.292,0.344,9.305,1.477,16.826
+recommended mulligan,Nature's Lore,ranking,119.051,1.196,True,0.141,1.313,1.403,14.119,0.24,8.226,1.212,14.125
+recommended mulligan,Three Visits,ranking,119.051,1.196,True,0.141,1.313,1.403,14.119,0.24,8.226,1.212,14.125
+recommended mulligan,Search for Tomorrow,ranking,113.357,1.253,True,0.134,1.423,1.272,13.736,0.227,8.808,0.743,10.27
+recommended mulligan,Farseek,ranking,104.296,1.179,True,0.123,1.169,1.224,12.323,0.136,7.208,1.127,13.271
+recommended mulligan,Fertile Ground,to compare,104.271,1.177,True,0.123,1.174,1.216,12.28,0.095,6.803,1.109,13.122
+recommended mulligan,Rampant Growth,ranking,100.0,1.176,True,0.118,1.116,1.195,12.008,0.119,7.026,1.12,13.193
+recommended mulligan,Shared Roots,ranking,100.0,1.176,True,0.118,1.116,1.195,12.008,0.119,7.026,1.12,13.193
+recommended mulligan,Emergent Sequence,ranking,100.0,1.176,True,0.118,1.116,1.195,12.008,0.119,7.026,1.12,13.193
+recommended mulligan,Into the North,ranking,100.0,1.176,True,0.118,1.116,1.195,12.008,0.119,7.026,1.12,13.193
+recommended mulligan,Sakura-Tribe Elder,ranking,100.0,1.176,True,0.118,1.116,1.195,12.008,0.119,7.026,1.12,13.193
+recommended mulligan,Edge of Autumn,ranking,97.148,1.174,True,0.115,1.106,1.198,12.017,0.121,7.035,1.12,13.193
+recommended mulligan,Glimpse the Core,ranking,82.295,1.178,True,0.097,0.905,1.006,9.976,-0.055,5.141,0.859,10.375
+recommended mulligan,Wayfarer's Bauble,ranking,64.477,1.191,True,0.076,0.715,0.347,3.451,-0.523,0.413,0.32,5.389
+recommended mulligan,Explore,to compare,38.518,1.178,True,0.046,0.38,0.612,5.709,-0.228,3.032,0.425,5.797
+recommended mulligan,Studious First-Year,ranking,35.865,1.165,True,0.042,0.385,0.109,0.815,-0.736,-1.937,-0.001,1.766
+recommended mulligan,Font of Fertility,ranking,35.865,1.165,True,0.042,0.385,0.109,0.815,-0.736,-1.937,-0.001,1.766
+recommended mulligan,Diligent Farmhand,ranking,35.865,1.165,True,0.042,0.385,0.109,0.815,-0.736,-1.937,-0.001,1.766
+recommended mulligan,Planar Genesis,ranking,28.788,1.214,True,0.034,0.234,0.224,1.385,-0.674,-1.738,-0.074,0.145
+recommended mulligan,Neverwinter Dryad,ranking,25.433,1.174,True,0.03,0.251,0.031,-0.089,-0.812,-2.818,-0.125,0.38
+recommended mulligan,Growth Spiral,to compare,24.698,1.182,True,0.029,0.218,0.47,4.177,-0.372,1.508,0.265,4.049
+recommended mulligan,Dawntreader Elk,ranking,21.051,0.393,False,0.025,0.242,-0.125,-2.15,-1.472,-16.981,-0.165,-2.854
+recommended mulligan,Embodiment of Spring,ranking,6.36,0.461,False,0.008,0.141,-0.159,-2.544,-1.475,-16.939,-0.089,-1.368
+recommended mulligan,Khalni Heart Expedition,ranking,-10.238,0.239,False,-0.012,-0.154,-0.145,-2.415,-1.489,-17.19,-0.177,-3.006
+without Sol Ring,Sol Ring,ranking,582.993,2.079,True,0.735,5.989,3.629,27.256,1.706,14.394,2.234,17.136
+without Sol Ring,Utopia Sprawl,to compare,222.896,1.21,True,0.281,2.219,2.664,22.445,1.697,17.648,1.856,15.467
+without Sol Ring,Birds of Paradise,to compare,200.373,1.176,True,0.253,2.097,2.359,21.024,1.43,16.366,1.661,14.621
+without Sol Ring,Llanowar Elves,to compare,177.39,1.168,True,0.224,1.849,2.119,18.881,1.225,14.523,1.411,12.413
+without Sol Ring,Arcane Signet,to compare,145.909,1.067,True,0.184,1.47,1.347,12.058,0.471,7.831,1.158,10.168
+without Sol Ring,Search for Tomorrow,ranking,133.956,1.15,True,0.169,1.479,1.355,12.339,0.627,9.362,0.613,5.732
+without Sol Ring,Nature's Lore,ranking,120.041,1.041,True,0.151,1.213,1.138,10.214,0.347,6.731,0.847,7.498
+without Sol Ring,Three Visits,ranking,120.041,1.041,True,0.151,1.213,1.138,10.214,0.347,6.731,0.847,7.498
+without Sol Ring,Farseek,ranking,103.997,1.022,True,0.131,1.07,0.917,8.352,0.219,5.661,0.752,6.701
+without Sol Ring,Fertile Ground,to compare,103.687,1.018,True,0.131,1.071,0.905,8.278,0.174,5.283,0.73,6.537
+without Sol Ring,Rampant Growth,ranking,100.0,1.019,True,0.126,1.026,0.89,8.108,0.202,5.518,0.743,6.62
+without Sol Ring,Shared Roots,ranking,100.0,1.019,True,0.126,1.026,0.89,8.108,0.202,5.518,0.743,6.62
+without Sol Ring,Emergent Sequence,ranking,100.0,1.019,True,0.126,1.026,0.89,8.108,0.202,5.518,0.743,6.62
+without Sol Ring,Into the North,ranking,100.0,1.019,True,0.126,1.026,0.89,8.108,0.202,5.518,0.743,6.62
+without Sol Ring,Sakura-Tribe Elder,ranking,100.0,1.019,True,0.126,1.026,0.89,8.108,0.202,5.518,0.743,6.62
+without Sol Ring,Edge of Autumn,ranking,95.567,1.015,True,0.12,1.004,0.895,8.14,0.206,5.54,0.743,6.62
+without Sol Ring,Glimpse the Core,ranking,84.197,1.029,True,0.106,0.856,0.716,6.539,0.05,4.137,0.47,4.163
+without Sol Ring,Wayfarer's Bauble,ranking,64.385,1.034,True,0.081,0.642,-0.038,-0.218,-0.479,-0.637,-0.114,-0.969
+without Sol Ring,Explore,to compare,41.818,1.035,True,0.053,0.401,0.359,3.304,-0.137,2.414,0.024,0.212
+without Sol Ring,Studious First-Year,ranking,37.991,1.016,True,0.048,0.366,-0.236,-2.079,-0.649,-2.235,-0.44,-4.026
+without Sol Ring,Font of Fertility,ranking,37.991,1.016,True,0.048,0.366,-0.236,-2.079,-0.649,-2.235,-0.44,-4.026
+without Sol Ring,Diligent Farmhand,ranking,37.991,1.016,True,0.048,0.366,-0.236,-2.079,-0.649,-2.235,-0.44,-4.026
+without Sol Ring,Planar Genesis,ranking,31.094,1.074,True,0.039,0.259,-0.103,-0.964,-0.581,-1.662,-0.594,-5.553
+without Sol Ring,Growth Spiral,to compare,30.068,1.042,True,0.038,0.276,0.237,2.186,-0.243,1.433,-0.137,-1.258
+without Sol Ring,Neverwinter Dryad,ranking,27.82,1.027,True,0.035,0.252,-0.315,-2.815,-0.723,-2.918,-0.562,-5.162
+without Sol Ring,Dawntreader Elk,ranking,15.25,0.332,False,0.019,0.168,-0.139,-2.445,-1.252,-14.903,-0.179,-3.195
+without Sol Ring,Embodiment of Spring,ranking,6.604,1.028,True,0.008,0.086,-0.416,-3.757,-0.796,-3.601,-0.693,-6.378
+without Sol Ring,Khalni Heart Expedition,ranking,-10.195,0.215,False,-0.013,-0.176,-0.139,-2.445,-1.252,-14.903,-0.179,-3.195
+without the ramp that puts lands from the hand,Sol Ring,ranking,658.812,2.5,True,0.663,5.418,3.138,23.626,1.274,11.482,1.863,14.335
+without the ramp that puts lands from the hand,Utopia Sprawl,to compare,245.298,1.537,True,0.247,1.928,2.356,19.773,1.392,15.273,1.585,13.167
+without the ramp that puts lands from the hand,Birds of Paradise,to compare,216.102,1.485,True,0.218,1.79,2.08,18.513,1.173,14.295,1.409,12.429
+without the ramp that puts lands from the hand,Llanowar Elves,to compare,185.655,1.474,True,0.187,1.532,1.83,16.315,0.961,12.428,1.153,10.189
+without the ramp that puts lands from the hand,Arcane Signet,to compare,171.116,1.421,True,0.172,1.357,1.254,11.071,0.359,6.983,1.015,8.846
+without the ramp that puts lands from the hand,Search for Tomorrow,ranking,131.945,1.447,True,0.133,1.152,1.097,10.012,0.391,7.506,0.412,3.863
+without the ramp that puts lands from the hand,Nature's Lore,ranking,124.677,1.335,True,0.126,0.978,1.022,9.09,0.252,6.076,0.695,6.129
+without the ramp that puts lands from the hand,Three Visits,ranking,124.677,1.335,True,0.126,0.978,1.022,9.09,0.252,6.076,0.695,6.129
+without the ramp that puts lands from the hand,Farseek,ranking,105.16,1.313,True,0.106,0.841,0.81,7.342,0.126,5.046,0.603,5.378
+without the ramp that puts lands from the hand,Fertile Ground,to compare,104.799,1.309,True,0.106,0.841,0.797,7.247,0.083,4.679,0.583,5.227
+without the ramp that puts lands from the hand,Rampant Growth,ranking,100.0,1.309,True,0.101,0.795,0.781,7.074,0.108,4.893,0.595,5.306
+without the ramp that puts lands from the hand,Shared Roots,ranking,100.0,1.309,True,0.101,0.795,0.781,7.074,0.108,4.893,0.595,5.306
+without the ramp that puts lands from the hand,Emergent Sequence,ranking,100.0,1.309,True,0.101,0.795,0.781,7.074,0.108,4.893,0.595,5.306
+without the ramp that puts lands from the hand,Into the North,ranking,100.0,1.309,True,0.101,0.795,0.781,7.074,0.108,4.893,0.595,5.306
+without the ramp that puts lands from the hand,Sakura-Tribe Elder,ranking,100.0,1.309,True,0.101,0.795,0.781,7.074,0.108,4.893,0.595,5.306
+without the ramp that puts lands from the hand,Edge of Autumn,ranking,94.571,1.305,True,0.095,0.773,0.785,7.097,0.111,4.91,0.595,5.306
+without the ramp that puts lands from the hand,Glimpse the Core,ranking,78.208,1.319,True,0.079,0.611,0.582,5.31,-0.067,3.332,0.305,2.726
+without the ramp that puts lands from the hand,Wayfarer's Bauble,ranking,63.293,1.349,True,0.064,0.467,-0.047,-0.458,-0.507,-0.744,-0.171,-1.583
+without the ramp that puts lands from the hand,Explore,to compare,39.166,1.354,True,0.039,0.257,0.33,2.895,-0.12,2.597,-0.051,-0.467
+without the ramp that puts lands from the hand,Studious First-Year,ranking,25.593,1.318,True,0.026,0.157,-0.302,-2.749,-0.723,-2.683,-0.529,-4.873
+without the ramp that puts lands from the hand,Font of Fertility,ranking,25.593,1.318,True,0.026,0.157,-0.302,-2.749,-0.723,-2.683,-0.529,-4.873
+without the ramp that puts lands from the hand,Diligent Farmhand,ranking,25.593,1.318,True,0.026,0.157,-0.302,-2.749,-0.723,-2.683,-0.529,-4.873
+without the ramp that puts lands from the hand,Growth Spiral,to compare,23.063,1.363,True,0.023,0.122,0.191,1.641,-0.255,1.394,-0.209,-1.917
+without the ramp that puts lands from the hand,Dawntreader Elk,ranking,21.086,0.431,False,0.021,0.195,-0.115,-2.092,-1.317,-15.557,-0.163,-2.953
+without the ramp that puts lands from the hand,Planar Genesis,ranking,18.453,1.391,True,0.019,0.066,-0.155,-1.527,-0.619,-1.853,-0.644,-5.989
+without the ramp that puts lands from the hand,Neverwinter Dryad,ranking,13.148,1.334,True,0.013,0.047,-0.376,-3.447,-0.792,-3.326,-0.654,-6.021
+without the ramp that puts lands from the hand,Embodiment of Spring,ranking,-8.217,0.433,False,-0.008,-0.136,-0.365,-6.33,-1.473,-18.17,-0.35,-6.132
+without the ramp that puts lands from the hand,Khalni Heart Expedition,ranking,-11.809,0.266,False,-0.012,-0.168,-0.138,-2.396,-1.336,-15.794,-0.175,-3.123
