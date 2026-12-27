@@ -8,18 +8,18 @@
 
 | Games with this mana, at least | By turn 5 | Turn 6 | Turn 7 | Turn 8 |
 | --- | ---: | ---: | ---: | ---: |
-| 5 mana | 83.8% | 92.5% | 95.8% | 97.6% |
-| 6 mana | 51.2% | 70.2% | 80.9% | 88.2% |
-| 7 mana | 11.4% | 41.0% | 57.2% | 70.4% |
-| 8 mana | 3.7% | 13.3% | 34.0% | 49.2% |
+| 5 mana | 83.6% | 92.3% | 95.7% | 97.6% |
+| 6 mana | 51.2% | 70.1% | 80.7% | 88.1% |
+| 7 mana | 11.4% | 40.8% | 57.1% | 70.3% |
+| 8 mana | 3.6% | 13.3% | 33.9% | 49.1% |
 
 When one of the nine is in hand by turn 7, this is how often there has been mana for it:
 
 | Cards | Mana | By turn 6 | By turn 7 |
 | --- | ---: | ---: | ---: |
 | Gruff Triplets, Rampaging Baloths, Season of Weaving | 6 | 56 to 59% | 74 to 77% |
-| Avenger of Zendikar, Hornet Queen, Koma, Cosmos Serpent, Somberwald Beastmaster | 7 | 32 to 33% | 52 to 53% |
-| Craterhoof Behemoth, Ezuri's Predation | 8 | 11% | 29% |
+| Avenger of Zendikar, Hornet Queen, Koma, Cosmos Serpent, Somberwald Beastmaster | 7 | 32 to 33% | 52% |
+| Craterhoof Behemoth, Ezuri's Predation | 8 | 10 to 11% | 29% |
 
 On turn 6, 44% of the games have at least one of them in hand that could never be cast. On turn 7 it is 35%. With the changes of [test_deck_changes](../test_deck_changes/README.md) they are 39% and 32%.
 
@@ -27,9 +27,9 @@ The owner finishes the games with three of them. This is how often one is ready:
 
 | Finishers | By turn 6 | By turn 7 |
 | --- | ---: | ---: |
-| Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster | 12.3% | 18.8% |
-| Those three and another one of 5 mana | 21.6% | 28.7% |
-| Those three and Garruk Wildspeaker, who costs 4 and needs one more turn | 20.9% | 28.0% |
+| Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster | 12.3% | 18.7% |
+| Those three and another one of 5 mana | 21.5% | 28.7% |
+| Those three and Garruk Wildspeaker, who costs 4 and needs one more turn | 20.9% | 27.9% |
 
 **Conclusion**
 

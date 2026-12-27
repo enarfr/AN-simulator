@@ -1,33 +1,33 @@
 group,deck,commander T3,plan,"plan, cards left",plan T5,second Bomb
-cost,"any land pays for anything, none enters tapped",86.55,72.78,55.92,88.59,67.94
-cost,tapped lands only,83.36,68.27,52.41,86.93,66.17
-cost,colours only,82.91,68.91,53.08,85.7,64.83
-cost,both,79.64,64.38,49.27,83.97,62.9
-"cost, today's mulligan","any land pays for anything, none enters tapped",91.08,71.19,51.72,85.53,62.2
-"cost, today's mulligan",tapped lands only,87.79,66.93,48.55,84.2,60.88
-"cost, today's mulligan",colours only,87.47,67.44,49.11,82.82,59.45
-"cost, today's mulligan",both,84.14,63.13,45.61,81.32,57.84
-"cost, recommended deck","any land pays for anything, none enters tapped",83.81,72.77,57.87,89.59,73.92
-"cost, recommended deck",tapped lands only,81.92,69.78,55.5,89.0,73.35
-"cost, recommended deck",colours only,80.66,69.49,55.47,87.18,71.26
-"cost, recommended deck",both,78.66,66.44,52.8,86.54,70.55
-recommended,"without Explore, Growth Spiral, Rampant Growth and Farseek instead",77.15,64.75,51.28,85.06,68.74
-mulligan,the hands of 7 also need a land that makes green,80.77,65.11,49.41,84.75,63.39
-mulligan,the hands of 7 also need lands for both colours,80.75,64.83,48.25,84.61,62.94
-duals,0 dual lands (9 fewer),74.62,59.51,45.44,78.88,57.76
-duals,3 dual lands (6 fewer),77.81,62.73,47.95,81.74,60.56
-duals,6 dual lands (3 fewer),79.34,64.17,49.12,83.34,62.27
-duals,"12 dual lands (3 more, untapped)",80.49,65.21,49.92,84.71,63.67
-duals,"15 dual lands (6 more, untapped)",81.31,66.0,50.56,85.47,64.48
-duals,"18 dual lands (9 more, untapped)",81.74,66.4,50.88,85.87,64.93
-duals,"21 dual lands (12 more, untapped)",82.14,66.75,51.17,86.25,65.36
-duals,"30 dual lands (21 more, untapped)",68.94,55.9,42.8,81.73,61.03
-tapped,"12 dual lands (3 more, tapped)",77.38,61.04,46.58,83.9,62.91
-tapped,"15 dual lands (6 more, tapped)",73.8,56.54,43.0,83.73,62.84
-tapped,basics instead of the 3 that always enter tapped,82.11,67.8,52.14,85.01,63.9
-tapped,a basic instead of Fountainport,79.94,64.68,49.5,84.17,63.09
-tapped,"basics instead of those 3, and 15 dual lands",83.63,69.35,53.37,86.32,65.32
-basics,9 Forests and 12 Islands,78.72,63.58,48.58,83.16,62.07
-basics,13 Forests and 8 Islands,79.99,64.69,49.56,84.28,63.27
-basics,15 Forests and 6 Islands,79.84,64.51,49.48,84.14,63.19
-basics,17 Forests and 4 Islands,79.19,63.84,49.03,83.52,62.67
+cost,"any land pays for anything, none enters tapped",86.55,72.78,55.9,89.69,68.9
+cost,tapped lands only,83.36,68.27,52.37,88.28,67.49
+cost,colours only,82.91,68.91,53.07,86.79,65.74
+cost,both,79.64,64.38,49.25,85.28,64.13
+"cost, today's mulligan","any land pays for anything, none enters tapped",91.08,71.19,51.71,86.37,62.91
+"cost, today's mulligan",tapped lands only,87.78,66.93,48.52,85.25,61.89
+"cost, today's mulligan",colours only,87.46,67.44,49.1,83.66,60.14
+"cost, today's mulligan",both,84.13,63.13,45.6,82.34,58.78
+"cost, recommended deck","any land pays for anything, none enters tapped",83.81,72.77,57.86,90.74,74.91
+"cost, recommended deck",tapped lands only,81.93,69.78,55.48,90.3,74.46
+"cost, recommended deck",colours only,80.67,69.49,55.47,88.31,72.22
+"cost, recommended deck",both,78.66,66.44,52.79,87.79,71.59
+recommended,"without Explore, Growth Spiral, Rampant Growth and Farseek instead",77.15,64.75,51.27,86.42,70.05
+mulligan,the hands of 7 also need a land that makes green,80.77,65.1,49.39,86.08,64.64
+mulligan,the hands of 7 also need lands for both colours,80.75,64.83,48.23,85.93,64.18
+duals,0 dual lands (9 fewer),74.62,59.51,45.43,80.04,58.84
+duals,3 dual lands (6 fewer),77.81,62.73,47.94,82.95,61.7
+duals,6 dual lands (3 fewer),79.34,64.17,49.1,84.59,63.46
+duals,"12 dual lands (3 more, untapped)",80.48,65.2,49.89,86.03,64.92
+duals,"15 dual lands (6 more, untapped)",81.31,66.0,50.54,86.81,65.76
+duals,"18 dual lands (9 more, untapped)",81.74,66.4,50.85,87.22,66.23
+duals,"21 dual lands (12 more, untapped)",82.13,66.74,51.14,87.61,66.67
+duals,"30 dual lands (21 more, untapped)",68.94,55.89,42.75,83.8,62.82
+tapped,"12 dual lands (3 more, tapped)",77.37,61.04,46.54,85.39,64.24
+tapped,"15 dual lands (6 more, tapped)",73.79,56.54,42.95,85.46,64.32
+tapped,basics instead of the 3 that always enter tapped,82.11,67.8,52.13,86.19,65.07
+tapped,a basic instead of Fountainport,79.93,64.68,49.48,85.48,64.33
+tapped,"basics instead of those 3, and 15 dual lands",83.63,69.35,53.36,87.52,66.53
+basics,9 Forests and 12 Islands,78.71,63.58,48.56,84.45,63.28
+basics,13 Forests and 8 Islands,79.99,64.69,49.54,85.6,64.51
+basics,15 Forests and 6 Islands,79.83,64.5,49.46,85.45,64.44
+basics,17 Forests and 4 Islands,79.19,63.84,49.01,84.82,63.9

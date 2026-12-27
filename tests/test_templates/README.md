@@ -9,7 +9,7 @@
 | Template | Lands / ramp / draw / answers / theme | Plan success | With cards left | An answer by turn 5 | Ramp, draw and an answer by turn 5 |
 | --- | --- | ---: | ---: | ---: | ---: |
 | May 2025 | 38 / 10 / 12 / 18 / 21 | 67.0 | 53.1 | 92.3 | 53.7 |
-| July 2025 | 36 / 12 / 12 / 18 / 21 | 66.1 | 52.7 | 92.3 | 58.6 |
+| July 2025 | 36 / 12 / 12 / 18 / 21 | 66.1 | 52.6 | 92.3 | 58.6 |
 | March 2026 | 38 / 12 / 12 / 12 / 25 | 71.7 | 54.9 | 80.8 | 50.6 |
 | October 2026, with 8 answers | 38 / 12 / 12 / 8 / 29 | 72.9 | 55.4 | 65.9 | 40.8 |
 | *Today's deck* | 36 / 15 / 15 / 15 / 17 | 64.3 | 49.2 | 87.8 | 66.2 |
