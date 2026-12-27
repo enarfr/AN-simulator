@@ -38,6 +38,7 @@ Besides, each program compiled the simulator again, and no result was kept.
 - **The same results.** The notebook of Test 7 prints the same, and its files of data are identical. So are the ones of the ten tests that use the simulator.
 - **The same choices.** The four independent checks of the project find no illegal play and no wrong choice: `test_color_sources/check.py`, `test_one_mana_draw/check.py` and `independent.py`, and `test_draw_ranking/check.py`.
 - **Nothing out of date.** `check.py` changes a rule in each file of the simulator, and the cost of a card. The rates are always the ones of the new rule.
+- **New games since then.** All this was with the same rules. The same day, three decisions of the owner changed them: what an X spell costs, when Vineglimmer Snarl shows a card, and which mana is left for a counterspell. Between 1 and 2.5% of the games are others now, and `games.csv` has the new ones. Without the three rules, 1.5 million games of the 38 combinations were still the old ones. A million games of the recommended deck take 0.81 s, 3% more.
 
 **Limits**
 

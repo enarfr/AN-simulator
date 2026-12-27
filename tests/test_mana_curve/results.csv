@@ -2,10 +2,10 @@ part,deck,curve (1/2/3... mana),7 turns,10 turns
 curves,"Karsten (52 cards, scaled)",6/11/12/0/12/8,99.5,89.6
 curves,"video on the ratio (61 cards, without 12 ramp of 2 mana)",6/8/19/10/4/2,95.4,83.6
 curves,"video on the curve (39 cards, scaled)",5/13/14/9/7/1,96.2,83.8
-curves,this deck,8/9/4/6/13/3/4/2,97.6,90.8
-curves,"this deck, its 9 cards of 6 or more moved to 3 mana",8/9/13/6/13,96.9,84.8
-curves,"this deck, 4 of those 9 moved to 3 mana",8/9/8/6/13/3/2/0,98.4,88.7
-curves,"this deck, its 6 cards of 7 and 8 moved to 6 mana",8/9/4/6/13/9,98.5,90.5
+curves,this deck,8/9/4/3/16/3/4/2,97.8,91.3
+curves,"this deck, its 9 cards of 6 or more moved to 3 mana",8/9/13/3/16,97.4,85.5
+curves,"this deck, 4 of those 9 moved to 3 mana",8/9/8/3/16/3/2/0,98.7,89.3
+curves,"this deck, its 6 cards of 7 and 8 moved to 6 mana",8/9/4/3/16/9,98.7,91.0
 curves,best for 7 turns,4/10/11/0/12/9/3/0,100.0,93.3
 curves,best for 10 turns,0/0/10/0/14/11/9/5,95.2,100.0
 cards at the commander's cost,"3-mana commander, 0 cards of its cost",,100.0,

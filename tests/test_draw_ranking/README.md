@@ -15,34 +15,34 @@ Points that each card adds. The cards of the deck are in bold. The order is the 
 
 | Rank | Card in hand on turn 1 | Plan success | With cards left | Plan success, if it is the only draw card in hand | If there is another one | Cast on turn 1 | Plan success, if cast on turn 1 | All the games: plan success | All the games: with cards left |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | **Ponder** | +13.9 | +7.6 | +15.4 | +8.2 | 59% | +21.4 | +1.00 | +0.49 |
-| 2 | Portent | +13.3 | +6.3 | +15.0 | +6.3 | 59% | +21.4 | +0.91 | +0.33 |
-| 3 | **Preordain** | +13.0 | +7.5 | +14.4 | +7.4 | 59% | +20.0 | +0.92 | +0.48 |
-| 4 | Serum Visions | +12.1 | +6.8 | +13.7 | +5.6 | 59% | +19.2 | +0.84 | +0.42 |
-| 5 | Abundant Harvest | +11.9 | +4.7 | +13.1 | +7.1 | 61% | +18.5 | +0.82 | +0.30 |
-| 6 | **Gitaxian Probe** | +10.9 | +1.3 | +11.2 | +9.5 | 100% | +11.1 | +0.97 | +0.06 |
-| 7 | Elven Farsight | +10.1 | +2.0 | +11.2 | +5.9 | 61% | +15.3 | +0.71 | +0.07 |
-| 8 | Mishra's Bauble | +10.1 | +0.5 | +10.2 | +9.5 | 100% | +10.4 | +0.80 | −0.17 |
-| 9 | Urza's Bauble | +10.1 | +0.5 | +10.2 | +9.5 | 100% | +10.4 | +0.80 | −0.16 |
-| 10 | Sleight of Hand | +9.9 | +3.5 | +11.3 | +4.3 | 59% | +15.8 | +0.71 | +0.21 |
-| 11 | **Opt** | +9.8 | +3.1 | +11.1 | +4.5 | 59% | +15.4 | +0.69 | +0.18 |
-| 12 | Consider | +9.7 | +3.1 | +11.1 | +4.1 | 59% | +15.4 | +0.68 | +0.18 |
-| 13 | Commune with Beavers | +9.7 | +0.4 | +10.7 | +5.5 | 61% | +15.0 | +0.68 | −0.05 |
-| 14 | Careful Study | +9.6 | −2.5 | +11.0 | +4.1 | 59% | +15.3 | +0.68 | −0.15 |
-| 15 | Oath of Nissa | +9.5 | +0.2 | +10.6 | +5.3 | 61% | +14.8 | +0.67 | −0.06 |
-| 16 | Adventurous Impulse | +8.9 | −0.8 | +9.9 | +4.9 | 61% | +14.0 | +0.62 | −0.13 |
-| 17 | Arcum's Astrolabe | +8.9 | +0.9 | +9.9 | +4.9 | 72% | +12.5 | +0.63 | +0.02 |
-| 18 | Ancient Stirrings | +8.9 | −3.0 | +9.9 | +5.0 | 61% | +14.6 | +0.61 | −0.30 |
-| 19 | Commune with Dinosaurs | +8.6 | −3.6 | +9.6 | +4.8 | 61% | +14.2 | +0.59 | −0.34 |
-| 20 | Chromatic Star | +8.2 | +0.0 | +9.3 | +4.0 | 78% | +11.0 | +0.57 | −0.11 |
+| 1 | **Ponder** | +13.9 | +7.8 | +15.3 | +8.2 | 59% | +21.4 | +1.00 | +0.52 |
+| 2 | Portent | +13.3 | +6.7 | +15.0 | +6.3 | 59% | +21.4 | +0.91 | +0.39 |
+| 3 | **Preordain** | +13.0 | +7.7 | +14.4 | +7.4 | 59% | +19.9 | +0.92 | +0.51 |
+| 4 | Serum Visions | +12.1 | +7.1 | +13.7 | +5.6 | 59% | +19.2 | +0.84 | +0.46 |
+| 5 | Abundant Harvest | +11.9 | +4.9 | +13.1 | +7.1 | 61% | +18.5 | +0.83 | +0.32 |
+| 6 | **Gitaxian Probe** | +10.9 | +1.3 | +11.2 | +9.5 | 100% | +11.1 | +0.97 | +0.07 |
+| 7 | Elven Farsight | +10.1 | +2.3 | +11.2 | +5.9 | 61% | +15.3 | +0.71 | +0.13 |
+| 8 | Mishra's Bauble | +10.1 | +0.6 | +10.2 | +9.5 | 100% | +10.4 | +0.80 | −0.16 |
+| 9 | Urza's Bauble | +10.1 | +0.6 | +10.2 | +9.5 | 100% | +10.4 | +0.80 | −0.16 |
+| 10 | Sleight of Hand | +9.9 | +3.8 | +11.3 | +4.3 | 59% | +15.8 | +0.71 | +0.25 |
+| 11 | **Opt** | +9.8 | +3.3 | +11.1 | +4.5 | 59% | +15.4 | +0.69 | +0.21 |
+| 12 | Commune with Beavers | +9.7 | +0.7 | +10.7 | +5.5 | 61% | +15.0 | +0.68 | +0.01 |
+| 13 | Consider | +9.7 | +3.3 | +11.1 | +4.1 | 59% | +15.4 | +0.68 | +0.21 |
+| 14 | Careful Study | +9.6 | −2.3 | +11.0 | +4.1 | 59% | +15.3 | +0.68 | −0.14 |
+| 15 | Oath of Nissa | +9.5 | +0.5 | +10.6 | +5.4 | 61% | +14.7 | +0.67 | −0.01 |
+| 16 | Ancient Stirrings | +8.9 | −2.5 | +9.9 | +5.0 | 61% | +14.6 | +0.61 | −0.23 |
+| 17 | Adventurous Impulse | +8.9 | −0.4 | +9.9 | +4.9 | 61% | +13.9 | +0.62 | −0.07 |
+| 18 | Arcum's Astrolabe | +8.9 | +1.2 | +9.9 | +4.9 | 72% | +12.5 | +0.63 | +0.06 |
+| 19 | Commune with Dinosaurs | +8.6 | −3.2 | +9.6 | +4.8 | 61% | +14.2 | +0.59 | −0.27 |
+| 20 | Chromatic Star | +8.2 | +0.4 | +9.3 | +4.0 | 78% | +11.0 | +0.57 | −0.04 |
 | 21 | **Brainstorm** | +8.0 | +3.5 | +9.2 | +3.0 | 59% | +12.5 | +0.59 | +0.27 |
-| 22 | Seed of Hope | +8.0 | −0.7 | +8.8 | +4.4 | 61% | +12.7 | +0.56 | −0.12 |
-| 23 | Commune with Spirits | +8.0 | −2.8 | +8.9 | +4.3 | 61% | +13.1 | +0.55 | −0.29 |
-| 24 | Conjurer's Bauble | +7.2 | −0.6 | +8.1 | +3.4 | 78% | +9.6 | +0.51 | −0.09 |
-| 25 | Abundant Growth | +7.0 | −0.2 | +7.7 | +3.9 | 61% | +10.2 | +0.49 | −0.06 |
-| 26 | Insist | +6.4 | −0.7 | +7.1 | +3.3 | 61% | +9.8 | +0.45 | −0.10 |
-| 27 | Reach Through Mists | +6.1 | −0.8 | +7.0 | +2.5 | 59% | +9.6 | +0.43 | −0.10 |
-| 28 | Commune with Nature | +2.7 | −4.1 | +3.2 | +0.7 | 61% | +4.4 | +0.21 | −0.34 |
+| 22 | Commune with Spirits | +8.0 | −2.4 | +8.9 | +4.3 | 61% | +13.1 | +0.55 | −0.22 |
+| 23 | Seed of Hope | +8.0 | −0.4 | +8.8 | +4.4 | 61% | +12.7 | +0.56 | −0.07 |
+| 24 | Conjurer's Bauble | +7.2 | −0.4 | +8.1 | +3.5 | 78% | +9.6 | +0.51 | −0.05 |
+| 25 | Abundant Growth | +7.0 | +0.1 | +7.7 | +3.9 | 61% | +10.2 | +0.49 | −0.03 |
+| 26 | Insist | +6.4 | −0.5 | +7.1 | +3.3 | 61% | +9.8 | +0.45 | −0.07 |
+| 27 | Reach Through Mists | +6.1 | −0.5 | +7.0 | +2.5 | 59% | +9.6 | +0.43 | −0.07 |
+| 28 | Commune with Nature | +2.7 | −3.8 | +3.2 | +0.7 | 61% | +4.4 | +0.21 | −0.30 |
 
 The margin (95%) is 0.2 points or less in the first two columns, up to 0.4 in the other ones of turn 1, and 0.03 or less when all the games count. **The first six places are clear.** After them there are many ties: places 7 to 9, 11 to 15, 16 to 18 and 21 to 23. The four companions of the five cards of the deck include Brainstorm, the weakest one, and that gives them a small advantage, of 0.3 points at most.
 
@@ -50,31 +50,31 @@ What the best cards do together, each deck with its own mulligan:
 
 | Draw cards | Today's deck: plan success | With cards left | Recommended deck: plan success | With cards left |
 | --- | ---: | ---: | ---: | ---: |
-| The five of today | 63.1 | 45.5 | 66.4 | 52.7 |
-| Portent instead of Brainstorm | 63.4 | 45.5 | 66.8 | 52.8 |
-| Also Serum Visions instead of Opt | 63.6 | 45.8 | 66.9 | 53.0 |
-| Portent and Mishra's Bauble instead of Brainstorm and Opt | 63.5 | 45.2 | 66.9 | 52.4 |
-| Portent, Serum Visions and Abundant Harvest instead of Brainstorm, Opt and Gitaxian Probe | 63.4 | 46.0 | 66.8 | 53.3 |
+| The five of today | 63.1 | 45.6 | 66.5 | 52.8 |
+| Portent instead of Brainstorm | 63.5 | 45.7 | 66.8 | 52.9 |
+| Also Serum Visions instead of Opt | 63.6 | 46.0 | 67.0 | 53.2 |
+| Portent and Mishra's Bauble instead of Brainstorm and Opt | 63.6 | 45.4 | 66.9 | 52.6 |
+| Portent, Serum Visions and Abundant Harvest instead of Brainstorm, Opt and Gitaxian Probe | 63.4 | 46.2 | 66.8 | 53.5 |
 
 The order of casting, in the hands of today's deck that have two draw cards or more on turn 1. Plan success, and with cards left in brackets:
 
 | Hand on turn 1 | How often | The best one first, and Gitaxian Probe waits | Gitaxian Probe first, and both on turn 1 | The one that sees most cards first |
 | --- | ---: | ---: | ---: | ---: |
-| Gitaxian Probe and one card of 1 mana | 1.2% | 66.9 (50.2) | 67.8 (52.4) | 66.9 (50.2) |
-| Two or more cards of 1 mana | 1.8% | 61.7 (52.5) | 61.7 (52.5) | 60.1 (51.1) |
+| Gitaxian Probe and one card of 1 mana | 1.2% | 67.0 (50.5) | 67.8 (52.7) | 66.9 (50.5) |
+| Two or more cards of 1 mana | 1.8% | 61.8 (52.9) | 61.8 (52.9) | 60.2 (51.7) |
 
 **Conclusion**
 
 - **Ponder is the best card for turn 1.** It adds 13.9 points if it is in hand, and 21.4 if it is also cast. Portent, Preordain, Serum Visions and Abundant Harvest follow it, also in the recommended deck. With cards left, the first five are the same ones, and Portent is the fourth.
 - **Choosing is worth more than drawing.** A card that only draws, such as Reach Through Mists, adds 6.1 points. More than half of what Ponder adds comes from choosing among the three cards that it sees.
-- **A second card of 1 mana is worth about half,** because the mana of turn 1 pays for only one. If there is another draw card in hand, Ponder falls from 15.4 to 8.2 points.
+- **A second card of 1 mana is worth about half,** because the mana of turn 1 pays for only one. If there is another draw card in hand, Ponder falls from 15.3 to 8.2 points.
 - **Gitaxian Probe is the best companion.** It costs no mana, so it only falls from 11.2 to 9.5. In all the games it adds 0.97 points, almost as many as Ponder. The two free Baubles are as good next to another draw card. The three hardly add to success with cards left.
 - **Brainstorm hardly chooses.** The two cards that it puts back are the draws of the next two turns, so it does not see more cards than one that only draws. Three quarters of its 8.0 points are what Reach Through Mists gives. The rest comes from having the best card first, and from the ramp that shuffles the library: in about 4 of every 10 games in which it is cast on turn 1, one of the two cards does not come back. It is the weakest of the five for plan success, although with cards left it adds more than Opt and Gitaxian Probe.
-- **The best change is Portent and Serum Visions instead of Brainstorm and Opt.** It adds 0.5 points of plan success in today's deck, and 0.3 with cards left. It is a small gain: five basic lands in the place of the five draw cards give 3.4 points more of plan success, although 0.3 less with cards left ([test_one_mana_draw](../test_one_mana_draw/README.md)).
-- **Gitaxian Probe can stay.** Abundant Harvest instead of it takes 0.2 points of plan success and gives 0.2 with cards left. Mishra's Bauble is free too, but it leaves fewer useful cards.
+- **The best change is Portent and Serum Visions instead of Brainstorm and Opt.** It adds 0.5 points of plan success in today's deck, and 0.4 with cards left. It is a small gain: five basic lands in the place of the five draw cards give 3.4 points more of plan success, although 0.4 less with cards left ([test_one_mana_draw](../test_one_mana_draw/README.md)).
+- **Gitaxian Probe can stay.** Abundant Harvest instead of it takes 0.2 points of plan success and gives 0.3 with cards left. Mishra's Bauble is free too, but it leaves fewer useful cards.
 - **Letting Gitaxian Probe wait costs almost nothing.** With Probe first, the other card would choose knowing one card more, and those hands would gain 0.8 points of plan success, and 2.2 with cards left. But they are 1.2% of the games, so the deck would only gain 0.01 and 0.03.
 - **The best card has to go first.** Casting the one that sees most cards would take 1.6 points from the hands with two or more cards of 1 mana, and 0.03 from the deck.
-- **Cards that dig for a land leave fewer useful cards.** Commune with Dinosaurs or Ancient Stirrings add almost 9 points of plan success, but they take 3 or more from success with cards left.
+- **Cards that dig for a land leave fewer useful cards.** Commune with Dinosaurs or Ancient Stirrings add almost 9 points of plan success, but they take 3.2 and 2.5 from success with cards left.
 - **The real mana matters.** Blue cards are cast on turn 1 in 59% of the games, green ones in 61%, colourless ones in 78% and free ones always. Elven Farsight, for example, would be fifth if any land paid for anything.
 
 **Checks**

@@ -8,10 +8,10 @@
 
 | Games with this mana, at least | By turn 5 | Turn 6 | Turn 7 | Turn 8 |
 | --- | ---: | ---: | ---: | ---: |
-| 5 mana | 83.6% | 92.3% | 95.7% | 97.6% |
-| 6 mana | 50.9% | 70.2% | 80.8% | 88.2% |
-| 7 mana | 11.6% | 41.2% | 57.9% | 71.0% |
-| 8 mana | 3.8% | 13.9% | 34.4% | 49.7% |
+| 5 mana | 83.8% | 92.5% | 95.8% | 97.6% |
+| 6 mana | 51.2% | 70.2% | 80.9% | 88.2% |
+| 7 mana | 11.4% | 41.0% | 57.2% | 70.4% |
+| 8 mana | 3.7% | 13.3% | 34.0% | 49.2% |
 
 When one of the nine is in hand by turn 7, this is how often there has been mana for it:
 
@@ -27,9 +27,9 @@ The owner finishes the games with three of them. This is how often one is ready:
 
 | Finishers | By turn 6 | By turn 7 |
 | --- | ---: | ---: |
-| Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster | 12.4% | 18.9% |
-| Those three and another one of 5 mana | 21.6% | 28.8% |
-| Those three and Garruk Wildspeaker, who costs 4 and needs one more turn | 21.0% | 28.1% |
+| Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster | 12.3% | 18.8% |
+| Those three and another one of 5 mana | 21.6% | 28.7% |
+| Those three and Garruk Wildspeaker, who costs 4 and needs one more turn | 20.9% | 28.0% |
 
 **Conclusion**
 

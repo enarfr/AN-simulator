@@ -10,23 +10,23 @@
 
    | Landfall cards | One in play before turn 5 | turn 6 | turn 7 | turn 8 | Late ramp that triggers it |
    | --- | ---: | ---: | ---: | ---: | ---: |
-   | 2, without Rampaging Baloths | 3.6% | 6.7% | 12.3% | 17.2% | 10% |
-   | **3, today** | **3.6%** | **10.8%** | **18.6%** | **25.2%** | **13%** |
-   | 3, and always cast before any other threat | 8.6% | 16.5% | 23.3% | 28.6% | 13% |
-   | 4, with one more of 5 mana | 7.9% | 19.6% | 28.8% | 36.1% | 20% |
-   | 6, with three more of 5 mana | 16.5% | 34.6% | 45.7% | 53.6% | 31% |
-   | 6, with three more of 3 mana | 14.2% | 26.2% | 38.8% | 49.0% | 32% |
+   | 2, without Rampaging Baloths | 3.6% | 6.9% | 12.3% | 17.2% | 10% |
+   | **3, today** | **3.6%** | **10.9%** | **18.6%** | **25.2%** | **13%** |
+   | 3, and always cast before any other threat | 8.6% | 16.5% | 23.2% | 28.5% | 13% |
+   | 4, with one more of 5 mana | 7.9% | 19.7% | 28.9% | 36.1% | 20% |
+   | 6, with three more of 5 mana | 16.5% | 34.7% | 45.8% | 53.6% | 31% |
+   | 6, with three more of 3 mana | 14.2% | 26.7% | 39.1% | 49.1% | 33% |
 
 2. Fewer ramp pieces, each one replaced by a Bomb of 5 mana. They leave in this order: Fertile Ground, Ilysian Caryatid, Fanatic of Rhonas, Twitching Doll and Rampant Growth. The third column counts as useful the spare ramp that does something: Explore and Growth Spiral, which draw a card, and any other that brings a land when a landfall card is in play by turn 6.
 
    | Ramp pieces | Plan success | With cards left | The same, with the spare ramp that does something | And with 6 landfall cards |
    | ---: | ---: | ---: | ---: | ---: |
-   | 15 (today) | 64.2 | 49.0 | 51.9 | 53.0 |
-   | 14 | 64.0 | 49.6 | 52.3 | 53.3 |
-   | **13** | **63.4** | **49.9** | **52.4** | **53.4** |
-   | **12** | **62.8** | **50.1** | **52.4** | **53.3** |
-   | 11 | 61.6 | 49.7 | 51.8 | 52.6 |
-   | 10 | 60.0 | 48.8 | 50.8 | 51.4 |
+   | 15 (today) | 64.2 | 49.2 | 52.0 | 53.1 |
+   | 14 | 64.0 | 49.8 | 52.4 | 53.4 |
+   | **13** | **63.5** | **50.0** | **52.5** | **53.5** |
+   | **12** | **62.8** | **50.2** | **52.5** | **53.4** |
+   | 11 | 61.6 | 49.7 | 51.9 | 52.7 |
+   | 10 | 60.0 | 48.9 | 50.8 | 51.4 |
 
 **Conclusion**
 

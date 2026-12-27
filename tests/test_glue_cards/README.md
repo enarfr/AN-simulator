@@ -17,18 +17,18 @@
 
 | The eight most expensive Others become | Plan success | With cards left | Second Bomb | First hand kept |
 | --- | ---: | ---: | ---: | ---: |
-| *They stay* | 66.4 | 52.7 | 71.6 | 37 |
-| 8 cheap draw spells (1 blue mana, one card) | 68.8 | 51.5 | 78.2 | 37 |
-| 8 copies of Preordain (the same, and scry 2) | 71.5 | 55.0 | 82.4 | 37 |
-| 8 ramp pieces | 74.4 | 50.0 | 78.9 | 51 |
-| 8 Bombs of 5 mana | 70.3 | 55.0 | 84.6 | 40 |
-| 4 cheap draw spells and 4 Bombs | 70.1 | 53.7 | 82.7 | 39 |
-| 2 lands, 2 ramp pieces and 4 Bombs | 75.0 | 55.3 | 83.9 | 45 |
+| *They stay* | 66.5 | 52.8 | 70.6 | 37 |
+| 8 cheap draw spells (1 blue mana, one card) | 68.8 | 51.8 | 77.3 | 37 |
+| 8 copies of Preordain (the same, and scry 2) | 71.5 | 55.3 | 81.6 | 37 |
+| 8 ramp pieces | 74.4 | 50.2 | 78.2 | 51 |
+| 8 Bombs of 5 mana | 70.3 | 55.1 | 83.6 | 40 |
+| 4 cheap draw spells and 4 Bombs | 70.1 | 53.9 | 81.7 | 39 |
+| 2 lands, 2 ramp pieces and 4 Bombs | 75.1 | 55.4 | 83.2 | 45 |
 
 **Conclusion**
 
 - **The glue of this deck is ramp, not draw.** More than half of the hands that the recommended mulligan rejects only lacked a ramp piece.
-- **Cheap draw is good here if it also chooses the card.** Eight spells that only draw a card help the plan (+2.4) and spend the hand (−1.2 with cards left). Eight copies of Preordain give +5.1 and +2.4, although a real deck can only have one. Neither saves more first hands. The same places still give more when shared between lands, ramp and Bombs.
+- **Cheap draw is good here if it also chooses the card.** Eight spells that only draw a card help the plan (+2.4) and spend the hand (−1.0 with cards left). Eight copies of Preordain give +5.0 and +2.6, although a real deck can only have one. Neither saves more first hands. The same places still give more plan success, and as many cards left, when shared between lands, ramp and Bombs.
 - **The method of RL-GLUE-3 is the most useful part of the video.** Cards that are ramp and something else, such as Tangled Florahedron, are the ones that answer its question here.
 
 **Limits.** The mulligan rule is demanding: it asks for ramp in almost every hand, so it is natural that ramp is what is missing. The simulator does not know what the eight Others were worth late in the game.

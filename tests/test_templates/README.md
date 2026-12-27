@@ -8,29 +8,29 @@
 
 | Template | Lands / ramp / draw / answers / theme | Plan success | With cards left | An answer by turn 5 | Ramp, draw and an answer by turn 5 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| May 2025 | 38 / 10 / 12 / 18 / 21 | 67.0 | 53.0 | 92.3 | 53.7 |
-| July 2025 | 36 / 12 / 12 / 18 / 21 | 66.1 | 52.6 | 92.3 | 58.6 |
-| March 2026 | 38 / 12 / 12 / 12 / 25 | 71.6 | 54.8 | 80.8 | 50.6 |
-| October 2026, with 8 answers | 38 / 12 / 12 / 8 / 29 | 72.9 | 55.3 | 65.9 | 40.8 |
-| *Today's deck* | 36 / 15 / 15 / 15 / 17 | 64.3 | 49.1 | 87.8 | 66.2 |
-| *Recommended in the report* | 37 / 11 / 14 / 15 / 20 | 66.4 | 52.7 | 87.8 | 56.7 |
+| May 2025 | 38 / 10 / 12 / 18 / 21 | 67.0 | 53.1 | 92.3 | 53.7 |
+| July 2025 | 36 / 12 / 12 / 18 / 21 | 66.1 | 52.7 | 92.3 | 58.6 |
+| March 2026 | 38 / 12 / 12 / 12 / 25 | 71.7 | 54.9 | 80.8 | 50.6 |
+| October 2026, with 8 answers | 38 / 12 / 12 / 8 / 29 | 72.9 | 55.4 | 65.9 | 40.8 |
+| *Today's deck* | 36 / 15 / 15 / 15 / 17 | 64.3 | 49.2 | 87.8 | 66.2 |
+| *Recommended in the report* | 37 / 11 / 14 / 15 / 20 | 66.5 | 52.8 | 87.8 | 56.7 |
 
 Only the answers change here, and the theme takes their places (38 lands, 12 ramp and 12 draw):
 
 | Answers | Plan success | With cards left | One by turn 5 | Two by turn 7 |
 | ---: | ---: | ---: | ---: | ---: |
-| 18 | 67.9 | 52.7 | 92.3 | 77.4 |
-| 15 | 70.2 | 54.0 | 87.8 | 66.9 |
-| 12 | 71.6 | 54.8 | 80.8 | 53.5 |
-| 10 | 72.4 | 55.1 | 74.3 | 42.9 |
-| 8 | 72.9 | 55.3 | 65.9 | 31.5 |
+| 18 | 68.0 | 52.8 | 92.3 | 77.4 |
+| 15 | 70.2 | 54.1 | 87.8 | 66.9 |
+| 12 | 71.7 | 54.9 | 80.8 | 53.5 |
+| 10 | 72.4 | 55.2 | 74.3 | 42.9 |
+| 8 | 72.9 | 55.4 | 65.9 | 31.5 |
 
 One card for each of the three jobs of RL-REMOVAL-1 by turn 7: 8.7% with 12 cards shared equally, and 20.8% with 18.
 
 **Conclusion**
 
 - **The author's changes go in the right direction for this deck,** except the first one. In July 2025 two lands become ramp pieces, and it does a little worse. The real mana base is the reason: if any land paid for anything, and at once, the two versions would be practically equal. From there on, each version is better than the one before.
-- **12 answers are a good place to stop.** Going from 18 to 12 gives 3.7 points of plan success and takes 11.5 from the chance of having one. Going from 12 to 8 gives 1.3 and takes 14.9.
+- **12 answers are a good place to stop.** Going from 18 to 12 gives 3.7 points of plan success and takes 11.5 from the chance of having one. Going from 12 to 8 gives 1.2 and takes 14.9.
 - **The three jobs of removal describe the deck, not the hand.** Even with 18 cards you will rarely see one of each, so the ones that can do two jobs are worth more.
 
 **Limits.** The simulator has no opponents, so it can only say what the answers cost, not what they give. Some cards count twice in the two rows in italics (see [test_overlap_cards](../test_overlap_cards/README.md)), so those numbers do not add up to 99.

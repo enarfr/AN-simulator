@@ -52,14 +52,17 @@ spells = [c for c in cards if c["simulation_category"] != "Land"]
 cheap = [c["name"] for c in spells if c["cmc"] <= 2 and {"Ramp", "Draw"} & set(c["tags"])
          and c["name"] not in ("Tangled Florahedron", "Three Steps Ahead", "Idol of Oblivion")]
 n, mana = sum(c["quantity"] for c in spells), sum(c["cmc"] * c["quantity"] for c in spells)
+more = sum(5 - c["cmc"] for c in spells if "{X}" in (c.get("mana_cost") or ""))     # X is 0 as printed, but they are cast for 5
 print(f"\n2. Karsten's formula. Cheap draw and ramp ({len(cheap)}): {', '.join(cheap)}")
-for label, n, mana, few, has in (("today's deck", n, mana, len(cheap), 35),
-                                 ("recommended deck", n - 1, mana - 4 * 2 + 3 * 5, len(cheap) - 4, 36)):
-    needs = 31.42 + 3.13 * mana / n - 0.28 * few
-    print(f"   {label}: mean mana value {mana / n:.2f}, {few} cheap ones: {needs:.1f} lands. "
-          f"It has {has}, plus Tangled Florahedron (0.38)")
-    rows.append({"part": "Karsten's formula", "deck": label, "lands that it asks for": round(needs, 1),
-                 "lands that it has": has + 0.38})
+for note, extra in (("", 0), (", X spells at 5 mana", more)):
+    for label, size, total, few, has in (("today's deck", n, mana, len(cheap), 35),
+                                         ("recommended deck", n - 1, mana - 4 * 2 + 3 * 5, len(cheap) - 4, 36)):
+        mean = (total + extra) / size
+        needs = 31.42 + 3.13 * mean - 0.28 * few
+        print(f"   {label}{note}: mean mana value {mean:.2f}, {few} cheap ones: {needs:.1f} lands. "
+              f"It has {has}, plus Tangled Florahedron (0.38)")
+        rows.append({"part": "Karsten's formula", "deck": label + note, "lands that it asks for": round(needs, 1),
+                     "lands that it has": has + 0.38})
 
 # --- 3. The plan with more lands -----------------------------------------------------------
 CUT, ADD = ["Planar Genesis", "Growth Spiral", "Lotus Cobra", "Explore"], "BBB"

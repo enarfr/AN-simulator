@@ -50,7 +50,7 @@ result = summary(simulate(deck, RULE, n_sim=2_000_000))
 print(result["T4"], result["T4g3"])     # plan success, success with cards left
 ```
 
-Without changes it gives 66.4 and 52.7, the report's rates. The cards that come in can be a type (a new Bomb costs 5 mana, and new lands are a Forest, an Island, a Forest...), a type with its mana, or the name of a card of the deck or of `data/candidates.txt`. For any other card, add its name there and run `python -m lib.cards`: it prints which colours each land makes and how it enters, to check that it has understood the text.
+Without changes it gives 66.4 and 52.8, the report's rates. The cards that come in can be a type (a new Bomb costs 5 mana, and new lands are a Forest, an Island, a Forest...), a type with its mana, or the name of a card of the deck or of `data/candidates.txt`. For any other card, add its name there and run `python -m lib.cards`: it prints which colours each land makes and how it enters, to check that it has understood the text.
 
 Every spell is paid with the lands and the ramp in play, with its colours, and a land that enters tapped gives nothing until the next turn. What the simulator does not see: opponents, what a card does once it is in play, and any difference between the Others apart from their cost.
 

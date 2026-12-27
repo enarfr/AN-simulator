@@ -18,9 +18,9 @@ The player takes the option with the best chance of casting a Bomb by turn 4. If
 
 | Today's deck and mulligan (% of games) | Plan success | Success with cards left | Plan by turn 5 |
 | --- | ---: | ---: | ---: |
-| Without the five | 58.6 | 43.7 | 77.1 |
-| With them | 63.1 | 45.5 | 82.3 |
-| **They add** | **+4.4** | **+1.8** | **+5.2** |
+| Without the five | 58.7 | 43.7 | 75.9 |
+| With them | 63.1 | 45.6 | 81.3 |
+| **They add** | **+4.4** | **+1.9** | **+5.4** |
 
 What each one adds, in points. The last column is the part that comes from choosing the card, instead of only drawing the next one:
 
@@ -37,7 +37,7 @@ What the same five places add with other cards, also against five that do nothin
 | Five... | Plan success | Success with cards left |
 | --- | ---: | ---: |
 | Ramp pieces of 2 mana | +2.8 | −2.2 |
-| **Today's draw cards** | **+4.4** | **+1.8** |
+| **Today's draw cards** | **+4.4** | **+1.9** |
 | Bombs of 5 mana | +5.9 | +3.3 |
 | Basic lands | +7.8 | +1.5 |
 | Bombs of 4 mana | +10.1 | +7.1 |
@@ -45,17 +45,17 @@ What the same five places add with other cards, also against five that do nothin
 **Conclusion**
 
 - **The five cards add 4.4 points of plan success.** Of those, 2.2 come from finding a Bomb, 2.1 from having the commander on turn 3 more often, and 0.1 from having the mana for the Bomb.
-- **They also leave more cards.** Success with cards left goes up 1.8 points, a little more than with five lands.
+- **They also leave more cards.** Success with cards left goes up 1.9 points, a little more than with five lands.
 - **Lands and Bombs would add more plan success in those places.** Only ramp adds less.
 - **Ponder and Preordain are the ones that gain most from choosing.** Brainstorm chooses little: the two cards that it puts back are the ones of the next two turns, unless a card that looks for a land shuffles them away.
-- **It hardly depends on the version.** In the recommended deck, with its mulligan, they add 4.1 points, and 1.7 with cards left.
+- **It hardly depends on the version.** In the recommended deck, with its mulligan, they add 4.1 points, and 1.8 with cards left.
 
-Until 26 December 2026, Ponder and Brainstorm only drew a card in the simulator. With those rules, the five added 3.6 points of plan success and 0.4 with cards left.
+Until 26 December 2026, Ponder and Brainstorm only drew a card in the simulator. With those rules, the five added 3.6 points of plan success and 0.5 with cards left.
 
 **Checks.** Two programs, written apart from the simulator:
 
-- `check.py` looks at every draw spell of about 100,000 games: the hand and the library change only as its text allows, and the option taken is always one of the best.
-- `independent.py` plays the plan in plain Python, when any land pays for anything. Its rates are the same as those of the simulator: 71.1% of plan success with the five cards, and 66.0% without them.
+- `check.py` looks at every draw spell of more than 80,000 games: the hand and the library change only as its text allows, and the option taken is always one of the best.
+- `independent.py` plays the plan in plain Python, when any land pays for anything. Its rates are the same as those of the simulator: 71.2% of plan success with the five cards, and 66.0% without them.
 
 **Limits.** Only the plan is measured. What these cards find later, such as protection, is not. To choose, the player uses a simplified game that ignores most colours and the lands that enter tapped, so a good player may get a little more. A card sent to the bottom does not come back when the library is shuffled.
 

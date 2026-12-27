@@ -1,22 +1,22 @@
 part,deck,plan success,with cards left,commander on turn 3,plan by turn 5,second Bomb by turn 6,3 or more spare lands on turn 4,cards in the opening hand
-steps,today's deck and mulligan,63.1,45.5,84.1,82.3,58.7,4.2,6.6
-steps,1. the mulligan of the report,64.3,49.1,79.6,85.2,64.1,3.01,6.55
-steps,2. four untapped lands,68.8,52.9,83.1,87.1,66.0,2.99,6.55
-steps,3. Koma and Gruff Triplets become 2 Bombs of 4,72.5,55.8,83.2,89.7,72.7,3.01,6.57
-steps,4. Fertile Ground and Ilysian Caryatid become a Bomb of 4 and a Forest,72.7,57.0,81.9,89.8,74.6,3.35,6.54
-steps,5. Kenrith's Transformation and Rapid Hybridization become 2 Bombs of 4,74.9,58.8,82.0,91.4,79.5,3.36,6.56
-other ways,the five new Bombs cost 5,71.8,55.7,82.0,89.7,77.3,3.35,6.56
-other ways,"Explore and Growth Spiral leave, and not Fertile Ground and Ilysian Caryatid",76.6,59.8,83.6,92.5,80.5,3.66,6.56
-other ways,"Planar Genesis and Lotus Cobra leave, and not Fertile Ground and Ilysian Caryatid",76.9,60.5,83.2,92.5,80.8,3.36,6.56
-other ways,15 ramp pieces: a Bomb and the Forest do not come in,75.1,57.9,83.3,91.4,78.1,3.02,6.59
-other ways,"12 ramp pieces: Fanatic of Rhonas leaves too, for a Bomb of 4",74.3,59.2,80.5,91.3,80.7,3.27,6.53
-other ways,"11 ramp pieces: Rampant Growth leaves too, for another",73.1,58.9,78.6,90.9,81.5,3.19,6.49
-other ways,"11 ramp pieces, and those two Bombs cost 5",72.3,58.2,78.6,90.5,80.7,3.19,6.49
-other ways,36 lands: a sixth Bomb of 4 and not the Forest,74.4,59.3,80.8,91.1,80.5,2.88,6.55
-other ways,38 lands: a second Forest and not the fifth Bomb,75.3,58.1,83.0,91.4,78.3,3.91,6.57
-other ways,"Rampaging Baloths leaves too, for a Bomb of 4",75.9,59.5,82.0,92.0,81.7,3.38,6.57
-mulligan,the old one,76.4,55.5,87.4,89.6,75.0,4.55,6.51
-mulligan,6 cards: always a ramp piece,76.2,58.7,83.6,90.7,78.6,3.17,6.49
-mulligan,7 cards: also a land that makes green,75.2,58.8,82.3,91.7,79.8,3.41,6.54
-counting a spare Explore,as proposed,,61.2,,,,,
-counting a spare Explore,"without them, and with Fertile Ground and Ilysian Caryatid",,59.8,,,,,
+steps,today's deck and mulligan,63.1,45.6,84.1,81.3,57.8,4.18,6.6
+steps,1. the mulligan of the report,64.3,49.2,79.6,83.9,62.8,2.99,6.55
+steps,2. four untapped lands,68.8,53.0,83.1,85.9,64.8,2.98,6.55
+steps,3. Koma and Gruff Triplets become 2 Bombs of 4,72.5,55.9,83.2,88.8,71.5,2.99,6.57
+steps,4. Fertile Ground and Ilysian Caryatid become a Bomb of 4 and a Forest,72.7,57.1,81.9,89.1,73.4,3.33,6.54
+steps,5. Kenrith's Transformation and Rapid Hybridization become 2 Bombs of 4,75.0,58.9,82.0,90.8,78.5,3.35,6.56
+other ways,the five new Bombs cost 5,71.8,55.7,82.0,88.5,76.0,3.34,6.56
+other ways,"Explore and Growth Spiral leave, and not Fertile Ground and Ilysian Caryatid",76.6,59.9,83.7,92.1,79.5,3.64,6.56
+other ways,"Planar Genesis and Lotus Cobra leave, and not Fertile Ground and Ilysian Caryatid",76.9,60.6,83.2,92.0,79.9,3.35,6.56
+other ways,15 ramp pieces: a Bomb and the Forest do not come in,75.1,58.0,83.3,90.8,77.0,3.0,6.59
+other ways,"12 ramp pieces: Fanatic of Rhonas leaves too, for a Bomb of 4",74.3,59.3,80.5,90.8,79.7,3.25,6.53
+other ways,"11 ramp pieces: Rampant Growth leaves too, for another",73.1,59.0,78.6,90.5,80.5,3.18,6.49
+other ways,"11 ramp pieces, and those two Bombs cost 5",72.3,58.3,78.6,89.8,79.5,3.18,6.49
+other ways,36 lands: a sixth Bomb of 4 and not the Forest,74.4,59.3,80.8,90.6,79.4,2.86,6.55
+other ways,38 lands: a second Forest and not the fifth Bomb,75.3,58.2,83.0,90.9,77.3,3.89,6.57
+other ways,"Rampaging Baloths leaves too, for a Bomb of 4",75.9,59.6,82.0,91.5,80.7,3.36,6.57
+mulligan,the old one,76.4,55.6,87.4,89.1,74.2,4.53,6.51
+mulligan,6 cards: always a ramp piece,76.2,58.7,83.7,90.2,77.6,3.16,6.49
+mulligan,7 cards: also a land that makes green,75.2,58.8,82.3,91.2,78.7,3.39,6.54
+counting a spare Explore,as proposed,,61.3,,,,,
+counting a spare Explore,"without them, and with Fertile Ground and Ilysian Caryatid",,59.9,,,,,
