@@ -23,12 +23,14 @@ import mistune
 HERE = Path(__file__).resolve().parent
 DOCUMENTS = ("simulation-manual", "test-results")
 BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
+# Size and line height of the text. These are the ones that leave the fewest blank parts at the end of the pages
+TEXT = {"simulation-manual": "9.7pt/1.47", "test-results": "9.6pt/1.44"}
 # How much of the page a figure can take, for the ones that are not as wide as the text
 SIZES = {"manual-01-flow": "max-height:205mm", "results-02-the-story": "width:94%", "results-12-ten-changes": "width:86%"}
 
 STYLE = """
 @page { size: A4; margin: 15mm 19mm 16mm; @bottom-center { content: counter(page) " / " counter(pages); font: 8pt sans-serif } }
-body { font: 9.7pt/1.47 "Noto Sans", "DejaVu Sans", sans-serif; color: #1c2430; margin: 0 }
+body { font: TEXT "Noto Sans", "DejaVu Sans", sans-serif; color: #1c2430; margin: 0 }
 h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 6pt }
 h2 { font-size: 15pt; margin: 20pt 0 7pt; padding-bottom: 3pt; border-bottom: 1px solid #b8c2ce }
 h3 { font-size: 11.5pt; margin: 14pt 0 5pt }
@@ -53,8 +55,8 @@ thead:not(:has(th:not(:empty))) { display: none }
 /* Where a page can end: not after a heading, nor between a table or a list and the line that introduces it */
 p, li { orphans: 2; widows: 2 }
 tr, pre, figure, blockquote, table { break-inside: avoid }
-table:has(tr:nth-child(17)) { break-inside: auto }
-h2, h3, blockquote, p.intro, p:not(.free):has(+ table), p:has(+ pre), p:has(+ ul), p:has(+ ol) { break-after: avoid }
+table:has(tr:nth-child(13)) { break-inside: auto }
+h2, h3, blockquote, p.intro, p:not(.free):has(+ table), p:has(+ pre), p:has(+ blockquote), p:has(+ ul), p:has(+ ol) { break-after: avoid }
 """
 
 
@@ -78,7 +80,7 @@ def web_page(name):
         body = re.sub(rf'(<img [^>]*{image}[^>]*?)( ?/?>)', rf'\1 style="{size}"\2', body)
     body = body.replace('src="figures/', f'src="{HERE.as_uri()}/figures/')
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
-            f'<style>{STYLE}</style></head><body>{body}</body></html>')
+            f'<style>{STYLE.replace("TEXT", TEXT[name])}</style></head><body>{body}</body></html>')
 
 
 def browser():

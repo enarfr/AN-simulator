@@ -49,11 +49,7 @@ The simulator estimates them by Monte Carlo: it plays a million games and counts
 
 ## The simulation, step by step
 
-Figure 1 is the whole program, read from top to bottom. Each number is a step, and the section with that number explains it. The three blue loops are what repeats: new hands until one is kept, turns until the eighth, and games until the last one. The column on the right shows what each step does in the example game.
-
-![Flowchart with nine steps from top to bottom: load the deck, encode the mulligan rule, shuffle, keep the hand, start the turn, play a land, cast spells, record the game and aggregate the games. Three loops go back for a mulligan, for the next turn and for the next game](figures/manual-01-flow.png)
-
-*Figure 1. The simulation, in nine steps. On the right, the same steps in game 311.*
+The program has nine steps, and the section with the same number explains each one.
 
 **Before the games**
 
@@ -74,6 +70,12 @@ Figure 1 is the whole program, read from top to bottom. Each number is a step, a
 9. **Aggregate the games.** Each metric is the average of a condition over the rows. Today's deck has a plan success of 63.1%, and 45.5% with cards left.
 
 Steps 3 to 8 are the function `_simulate` in `lib/optimization.py`, which is compiled.
+
+Figure 1 shows the nine steps in order, from top to bottom. The three blue loops are what repeats: new hands until one is kept, turns until the eighth, and games until the last one. The column on the right shows what each step does in the example game.
+
+![Flowchart with nine steps from top to bottom: load the deck, encode the mulligan rule, shuffle, keep the hand, start the turn, play a land, cast spells, record the game and aggregate the games. Three loops go back for a mulligan, for the next turn and for the next game](figures/manual-01-flow.png)
+
+*Figure 1. The simulation, in nine steps. On the right, the same steps in game 311.*
 
 ### The example: game 311
 
@@ -220,23 +222,23 @@ The cards on the bottom are out of the game, even if the library is shuffled lat
 
 > **Input:** the hand, the library, and what is in play. **Output:** the sources that can be used this turn, and one more card in hand. **Code:** `_play` in `lib/optimization.py`, `start_turn` in `lib/mana.py`, and `cast_free` in `lib/draw.py`.
 
-Steps 5, 6 and 7 are one turn. Figure 5 shows the three of them, with step 7 in detail. On the right is turn 5 of game 311.
-
-![Flowchart of a turn. Start the turn, play a land, and then a loop of questions about which spell to cast: the commander, a Bomb, a ramp piece or an Other, and a draw spell. When there is no mana, or nothing can be cast, the turn ends](figures/manual-05-a-turn.png)
-
-*Figure 5. A turn. On the right, the three rounds of step 7 in turn 5 of game 311.*
-
 At the start of a turn, what entered tapped on the last one can be used, and a card is drawn, also on turn 1. Then Gitaxian Probe is cast if it is in hand, because it costs 2 life and no mana.
+
+There are two exceptions on turn 1:
+
+- **Gitaxian Probe waits for turn 2** if the land of turn 1 pays for another draw spell. Casting Probe first would be slightly better, because the other spell would then choose with one more card in hand. The two are together on turn 1 in about one game out of a hundred.
+- **Tangled Florahedron is the land of turn 1** if there is no other land. It is also the land if there is another ramp piece in hand, unless there are four or more lands and a draw spell to cast.
 
 Every game lasts eight turns:
 
 - **A late plan goes on.** If the commander or the Bomb cannot be cast on time, they are cast on the first turn that allows it. The game records on which turn each one came, so the same games also give the plan by turn 5.
 - **The plan does not end the game.** On turns 5 to 8, the deck keeps casting Bombs and Others. This reveals the decks that run out of cards, or of mana, after their first Bomb.
 
-There are two exceptions on turn 1:
+Figure 5 shows a whole turn: steps 5, 6 and 7, with step 7 in detail. On the right is turn 5 of game 311. The next two sections explain the other two steps.
 
-- **Gitaxian Probe waits for turn 2** if the land of turn 1 pays for another draw spell. Casting Probe first would be slightly better, because the other spell would then choose with one more card in hand. The two are together on turn 1 in about one game out of a hundred.
-- **Tangled Florahedron is the land of turn 1** if there is no other land. It is also the land if there is another ramp piece in hand, unless there are four or more lands and a draw spell to cast.
+![Flowchart of a turn. Start the turn, play a land, and then a loop of questions about which spell to cast: the commander, a Bomb, a ramp piece or an Other, and a draw spell. When there is no mana, or nothing can be cast, the turn ends](figures/manual-05-a-turn.png)
+
+*Figure 5. A turn. On the right, the three rounds of step 7 in turn 5 of game 311.*
 
 ## 6. Play a land
 
@@ -627,6 +629,10 @@ print(summary(simulate(deck, rule), ("T4", "T4g3")))           # {'T4': 64.2881,
 
 ### 15.6 Changing a rule of the simulator
 
+A rule has to be changed in its file. The next program that uses the simulator compiles the new code and plays the games again. Something like `mana.COMMANDER_MANA = 3` in another program would not reach the compiled code, so `simulate` stops with an error.
+
+After the change, run the checks in [section 14](#14-validation). If the games are meant to change, `python tests/test_run_time/run.py save` stores the new ones as the reference.
+
 | What to change | Where |
 | --- | --- |
 | How much mana a Bomb needs | `BOMB_MANA`, in `lib/optimization.py` |
@@ -636,10 +642,6 @@ print(summary(simulate(deck, rule), ("T4", "T4g3")))           # {'T4': 64.2881,
 | The order of the spells in a turn | `_play` and `_next_play`, in `lib/optimization.py` |
 | The number of turns | `HORIZON`, in `lib/optimization.py` |
 | The columns and the metrics | `_play` and `METRICS`, in `lib/optimization.py` |
-
-The next program compiles the new code and plays the games again. A rule has to be changed in its file: something like `mana.COMMANDER_MANA = 3` in another program would not reach the compiled code, so `simulate` stops with an error.
-
-After the change, run the checks in [section 14](#14-validation). If the games are meant to change, `python tests/test_run_time/run.py save` stores the new ones as the reference.
 
 ### 15.7 Notebooks and tests
 
@@ -682,19 +684,19 @@ Everything that `summary` returns, with the columns of [section 8](#8-record-the
 
 | File | What it has | Section |
 | --- | --- | :---: |
-| `data/decklist.txt`, `data/deck_cards.json` | Today's deck: the list, and the data of its cards | 1 |
+| `data/decklist.txt`, `data/deck_cards.json` | The deck, and the data of its cards | 1 |
 | `data/candidates.txt`, `data/candidate_cards.json` | Cards outside the deck, to try them in it | 1, 15 |
 | `lib/cards.py` | Reads the lists and the texts of the cards | 1 |
-| `lib/optimization.py` | Today's simulator: the arrays, the mulligan, the game, the metrics and the exact calculator | 1 to 11 |
-| `lib/mana.py` | Lands, ramp pieces, payments and random numbers | 3, 6, 7 |
+| `lib/optimization.py` | Today's simulator, and the exact calculator | 1 to 11 |
+| `lib/mana.py` | Lands, ramp, payments, random numbers | 3, 6, 7 |
 | `lib/draw.py` | Draw spells and shuffling | 3, 7 |
 | `lib/compiled.py` | Compilation and cache | 12 |
 | `lib/simulation.py` | The first simulator | 13 |
-| `lib/analysis.py` | Reports, searches and plots for the first simulator | 13 |
-| `lib/scry_study.py` | The version of the first simulator for Test 6 | 13 |
-| `tests/test_run_time/` | The times, and whether the games are still the same | 12, 14 |
+| `lib/analysis.py` | Its reports, searches and plots | 13 |
+| `lib/scry_study.py` | Its version for Test 6 | 13 |
+| `tests/test_run_time/` | The times, and a check of the games | 12, 14 |
 | `tests/*/check.py`, `tests/test_one_mana_draw/independent.py` | The checks | 14 |
 | `tests/test_mana_curve/goldfish.py`, `tests/test_landfall_ramp/late_game.py` | Two other models that some tests need, explained in [Tests and results](test-results.md) | |
-| `main-simulator.ipynb`, `test1` to `test7` | The introduction to the first simulator, and the main studies | 15 |
-| `manuals/figures/` | The figures, and the programs that draw them. `make_figures.py` draws them all | |
-| `manuals/make_pdf.py` | Makes the PDFs of this manual and of [Tests and results](test-results.md) | |
+| `main-simulator.ipynb`, `test1` to `test7` | The introduction, and the main studies | 15 |
+| `manuals/figures/` | The figures, and `make_figures.py` to draw them | |
+| `manuals/make_pdf.py` | Makes the PDFs of the two documents | |

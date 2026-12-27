@@ -806,22 +806,22 @@ The best change for the deck is Portent and Serum Visions in place of Brainstorm
 
 **Question.** Test 7 asks for more Bombs, and the simulator only sees what they cost. Which ones put the most on the table if they are cast on turn 4, with the commander in play?
 
-**How it was done.** Each card has a score, its *pressure*: what it does when it arrives, plus what it keeps giving on the next turns. What is ready to attack earlier counts more, because the games end on turn 6 or 7. The value of each effect was fitted to the owner's opinions on 44 cards. The result agrees with the owner in 94% of the pairs of cards that the owner values differently. The main list has 158 of the 205 cards. The others are listed apart: 18 cost 6 mana or more, 18 make their first token on turn 5, and 11 have myriad or a similar ability.
+**How it was done.** Each card has a score, its *pressure*: what it does when it arrives, plus what it keeps giving on the next turns. What is ready to attack earlier counts more, because the games end on turn 6 or 7. The value of each effect was fitted to the owner's opinions on more than 50 cards. The result agrees with the owner in 95% of the pairs of cards that the owner values differently. The main list has 140 of the 205 cards. The others are listed apart: 24 that the owner has ruled out, 18 that cost 6 mana or more, 15 that make their first token on turn 5, and 8 with myriad or a similar ability.
 
 **Result.** Figure 10 has the best 25 cards:
 
-![The best 25 of the 158 Bombs. Quantum Misalignment has 39.8, Tendershoot Dryad 33.4 and Octomancer 28.5. Twelve of the 25 are already in the deck](figures/results-10-bombs.png)
+![The best 25 of the 140 Bombs. Quantum Misalignment has 39.5, Tendershoot Dryad 33.0 and Octomancer 28.5. Twelve of the 25 are already in the deck](figures/results-10-bombs.png)
 
-*Figure 10. The best 25 of the 158 cards, with perfect mana. Awaken the Woods, Sylvan Offering and Springleaf Parade can be cast for more or less, and they are counted at 5. Model F.*
+*Figure 10. The best 25 of the 140 cards, with perfect mana. Awaken the Woods, Sylvan Offering and Springleaf Parade can be cast for more or less, and they are counted at 5. Model F.*
 
 - **The deck already has the best three,** and 12 of the best 25.
 - The best four that it does not have are *The Theorist, Jace Beleren*; *Springleaf Parade*; *Garruk, Curse Breaker*; and *Biowaste Blob*. The last one is the least certain of the top 10, because it needs at least two turns to be a threat.
-- **The best Bombs of 4 mana** are Jace, Biowaste Blob, Esika's Chariot, Multiversal Recruitment, Applied Geometry, Irenicus's Vile Duplication and Tyranid Invasion. The next one is clearly behind.
-- **Each 5-mana Bomb that becomes a 4-mana one adds about 1 point of plan success.** In today's deck, it goes from 63.1% to 64.1%. The colours hardly matter: with two blue mana in the cost, the gain is 0.8.
+- **The best Bombs of 4 mana** are Jace, Biowaste Blob, Esika's Chariot, Multiversal Recruitment, Applied Geometry, Tyranid Invasion and Irenicus's Vile Duplication. The next one is clearly behind.
+- **Each 5-mana Bomb that becomes a 4-mana one adds about 1 point of plan success.** With a 4-mana Bomb in place of Sicarian Infiltrator, the lowest of the deck's Bombs, today's deck goes from 63.1% to 64.1%. The colours hardly matter: with two blue mana in the cost, the gain is 0.8.
 
-**What it means.** The deck's Bombs are well chosen, so there is no hurry to change them. The list is for choosing the new ones, and the ones of 4 mana go first. The owner has ruled out two cards that would be high on the list: Council of Reeds, which is one of the Others, and Chittering Dispatcher.
+**What it means.** Of these 25, the deck has 11 of the 17 that are counted at 5 mana, but only one of the 8 that cost 4, Esika's Chariot. So the list is most useful for choosing new Bombs of 4 mana. Two of the cards that the owner has ruled out would be among the best 15: Council of Reeds, which is one of the Others, and Chittering Dispatcher.
 
-**Limits.** From 12th place on, the cards are close to each other. The ranking assumes that there is always enough mana. With real mana, the 4-mana Bombs would move up: Esika's Chariot from 12th place to 6th, and Biowaste Blob from 10th to 5th. And where the list and the owner disagree, the owner's opinion counts more: Vivien, Monsters' Advocate deserves better than 22nd place, and Garruk Wildspeaker worse than 26th.
+**Limits.** From 12th place on, the cards are close to each other. The ranking assumes that there is always enough mana. With real mana, the 4-mana Bombs would move up: Esika's Chariot from 11th place to 6th, and Biowaste Blob from 10th to 5th. And where the list and the owner disagree, the owner's opinion counts more: Vivien, Monsters' Advocate deserves better than 20th place, and Deep Forest Hermit better than 30th.
 
 ### 6.5 Do the expensive cards arrive in time? (expensive_cards)
 
@@ -974,6 +974,7 @@ The pilot also tried the five that are not ruled out, one after another. With al
 3. **Whether to use the recommended mulligan rule,** and whether it should ask for more: a ramp piece with six cards, or a land that makes green with seven. It needs no new cards, so it can be tried in the next game.
 4. **The draw spells.** Portent and Serum Visions could take the places of Brainstorm and Opt.
 5. **The spell-lands from the pilot:** which ones come in, and which cards leave.
+6. **Which other cards count as Bombs.** The ranking keeps the cards with myriad or a similar ability apart, and also Elder Gargaroth, until the owner decides.
 
 ### 7.2 Questions for new tests
 
@@ -1003,7 +1004,7 @@ In each folder in `tests/`, the results are next to the program, with a `README.
 | --- | --- | --- | ---: |
 | Tests 1 to 6 | The notebooks `test1-…` to `test6-…` | `data/test1_*` to `data/test6_*`. Test 2's results are only in its notebook | 8 min in all |
 | Test 7 | `test7-deck-optimization.ipynb` | `data/test7_*.csv`. The versions in this document are in `test7_report.csv` | 14 min |
-| bomb_ranking | `tests/test_bomb_ranking/run.py` and `four_mana.py` | `results.csv`, `cards.csv`, `four_mana.csv` | 10 s, and 30 s or less |
+| bomb_ranking | `tests/test_bomb_ranking/run.py` and `four_mana.py` | `results.csv`, `cards.csv`, `four_mana.csv` | 10 s, and less than 1 min |
 | color_sources | `tests/test_color_sources/run.py` | `results.csv`, `lands.csv`, `ramp.csv`, `cards.csv` | 1.5 min |
 | deck_changes | `tests/test_deck_changes/run.py` | `results.csv` | 1 min |
 | draw_ranking | `tests/test_draw_ranking/run.py` | `results.csv` | 1.5 min |
