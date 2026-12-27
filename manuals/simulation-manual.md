@@ -90,7 +90,7 @@ The example is **game 311 of seed 2026**, with today's deck and today's mulligan
 - **Turn 4.** There is no land to play, but four mana pay for Sylvan Offering with X = 3. It is a Bomb, so **the plan is done**, and there are still four useful cards in hand. The game is a success in both metrics.
 - **Turns 5 to 8.** The game goes on, to measure what the deck can still do.
 
-This game uses most of the rules: two mulligans, a decision with Ponder, a land that may enter tapped, an X spell, a search, and a payment in which the colours matter. The same program that draws the figures can trace any game. It prints every option with its value, and the numbers in the next sections come from it:
+This game uses most of the rules: two mulligans, a decision with Ponder, a land that may enter tapped, an X spell, a search, and a payment in which the colours matter. A program in the repository traces this game, or any other one. It prints every option with its value, and the numbers in the next sections come from it:
 
 ```bash
 python manuals/figures/example_game.py          # game 311 of seed 2026
@@ -207,9 +207,9 @@ For each hand (Figure 4):
 2. **Look it up in `keep`,** in the row of the mulligans taken so far. If the answer is no, step 3 is repeated with the stream of the next hand.
 3. **If it is kept, look it up in `bottom`,** which says how many cards of each type go to the bottom. Then the next 40 cards of the library are shuffled.
 
-In game 311, the third hand has three lands, a ramp piece, a draw spell and two Others. It comes after two mulligans, so it costs one card, and Others go first. The tables only know types, so they do not say which of the two Others should go. The first one in the hand goes: Avenger of Zendikar, and not Negate.
+In game 311, the third hand has three lands, a ramp piece, a draw spell and two Others. It comes after two mulligans, so it costs one card, and Others go first. The tables only know types, so they do not say which of the two Others should go. The first one in the hand goes, so Avenger of Zendikar goes and Negate stays.
 
-Two decisions depend on the card, and not only on its type:
+Two decisions also depend on the card itself:
 
 - **Tangled Florahedron** counts as a ramp piece if there is no other one in the hand, and as a land if there is. If the hand is not kept in that way, the other way is tried.
 - **When a land goes to the bottom,** it is the one that is missed least. The hand keeps both colours first, then the lands that make both, and then the ones that enter untapped.
@@ -308,7 +308,7 @@ While there is mana left, the simulator goes down the questions of Figure 5 and 
 
 Two rules refine the order:
 
-- **Ramp goes before Others only while it is needed.** If the sources already give five mana for the next turn, which pays for almost any Bomb, the Other goes first. That is why the second round casts Negate, and not Tangled Florahedron.
+- **Ramp goes before Others only while it is needed.** If the sources already give five mana for the next turn, which pays for almost any Bomb, the Other goes first. That is why the second round casts Negate, and Tangled Florahedron waits.
 - **With more than five mana left, the draw spell goes before ramp and Others,** if the commander was cast on an earlier turn. The spell may find a Bomb that can still be cast.
 
 ### 7.2 Paying for a spell
@@ -493,7 +493,7 @@ The simulator is written in Python and compiled with Numba. These are its times 
 | The notebook of Test 7, the first time | 14 min |
 | The same notebook, with its percentages in the cache | 4.4 min |
 
-Four decisions explain the speed of a game:
+Four design decisions determine the time of a game:
 
 - **The board is three 64-bit integers** (`Board`, in `lib/mana.py`), with a count of 5 bits for each kind of source. Adding a land is an addition, and `look_ahead` tries many boards on every turn.
 - **The values of `chance` are memoised** (`Notes`, in `lib/draw.py`), because most situations come up again in other games.
@@ -696,4 +696,5 @@ Everything that `summary` returns, with the columns of [section 8](#8-record-the
 | `tests/*/check.py`, `tests/test_one_mana_draw/independent.py` | The checks | 14 |
 | `tests/test_mana_curve/goldfish.py`, `tests/test_landfall_ramp/late_game.py` | Two other models that some tests need, explained in [Tests and results](test-results.md) | |
 | `main-simulator.ipynb`, `test1` to `test7` | The introduction to the first simulator, and the main studies | 15 |
-| `manuals/figures/` | The figures, and the programs that draw them | |
+| `manuals/figures/` | The figures, and the programs that draw them. `make_figures.py` draws them all | |
+| `manuals/make_pdf.py` | Makes the PDFs of this manual and of [Tests and results](test-results.md) | |

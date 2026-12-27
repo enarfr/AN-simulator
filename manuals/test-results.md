@@ -978,7 +978,7 @@ The pilot also tried the five that are not ruled out, one after another. With al
 ### 7.2 Questions for new tests
 
 - **A ranking of ramp pieces,** like the one for the Bombs. It has not been made. There is only an idea of how to measure them.
-- **The lands, all together.** Which basics and dual lands go best with the new cards, and not only how many.
+- **The lands, all together.** The tests say how many to play, but not which basics and dual lands go best with the new cards.
 - **Protection.** How many answers should there be, if somebody tries to remove the commander? Today, in 59% of the games that complete the plan, there is an answer in hand that costs three mana or less. The pilot is only a first look.
 - **The new kinds of card, with today's simulator,** and with the mulligan rule searched again.
 - **The cheap cards that scry but do not draw,** such as Eye of Jace, with today's simulator. And what a draw spell is worth after turn 4.

@@ -22,7 +22,8 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
 
 The first two are the main ones, and each can be read without the other. *Tests and results* starts
-with a one-page summary.
+with a one-page summary. After a change in them, `python manuals/figures/make_figures.py` draws their
+figures again, and `python manuals/make_pdf.py` makes their PDFs.
 
 ---
 
@@ -200,4 +201,3 @@ or alternative lines of play. Mana colors and tapped lands count
 in `lib/optimization.py`, but not in `lib/simulation.py`.
 
 Use results as decision support, not absolute truth.
-

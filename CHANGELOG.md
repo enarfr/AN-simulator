@@ -1,5 +1,18 @@
 # Changelog
 
+## Manuals for technical Commander players (2026-12-27)
+
+Neither the simulator nor the results change.
+
+- **Both manuals** are written for Commander players with a technical background. What they already
+  know is no longer explained, and the glossary is gone.
+- **Simulation manual**: Figure 1 is now a flowchart of nine steps, read from top to bottom, and the
+  sections follow the same steps. The other figures are redrawn. There are new explanations of why
+  only 40 cards of the library are shuffled, and of why two decks are compared with the same
+  shuffles: the gain of a swap is measured with a margin four times as small.
+- **Tests and results**: shorter, with the same tests and numbers, and with the new ranking of Bombs.
+- **PDFs**: `manuals/make_pdf.py` makes them from the Markdown, with Chrome or Chromium.
+
 ## Biowaste Blob in the ranking of Bombs (2026-12-27)
 
 - **`test_bomb_ranking`**: Biowaste Blob is now in the main list, 10th of 158. Each of its upkeeps
