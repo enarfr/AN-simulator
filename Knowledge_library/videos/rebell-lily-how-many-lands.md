@@ -7,7 +7,7 @@ published: 2025-01-02
 duration: 11:16
 read: 2026-12-23
 deck: f23f7eaf
-report: 7853f59f
+report: 1d7c81a7
 topics: lands, tapped lands, flood
 cards:
 - Fountainport
@@ -91,7 +91,7 @@ Commander decks play too few lands. The ideal number would be 43, but hardly any
 
 | Rule | In this deck |
 | --- | --- |
-| RL-LAND-1 and 2 | It has 35 lands and Tangled Florahedron: at the border even if that card counts as a whole land. The report asks for 37. If the places come from Others, 38 or 39 are better still: plan success goes from 66.5 to 67.9 or 69.6, and success with cards left from 52.8 to 53.2 or 53.7. At 40 the games with three or more spare lands reach the report's limit ([test_land_count](../../tests/test_land_count/README.md)) |
+| RL-LAND-1 and 2 | It has 35 lands and Tangled Florahedron: at the border even if that card counts as a whole land. The report asks for 37. If the places come from Others, 38 or 39 are better still: plan success goes from 66.5 to 67.9 or 69.6, and success with cards left from 52.8 to 53.1 or 53.7. At 40 the games with three or more spare lands reach the report's limit ([test_land_count](../../tests/test_land_count/README.md)) |
 | RL-LAND-3 | It has no landcycler. Generous Ent and Lórien Revealed cost 1 mana to turn into a land, and they fit its colours. With 37 lands and both of them, you have four lands by turn 4 as often as with 39 (70%, instead of 65%), and you flood as with 37: 8 or more lands by turn 7 in 9% of games, instead of 12% |
 | RL-LAND-4 | 5 of the 36 do something else, against almost half in the example: Fountainport, Littjara Mirrorlake, Mosswort Bridge, Myriad Landscape and Tangled Florahedron |
 | RL-LAND-5 | Met: 4 always enter tapped, and three more do it sometimes. But three of the first four (Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape) cost 3.4 points of plan success compared with basics ([test_color_sources](../../tests/test_color_sources/README.md)). The owner does not use their abilities, so they are the first lands to leave ([test_deck_changes](../../tests/test_deck_changes/README.md)) |

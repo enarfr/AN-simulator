@@ -130,14 +130,14 @@ Each card costs what is printed on it, with its colours. For the cards that can 
 
 | Card | Mana | What it pays for |
 | --- | :---: | --- |
-| Sylvan Offering, Multiple Choice | 5, or 4 on turn 4 | X = 4, or X = 3 |
-| Awaken the Woods | 5, or 4 on turn 4 | X = 3, or X = 2 |
+| Sylvan Offering, Multiple Choice | 5 or 4 | X = 4, or X = 3 |
+| Awaken the Woods | 5 or 4 | X = 3, or X = 2 |
 | Pest Infestation | 5 | X = 2 |
 | Sicarian Infiltrator | 5 | Its *squad* cost once. Without it, there are no tokens |
 | Nissa, Ascended Animist | 5 | {3}{G}{G}, with the two Phyrexian mana paid with 4 life |
 | Three Steps Ahead | 3 | One mode: the counterspell, or the draw |
 
-**An X spell costs five mana, except on turn 4 with exactly four mana to spend.** That happens when the land drop is missed but there is a ramp piece. The spell is then cast for four, because completing the plan is worth more than a bigger X. With four mana on any later turn, it waits. Pest Infestation has {X} twice, so it can only cost an odd amount, and it is always cast for five.
+**An X spell costs five mana, or four if there are exactly four to spend.** On turn 4, that happens when the land drop is missed but there is a ramp piece. The spell does not wait for a fifth mana, on that turn or on a later one, because a Bomb now is worth more than a bigger X. Pest Infestation has {X} twice, so it can only cost an odd amount, and it is always cast for five.
 
 Three Steps Ahead is modal. Besides those two modes, it can copy an artifact or a creature other than the commander, which is legendary. It counts as an Other: it can be protection, card draw or one more threat, but it is not part of the plan.
 
@@ -369,11 +369,11 @@ From turn 5 on, the mana that is left goes to Others. The simulator does not kno
 
 Each spell chooses the option with **the best chance of casting a Bomb by turn 4.** The function `chance` calculates it as an expected value over the next cards of the library, in a simplified game: every land enters untapped, and the only thing that counts about colours is having one source of each. A Bomb by turn 4 is worth 1, and one that comes a turn late, 0.3. If two options are equal, the one that is more likely to leave three useful cards in hand is taken.
 
-![Ponder shows three cards in game 311. Putting them back is worth 1.000, and shuffling them away 0.906. Below, what is expected on each turn if they stay](figures/manual-08-ponder.png)
+![Ponder shows three cards in game 311. Putting them back is worth 1.000, and shuffling them away 0.907. Below, what is expected on each turn if they stay](figures/manual-08-ponder.png)
 
 *Figure 8. The decision with Ponder on turn 1 of game 311.*
 
-In game 311, Ponder shows Nissa, Fertile Ground and Sylvan Offering (Figure 8). If they stay on top, they are drawn by turn 3, and the cards in hand are enough for the plan: Fertile Ground on turn 2, the commander on turn 3 and Sylvan Offering on turn 4. The value is 1, in any of the six orders. After a shuffle, the plan would have to work with Tangled Florahedron as the ramp piece and Sicarian Infiltrator as the Bomb. It would be done by turn 4 with a probability of 0.876, and on turn 5 with 0.101, so its value is 0.876 + 0.3 × 0.101 = 0.906. The three cards stay, and Ponder draws Nissa.
+In game 311, Ponder shows Nissa, Fertile Ground and Sylvan Offering (Figure 8). If they stay on top, they are drawn by turn 3, and the cards in hand are enough for the plan: Fertile Ground on turn 2, the commander on turn 3 and Sylvan Offering on turn 4. The value is 1, in any of the six orders. After a shuffle, the plan would have to work with Tangled Florahedron as the ramp piece and Sicarian Infiltrator as the Bomb. It would be done by turn 4 with a probability of 0.876, and on turn 5 with 0.102, so its value is 0.876 + 0.3 × 0.102 = 0.907. The three cards stay, and Ponder draws Nissa.
 
 Three more details:
 
@@ -412,7 +412,7 @@ If something never happens, its turn is 99. `DONE` and `USEFUL4` decide the two 
 
 > **Input:** a row for each game. **Output:** the percentages, with their margins. **Code:** `METRICS` and `summary`, in `lib/optimization.py`.
 
-Each metric is the average of a condition over all the rows. In a million games of today's deck, 631,315 rows have `DONE` ≤ 4, so plan success is **63.1%**. In 456,082 of them `USEFUL4` ≥ 3 as well, so success with cards left is **45.6%**. `summary` calculates these two and another 13, which are in [appendix A](#appendix-a-metrics).
+Each metric is the average of a condition over all the rows. In a million games of today's deck, 631,307 rows have `DONE` ≤ 4, so plan success is **63.1%**. In 455,906 of them `USEFUL4` ≥ 3 as well, so success with cards left is **45.6%**. `summary` calculates these two and another 13, which are in [appendix A](#appendix-a-metrics).
 
 The margin at 95% confidence of a percentage *p* with *N* games is
 
@@ -448,12 +448,12 @@ These are the million games, compared one by one:
 
 | The plan is completed... | Games |
 | --- | ---: |
-| With both decks | 625,492 |
-| With neither of them | 344,769 |
-| Only with the Forest | 23,916 |
-| Only with Combine Chrysalis | 5,823 |
+| With both decks | 625,483 |
+| With neither of them | 344,779 |
+| Only with the Forest | 23,914 |
+| Only with Combine Chrysalis | 5,824 |
 
-In 97% of the games, the swap does not change the outcome. The gain comes from the other 3%: (23,916 − 5,823) / 1,000,000 = **+1.81 points**.
+In 97% of the games, the swap does not change the outcome. The gain comes from the other 3%: (23,914 − 5,824) / 1,000,000 = **+1.81 points**.
 
 ### 10.2 Precision
 
@@ -461,11 +461,11 @@ The margin of a gain comes from the differences between the two decks, game by g
 
 Figure 10 shows it with the same swap, measured 20 times in each way, with 100,000 games each time.
 
-![Twenty measurements of the same gain in each way. With the same shuffles they are between 1.68 and 1.88 points, and with separate shuffles between 1.13 and 2.07](figures/manual-10-comparison.png)
+![Twenty measurements of the same gain in each way. With the same shuffles they are between 1.68 and 1.87 points, and with separate shuffles between 1.13 and 2.08](figures/manual-10-comparison.png)
 
 *Figure 10. The gain of the same swap, measured 20 times with the same shuffles for both decks and 20 times with separate ones.*
 
-Both ways estimate the same gain, and neither has a bias: with enough games they reach the same value, which is +1.81 with 20 million. What changes is how far each measurement falls from it. With the same shuffles, the standard deviation is 0.05 instead of 0.21. So each measurement, and also the average of several, is usually closer to the real gain. In Figure 10, the averages are 1.79 and 1.74. **That is why every comparison in this project uses the same shuffles.**
+Both ways estimate the same gain, and neither has a bias: with enough games they reach the same value, which is +1.81 with 20 million. What changes is how far each measurement falls from it. With the same shuffles, the standard deviation is 0.05 instead of 0.22. So each measurement, and also the average of several, is usually closer to the real gain. In Figure 10, the averages are 1.79 and 1.74. **That is why every comparison in this project uses the same shuffles.**
 
 The same applies to two mulligan rules, because the hands of each game do not depend on the rule.
 
@@ -556,7 +556,7 @@ The main checks do not use the simulator's own code. They read the cards and mak
 | Can an old result be used after a change? | `tests/test_run_time/check.py` changes a rule in each file, and the cost of a card | The percentages are always the new ones |
 | Is the example of this manual a real game? | `manuals/figures/example_game.py` compares its game with the one of the compiled simulator | The same row |
 
-To verify that the first check can find errors, some rules were broken on purpose, one at a time, and 1,200 games were replayed. If tapped lands give mana at once, it finds 3,791 illegal plays. If X spells are cast for four on any turn, it finds 294. If Vineglimmer Snarl always reveals a card, 77. If the commander needs no blue mana, 66. And if Dreamroot Cascade asks for one other land instead of two, 35.
+To verify that the first check can find errors, some rules were broken on purpose, one at a time, and 1,200 games were replayed. If tapped lands give mana at once, it finds 3,746 illegal plays. If X spells are cast for four even with more mana, it finds 2,014. If Vineglimmer Snarl always reveals a card, 77. If the commander needs no blue mana, 66. And if Dreamroot Cascade asks for one other land instead of two, 35.
 
 ## 15. Usage
 
@@ -578,7 +578,7 @@ deck = real_deck(real_costs=True)              # today's deck, with its costs, c
 keep = rule_policy({"L": 2, "R": 1}, 5)        # 2+ lands and 1+ ramp, up to 5 mulligans
 games = simulate(deck, keep)                   # a million games, with the seed 2026
 
-print(summary(games, ("T4", "T4g3")))          # {'T4': 63.1315, 'T4g3': 45.6082}
+print(summary(games, ("T4", "T4g3")))          # {'T4': 63.1307, 'T4g3': 45.5906}
 print(games[311])                              # the row of game 311
 ```
 
@@ -626,7 +626,7 @@ rule = rule_policy((seven, seven, six, five, {}), n_mulligans=4,
                    priority=(R, L, O, D, B),                   # what goes to the bottom first
                    hold={"L": 3, "R": 1, "B": 1})              # what stays in hand, if it can
 
-print(summary(simulate(deck, rule), ("T4", "T4g3")))           # {'T4': 64.3162, 'T4g3': 49.2167}
+print(summary(simulate(deck, rule), ("T4", "T4g3")))           # {'T4': 64.3159, 'T4g3': 49.198}
 ```
 
 `Lmax` and `Rmax` are the most lands and ramp pieces that the hand can have. A list means that any of its conditions is enough, and `{}` accepts any hand.
@@ -672,16 +672,16 @@ Everything that `summary` returns, with the columns of [section 8](#8-record-the
 | --- | --- | --- | ---: |
 | `T4` | **Plan success** | `DONE` ≤ 4 | 63.1% |
 | `T4g3` | **Success with cards left** | and `USEFUL4` ≥ 3 | 45.6% |
-| `T4g2`, `T4g4` | The same, with 2 or 4 useful cards | and `USEFUL4` ≥ 2, or ≥ 4 | 57.2%, 27.6% |
+| `T4g2`, `T4g4` | The same, with 2 or 4 useful cards | and `USEFUL4` ≥ 2, or ≥ 4 | 57.2%, 27.5% |
 | `answer` | Plan success with a cheap answer in hand | and `ANSWERS4` ≥ 1 | 37.5% |
-| `T5` | Plan done by turn 5 | `DONE` ≤ 5 | 81.3% |
-| `B2` | Second Bomb cast by turn 6 | `BOMBS6` ≥ 2 | 57.8% |
+| `T5` | Plan done by turn 5 | `DONE` ≤ 5 | 82.3% |
+| `B2` | Second Bomb cast by turn 6 | `BOMBS6` ≥ 2 | 58.8% |
 | `C3` | Commander cast by turn 3 | `COMMANDER` ≤ 3 | 84.1% |
 | `flood` | Three or more lands in hand at the end of turn 4 | `LANDS4` ≥ 3 | 4.2% |
-| `spare` | One or more ramp pieces in hand at the end of turn 4 | `RAMP4` ≥ 1 | 42.3% |
+| `spare` | One or more ramp pieces in hand at the end of turn 4 | `RAMP4` ≥ 1 | 42.4% |
 | `hand` | Cards in the opening hand | mean of `HAND` | 6.6 |
 | `mana58` | Mana spent on Bombs and Others on turns 5 to 8 | mean of `MANA58` | 17.8 |
-| `idle` | How many of those turns had no Bomb and no Other | mean of `IDLE58` | 0.54 |
+| `idle` | How many of those turns had no Bomb and no Other | mean of `IDLE58` | 0.53 |
 | `empty8` | No useful card in hand at the end of turn 8 | `USEFUL8` = 0 | 49.8% |
 | `mulls` | Mulligans taken | mean of `MULLIGANS` | 0.87 |
 

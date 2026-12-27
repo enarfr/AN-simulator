@@ -115,7 +115,7 @@ The simulator has become more realistic since the first tests, and some question
 
 Earlier versions of model C gave other numbers for today's deck: 70.3% without colours or tapped lands, and 62.3% when Ponder and Brainstorm only drew a card. They may appear in old copies of the documents. All the numbers here are from 27 December 2026.
 
-That day, three decisions of the owner also went into the simulator: when an X spell is cast for 4 mana ([manual, section 1.2](simulation-manual.md#12-costs)), when Vineglimmer Snarl shows a card ([section 6.2](simulation-manual.md#62-lands-that-may-enter-tapped)), and which mana stays open for a counterspell ([section 7.2](simulation-manual.md#72-paying-for-a-spell)). Success with cards left went up by 0.1 points. With only 4 mana after turn 4, an X spell now waits for the fifth, so the plan by turn 5 and the second Bomb by turn 6 went down by about a point: in today's deck, from 82.3% to 81.3% and from 58.7% to 57.8%. No recommendation changed.
+That day, three decisions of the owner also went into the simulator: when an X spell is cast for 4 mana ([manual, section 1.2](simulation-manual.md#12-costs)), when Vineglimmer Snarl shows a card ([section 6.2](simulation-manual.md#62-lands-that-may-enter-tapped)), and which mana stays open for a counterspell ([section 7.2](simulation-manual.md#72-paying-for-a-spell)). Plan success, the plan by turn 5 and the second Bomb by turn 6 stayed the same, and success with cards left went up by 0.1 points in most decks. No recommendation changed.
 
 ### 1.5 The tests
 
@@ -236,8 +236,8 @@ If plan success were the only criterion, the best deck would be another one:
 | --- | ---: | ---: | ---: |
 | Lands / ramp / Bombs | 36 / 15 / 17 | 41 / 11 / 16 | 37 / 11 / 20 |
 | Plan success | 63.1 | **71.8** | 66.4 |
-| Success with cards left | 45.6 | 46.2 | **52.8** |
-| No useful card left after turn 8 | 49.8 | 61.7 | 43.3 |
+| Success with cards left | 45.6 | 46.1 | **52.8** |
+| No useful card left after turn 8 | 49.9 | 61.7 | 43.3 |
 
 *Each deck with its own mulligan rule.*
 
@@ -247,7 +247,7 @@ The deck in the middle completes its plan more often than the others, but in 62 
 
 **Limits**
 
-- **The number of ramp pieces is not a firm result.** From 10 to 12, success with cards left changes by 0.6 points at most, and with 13 it loses 1.3. What is clear is that 15 is more than this plan needs.
+- **The number of ramp pieces is not a firm result.** From 10 to 12, success with cards left changes by less than 0.7 points, and with 13 it loses 1.3. What is clear is that 15 is more than this plan needs.
 - **The number of Others was not searched.** Section 4.5 shows what would change with more of them, or fewer.
 
 The other tests in this section look at each number again, to see whether Test 7 missed anything.
@@ -264,13 +264,13 @@ The other tests in this section look at each number again, to see whether Test 7
 
 | Lands | Plan success | With cards left | Second Bomb by turn 6 | 3 or more spare lands |
 | ---: | ---: | ---: | ---: | ---: |
-| 36 | 64.6 | 52.0 | 69.0 | 3.0 |
-| 37 (Test 7) | 66.5 | 52.8 | 70.6 | 3.5 |
-| 38 | 67.9 | 53.2 | 71.7 | 4.0 |
-| 39 | 69.6 | 53.7 | 73.1 | 4.6 |
-| 40 | 70.9 | 53.7 | 74.1 | 5.3 |
-| 41 | 72.4 | 53.9 | 75.3 | 6.1 |
-| 43 | 74.9 | 53.4 | 77.3 | 7.9 |
+| 36 | 64.6 | 52.0 | 70.2 | 3.0 |
+| 37 (Test 7) | 66.5 | 52.8 | 71.6 | 3.5 |
+| 38 | 67.9 | 53.1 | 72.7 | 4.0 |
+| 39 | 69.6 | 53.7 | 74.0 | 4.6 |
+| 40 | 70.9 | 53.7 | 74.9 | 5.3 |
+| 41 | 72.4 | 53.9 | 76.0 | 6.1 |
+| 43 | 74.9 | 53.4 | 77.9 | 7.9 |
 
 Karsten's formula asks for 35.8 lands in today's deck and 37.4 in the Test 7 deck, with the mana values as printed. With the 5 mana that the owner pays for an X spell, it asks for 36.5 and 38.2. By its count the decks have 35.4 and 36.4, because it counts Tangled Florahedron as part of a land.
 
@@ -295,9 +295,9 @@ If each ramp piece that leaves becomes a 5-mana Bomb:
 | Ramp pieces | Plan success | With cards left | The same, if spare ramp that does something also counts |
 | ---: | ---: | ---: | ---: |
 | 15 (today) | 64.2 | 49.2 | 52.0 |
-| 14 | 64.0 | 49.8 | 52.4 |
+| 14 | 64.0 | 49.7 | 52.4 |
 | **13** | **63.5** | **50.0** | **52.5** |
-| **12** | **62.8** | **50.2** | **52.5** |
+| **12** | **62.8** | **50.1** | **52.5** |
 | 11 | 61.6 | 49.7 | 51.9 |
 | 10 | 60.0 | 48.9 | 50.8 |
 
@@ -387,8 +387,8 @@ The test also played the four versions of the advice exactly as they are, with t
 | Change | Plan success | With cards left | A cheap counterspell in hand on turn 4 |
 | --- | ---: | ---: | ---: |
 | *None* | 66.4 | 52.8 | 37.9 |
-| 2 answers become a land and a ramp piece | 69.5 | 53.7 | 32.2 |
-| 2 answers become Bombs | 67.8 | 53.7 | 31.5 |
+| 2 answers become a land and a ramp piece | 69.5 | 53.6 | 32.2 |
+| 2 answers become Bombs | 67.8 | 53.7 | 31.6 |
 | 4 answers become a land, a ramp piece and 2 Bombs | 70.9 | 54.5 | 25.1 |
 | 4 answers become Bombs | 68.9 | 54.4 | 24.6 |
 | 3 Others become 2-mana counterspells | 66.4 | 52.8 | 54.0 |
@@ -521,7 +521,7 @@ With a Bomb, two or more lands and one or more ramp pieces are enough. Without o
 
 The second row needs no new cards, and on its own it gives 3.6 of the 7.2 points of success with cards left.
 
-**Limits.** Step 4 is the one that costs the most plan success. There is a middle way: always asking for a ramp piece with six cards. It gives 67.8% and 52.7%, but turns 5 and 6 are a little worse, and the opening hand has 6.37 cards, just below the limit. If turn 4 is what matters most, it is a good option.
+**Limits.** Step 4 is the one that costs the most plan success. There is a middle way: always asking for a ramp piece with six cards. It gives 67.8% and 52.6%, but turns 5 and 6 are a little worse, and the opening hand has 6.37 cards, just below the limit. If turn 4 is what matters most, it is a good option.
 
 ### 4.4 Why the plan works more often with a slower commander
 
@@ -599,12 +599,12 @@ And this is what the eight places give with other cards:
 
 | The eight most expensive Others become... | Plan success | With cards left | Second Bomb by turn 6 |
 | --- | ---: | ---: | ---: |
-| *They stay* | 66.5 | 52.8 | 70.6 |
-| 8 spells that draw a card and cost one blue mana | 68.8 | 51.8 | 77.3 |
-| 8 copies of Preordain | 71.5 | 55.3 | 81.6 |
-| 8 ramp pieces | 74.4 | 50.2 | 78.2 |
-| 8 Bombs that cost 5 mana | 70.3 | 55.1 | 83.6 |
-| **2 lands, 2 ramp pieces and 4 Bombs** | **75.1** | **55.4** | **83.2** |
+| *They stay* | 66.5 | 52.8 | 71.6 |
+| 8 spells that draw a card and cost one blue mana | 68.8 | 51.8 | 78.2 |
+| 8 copies of Preordain | 71.5 | 55.3 | 82.3 |
+| 8 ramp pieces | 74.4 | 50.1 | 78.9 |
+| 8 Bombs that cost 5 mana | 70.3 | 55.1 | 84.6 |
+| **2 lands, 2 ramp pieces and 4 Bombs** | **75.1** | **55.4** | **83.9** |
 
 **What it means.** **This deck's glue is ramp, not draw.** In the Test 7 deck, more than half of the bad hands only lacked a ramp piece. Cards that are ramp and something else, such as Tangled Florahedron, are the best answer. Cheap draw helps only if it also chooses the card.
 
@@ -649,10 +649,10 @@ The deck has nine lands that make both colours. More would help, but only if the
 | --- | ---: | ---: |
 | No dual lands, only basics in their place | 59.5 | 45.4 |
 | **9 dual lands (today)** | **64.4** | **49.3** |
-| 15, and the new ones always enter untapped | 66.0 | 50.6 |
-| 21, and the new ones always enter untapped | 66.7 | 51.2 |
+| 15, and the new ones always enter untapped | 66.0 | 50.5 |
+| 21, and the new ones always enter untapped | 66.7 | 51.1 |
 | 30, and no basics at all | 55.9 | 42.8 |
-| 15, and the new ones always enter **tapped** | 56.5 | 43.0 |
+| 15, and the new ones always enter **tapped** | 56.5 | 42.9 |
 
 With 30, there are no basics left, and Rampant Growth and Sakura-Tribe Elder have nothing to find. The deck in the last row is even worse than the one without any dual lands. The videos say that a quarter of the lands may enter tapped. For this deck, which uses all its mana on turns 2, 3 and 4, that is too many.
 
@@ -663,8 +663,8 @@ The new lands in that table are ideal ones, and few real lands are as good. Here
 | **Waterlogged Grove** | **+0.39** | +0.32 | Both colours, and always untapped |
 | **Willowrush Verge** | **+0.38** | +0.31 | Its green needs a Forest or an Island in play |
 | **Barkchannel Pathway** | **+0.36** | +0.29 | Its colour is chosen when it is played |
-| **Misty Rainforest** | **+0.35** | +0.32 | It finds Breeding Pool, or the basic that is missing |
-| Botanical Sanctum | +0.16 | +0.11 | From the fourth land on, it enters tapped |
+| **Misty Rainforest** | **+0.34** | +0.32 | It finds Breeding Pool, or the basic that is missing |
+| Botanical Sanctum | +0.15 | +0.11 | From the fourth land on, it enters tapped |
 | Turbulent Wilderness | +0.05 | +0.08 | It depends on the opponents' lands |
 | Sodden Verdure | −0.03 | +0.03 | It needs two basics to enter untapped |
 | Simic Guildgate | −0.54 | −0.41 | It always enters tapped |
@@ -686,14 +686,14 @@ With these four, today's deck goes from 64.4% to **68.9%**, and from 49.3% to **
 
 | Piece that leaves | Plan success | With cards left | Why |
 | --- | ---: | ---: | --- |
-| Planar Genesis | +0.77 | +1.40 | It needs both colours on turn 2, and its land enters tapped |
+| Planar Genesis | +0.76 | +1.40 | It needs both colours on turn 2, and its land enters tapped |
 | Growth Spiral | +0.55 | +1.13 | It needs both colours, and another land in hand |
 | Explore | +0.45 | +1.01 | It needs another land in hand |
 | Lotus Cobra | +0.25 | +1.10 | It gives nothing on a turn without a land |
-| Fanatic of Rhonas | −0.13 | +0.73 | It only makes green |
+| Fanatic of Rhonas | −0.13 | +0.72 | It only makes green |
 | The other 2-mana pieces | −0.24 to −0.45 | +0.46 to +0.63 | They bring in a land, or they make both colours |
-| Tangled Florahedron | −1.01 | −0.55 | It is also a land |
-| Sol Ring | −2.56 | −0.54 | It gives two mana for one |
+| Tangled Florahedron | −1.01 | −0.56 | It is also a land |
+| Sol Ring | −2.57 | −0.53 | It gives two mana for one |
 
 That is why the first four are the ones that leave in Test 7.
 
@@ -843,13 +843,13 @@ When one of the nine cards reaches the hand by turn 7, this is how often there h
 
 | Cards | Mana | By turn 6 (%) | By turn 7 (%) |
 | --- | :---: | ---: | ---: |
-| Gruff Triplets; Rampaging Baloths; Season of Weaving | 6 | 56.5 to 59.0 | 74.4 to 76.9 |
-| Avenger of Zendikar; Hornet Queen; Koma, Cosmos Serpent; Somberwald Beastmaster | 7 | 32.0 to 33.1 | 51.8 to 52.6 |
-| Craterhoof Behemoth; Ezuri's Predation | 8 | 10.5 | 29.0 |
+| Gruff Triplets; Rampaging Baloths; Season of Weaving | 6 | 56.4 to 58.9 | 74.3 to 76.8 |
+| Avenger of Zendikar; Hornet Queen; Koma, Cosmos Serpent; Somberwald Beastmaster | 7 | 31.9 to 33.0 | 51.7 to 52.4 |
+| Craterhoof Behemoth; Ezuri's Predation | 8 | 10.5 | 28.9 to 29.0 |
 
 On turn 6, 44% of the games have at least one of the nine stuck in hand, because there has never been enough mana for it.
 
-The owner finishes games with three of them: Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster. One of the three is ready in 12.3% of the games by turn 6, and in 18.8% by turn 7. With one more finisher that costs 5, it would be 21.6% and 28.7%.
+The owner finishes games with three of them: Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster. One of the three is ready in 12.3% of the games by turn 6, and in 18.7% by turn 7. With one more finisher that costs 5, it would be 21.5% and 28.7%.
 
 **What it means.** **Nine is too many for games that end on turn 6 or 7.** The ones that stay should win the game, or almost, when they arrive. The owner keeps six of them for that reason. Of the other three, Koma and Gruff Triplets are the ones to leave, because Rampaging Baloths is one of the landfall cards. And a cheaper finisher would be worth more than another expensive one.
 
@@ -889,7 +889,7 @@ The conditions are:
 | Kenrith's Transformation | Rite of Replication | It answers only one creature (section 3.6) |
 | Rapid Hybridization | Irenicus's Vile Duplication | The same |
 
-In the end, the plan works by turn 5 in 90.8% of the games instead of 81.3%, and a second Bomb comes by turn 6 in 78.5% instead of 57.8%.
+In the end, the plan works by turn 5 in 91.4% of the games instead of 82.3%, and a second Bomb comes by turn 6 in 79.5% instead of 58.7%.
 
 **What it means.** Swapping the four lands and the two expensive threats gives more than two thirds of the gain in plan success. And **what matters most in a new Bomb is that it costs 4.** If all five of them cost 5, plan success loses 3.2 points. For the simulator, any other Bomb of that cost would give almost the same, so these five names are only a suggestion. **The owner has ruled out Garruk Wildspeaker**, but another 4-mana Bomb can take its place, and the percentages will hardly move: one from the list in section 6.4, or Relm's Sketching, which does the same as Rite of Replication.
 
@@ -897,19 +897,19 @@ Each row changes one thing in the proposal:
 
 | The proposal, but... | Plan success | With cards left | Second Bomb by turn 6 |
 | --- | ---: | ---: | ---: |
-| *As it is: 37 lands and 13 ramp pieces* | *75.0* | *58.9* | *78.5* |
-| The five Bombs cost 5 mana | 71.8 | 55.7 | 76.0 |
-| Planar Genesis and Lotus Cobra leave instead of Fertile Ground and Ilysian Caryatid | 76.9 | 60.6 | 79.9 |
-| Explore and Growth Spiral leave instead of Fertile Ground and Ilysian Caryatid | 76.6 | 59.9 | 79.5 |
-| 15 ramp pieces | 75.1 | 58.0 | 77.0 |
-| 12 ramp pieces | 74.3 | 59.3 | 79.7 |
-| 11 ramp pieces | 73.1 | 59.0 | 80.5 |
-| 36 lands, and one more Bomb | 74.4 | 59.3 | 79.4 |
-| 38 lands, and one Bomb fewer | 75.3 | 58.2 | 77.3 |
-| Rampaging Baloths leaves too, for another 4-mana Bomb | 75.9 | 59.6 | 80.7 |
-| Today's hands | 76.4 | 55.6 | 74.2 |
-| With six cards, always a ramp piece | 76.2 | 58.7 | 77.6 |
-| With seven cards, also a land that makes green | 75.2 | 58.8 | 78.7 |
+| *As it is: 37 lands and 13 ramp pieces* | *75.0* | *58.9* | *79.5* |
+| The five Bombs cost 5 mana | 71.8 | 55.7 | 77.3 |
+| Planar Genesis and Lotus Cobra leave instead of Fertile Ground and Ilysian Caryatid | 76.9 | 60.6 | 80.8 |
+| Explore and Growth Spiral leave instead of Fertile Ground and Ilysian Caryatid | 76.6 | 59.9 | 80.5 |
+| 15 ramp pieces | 75.1 | 58.0 | 78.1 |
+| 12 ramp pieces | 74.3 | 59.3 | 80.7 |
+| 11 ramp pieces | 73.1 | 59.0 | 81.5 |
+| 36 lands, and one more Bomb | 74.4 | 59.3 | 80.5 |
+| 38 lands, and one Bomb fewer | 75.3 | 58.2 | 78.3 |
+| Rampaging Baloths leaves too, for another 4-mana Bomb | 75.9 | 59.6 | 81.7 |
+| Today's hands | 76.4 | 55.6 | 75.0 |
+| With six cards, always a ramp piece | 76.2 | 58.7 | 78.6 |
+| With seven cards, also a land that makes green | 75.2 | 58.8 | 79.8 |
 
 - **Which ramp leaves has a price.** For the plan alone, Planar Genesis and Lotus Cobra are the worst pieces, and swapping out those two instead would give 2.0 more points. The proposal keeps them because one of them can bring in a land, and the other one gives mana for each land.
 - **Fewer ramp pieces cost the plan more than they give back.** With 12 instead of 13, plan success loses 0.6 points, and success with cards left gains 0.4. With 11, the plan loses 1.9 points, and success with cards left gains only 0.1.

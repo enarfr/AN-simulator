@@ -7,7 +7,7 @@ published: 2025-07-31
 duration: 11:38
 read: 2026-12-22
 deck: f23f7eaf
-report: 7853f59f
+report: 1d7c81a7
 topics: ramp, lands, mulligan
 cards:
 - Ad Nauseam

@@ -25,13 +25,13 @@ The deck is today's, with the mulligan recommended in the [report](../../manuals
 | 6 dual lands | 64.2 | 49.1 |
 | **9 dual lands (today)** | **64.4** | **49.3** |
 | 12 dual lands, the new ones untapped | 65.2 | 49.9 |
-| 15 dual lands, the new ones untapped | 66.0 | 50.6 |
-| 21 dual lands, the new ones untapped | 66.7 | 51.2 |
+| 15 dual lands, the new ones untapped | 66.0 | 50.5 |
+| 21 dual lands, the new ones untapped | 66.7 | 51.1 |
 | 30 dual lands, the new ones untapped, and no basics | 55.9 | 42.8 |
-| 15 dual lands, the new ones **tapped** | 56.5 | 43.0 |
+| 15 dual lands, the new ones **tapped** | 56.5 | 42.9 |
 | Basics instead of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape | 67.8 | 52.1 |
 | The same, and 15 dual lands | 69.4 | 53.4 |
-| 13 Forests and 8 Islands, instead of 11 and 10 | 64.7 | 49.6 |
+| 13 Forests and 8 Islands, instead of 11 and 10 | 64.7 | 49.5 |
 | 9 Forests and 12 Islands | 63.6 | 48.6 |
 
 With 30 dual lands the plan gets worse because the ramp has nothing to find: Rampant Growth and Sakura-Tribe Elder look for basics.

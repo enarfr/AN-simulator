@@ -7,7 +7,7 @@ published: 2026-10-15
 duration: 11:44
 read: 2026-12-23
 deck: f23f7eaf
-report: 7853f59f
+report: 1d7c81a7
 topics: cuts, template, mana curve, lands, interaction, draw, ramp
 cards:
 - Magma Opus
@@ -165,7 +165,7 @@ Three cards count twice: Tangled Florahedron (land and ramp), Growth Spiral (ram
 
 ### Where is the curve overloaded?
 
-These are the cards left without lands, ramp and the five draw spells, with the mana that they really need. X spells count as 5, which is what the owner pays for them (4 only on turn 4), and Three Steps Ahead as 3.
+These are the cards left without lands, ramp and the five draw spells, with the mana that they really need. X spells count as 5, which is what the owner pays for them (4 if there is no more mana), and Three Steps Ahead as 3.
 
 | Mana | 1 | 2 | 3 | 4 | 5 | 6 or more | Total at 5 or more |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -189,7 +189,7 @@ The owner keeps it, for a reason that no count can see. With the commander it ma
 | Change to the recommended deck | Lands / ramp / Bombs | Plan success | Success with cards left |
 | --- | --- | ---: | ---: |
 | None | 37 / 11 / 20 | 66.4% | 52.8% |
-| 2 interaction cards → 1 land and 1 ramp piece | 38 / 12 / 20 | 69.5% | 53.7% |
+| 2 interaction cards → 1 land and 1 ramp piece | 38 / 12 / 20 | 69.5% | 53.6% |
 | 2 interaction cards → 2 Bombs | 37 / 11 / 22 | 67.8% | 53.7% |
 | 4 interaction cards → 1 land, 1 ramp piece and 2 Bombs | 38 / 12 / 22 | 70.9% | 54.5% |
 | 4 interaction cards → 4 Bombs | 37 / 11 / 24 | 68.9% | 54.4% |
