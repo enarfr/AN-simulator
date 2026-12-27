@@ -4,7 +4,7 @@
 
 **Test.** The simulator (`lib/optimization.py`) pays for every spell with its coloured mana, and a land that enters tapped gives none until the next turn. The rules are in `lib/mana.py`. They were checked in three ways:
 
-- `check.py` repeats 4,500 games with its own table of the cards, written by hand, and the plain rules of Magic. It finds no illegal play, and no spell left in hand that could be paid. It also tries more than a million payments against every way of tapping the lands, and all of them agree.
+- `check.py` repeats 6,000 games with its own table of the cards, written by hand, the plain rules of Magic and three decisions of the owner: when an X spell costs 4 mana, when Vineglimmer Snarl shows a card, and that as much blue mana as possible stays untapped. It finds no illegal play, and no spell left in hand that could be paid. It also tries almost a million payments against every way of tapping the lands, and all of them agree.
 - Without colours, tapped lands and the text of the draw spells, the simulator plays the same games as before it had them, one by one. There are only two differences: an error corrected on 26 December (from turn 4 on, a scry sent away the Bombs), and Gitaxian Probe, which may now wait on turn 1.
 - Karsten's table of sources, which the video uses, comes out again: 17 of its 19 numbers are the same, and the other two differ by one source.
 

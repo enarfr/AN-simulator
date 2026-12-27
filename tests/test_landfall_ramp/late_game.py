@@ -19,8 +19,8 @@ from lib.cards import load_deck
 from lib import mana as m
 from lib.compiled import in_game, on_disk
 from lib.draw import LAST, LIBRARY, cast_free, cast_spell, new_notes, shuffle, shuffle_library
-from lib.mana import (GOLDEN, Board, _mix, cast_ramp, choose_ramp, count, lands_of_hand, new_memory, pay_card, pay_commander,
-                      put_best_land, sources, start_turn, total, turn_mana, unit)
+from lib.mana import (GOLDEN, Board, _mix, cast_ramp, choose_ramp, count, lands_of_hand, new_memory, pay, pay_card, pay_commander,
+                      price, put_best_land, sources, start_turn, total, turn_mana, unit)
 from lib.optimization import (B, COST_BOMB, D, FREE_DRAW, HAND_INDEX, L, O, R, RAMP_LAND, _draw_spell, _new_board, _open,
                               _ramp_land, _turn_1_draw, count_type, leave, real_deck, rule_policy)
 
@@ -61,17 +61,17 @@ def late_deck(cut=(), add=(), landfall=0):
 
 
 @in_game
-def _threat(hand, size, cards, extra, pool, late, landfall_first):
-    """Position of the most expensive Bomb that can be paid, or -1. If `late`, also the other threats.
-    Between two that cost the same, the landfall card goes first, and then the Bomb."""
-    best, best_score = -1, -1
+def _threat(hand, size, cards, extra, pool, turn, landfall_first):
+    """Position of the most expensive Bomb that can be paid, or -1. From turn 5 on, also the other threats.
+    Between two that cost the same, the landfall card goes first, and then the Bomb, but an X spell goes after another Bomb."""
+    best, best_score, late = -1, -1, turn > 4
     for j in range(size):
         c = hand[j]
         if cards.types[c] == B or (late and cards.types[c] == O and extra.threat[c]):
-            score = 4 * cards.cost[c] + (cards.types[c] == B)
+            score = 8 * price(pool, cards, c, turn) + 2 * (cards.types[c] == B) - cards.short[c]
             if extra.payoff[c]:
-                score += 100 if landfall_first else 2 * late
-            if score > best_score and pay_card(pool, cards, c).free >= 0:
+                score += 200 if landfall_first else 4 * late
+            if score > best_score and pay_card(pool, cards, c, turn).free >= 0:
                 best, best_score = j, score
     return best
 
@@ -127,7 +127,7 @@ def _play(deck, hand, size, cards, extra, landfall_first, board, state, memory, 
                     k = extra.track[hand[j]]
                     if k >= 0:
                         seen[k] = min(seen[k], turn)
-                        if pay_card(pool, cards, hand[j]).free >= 0:
+                        if pay_card(pool, cards, hand[j], turn).free >= 0:
                             could[k] = min(could[k], turn)
             if total(pool) == 0:
                 break
@@ -141,22 +141,23 @@ def _play(deck, hand, size, cards, extra, landfall_first, board, state, memory, 
                         without = pay_commander(without, cards)
             j, ready = -1, out[COMMANDER] <= turn
             if ready and not (late and sources(board) < COST_BOMB):
-                j = _threat(hand, size, cards, extra, pool, late, landfall_first)
+                j = _threat(hand, size, cards, extra, pool, turn, landfall_first)
             # with mana to look for a Bomb and cast it, draw spells go before ramp
             look = out[COMMANDER] < turn and total(pool) > COST_BOMB and _draw_spell(hand, size, cards, board, pool) >= 0
             if j < 0 and not look:
                 j = choose_ramp(hand, size, cards, deck, pos, board, pool, ready, memory)
                 if j < 0 and ready:
-                    j = _threat(hand, size, cards, extra, pool, late, landfall_first)
+                    j = _threat(hand, size, cards, extra, pool, turn, landfall_first)
             draws = j < 0
             if draws:
                 j = _draw_spell(hand, size, cards, board, pool)
                 if j < 0:
                     break
             c = hand[j]
-            pool = pay_card(pool, cards, c)
-            if without.free >= 0:
-                without = pay_card(without, cards, c)
+            cost, green, blue = price(pool, cards, c, turn), cards.mana[c, m.NEEDS_GREEN], cards.mana[c, m.NEEDS_BLUE]
+            pool = pay(pool, cost, green, blue)
+            if without.free >= 0:              # the same cost, although there is less mana
+                without = pay(without, cost, green, blue)
             if draws:
                 size, pos, known, board, state = cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn,
                                                             out[COMMANDER] < NEVER, state, notes)

@@ -4,11 +4,13 @@
 
 A minute. To play more games of each deck than 1,500, give the number and another seed: check.py 5000 7
 
-1. Payments. Random sequences of payments, against a list of every way of tapping the sources.
+1. Payments. Random sequences of payments, against a list of every way of tapping the sources. The simulator has to accept
+   the ones that are possible, and to leave as much blue mana as can be left.
 2. Games. A referee repeats what the simulator did, with its own table of the cards, written by hand from their text,
    and the plain rules of Magic. It looks at how each land enters, at the mana of each turn, and at whether every spell
-   could be paid and none was left that could be cast. To see each play, the simulator runs without being compiled,
-   and then the compiled one has to give the same games.
+   could be paid and none was left that could be cast. It also has the rules that the owner of the deck gave: what an X spell
+   costs, when Vineglimmer Snarl enters tapped, and which sources stay untapped. To see each play, the simulator runs without
+   being compiled, and then the compiled one has to give the same games.
 """
 import hashlib
 import os
@@ -39,7 +41,11 @@ DECKS = {                                    # cards that leave, and cards that 
                         FOUR_LANDS + ["Applied Geometry", "Biowaste Blob", "Garruk Wildspeaker", "Forest",
                                       "Rite of Replication", "Irenicus's Vile Duplication"]),
     "other dual lands": (["Forest"] * 3 + ["Island"] * 3 + ["Command Tower"],
-                         ["Botanical Sanctum", "Sodden Verdure", "Turbulent Wilderness", "Simic Guildgate"] + FOUR_LANDS[:3])}
+                         ["Botanical Sanctum", "Sodden Verdure", "Turbulent Wilderness", "Simic Guildgate"] + FOUR_LANDS[:3]),
+    "more Snarls and X spells": (["Forest"] * 2 + ["Island"] * 2 + ["Access Denied", "Hornet Queen", "Invoke the Ancients", "Octomancer",
+                                  "Spell Swindle", "Quantum Misalignment", "Opt", "Ponder"],
+                                 ["Vineglimmer Snarl"] * 4 + ["Awaken the Woods", "Multiple Choice", "Sylvan Offering"] * 2
+                                 + ["Pest Infestation", "Biowaste Blob"])}
 SEVEN = [{"L": 2, "R": 1, "B": 1}, {"L": 3, "Lmax": 4, "R": 1, "Rmax": 1}]
 RULE = sim.rule_policy((SEVEN, SEVEN, [{"L": 2, "R": 1}, {"L": 3, "B": 1}], [{"L": 2}, {"L": 1, "R": 1}], {}),
                        n_mulligans=4, priority=(R, L, O, D, B), hold={"L": 3, "R": 1, "B": 1})
@@ -67,13 +73,15 @@ COSTS = {name: (int(cost[0]), cost.count(G), cost.count(U)) for cost, names in {
     "1": "Sol Ring", "1U": "Brainstorm / Opt / Ponder / Preordain", "2GU": "Growth Spiral / Planar Genesis",
     "2G": "Explore / Fanatic of Rhonas / Farseek / Fertile Ground / Ilysian Caryatid / Lotus Cobra / Nature's Lore / "
           "Rampant Growth / Sakura-Tribe Elder / Tangled Florahedron / Three Visits / Twitching Doll",
-    "3G": "Scute Swarm", "4G": "Esika's Chariot / Sylvan Offering", "4U": "Irenicus's Vile Duplication / Multiple Choice",
-    "4GG": "Awaken the Woods / Biowaste Blob / Garruk Wildspeaker", "4GU": "Applied Geometry", "4UU": "Rite of Replication",
-    "5G": "Pest Infestation / Tendershoot Dryad", "5U": "Quantum Misalignment / Sicarian Infiltrator",
+    "3G": "Scute Swarm", "4G": "Esika's Chariot", "4U": "Irenicus's Vile Duplication",
+    "4GG": "Biowaste Blob / Garruk Wildspeaker", "4GU": "Applied Geometry", "4UU": "Rite of Replication",
+    "5G": "Tendershoot Dryad", "5U": "Quantum Misalignment / Sicarian Infiltrator",
     "5GG": "Deep Forest Hermit / Nissa, Ascended Animist / Vivien, Monsters' Advocate", "5GU": "Octomancer",
     "5UU": "Access Denied / Spell Swindle", "5GGGG": "Invoke the Ancients", "7GGG": "Hornet Queen",
     }.items() for name in names.split(" / ")}
 COMMANDER = (4, 1, 1)
+# X spells: how many X there are in the cost, and its green and blue symbols
+X_SPELLS = {"Awaken the Woods": (1, 2, 0), "Multiple Choice": (1, 0, 1), "Sylvan Offering": (1, 1, 0), "Pest Infestation": (2, 1, 0)}
 
 
 def printed_cost(card):
@@ -85,13 +93,24 @@ def printed_cost(card):
 
 class Mana:
     """The mana of a turn: every set of sources that may be left untapped, whatever each one paid for. A source is the
-    colours that it makes, and a Flooded Grove waits apart until it is used."""
+    colours that it makes, and a Flooded Grove waits apart until it is used. In `at_once` it never waits, as in the simulator."""
 
     def __init__(self, sources, groves=0):
-        self.left = {(tuple(sorted(sources)), groves)}
+        self.left = self.at_once = {((), 0)}
+        self.add(sources, groves)
 
     def add(self, sources, groves=0):
-        self.left = {(tuple(sorted(old + tuple(sources))), n + groves) for old, n in self.left}
+        self.left, self.at_once = ({(tuple(sorted(old + tuple(sources))), n + groves) for old, n in ways}
+                                   for ways in (self.left, self.at_once))
+        for _ in range(groves):
+            self.at_once = {new for state in self.at_once for new in self.use_grove(*state)}
+
+    def pay(self, cost):
+        """Whether it can be paid. If not, everything stays as it was."""
+        left = self.after(cost)
+        if left:
+            self.left, self.at_once = left, {(rest, 0) for sources, _ in self.at_once for rest in self.tap(sources, *cost)}
+        return bool(left)
 
     def after(self, cost):
         """Everything that may be left after paying. Empty, if there is no way of paying."""
@@ -99,15 +118,19 @@ class Mana:
         while waiting:
             sources, groves = waiting.pop()
             out |= {(rest, groves) for rest in self.tap(sources, *cost)}
-            for colours in {""} | set(sources) if groves else ():     # alone: one colourless mana. With a coloured
-                new = list(sources) + ([GU, GU] if colours else [""])  # one: two mana of any colours
-                if colours:
-                    new.remove(colours)
-                state = tuple(sorted(new)), groves - 1
-                if state not in seen:
-                    seen.add(state)
-                    waiting.append(state)
+            new = set(self.use_grove(sources, groves)) - seen if groves else set()
+            seen |= new
+            waiting += new
         return out
+
+    @staticmethod
+    def use_grove(sources, groves):
+        """Alone, it makes one colourless mana. With a coloured one, two mana of any colours."""
+        for colours in {""} | set(sources):
+            new = list(sources) + ([GU, GU] if colours else [""])
+            if colours:
+                new.remove(colours)
+            yield tuple(sorted(new)), groves - 1
 
     @staticmethod
     def tap(sources, total, green, blue):
@@ -115,6 +138,15 @@ class Mana:
         for symbol in G * green + U * blue + " " * (total - green - blue):
             left = {s[:i] + s[i + 1:] for s in left for i, colours in enumerate(s) if symbol == " " or symbol in colours}
         return left
+
+
+def most_blue(untapped, ways):
+    """Is what the simulator leaves untapped, by colours, one of the `ways`, and is there none with more sources of blue?"""
+    def blue(sources):
+        return sum(U in colours for colours in sources)
+    ways = [sources for sources, _ in ways]
+    mine = tuple(sorted(colours for colours, n in zip(("", G, U, GU), untapped, strict=True) for _ in range(n)))
+    return mine in ways and blue(mine) == max(map(blue, ways))
 
 
 # --- 1. Payments ----------------------------------------------------------------------------
@@ -135,14 +167,17 @@ def payments(seed, seconds=35):
                 continue
             green, blue = rng.choice([0, 0, 1, 1, 2, 3]), rng.choice([0, 0, 1, 1, 2])
             cost = green + blue + rng.choice([0, 0, 1, 2, 3]), green, blue
-            rest, left = mana.pay(pool, *cost), reference.after(cost)
+            before, rest = reference.left, mana.pay(pool, *cost)
+            possible = reference.pay(cost)
             tried += 1
-            if (rest.free >= 0) != bool(left):
-                raise SystemExit(f"{cost} from {reference.left}: the simulator says {rest}")
-            if left:
+            if (rest.free >= 0) != possible:
+                raise SystemExit(f"{cost} from {before}: the simulator says {rest}")
+            if possible:
                 paid += 1
-                pool, reference.left = rest, left
-    return f"payments: {tried:,} tried, {paid:,} possible, and the simulator accepts exactly those"
+                pool = rest
+                if not most_blue(mana.untapped(pool), reference.at_once):
+                    raise SystemExit(f"{cost} from {before}: the simulator leaves {mana.untapped(pool)}")
+    return f"payments: {tried:,} tried, {paid:,} possible. The simulator accepts exactly those, and leaves as much blue as can be"
 
 
 # --- 2. Games -------------------------------------------------------------------------------
@@ -151,7 +186,7 @@ class Referee:
 
     def __init__(self, names, types, costs):
         self.names, self.types, self.costs = names, types, costs
-        self.count = dict.fromkeys(("games", "lands", "tapped", "payments", "illegal", "missed"), 0)
+        self.count = dict.fromkeys(("games", "lands", "tapped", "payments", "illegal", "missed", "for 4", "not shown"), 0)
 
     def wrong(self, *what, kind="illegal"):
         self.count[kind] += 1
@@ -193,6 +228,27 @@ class Referee:
         sources = [self.makes(colours) for colours in lands if colours != "grove"]
         return sources + [r["makes"] for r in self.ramp if r["ready"]] + [GU] * self.cobra_mana, lands.count("grove")
 
+    def mana_left(self):
+        return max(len(sources) + groves for sources, groves in self.mana.left)
+
+    def cost(self, c):
+        """What a card costs now. An X spell costs 5 in all, but on turn 4, if there are 4 mana and no more, it costs 4. The two X
+        of Pest Infestation cannot make 4."""
+        if self.names[c] not in X_SPELLS:
+            return self.costs[c]
+        many, green, blue = X_SPELLS[self.names[c]]
+        totals = [green + blue + many * x for x in range(1, 6)]
+        four = self.turn == 4 and self.mana_left() == 4 and 4 in totals
+        return 4 if four else max(t for t in totals if t <= 5), green, blue
+
+    def spells_of_one(self):
+        """The draw spells of one mana, and Sol Ring."""
+        return [c for c in self.hand if self.types[c] in (R, D) and self.costs[c][0] == 1]
+
+    def shows_a_card(self, hand):
+        """Vineglimmer Snarl shows a Forest or an Island of the hand, but not on turn 1 if there is no spell of one mana."""
+        return (self.turn > 1 or self.spells_of_one()) and TYPED & {self.names[c] for c in hand}
+
     def enters_tapped(self, name, hand):
         others = [land["name"] for land in self.board]
         return (name in ALWAYS_TAPPED
@@ -200,7 +256,7 @@ class Referee:
                 or name == "Botanical Sanctum" and len(others) > 2
                 or name == "Sodden Verdure" and sum(other in BASIC for other in others) < 2
                 or name == "Hinterland Harbor" and not self.yavimaya() and not TYPED & set(others)
-                or name == "Vineglimmer Snarl" and not TYPED & {self.names[c] for c in hand}
+                or name == "Vineglimmer Snarl" and not self.shows_a_card(hand)
                 or name == "Turbulent Wilderness" and (self.turn < 3 or self.turn == 3 and not self.eight_lands))
 
     # --- The turn
@@ -209,7 +265,7 @@ class Referee:
             for c in self.hand:                        # what the plan wants to cast, and could still be paid
                 kind = self.types[c]
                 wanted = kind in (R, RAMP_LAND, D) or self.commander <= self.turn and (kind == B or kind == O and self.turn > 4)
-                if wanted and self.mana.after(self.costs[c]):
+                if wanted and self.mana.after(self.cost(c)):
                     self.wrong(kind="missed")
             if self.commander == 99 and self.mana.after(COMMANDER):
                 self.wrong("the commander could be cast with", self.mana.left)
@@ -236,20 +292,28 @@ class Referee:
         self.hand = [k for k in self.hand if k != c]
         self.board.append({"name": self.names[c], "makes": G, "ready": False})
 
-    def pay(self, cost, *what):
-        left = self.mana.after(cost)
+    def pay(self, cost, untapped, what):
         self.count["payments"] += 1
-        self.check(left, *what, cost, "cannot be paid with", self.mana.left)
-        self.mana.left, self.spent = left or self.mana.left, True
+        self.check(self.mana.pay(cost), what, cost, "cannot be paid with", self.mana.left)
+        self.spent = True
+        self.check(sum(untapped) == self.mana_left(), what, "leaves", untapped, "and not", self.mana_left(), "mana")
+        self.check(most_blue(untapped, self.mana.at_once), what, "leaves", untapped, "and it could be", self.mana.at_once)
 
-    def cast_commander(self):
+    def cast_commander(self, untapped):
         self.check(self.commander == 99, "the commander is already in play")
-        self.pay(COMMANDER, "the commander")
+        self.pay(COMMANDER, untapped, "the commander")
         self.commander = self.turn
 
-    def cast(self, c):
+    def cast(self, c, untapped):
         self.check(c in self.hand, self.names[c], "is not in hand")
-        self.pay(self.costs[c], self.names[c])
+        cost = self.cost(c)
+        if self.types[c] == B:                         # the most expensive one goes first. For 4 mana, an X spell goes last
+            for k in self.hand:
+                before = self.cost(k)[0] > cost[0] or cost[0] == 4 == self.cost(k)[0] and self.names[c] in X_SPELLS and (
+                    self.names[k] not in X_SPELLS) if self.types[k] == B else False
+                self.check(not before or not self.mana.after(self.cost(k)), self.names[k], "goes before", self.names[c])
+            self.count["for 4"] += self.names[c] in X_SPELLS and cost[0] == 4
+        self.pay(cost, untapped, self.names[c])
         if self.types[c] == B:
             self.check(self.commander <= self.turn, "a Bomb before the commander")
             self.first_bomb = min(self.first_bomb, self.turn)
@@ -304,6 +368,7 @@ class Referee:
         self.check(name in LANDS, name, "is not a land")
         should = top is not None or looking is not None and looking[1] or self.enters_tapped(name, hand)
         self.check(tapped == should, name, "enters tapped:", tapped, "with", [land["name"] for land in self.board])
+        self.count["not shown"] += name == "Vineglimmer Snarl" and tapped and bool(TYPED & {self.names[k] for k in hand})
         makes = (G if colour == mana.GREEN else U) if LANDS[name] == "pathway" else LANDS[name]
         self.board.append({"name": name, "makes": makes, "ready": not tapped})
         self.cobra_mana += self.cobras * falls
@@ -316,8 +381,19 @@ class Referee:
         self.hand, self.library = hand, library
         self.count["lands"] += 1
         self.count["tapped"] += tapped
-        there = {len(sources) + groves for sources, groves in self.mana.left}
-        self.check({total} == there, "the simulator counts", total, "mana, and there are", there)
+        self.check(total == self.mana_left(), "the simulator counts", total, "mana, and there are", self.mana_left())
+
+    def first_land(self, options, chosen):
+        """The land of turn 1. `options` has what each one lets the player cast in three turns. Between two that let the same, and
+        with nothing of one mana to cast: a land that always enters tapped, then Vineglimmer Snarl, then one that enters untapped.
+        The ones that enter tapped because of what is in play are not in that order."""
+        snarl, (mine, worth) = "Vineglimmer Snarl", options[chosen]
+        order = {name: 0 if name in ALWAYS_TAPPED else 1 if name == snarl else 2 for name, _ in options
+                 if name in ALWAYS_TAPPED or name == snarl or not self.enters_tapped(name, self.hand)}
+        if mine in order and not self.spells_of_one():
+            for name, value in options:
+                if name in order and snarl in (name, mine):
+                    self.check(value < worth - 1e-9 or order[name] >= order[mine], name, "goes before", mine)
 
 
 def watch(referee):
@@ -377,13 +453,13 @@ def watch(referee):
         log.append(("shuffle", cards_of(deck, pos)))
 
     @after(sim, "pay_card")
-    def _(result, pool, cards, c):
-        log.append(("cast", int(c)))
+    def _(result, pool, cards, c, turn):
+        log.append(("cast", int(c), tuple(map(int, mana.untapped(result)))))
 
     @after(sim, "pay_commander")
     def _(result, pool, cards):
         if result.free >= 0:
-            log.append(("cast_commander",))
+            log.append(("cast_commander", tuple(map(int, mana.untapped(result)))))
 
     @after(sim, "cast_ramp")
     def _(result, c, hand, size, deck, *rest):
@@ -392,6 +468,33 @@ def watch(referee):
     @after(mana, "put_land")
     def _(result, board, pool, *land):
         now["land"] = land                             # the last one is the real one, after those of the look-ahead
+
+    best_land, order = mana.best_land, [name for name in vars(mana) if name.endswith("_FIRST")]
+
+    def new_best_land(n, hand, size, deck, pos, cards, board, *rest):
+        best = best_land(n, hand, size, deck, pos, cards, board, *rest)
+        if n > 1 and mana.count(board.rest, mana.TURN) == 1 and "values" not in now:      # again, without what breaks the ties
+            values, look, kept = now.setdefault("values", []), mana.look_ahead, {name: getattr(mana, name) for name in order}
+            options = rest[-1].options[:n].copy()
+
+            def new_look(*args):
+                now["depth"] = now.get("depth", 0) + 1
+                value = look(*args)
+                now["depth"] -= 1
+                if now["depth"] == 0:
+                    values.append(float(value))
+                return value
+            mana.look_ahead = new_look
+            for name in order:
+                setattr(mana, name, 0.0)
+            best_land(n, hand, size, deck, pos, cards, board, *rest)
+            for name, value in kept.items():
+                setattr(mana, name, value)
+            mana.look_ahead, rest[-1].options[:n] = look, options
+            log.append(("first_land", [(referee.names[o[mana.CARD]], v) for o, v in zip(options, now.pop("values"), strict=True)], int(best)))
+        return best
+
+    mana.best_land = new_best_land
 
     @after(sim, "put_best_land")
     def _(result, n, hand, size, deck, pos, cards, board, pool, untouched, commander, state, memory):
@@ -413,13 +516,14 @@ def play_games(name, n, seed):
     cards = load_deck()[0]
     known, names = load_candidates() | {c["name"]: c for c in cards}, [c["name"] for c in cards] + add
     costs = {c: COSTS[k] if k in COSTS else printed_cost(known[k]) for c, k in enumerate(names)
-             if info.types[c] not in (L, FREE_DRAW)}
+             if info.types[c] not in (L, FREE_DRAW) and k not in X_SPELLS}
     referee = Referee(names, info.types, costs)
     watch(referee)
     games = sim.simulate((deck, info), RULE, n_sim=n, seed=seed)
     count = referee.count
     assert count["games"] == n
     return (f"{name}: {n:,} games, {count['lands']:,} lands ({count['tapped']:,} tapped) and {count['payments']:,} payments. "
+            f"X spells for 4 mana: {count['for 4']}. Snarls that show no card: {count['not shown']}. "
             f"Illegal plays: {count['illegal']}. Spells that could still be cast: {count['missed']}", digest(games), count)
 
 
@@ -430,7 +534,7 @@ if __name__ == "__main__":
         for cut, add in DECKS.values():
             print(digest(sim.simulate(sim.real_deck(cut, add, real_costs=True), RULE, n_sim=n, seed=seed)))
         sys.exit()
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(5) as pool:
         compiled = subprocess.Popen([sys.executable, __file__, "compiled", str(n), str(seed)], stdout=subprocess.PIPE, text=True,
                                     env={**os.environ, "NUMBA_DISABLE_JIT": "0"})
         first = pool.submit(payments, seed)
