@@ -1,5 +1,11 @@
 # Changelog
 
+## Biowaste Blob in the ranking of Bombs (2026-12-27)
+
+- **`test_bomb_ranking`**: Biowaste Blob is now in the main list, 10th of 141. Each of its upkeeps
+  needs a Blob and the commander, so its growth counts less than before. Council of Reeds and
+  Chittering Dispatcher stay out, because the owner has ruled them out as Bombs.
+
 ## Documentation in two documents (2026-12-27)
 
 Neither the simulator nor the results change.

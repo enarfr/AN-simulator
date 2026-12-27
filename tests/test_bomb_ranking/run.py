@@ -23,7 +23,7 @@ NONLAND = 62 / 99                            # cards of the deck that are not la
 CREATURES = 20 / 99                          # cards of the deck that are creatures, without the commander
 BOMBS, MAX_POWER = 17, 10
 
-# What the owner of the deck thinks of each card (24 and 25 December 2026): 3 very good, 2 good, 1 fine, 0 bad. It is
+# What the owner of the deck thinks of each card (24 to 27 December 2026): 3 very good, 2 good, 1 fine, 0 bad. It is
 # 0.5 if the owner only said that this deck does not use it: it is worse than the good ones, and we do not know more
 OWNER = {
     "Quantum Misalignment": 3, "Awaken the Woods": 3, "Springleaf Parade": 3, "Esika's Chariot": 3,
@@ -39,6 +39,7 @@ OWNER = {
     "Scion of Calamity": 2, "Wan Shi Tong, All-Knowing": 0,
     "Karn, Scion of Urza": 0.5, "Mu Yanling, Wind Rider": 0.5, "Wizards of Thay": 0.5,
     "Precursor Golem": 0, "Selvala's Charge": 0, "Spontaneous Generation": 0,
+    "Biowaste Blob": 2,
 }
 # Made for artifacts, vehicles or libraries, and this deck does not use them. Urza, and Wrenn and Seven, are not here:
 # what they do with artifacts and graveyards already counts nothing
@@ -315,9 +316,10 @@ def deck_cards(v):
     out["Quantum Misalignment"][3].extend([(1, 2, 8 * c(2), c(1)), (1, 1, extra(10) * LATER, 0)])
 
     # First token in the upkeep of turn 5: it cannot attack until turn 6. With the commander there are 3, 9 and 27 Blobs
-    # of that same size on turns 5, 6 and 7, and those of the turn before attack: one 3/3, three 9/9 and nine 27/27
+    # of that same size on turns 5, 6 and 7, and those of the turn before attack: one 3/3, three 9/9 and nine 27/27.
+    # Each upkeep needs both a Blob and the commander, so each round counts as two that have to survive
     add("Biowaste Blob", 4, hit=(c(1), c(1)))
-    out["Biowaste Blob"][3].extend([(1, 1, c(3) - c(1), 0), (2, 2, 3 * c(9) - c(3), 0), (3, 3, 9 * c(27) - 3 * c(9), 0)])
+    out["Biowaste Blob"][3].extend([(2, 1, c(3) - c(1), 0), (4, 2, 3 * c(9) - c(3), 0), (6, 3, 9 * c(27) - 3 * c(9), 0)])
 
     # First token when they attack on turn 5. Myriad: one copy for each other rival, only for that attack, so of the
     # share of attacks (1, 0.6 and 0.2 from turns 5, 6 and 7) each one has 0.4, 0.4 and 0.2
@@ -404,8 +406,10 @@ def pressure(card, v):
                        * (v["engine"] if first > 1 and a > 0 else 1) for k, first, a, b in growth)
 
 
-LATE = {"Biowaste Blob", "Elder Gargaroth"}
-# The owner accepted Scion of Calamity as a Bomb, and asked for the others. They are apart until the owner decides
+LATE = {"Elder Gargaroth"}
+# The owner accepted Scion of Calamity and Biowaste Blob as Bombs, so they are in the main list. The owner has
+# ruled out two: Council of Reeds is one of the Others, and the cost and effect of Chittering Dispatcher do not fit. They
+# are not in OWNER, because the opinion is about what they are for in the deck. The rest are apart until the owner decides
 MYRIAD = {"Chittering Dispatcher", "Scurry of Squirrels", "Polygoyf", "Wizards of Thay", "Broodbirth Viper",
           "Blade of Selves", "Auton Soldier", "Caller of the Pack", "Cybermen Squadron",
           "Council of Reeds", "Giant Space Amoeba"}          # these two do not have myriad, but they copy themselves too
