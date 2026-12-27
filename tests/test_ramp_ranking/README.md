@@ -65,3 +65,46 @@ Plan success with several changes, in 2 million games:
 **Limits.** There are no opponents, so nothing dies: Birds of Paradise and Llanowar Elves are worse than they look, and the resilience and the landfall of the lands are not in the number. The copies of the pieces that are already in the deck count as a second copy; for Sol Ring, the column without Sol Ring is the fair one. Into the North needs snow basics. Utopia Sprawl is taken as if it could go on any land and make both colours, so it is somewhat overrated. Search for Tomorrow is always suspended. A piece paid in two parts counts as ramp in the mulligan only if that is better.
 
 Run it with `python tests/test_ramp_ranking/run.py` (about 8 minutes on 4 cores).
+
+## Ramp of 1 mana and draw cards of 1 mana
+
+**Question.** Does ramp of 1 mana help, or does it compete with the draw cards of 1 mana? With Preordain and Birds of Paradise in hand on turn 1, which one goes first?
+
+**Test.** `one_mana.py` plays the same hands in both orders: 4 million games with Birds of Paradise, and 2 million with each of the others. Only the hands in which either card can be cast on turn 1 count, 1.3% of the games. If the draw card goes first, the land is chosen for it. Hands with Sol Ring are out, because it always goes first.
+
+**Result**
+
+Plan success in those hands, with any of the four draw cards of 1 mana. The standard error of the difference is 0.2, and 0.4 for Search for Tomorrow:
+
+| Piece | Ramp first | Draw first | Ramp first, with cards left | Draw first, with cards left |
+| --- | ---: | ---: | ---: | ---: |
+| Birds of Paradise | 83.2 | 76.3 | 63.8 | 54.8 |
+| Llanowar Elves | 82.2 | 76.3 | 63.4 | 55.0 |
+| Utopia Sprawl | 83.2 | 81.6 | 63.9 | 60.0 |
+| Search for Tomorrow | 78.1 | 42.5 | 59.3 | 27.2 |
+
+With Birds of Paradise, ramp first wins with 2 lands in hand (80.4 against 67.5), with 3 (86.3 against 80.5) and with 4 or more (81.5 against 79.2).
+
+What each piece adds to plan success if it is in hand on turn 1:
+
+| Piece | With a draw card of 1 mana in hand | Without it |
+| --- | ---: | ---: |
+| Utopia Sprawl | +22.2 | +19.3 |
+| Birds of Paradise | +20.3 | +18.1 |
+| Llanowar Elves | +16.6 | +16.2 |
+| Search for Tomorrow | +7.8 | +11.0 |
+| Rampant Growth (2 mana) | +7.0 | +6.8 |
+
+Plan success of the deck with one, two or three copies, in the place of Explore, Growth Spiral and Planar Genesis (today, 63.1):
+
+| Piece | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: |
+| Utopia Sprawl | 65.1 | 67.1 | 69.1 |
+| Birds of Paradise | 64.9 | 66.6 | 68.4 |
+| Llanowar Elves | 64.6 | 66.1 | 67.8 |
+| Search for Tomorrow | 63.9 | 64.5 | 64.9 |
+| Rampant Growth (2 mana) | 63.6 | 64.1 | 64.9 |
+
+**Conclusion.** Ramp goes first, and the draw card on turn 2 with the mana that is left. The two do not compete, except with Search for Tomorrow, which loses part of its value. The copies stand for similar cards, and the limits above hold: nobody kills the creatures, and Utopia Sprawl is somewhat overrated.
+
+Run it with `python tests/test_ramp_ranking/one_mana.py` (about 4 minutes on 4 cores).

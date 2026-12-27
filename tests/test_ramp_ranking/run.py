@@ -27,15 +27,17 @@ from lib import cards as library
 from lib import mana as m
 from lib.compiled import in_game
 from lib.draw import LAST, LIBRARY, cast_free, cast_spell, new_notes, shuffle, shuffle_library
-from lib.mana import (GOLDEN, Board, _mix, cast_ramp, choose_ramp, count, fact, lands_of_hand, new_memory, pay, pay_card,
+from lib.mana import (GOLDEN, Board, _mix, cast_ramp, choose_ramp, count, fact, lands_of_hand, mana_with_land, new_memory, pay, pay_card,
                       pay_commander, price, put_best_land, sources, start_turn, total, turn_mana, unit)
-from lib.optimization import (B, COST_BOMB, DIGS, FREE_DRAW, HAND_INDEX, L, O, R, RAMP_LAND, _draw_spell, _new_board, _open, _ramp_land,
+from lib.optimization import (B, COST_BOMB, D, DIGS, FREE_DRAW, HAND_INDEX, L, O, R, RAMP_LAND, _draw_spell, _new_board, _open, _ramp_land,
                               _turn_1_draw, count_type, leave, rule_policy)
 
 TURNS, NEVER, MILLION = 6, 99, 1_000_000
 WEIGHTS = (0.0, 0.0, 1.8, 1.4, 1.0, 0.6, 0.2)
 TODAY = rule_policy({"L": 2, "R": 1}, 5)
-DONE, COMMANDER, USEFUL4, PRESSURE, MINE, COLUMNS = range(6)
+# The last four are only for one_mana.py: what is cast first on turn 1 (1 the piece, 2 a draw card, if both are in hand and
+# Sol Ring is not), the lands in hand on turn 1, the other ramp pieces, and the draw cards of 1 mana
+DONE, COMMANDER, USEFUL4, PRESSURE, MINE, FIRST_CAST, LANDS1, RAMP1, DRAW1, COLUMNS = range(10)
 
 
 def search(cost, finds="basic", ready=False):
@@ -79,6 +81,7 @@ class Ramp(NamedTuple):
     waits: np.ndarray       # it cannot be used until the next turn
     basic: np.ndarray       # it only finds basic lands of its type
     few_lands: np.ndarray   # it needs four lands or fewer
+    draw_first: bool        # with the piece and a draw card of 1 mana on turn 1, the draw card goes first
 
 
 def special(piece):
@@ -105,7 +108,7 @@ def make_deck(piece, cut="Explore", without=(), counts=True):
     for k, name in enumerate(spare, 1):                    # the other two are not in the deck: only in the table of cards
         deck[deck == slot + k] = names.index(name)
     nothing = np.zeros(len(info.types), dtype=np.bool_)
-    ramp = Ramp(slot, -1, -1, slot + 2, np.full(len(nothing), -1), nothing.copy(), nothing.copy(), nothing.copy())
+    ramp = Ramp(slot, -1, -1, slot + 2, np.full(len(nothing), -1), nothing.copy(), nothing.copy(), nothing.copy(), False)
     if piece == "Sol Ring":
         info.gives[slot] = 2
     info.digs[slot] = piece in DIGS
@@ -159,6 +162,9 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
         if turn == 1:
             for j in range(size):
                 out[MINE] += hand[j] == ramp.slot
+                out[LANDS1] += types[hand[j]] == L
+                out[DRAW1] += types[hand[j]] == D
+                out[RAMP1] += (types[hand[j]] == R or types[hand[j]] == RAMP_LAND) and hand[j] != ramp.slot
         if waiting >= 0:
             hand[size] = waiting
             size, waiting = size + 1, -1
@@ -179,6 +185,30 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
                 size, pos, board, pool, state = put_best_land(lands, hand, size, deck, pos, cards, board, pool, untouched,
                                                               out[COMMANDER] < NEVER, state, memory)
                 state, known = shuffle_library(deck, pos, state), 0
+        hold, both = False, False
+        if turn == 1 and out[MINE] > 0 and cards.cost[ramp.slot] == 1:
+            ring = False
+            for j in range(size):
+                both |= types[hand[j]] == D
+                ring |= cards.gives[hand[j]] == 2
+            both &= not ring
+        if both and ramp.draw_first:           # the land is chosen for the draw card, as if the piece were not in hand
+            aside = 0
+            for j in range(size - 1, -1, -1):
+                if hand[j] == ramp.slot:
+                    size, aside = leave(hand, size, j), aside + 1
+            n = np.int64(0) if played else lands_of_hand(hand, size, deck, pos, board, memory)
+            if n > 0:
+                after, mana = mana_with_land(n, hand, size, deck, pos, cards, board, memory)
+                hold = _draw_spell(hand, size, cards, after, mana) >= 0
+                if hold:
+                    n = lands_of_hand(hand, size, deck, pos, board, memory)
+                    size, pos, board, pool, state = put_best_land(n, hand, size, deck, pos, cards, board, pool, untouched,
+                                                                  False, state, memory)
+                    played = True
+            for _ in range(aside):
+                hand[size] = ramp.slot
+                size += 1
         lands = 0 if played else lands_of_hand(hand, size, deck, pos, board, memory)
         played |= lands > 0
         while True:
@@ -213,7 +243,7 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
                 for k in range(size):
                     if ramp.few_lands[hand[k]]:
                         hand[k] = ramp.dead
-            if j < 0 and not look:
+            if j < 0 and not look and not hold:
                 j = choose_ramp(hand, size, cards, deck, pos, board, pool, ready, memory)
                 if j < 0 and ready:
                     j = _threat(hand, size, cards, extra, pool, turn, False)
@@ -225,6 +255,8 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
             c = hand[j]
             cost, green, blue = price(pool, cards, c), cards.mana[c, m.NEEDS_GREEN], cards.mana[c, m.NEEDS_BLUE]
             pool = pay(pool, cost, green, blue)
+            if both and out[FIRST_CAST] == 0 and (draws or c == ramp.slot):
+                out[FIRST_CAST] = 2 if draws else 1
             if draws:
                 size, pos, known, board, state = cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn,
                                                             out[COMMANDER] < NEVER, state, notes)
