@@ -150,9 +150,12 @@ def _play(deck, hand, size, cards, extra, ramp, board, state, memory, notes, out
     out[DONE] = out[COMMANDER] = NEVER
     for turn in range(1, TURNS + 1):
         late, place = turn > 4, LAST + 1
-        board = start_turn(board)
-        hand[size] = deck[pos]
-        size, pos = size + 1, pos + 1
+        now_, later_, rest_ = start_turn(board)
+        owed = count(rest_, m.OWED)
+        board = Board(now_, later_, rest_ - unit(m.OWED) * owed)
+        for _ in range(1 + owed):
+            hand[size] = deck[pos]
+            size, pos = size + 1, pos + 1
         if turn == 1:
             for j in range(size):
                 out[MINE] += hand[j] == ramp.slot
