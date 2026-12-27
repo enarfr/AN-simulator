@@ -31,17 +31,24 @@ def rates(deck, landfall_first):
         "games with some landfall by turn 7": pct(out[:, FALLS7] > 0)}
 
 
+def check(deck, out):
+    """The first four turns have to be those of the report, game by game."""
+    games = report.simulate(deck[:2], RULE, n_sim=N)
+    assert ((games[:, report.DONE] <= 4) == (out[:, DONE] <= 4)).all()
+    assert (games[:, report.USEFUL4] == out[:, USEFUL4]).all()
+
+
 def test(part, label, cut=(), add=(), landfall_first=False, landfall=0):
     deck = late_deck(cut, add, landfall)
     out, r = rates(deck, landfall_first)
-    if not landfall_first:                   # the first four turns have to be those of the report, game by game
-        games = report.simulate(deck[:2], RULE, n_sim=N)
-        assert ((games[:, report.DONE] <= 4) == (out[:, DONE] <= 4)).all()
-        assert (games[:, report.USEFUL4] == out[:, USEFUL4]).all()
+    if not landfall_first:
+        check(deck, out)
     rows.append({"part": part, "deck": label, "landfall cards first": "yes" if landfall_first else "no", **r})
     print("  ", *list(rows[-1].values())[1:], sep=" | ", flush=True)
 
 
+later = late_deck(["Brainstorm", "Opt"], ["Portent", "Chromatic Star"])     # draw spells that leave a card for the next turn
+check(later, play_games(later, N)[0])
 print("deck | landfall cards first |", " | ".join(list(rates(late_deck(), False)[1])))
 print("1. The landfall cards of the deck, and more of them in place of other Bombs of 5 mana")
 bombs = ["Quantum Misalignment", "Spell Swindle", "Access Denied"]

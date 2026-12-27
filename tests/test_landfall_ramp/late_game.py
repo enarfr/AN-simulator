@@ -86,15 +86,20 @@ def _spare_ramp(cards, c):
 @in_game
 def _play(deck, hand, size, cards, extra, landfall_first, board, state, memory, notes, out, seen, could):
     types = cards.types
-    pos, known, payoffs = np.int64(7), np.int64(0), 0      # `known` is up to where the library is known, as in lib.optimization
+    pos, known, stars, payoffs = np.int64(7), np.int64(0), np.int64(0), 0      # `known` and `stars`, as in lib.optimization
     out[DONE] = out[COMMANDER] = out[PAYOFF] = NEVER
     for k in range(len(EXPENSIVE)):
         seen[k] = could[k] = NEVER
     for turn in range(1, TURNS + 1):
         late, place = turn > 4, LAST + 1
         board = start_turn(board)
-        hand[size] = deck[pos]
-        size, pos = size + 1, pos + 1
+        # what a draw spell left for this turn, as in lib.optimization: its card, and mana of any colour, only for a turn
+        old, stars, owed = stars, count(board.rest, m.STARS), count(board.rest, m.OWED)
+        board = Board(board.now, board.later,
+                      board.rest + unit(m.FILTERS) * (stars - old) - unit(m.STARS) * stars - unit(m.OWED) * owed)
+        for _ in range(1 + owed):
+            hand[size] = deck[pos]
+            size, pos = size + 1, pos + 1
         if turn == 1 and count_type(hand, size, types, FREE_DRAW) > 0:           # Gitaxian Probe may wait for turn 2
             place = _turn_1_draw(hand, size, deck, pos, cards, board, memory)
         size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)

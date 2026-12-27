@@ -1,5 +1,13 @@
 # Changelog
 
+## Late game program: draw cards that wait a turn (2026-12-27)
+
+`tests/test_landfall_ramp/late_game.py` lost the card that Portent, Mishra's Bauble, Urza's Bauble and
+Chromatic Star leave for the next turn. With the recommended mulligan and Portent instead of
+Brainstorm, it gave 64.0% of plan success, and the simulator 64.7%. Now its first four turns are the
+ones of the simulator, game by game, with the 23 draw cards of `data/candidates.txt`, and `run.py`
+checks it with two of those four. No published result changes, because the deck plays none of them.
+
 ## Ranking of ramp pieces of 1 and 2 mana (2026-12-27)
 
 New test, [tests/test_ramp_ranking](tests/test_ramp_ranking/README.md), with what the owner asks of ramp: 2 mana or
