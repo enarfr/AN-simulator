@@ -35,8 +35,8 @@ COLUMNS = ("DONE HAND LANDS4 RAMP4 USEFUL4 BOMBS6 MANA58 IDLE58 USEFUL8 COMMANDE
            "DRAW_TURN").split()
 MAKES = ("colourless", "green", "blue", "green or blue")
 # Kinds of card for the choices of a draw spell (lib/draw.py), and -1 for a card that is not known
-KINDS = ("colourless land", "green land", "blue land", "land of both colours", "ramp", "Bomb of 4 or less", "X spell",
-         "Bomb of 5", "another card", "ramp that finds a land", "Sol Ring", "unknown")
+KINDS = ("colourless land", "green land", "blue land", "land of both colours", "ramp", "Bomb for 4 or less", "Bomb of 5",
+         "another card", "ramp that finds a land", "Sol Ring", "unknown")
 
 log = []                                                # what happens, in order
 now = {"values": None}                                  # what a function is doing meanwhile
@@ -135,8 +135,8 @@ def watch():
 
     # --- Spells ---
     @after(sim, "pay_card")
-    def _(result, pool, cards, c, turn):
-        log.append({"what": "spell", "card": NAMES[c], "cost": int(mana.price(pool, cards, c, turn)), "mana": mana_left(pool),
+    def _(result, pool, cards, c):
+        log.append({"what": "spell", "card": NAMES[c], "cost": int(mana.price(pool, cards, c)), "mana": mana_left(pool),
                     "left": mana_left(result)})
 
     @after(sim, "pay_commander")

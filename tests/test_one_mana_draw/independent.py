@@ -21,7 +21,7 @@ LOOKS = {"Ponder": 3, "Brainstorm": 3, "Preordain": 2, "Opt": 1}                
 ORDER = ["Ponder", "Preordain", "Opt", "Brainstorm"]                              # with several in hand, the first one
 FIVE = [*LOOKS, "Gitaxian Probe"]
 BOMBS = {"Scute Swarm": 3, "Esika's Chariot": 4, "Hornet Queen": 7}               # the others cost 5
-CHEAPER = {"Sylvan Offering", "Multiple Choice", "Awaken the Woods"}              # but these cost 4 on turn 4, if there is no more
+CHEAPER = {"Sylvan Offering", "Multiple Choice", "Awaken the Woods"}              # but these cost 4, if there is no more
 NEVER = 99
 
 
@@ -80,13 +80,13 @@ def mulligan(cards, rng):
 
 
 # --- What an option is worth: the chance of a Bomb by turn 4, and 0.3 of the chance of having it a turn later ------
-KINDS = "LRSaxbO"                              # land, ramp, Sol Ring, Bomb of 4 or less, X spell, Bomb of 5, the rest
+KINDS = "LRSabO"                               # land, ramp, Sol Ring, Bomb that 4 mana can cast, Bomb of 5, the rest
 
 
 def kind(c):
     if c[0] in "RF":
         return "S" if c[2] == "Sol Ring" else "R"
-    return "L" if c[0] == "L" else "x" if c[2] in CHEAPER else ("a" if c[1] <= 4 else "b") if c[0] == "B" and c[1] <= 5 else "O"
+    return "L" if c[0] == "L" else ("a" if c[1] <= 4 or c[2] in CHEAPER else "b") if c[0] == "B" and c[1] <= 5 else "O"
 
 
 def tally(cards):
@@ -96,7 +96,7 @@ def tally(cards):
 @lru_cache(None)
 def end_of_turn(turn, mana, now, drop, commander, hand):
     """Play the turn. Returns the value if a Bomb is cast, and if not, the state of the next turn."""
-    lands, ramp, ring, cheap, x, dear, rest = hand
+    lands, ramp, ring, cheap, dear, rest = hand
     if drop and lands:
         lands, mana, now = lands - 1, mana + 1, now + 1
     while True:
@@ -104,10 +104,10 @@ def end_of_turn(turn, mana, now, drop, commander, hand):
             ring, now, mana = ring - 1, now + 1, mana + 2
         if not commander and now >= 4:
             commander, now = True, now - 4
-        if commander and (cheap and now >= 4 or dear and now >= 5 or x and (now >= 5 or now == turn == 4)):
-            return (1 + 1e-6 * (cheap + x + dear + rest > 3) if turn <= 4 else 0.3), None
+        if commander and (cheap and now >= 4 or dear and now >= 5):
+            return (1 + 1e-6 * (cheap + dear + rest > 3) if turn <= 4 else 0.3), None
         if not ramp or now < 2:
-            return None, (turn + 1, mana, mana, True, commander, (lands, ramp, ring, cheap, x, dear, rest))
+            return None, (turn + 1, mana, mana, True, commander, (lands, ramp, ring, cheap, dear, rest))
         ramp, now, mana = ramp - 1, now - 2, mana + 1
 
 
@@ -222,8 +222,8 @@ def game(cards, rng):
         while True:
             if commander == NEVER and mana >= 4:
                 commander, mana = turn, mana - 4
-            # with 4 mana on turn 4, an X spell costs 4 too, but it goes after the others
-            costs = {c: (4, 0) if c[2] in CHEAPER and mana == turn == 4 else (c[1], 1) for c in hand if c[0] == "B"}
+            # with 4 mana, an X spell costs 4 too, but it goes after the others
+            costs = {c: (4, 0) if c[2] in CHEAPER and mana == 4 else (c[1], 1) for c in hand if c[0] == "B"}
             bombs = [c for c in costs if costs[c][0] <= mana] if commander <= turn else []
             spells = sorted((c for c in hand if c[0] == "D"), key=lambda c: ORDER.index(c[2]))
             ramp = sorted((c for c in hand if c[0] in "RF" and c[1] <= mana), key=lambda c: (c[0] == "F", c[2] in ("Explore", "Growth Spiral"), c[1]))

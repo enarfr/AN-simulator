@@ -36,7 +36,7 @@ from numba import njit
 
 from lib.compiled import in_game
 from lib.mana import (BLUE, EITHER, FILTERS, FINDS, GOLDEN, GREEN, GROVE, LAND_TYPES, NEEDS_BLUE, NEEDS_GREEN, OFFERS, OWED, RAMP,
-                      SHORT_TURN, STARS, VERGE, YAVIMAYA, Board, _below, count, enchant_land, sources, total, unit)
+                      STARS, VERGE, YAVIMAYA, Board, _below, count, enchant_land, sources, total, unit)
 from lib.simulation import FREE_DRAW, RAMP_LAND, leave
 
 O, L, R, B, D = range(5)                      # type codes of lib.simulation
@@ -62,11 +62,11 @@ LATER = 0.3                                   # what a Bomb is worth if it comes
 CARDS_LEFT, TIE = 3, 1e-6                     # useful cards to have left, and what they are worth: only to break ties
 
 # Kinds of card for the decision. The first four are lands, by the colours that they make, as bits: none, green, blue
-# or both. X_SPELL are the Bombs that cost 5 mana, or 4 on turn 4. FINDER are the ramp pieces that look for a land, and so
-# shuffle the library. In the part of the library that is not known, they and Sol Ring count as one more ramp piece
-PIECE, CHEAP, X_SPELL, DEAR, REST, FINDER, SOL_RING = range(EITHER + 1, EITHER + 8)
+# or both. FINDER are the ramp pieces that look for a land, and so shuffle the library. In the part of the library that is
+# not known, they and Sol Ring count as one more ramp piece
+PIECE, CHEAP, DEAR, REST, FINDER, SOL_RING = range(EITHER + 1, EITHER + 7)
 IN_LIBRARY = REST + 1
-GIVE_UP = (0, GREEN, BLUE, EITHER, PIECE, FINDER, SOL_RING, CHEAP, X_SPELL, DEAR, REST)       # the first ones are missed least
+GIVE_UP = (0, GREEN, BLUE, EITHER, PIECE, FINDER, SOL_RING, CHEAP, DEAR, REST)        # the first ones are missed least
 COUNT, MANY = 7, 127                          # bits of each kind in the integer of the library, and the most that fits
 
 # A spot in the table: what is worth, and the three integers that tell it apart from the others (see `chance`)
@@ -83,14 +83,13 @@ class Spot(NamedTuple):
     commander: int
     colours: int       # colours of the sources in play, as bits
     owed: int          # cards that come at the start of the next turn, besides the one of the turn
-    hand: int          # how many cards there are of each kind: CHEAP are the Bombs of 4 mana or less, DEAR those of 5, and
+    hand: int          # how many cards there are of each kind: CHEAP are the Bombs that 4 mana can cast, DEAR those of 5, and
                        # REST the Others, the draw spells and the more expensive Bombs. As in a board (lib.mana.count)
 
 
 class Notes(NamedTuple):
     """What the decisions keep from one game to the next."""
     kinds: np.ndarray       # kind of each card
-    late: np.ndarray        # the same after turn 4, when an X spell costs 5 mana
     spots: np.ndarray       # the table of spots
 
 
@@ -122,17 +121,15 @@ def kind(cards, c):
     if code == R or code == RAMP_LAND:
         return SOL_RING if cards.gives[c] > 1 else FINDER if cards.mana[c, FINDS] > 0 else PIECE
     if code == B and cards.cost[c] <= 5:
-        return X_SPELL if cards.short[c] else CHEAP if cards.cost[c] <= 4 else DEAR
+        return CHEAP if cards.cost[c] <= 4 or cards.short[c] else DEAR
     return REST
 
 
 @njit
 def new_notes(cards):
-    n = len(cards.types)
-    notes = Notes(np.zeros(n, dtype=np.int64), np.zeros(n, dtype=np.int64), np.zeros(1 << TABLE, dtype=NOTE))
-    for c in range(n):
-        k = kind(cards, c)
-        notes.kinds[c], notes.late[c] = k, DEAR if k == X_SPELL else k
+    notes = Notes(np.zeros(len(cards.types), dtype=np.int64), np.zeros(1 << TABLE, dtype=NOTE))
+    for c in range(len(cards.types)):
+        notes.kinds[c] = kind(cards, c)
     return notes
 
 
@@ -145,7 +142,7 @@ def change(s, k, n):
 @in_game
 def useful(hand):
     """How many useful cards there are: the Bombs and the REST."""
-    return count(hand, CHEAP) + count(hand, X_SPELL) + count(hand, DEAR) + count(hand, REST)
+    return count(hand, CHEAP) + count(hand, DEAR) + count(hand, REST)
 
 
 @in_game
@@ -175,8 +172,7 @@ def finish_turn(s):
             hand, mana, fixed = hand - unit(SOL_RING), mana + 1, fixed + 2
         if not commander and colours == EITHER and mana >= 4:
             commander, mana = 1, mana - 4
-        if commander and (count(hand, CHEAP) > 0 and mana >= 4 or count(hand, X_SPELL) > 0 and mana >= 4 + (turns != 1)
-                          or count(hand, DEAR) > 0 and mana >= 5):
+        if commander and (count(hand, CHEAP) > 0 and mana >= 4 or count(hand, DEAR) > 0 and mana >= 5):
             bomb = 1
             break
         if count(hand, PIECE) + count(hand, FINDER) == 0 or not colours & GREEN or mana < 2:
@@ -220,7 +216,7 @@ def simplest(s, library):
     hand = move(hand, FINDER, PIECE, 5)
     # one Bomb is enough, the one that can be cast first, and the others only count as useful cards
     best, many = REST, min(useful(hand), CARDS_LEFT + 1)
-    for k in (REST, DEAR, X_SPELL, CHEAP):
+    for k in (REST, DEAR, CHEAP):
         n = count(hand, k)
         if n > 0:
             best, hand = k, hand - unit(k) * n
@@ -459,8 +455,6 @@ def cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn
     size, the position in the deck, `known`, the board and the random state."""
     c, now, later, rest = hand[j], board.now, board.later, board.rest
     rule, n, takes = cards.draw[c], np.int64(cards.scry[c]), cards.takes[c]
-    if turn > SHORT_TURN:
-        notes = Notes(notes.late, notes.late, notes.spots)
     size = leave(hand, size, j)
     if rule == LATER_CARD or rule == FILTER_ONCE:
         rest += unit(OWED) + unit(STARS) * (rule == FILTER_ONCE)
