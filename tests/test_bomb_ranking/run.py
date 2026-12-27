@@ -42,6 +42,7 @@ OWNER = {
     "Biowaste Blob": 2, "Inscription of Insight": 2, "Bestial Incursion": 1, "Shadowbeast Sighting": 0.5,
     "Garruk, Unleashed": 1, "Kasmina, Enigmatic Mentor": 1, "Talrand's Invocation": 0, "Phyrexian Processor": 0,
     "Bristlebud Farmer": 0, "Hermes, Overseer of Elpis": 0.5, "Talrand, Sky Summoner": 0.5, "The Unbeatable Squirrel Girl": 0.5,
+    "The Earth King": 2, "Oko, the Ringleader": 1,
 }
 # The cards that the owner does not want as Bombs. They are not in the main list, but their opinions still count. Council
 # of Reeds and Chittering Dispatcher have no value in OWNER: the opinion is about what they are for in the deck

@@ -1,5 +1,10 @@
 # Changelog
 
+## The Earth King and Oko in the ranking of Bombs (2026-12-27)
+
+- **`test_bomb_ranking`**: the owner's opinions on The Earth King (good) and Oko, the Ringleader (fine)
+  are in the metric. The best 25 are the same cards, and these two stay 25th and 26th.
+
 ## X spells, Vineglimmer Snarl and blue mana (2026-12-27)
 
 ### Simulator

@@ -808,11 +808,11 @@ The best change for the deck is Portent and Serum Visions in place of Brainstorm
 
 **Question.** Test 7 asks for more Bombs, and the simulator only sees what they cost. Which ones put the most on the table if they are cast on turn 4, with the commander in play?
 
-**How it was done.** Each card has a score, its *pressure*: what it does when it arrives, plus what it keeps giving on the next turns. What is ready to attack earlier counts more, because the games end on turn 6 or 7. The value of each effect was fitted to the owner's opinions on more than 50 cards. The result agrees with the owner in 95% of the pairs of cards that the owner values differently. The main list has 140 of the 205 cards. The others are listed apart: 24 that the owner has ruled out, 18 that cost 6 mana or more, 15 that make their first token on turn 5, and 8 with myriad or a similar ability.
+**How it was done.** Each card has a score, its *pressure*: what it does when it arrives, plus what it keeps giving on the next turns. What is ready to attack earlier counts more, because the games end on turn 6 or 7. The value of each effect was fitted to the owner's opinions on more than 50 cards. The result agrees with the owner in 94% of the pairs of cards that the owner values differently. The main list has 140 of the 205 cards. The others are listed apart: 24 that the owner has ruled out, 18 that cost 6 mana or more, 15 that make their first token on turn 5, and 8 with myriad or a similar ability.
 
 **Result.** Figure 10 has the best 25 cards:
 
-![The best 25 of the 140 Bombs. Quantum Misalignment has 39.5, Tendershoot Dryad 33.0 and Octomancer 28.5. Twelve of the 25 are already in the deck](figures/results-10-bombs.png)
+![The best 25 of the 140 Bombs. Quantum Misalignment has 39.4, Tendershoot Dryad 33.2 and Octomancer 28.5. Twelve of the 25 are already in the deck](figures/results-10-bombs.png)
 
 *Figure 10. The best 25 of the 140 cards, with perfect mana. Awaken the Woods, Sylvan Offering and Springleaf Parade can be cast for more or less, and they are counted at 5. Model F.*
 
@@ -823,7 +823,7 @@ The best change for the deck is Portent and Serum Visions in place of Brainstorm
 
 **What it means.** Of these 25, the deck has 11 of the 17 that are counted at 5 mana, but only one of the 8 that cost 4, Esika's Chariot. So the list is most useful for choosing new Bombs of 4 mana. Two of the cards that the owner has ruled out would be among the best 15: Council of Reeds, which is one of the Others, and Chittering Dispatcher.
 
-**Limits.** From 12th place on, the cards are close to each other. The ranking assumes that there is always enough mana. With real mana, the 4-mana Bombs would move up: Esika's Chariot from 11th place to 6th, and Biowaste Blob from 10th to 5th. And where the list and the owner disagree, the owner's opinion counts more: Vivien, Monsters' Advocate deserves better than 20th place, and Deep Forest Hermit better than 30th.
+**Limits.** From 12th place on, the cards are close to each other. The ranking assumes that there is always enough mana. With real mana, the 4-mana Bombs would move up: Esika's Chariot from 12th place to 6th, and Biowaste Blob from 10th to 5th. And where the list and the owner disagree, the owner's opinion counts more: Vivien, Monsters' Advocate deserves better than 21st place, and Deep Forest Hermit better than 30th.
 
 ### 6.5 Do the expensive cards arrive in time? (expensive_cards)
 
