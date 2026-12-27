@@ -38,9 +38,9 @@ To compare, a land from the hand and mana that is not a land:
 
 | Piece | Impact, today's deck | Recommended mulligan | Without Sol Ring | Without Growth Spiral | Plan success, if in hand on turn 1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Utopia Sprawl | 252 | 209 | 223 | 245 | +19.9 |
 | Birds of Paradise | 222 | 185 | 200 | 216 | +18.5 |
 | Llanowar Elves | 190 | 160 | 177 | 186 | +16.3 |
+| Utopia Sprawl | 177 | 147 | 158 | 169 | +12.2 |
 | Arcane Signet | 173 | 152 | 146 | 171 | +10.9 |
 | Fertile Ground | 105 | 104 | 104 | 105 | +7.0 |
 | Explore | 37 | 39 | 42 | 39 | +2.6 |
@@ -62,7 +62,7 @@ Plan success with several changes, in 2 million games:
 - **The pieces that are paid in two parts (3 mana in all) are much worse**, because they need the right mana on both turns.
 - **Mana of 1 that is not a land is faster than any search.** It is the price of asking for lands.
 
-**Limits.** There are no opponents, so nothing dies: Birds of Paradise and Llanowar Elves are worse than they look, and the resilience and the landfall of the lands are not in the number. The copies of the pieces that are already in the deck count as a second copy; for Sol Ring, the column without Sol Ring is the fair one. Into the North needs snow basics. Utopia Sprawl is taken as if it could go on any land and make both colours, so it is somewhat overrated. Search for Tomorrow is always suspended. A piece paid in two parts counts as ramp in the mulligan only if that is better.
+**Limits.** There are no opponents, so nothing dies: Birds of Paradise and Llanowar Elves are worse than they look, and the resilience and the landfall of the lands are not in the number. The copies of the pieces that are already in the deck count as a second copy; for Sol Ring, the column without Sol Ring is the fair one. Into the North needs snow basics. Utopia Sprawl needs a Forest in play. Search for Tomorrow is always suspended. A piece paid in two parts counts as ramp in the mulligan only if that is better.
 
 Run it with `python tests/test_ramp_ranking/run.py` (about 8 minutes on 4 cores).
 
@@ -80,7 +80,7 @@ Plan success in those hands, with any of the four draw cards of 1 mana. The stan
 | --- | ---: | ---: | ---: | ---: |
 | Birds of Paradise | 83.2 | 76.3 | 63.8 | 54.8 |
 | Llanowar Elves | 82.2 | 76.3 | 63.4 | 55.0 |
-| Utopia Sprawl | 83.2 | 81.6 | 63.9 | 60.0 |
+| Utopia Sprawl | 83.3 | 79.8 | 63.4 | 58.0 |
 | Search for Tomorrow | 78.1 | 42.5 | 59.3 | 27.2 |
 
 With Birds of Paradise, ramp first wins with 2 lands in hand (80.4 against 67.5), with 3 (86.3 against 80.5) and with 4 or more (81.5 against 79.2).
@@ -89,9 +89,9 @@ What each piece adds to plan success if it is in hand on turn 1:
 
 | Piece | With a draw card of 1 mana in hand | Without it |
 | --- | ---: | ---: |
-| Utopia Sprawl | +22.2 | +19.3 |
 | Birds of Paradise | +20.3 | +18.1 |
 | Llanowar Elves | +16.6 | +16.2 |
+| Utopia Sprawl | +13.7 | +11.8 |
 | Search for Tomorrow | +7.8 | +11.0 |
 | Rampant Growth (2 mana) | +7.0 | +6.8 |
 
@@ -99,13 +99,13 @@ Plan success of the deck with one, two or three copies, in the place of Explore,
 
 | Piece | 1 | 2 | 3 |
 | --- | ---: | ---: | ---: |
-| Utopia Sprawl | 65.1 | 67.1 | 69.1 |
 | Birds of Paradise | 64.9 | 66.6 | 68.4 |
 | Llanowar Elves | 64.6 | 66.1 | 67.8 |
+| Utopia Sprawl | 64.3 | 65.4 | 66.6 |
 | Search for Tomorrow | 63.9 | 64.5 | 64.9 |
 | Rampant Growth (2 mana) | 63.6 | 64.1 | 64.9 |
 
-**Conclusion.** Ramp goes first, and the draw card on turn 2 with the mana that is left. The two do not compete, except with Search for Tomorrow, which loses part of its value. The copies stand for similar cards, and the limits above hold: nobody kills the creatures, and Utopia Sprawl is somewhat overrated.
+**Conclusion.** Ramp goes first, and the draw card on turn 2 with the mana that is left. The two do not compete, except with Search for Tomorrow, which loses part of its value. The copies stand for similar cards, and the limits above hold: nobody kills the creatures.
 
 Run it with `python tests/test_ramp_ranking/one_mana.py` (about 4 minutes on 4 cores).
 
@@ -183,6 +183,6 @@ The proportion, with the 15 places of today or with 13. The pieces enter in this
 - **Birds of Paradise is worth 222 without a wipe and 23 with it.** It is the best creature because it makes both colours. If only one game in four has a wipe, it is close to Utopia Sprawl.
 - **Four or five of 1 mana besides Sol Ring, with 15 pieces, and three or four with 13.** Each creature after that adds plan success, but takes away more when there is a wipe.
 
-**Limits.** That half of the games have a wipe after turn 5 is an assumption. Removal of one creature is not played. The mana that Fanatic of Rhonas and Ilysian Caryatid make with a big creature, the eternalize of the first one and the legendary Bombs of Delighted Halfling are not counted. Utopia Sprawl now needs a Forest in play, and the land of turn 1 is chosen for it: the first version of `run.py` let it go on any land. Arbor Elf counts like Llanowar Elves.
+**Limits.** That half of the games have a wipe after turn 5 is an assumption. Removal of one creature is not played. The mana that Fanatic of Rhonas and Ilysian Caryatid make with a big creature, the eternalize of the first one and the legendary Bombs of Delighted Halfling are not counted. Utopia Sprawl needs a Forest in play, and the first land is chosen for it. Arbor Elf counts like Llanowar Elves.
 
 Run it with `python tests/test_ramp_ranking/one_and_two.py` (about 10 minutes on 4 cores).

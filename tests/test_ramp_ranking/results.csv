@@ -1,8 +1,8 @@
 version,piece,group,impact,error of impact,a reason to keep a hand,pressure,"pressure, if in hand",plan success,"plan success, if in hand",with cards left,"with cards left, if in hand",commander on turn 3,"commander on turn 3, if in hand"
 today's deck,Sol Ring,ranking,669.777,1.803,True,0.647,5.453,3.069,23.75,1.099,10.302,1.82,14.337
-today's deck,Utopia Sprawl,to compare,252.418,1.102,True,0.244,1.963,2.29,19.909,1.212,14.345,1.543,13.251
 today's deck,Birds of Paradise,to compare,221.53,1.062,True,0.214,1.816,2.01,18.547,0.985,13.252,1.373,12.505
 today's deck,Llanowar Elves,to compare,190.256,1.049,True,0.184,1.552,1.764,16.287,0.777,11.335,1.125,10.251
+today's deck,Utopia Sprawl,to compare,176.486,1.099,True,0.17,1.318,1.434,12.185,0.506,7.918,0.584,4.573
 today's deck,Arcane Signet,to compare,172.797,1.013,True,0.167,1.349,1.194,10.91,0.163,5.578,0.986,8.844
 today's deck,Search for Tomorrow,ranking,136.582,1.029,True,0.132,1.182,1.085,10.267,0.256,6.665,0.428,4.161
 today's deck,Nature's Lore,ranking,125.962,0.947,True,0.122,0.973,0.967,8.919,0.064,4.717,0.675,6.131
@@ -28,10 +28,10 @@ today's deck,Neverwinter Dryad,ranking,12.192,0.939,True,0.012,0.036,-0.371,-3.5
 today's deck,Embodiment of Spring,ranking,-7.129,0.324,False,-0.007,-0.109,-0.348,-5.9,-1.517,-18.287,-0.324,-5.578
 today's deck,Khalni Heart Expedition,ranking,-11.834,0.194,False,-0.011,-0.158,-0.134,-2.275,-1.395,-16.209,-0.164,-2.878
 recommended mulligan,Sol Ring,ranking,539.499,2.173,True,0.638,6.22,3.31,28.764,1.154,12.694,2.237,21.987
-recommended mulligan,Utopia Sprawl,to compare,209.494,1.344,True,0.248,2.29,2.526,24.66,1.261,17.976,1.925,20.77
 recommended mulligan,Birds of Paradise,to compare,185.243,1.302,True,0.219,2.143,2.265,23.357,1.036,16.829,1.768,20.02
 recommended mulligan,Llanowar Elves,to compare,159.669,1.286,True,0.189,1.837,2.02,20.737,0.823,14.536,1.519,17.372
 recommended mulligan,Arcane Signet,to compare,152.45,1.257,True,0.18,1.694,1.615,16.292,0.344,9.305,1.477,16.826
+recommended mulligan,Utopia Sprawl,to compare,146.721,1.334,True,0.174,1.536,1.653,15.549,0.513,10.054,0.985,10.91
 recommended mulligan,Nature's Lore,ranking,119.051,1.196,True,0.141,1.313,1.403,14.119,0.24,8.226,1.212,14.125
 recommended mulligan,Three Visits,ranking,119.051,1.196,True,0.141,1.313,1.403,14.119,0.24,8.226,1.212,14.125
 recommended mulligan,Search for Tomorrow,ranking,113.357,1.253,True,0.134,1.423,1.272,13.736,0.227,8.808,0.743,10.27
@@ -56,9 +56,9 @@ recommended mulligan,Dawntreader Elk,ranking,21.051,0.393,False,0.025,0.242,-0.1
 recommended mulligan,Embodiment of Spring,ranking,6.36,0.461,False,0.008,0.141,-0.159,-2.544,-1.475,-16.939,-0.089,-1.368
 recommended mulligan,Khalni Heart Expedition,ranking,-10.238,0.239,False,-0.012,-0.154,-0.145,-2.415,-1.489,-17.19,-0.177,-3.006
 without Sol Ring,Sol Ring,ranking,582.993,2.079,True,0.735,5.989,3.629,27.256,1.706,14.394,2.234,17.136
-without Sol Ring,Utopia Sprawl,to compare,222.896,1.21,True,0.281,2.219,2.664,22.445,1.697,17.648,1.856,15.467
 without Sol Ring,Birds of Paradise,to compare,200.373,1.176,True,0.253,2.097,2.359,21.024,1.43,16.366,1.661,14.621
 without Sol Ring,Llanowar Elves,to compare,177.39,1.168,True,0.224,1.849,2.119,18.881,1.225,14.523,1.411,12.413
+without Sol Ring,Utopia Sprawl,to compare,158.284,1.198,True,0.2,1.529,1.701,14.087,0.905,10.716,0.755,5.882
 without Sol Ring,Arcane Signet,to compare,145.909,1.067,True,0.184,1.47,1.347,12.058,0.471,7.831,1.158,10.168
 without Sol Ring,Search for Tomorrow,ranking,133.956,1.15,True,0.169,1.479,1.355,12.339,0.627,9.362,0.613,5.732
 without Sol Ring,Nature's Lore,ranking,120.041,1.041,True,0.151,1.213,1.138,10.214,0.347,6.731,0.847,7.498
@@ -84,10 +84,10 @@ without Sol Ring,Dawntreader Elk,ranking,15.25,0.332,False,0.019,0.168,-0.139,-2
 without Sol Ring,Embodiment of Spring,ranking,6.604,1.028,True,0.008,0.086,-0.416,-3.757,-0.796,-3.601,-0.693,-6.378
 without Sol Ring,Khalni Heart Expedition,ranking,-10.195,0.215,False,-0.013,-0.176,-0.139,-2.445,-1.252,-14.903,-0.179,-3.195
 without the ramp that puts lands from the hand,Sol Ring,ranking,658.812,2.5,True,0.663,5.418,3.138,23.626,1.274,11.482,1.863,14.335
-without the ramp that puts lands from the hand,Utopia Sprawl,to compare,245.298,1.537,True,0.247,1.928,2.356,19.773,1.392,15.273,1.585,13.167
 without the ramp that puts lands from the hand,Birds of Paradise,to compare,216.102,1.485,True,0.218,1.79,2.08,18.513,1.173,14.295,1.409,12.429
 without the ramp that puts lands from the hand,Llanowar Elves,to compare,185.655,1.474,True,0.187,1.532,1.83,16.315,0.961,12.428,1.153,10.189
 without the ramp that puts lands from the hand,Arcane Signet,to compare,171.116,1.421,True,0.172,1.357,1.254,11.071,0.359,6.983,1.015,8.846
+without the ramp that puts lands from the hand,Utopia Sprawl,to compare,168.715,1.538,True,0.17,1.272,1.452,11.898,0.648,8.743,0.556,4.186
 without the ramp that puts lands from the hand,Search for Tomorrow,ranking,131.945,1.447,True,0.133,1.152,1.097,10.012,0.391,7.506,0.412,3.863
 without the ramp that puts lands from the hand,Nature's Lore,ranking,124.677,1.335,True,0.126,0.978,1.022,9.09,0.252,6.076,0.695,6.129
 without the ramp that puts lands from the hand,Three Visits,ranking,124.677,1.335,True,0.126,0.978,1.022,9.09,0.252,6.076,0.695,6.129
