@@ -2,7 +2,7 @@
 
 **Question.** Which green and blue cards of 4 or 5 mana leave the most on the table when they are cast on turn 4, with Adrix and Nev, Twincasters in play? The owner wants tokens at once, and accepts more expensive cards only if they are well worth it.
 
-**Test.** Scryfall gives 719 cards in these colours that could make tokens, including those with X or an extra cost. A program sorted them by the moment when they make the first one, and 154 were scored from their text. Two more searches added 17: nine that had been left out, and the cards with myriad, or similar, that the owner asked for. Each card gets a number, its *pressure*:
+**Test.** Scryfall gives 719 cards in these colours that could make tokens, including those with X or an extra cost. A program sorted them by the moment when they make the first one, and 154 were scored from their text. Two more searches added 17: nine that had been left out, and the cards with myriad, or similar, that the owner asked for. On 27 December another search looked only at the cards of 4 mana: 244 had not been scored, and after reading them all 34 more were. Each card gets a number, its *pressure*:
 
 > pressure = hit on arrival + what it still gives on the next turns, each part multiplied by the share of attacks that it still has
 
@@ -42,7 +42,7 @@ The value of each effect is not chosen by hand. The program tries 12,000 combina
 
 **Result**
 
-The best 25 of 141. "Rank in the best variants" is where the card falls in 90% of the combinations kept:
+The best 25 of 158. "Rank in the best variants" is where the card falls in 90% of the combinations kept:
 
 | Rank | Card | Mana paid | Pressure | Hit on arrival | Rank in the best variants | Sixth ranking | The owner says | In the deck | Price |
 | ---: | --- | ---: | ---: | ---: | :---: | ---: | --- | :---: | ---: |
@@ -72,9 +72,53 @@ The best 25 of 141. "Rank in the best variants" is where the card falls in 90% o
 | 24 | Pest Infestation | 5 | 16.3 | 17.5 | 17-30 | 23 | good | yes | 0.85 € |
 | 25 | The Earth King | 4 | 14.6 | 11.1 | 23-36 | 24 |  |  | 1.35 € |
 
-Bombs of the deck that are lower: Deep Forest Hermit (33), Garruk, Primal Hunter (41), Multiple Choice (63), Scute Swarm (64), Sicarian Infiltrator (108).
+Bombs of the deck that are lower: Deep Forest Hermit (33), Garruk, Primal Hunter (41), Multiple Choice (66), Scute Swarm (67), Sicarian Infiltrator (117).
 
-Other cards that the owner commented on: Garruk Wildspeaker (26), Path of Annihilation (28), Autumn Willow, Harmony (35), Freyalise, Llanowar's Fury (37), Spontaneous Generation (38), Mystic Genesis (42), Urza, Lord High Artificer (50), Brightcap Badger // Fungus Frolic (55), Wrenn and Seven (56), Shark Typhoon (65), Wan Shi Tong, All-Knowing (87), Into the Fae Court (93), Intrude on the Mind (96), Precursor Golem (98), Mu Yanling, Wind Rider (100), Selvala's Charge (103), Karn, Scion of Urza (105), Whirler Rogue (129).
+Other cards that the owner commented on: Garruk Wildspeaker (26), Path of Annihilation (28), Autumn Willow, Harmony (35), Freyalise, Llanowar's Fury (37), Spontaneous Generation (38), Mystic Genesis (42), Urza, Lord High Artificer (51), Brightcap Badger // Fungus Frolic (57), Wrenn and Seven (58), Shark Typhoon (68), Wan Shi Tong, All-Knowing (93), Into the Fae Court (99), Intrude on the Mind (102), Precursor Golem (106), Mu Yanling, Wind Rider (108), Selvala's Charge (111), Karn, Scion of Urza (113), Whirler Rogue (139).
+
+**The best 20 of 4 mana**
+
+The owner also wants Bombs of 4 mana. These are the best ones, without those that the owner has ruled out. "In the whole list" is the place among all the Bombs:
+
+| Rank | Card | Cost | Pressure | In the whole list | First token | In the deck | Price |
+| ---: | --- | --- | ---: | ---: | --- | :---: | ---: |
+| 1 | The Theorist, Jace Beleren | {2}{U}{U} | 24.1 | 4 | at once |  | 38.56 € |
+| 2 | Biowaste Blob | {2}{G}{G} | 21.6 | 10 | turn 5 |  | 0.48 € |
+| 3 | Esika's Chariot | {3}{G} | 20.8 | 12 | at once | yes | 0.97 € |
+| 4 | Multiversal Recruitment | {3}{U} | 18.5 | 16 | at once |  | 10.50 € |
+| 5 | Applied Geometry | {2}{G}{U} | 17.9 | 19 | at once |  | 0.18 € |
+| 6 | Irenicus's Vile Duplication | {3}{U} | 17.7 | 20 | at once |  | 9.30 € |
+| 7 | Tyranid Invasion | {3}{G} | 17.3 | 23 | at once |  | 0.34 € |
+| 8 | The Earth King | {3}{G} | 14.6 | 25 | at once |  | 1.35 € |
+| 9 | Oko, the Ringleader | {2}{G}{U} | 14.4 | 27 | at once |  | 0.54 € |
+| 10 | Talrand's Invocation | {2}{U}{U} | 14.1 | 29 | at once |  | 0.21 € |
+| 11 | Phyrexian Processor | {4} | 14.1 | 29 | turn 5 |  | 0.55 € |
+| 12 | Garruk, Unleashed | {2}{G}{G} | 13.6 | 32 | at once |  | 1.00 € |
+| 13 | Inscription of Insight | {3}{U} | 13.5 | 34 | at once |  | 0.22 € |
+| 14 | The Unbeatable Squirrel Girl | {1}{G}{G}{G} | 13.3 | 36 | at once |  | 2.01 € |
+| 15 | Bestial Incursion | {3}{G} | 12.8 | 40 | at once |  | 0.05 € |
+| 16 | Hermes, Overseer of Elpis | {3}{U} | 12.5 | 42 | turn 4 or 5 |  | 0.58 € |
+| 17 | Talrand, Sky Summoner | {2}{U}{U} | 12.4 | 43 | turn 4 or 5 |  | 0.43 € |
+| 18 | Kasmina, Enigmatic Mentor | {3}{U} | 12.3 | 43 | at once |  | 0.14 € |
+| 19 | Shadowbeast Sighting | {3}{G} | 12.1 | 46 | at once |  | 0.02 € |
+| 20 | Bristlebud Farmer | {2}{G}{G} | 12.0 | 47 | at once |  | 1.33 € |
+
+The pressure says what a card does when it is cast, but not how often it can be cast. The simulator measures that: today's deck and mulligan, with the real mana base, and Sicarian Infiltrator (5 mana, the Bomb of the deck with the lowest pressure) out for a Bomb of 4. The games are 2 million, the same for each row:
+
+| Deck | Plan success | With cards left | Plan by turn 5 | Second Bomb by turn 6 |
+| --- | ---: | ---: | ---: | ---: |
+| Today | 63.06 | 45.47 | 82.31 | 58.74 |
+| Sicarian Infiltrator becomes a Bomb of {3}{G} | 64.09 | 46.4 | 82.72 | 59.15 |
+| Sicarian Infiltrator becomes a Bomb of {3}{U} | 64.09 | 46.4 | 82.72 | 59.15 |
+| Sicarian Infiltrator becomes a Bomb of {4} | 64.09 | 46.4 | 82.72 | 59.16 |
+| Sicarian Infiltrator becomes a Bomb of {2}{G}{U} | 64.09 | 46.4 | 82.72 | 59.15 |
+| Sicarian Infiltrator becomes a Bomb of {2}{G}{G} | 64.03 | 46.35 | 82.67 | 59.09 |
+| Sicarian Infiltrator becomes a Bomb of {2}{U}{U} | 63.85 | 46.21 | 82.6 | 58.97 |
+
+- **Each Bomb of 5 that becomes one of 4 adds about 1 point,** and the colours hardly matter: with two blue mana it adds 0.8.
+- **Awaken the Woods, Springleaf Parade and Sylvan Offering can also be cast for 4.** With X=2 the first two have a pressure of 17.8, and with X=3 the third one has 17.2, so they are still among the best 7 of 4 mana.
+- **Four new cards enter the 20:** Phyrexian Processor, Hermes, Overseer of Elpis, Talrand, Sky Summoner and Shadowbeast Sighting. The first three make nothing, or almost nothing, on turn 4.
+- **The first seven are clearly the best.** The 7th has 17.3 and the 8th 14.6. But with the real mana base (see the last of the next steps) even the 20th, with 10.9, is above four Bombs of 5 of the deck: Deep Forest Hermit (10.5), Invoke the Ancients (9.6), Multiple Choice (8.5) and Sicarian Infiltrator (5.8).
 
 **Cards with myriad, and two that are similar**
 
@@ -86,13 +130,13 @@ When a creature with myriad attacks, it makes a copy that attacks each of the ot
 | Chittering Dispatcher | 3 | 20.1 | 14 | 5-22 | 4 copies, 2/3 | 8 Spawns: 8 colourless mana after the combat, or creatures to block | 0.54 € |
 | Giant Space Amoeba | 5 | 17.1 | 24 | 10-40 | Not myriad. Each one makes 2 copies that fly, 3/3, if the rival has a creature | All of them: 3 on turn 5 and 9 on turn 6 | 0.26 € |
 | Wizards of Thay | 4 | 16.6 | 24 | 16-29 | 4 copies, 3/3. During the combat, instants and sorceries cost 5 less | What was cast with the 3.1 mana saved, on average | 1.20 € |
-| Broodbirth Viper | 5 | 16.4 | 24 | 13-60 | 4 copies, 3/3 | A card for each one that hits: 2 or 3 | 0.43 € |
-| Polygoyf | 3 | 13.0 | 38 | 24-72 | 4 copies with trample, as big as the types of card in all the graveyards | Nothing | 0.51 € |
-| Scurry of Squirrels | 3 | 11.8 | 47 | 29-86 | 8 copies, 2/2, because it has myriad twice | A +1/+1 counter for each one that hits: 3 or 4 | 1.29 € |
-| Auton Soldier | 6 | 10.6 | 69 | 40-104 | It enters as a copy of the commander that is not legendary, and makes 8 more when it attacks | The Soldier, and the tokens made in that combat: with 10 commanders, each one is 1,024 | 11.48 € |
-| Blade of Selves | 2 + 4 | 9.0 | 87 | 67-111 | 4 copies of the creature that carries it | What they do when they enter: see below | 3.47 € |
-| Caller of the Pack | 7 | 4.8 | 137 | 119-140 | 4 copies with trample, 8/6, on turn 7 | Nothing | 0.63 € |
-| Cybermen Squadron | 7 | 2.6 | 141 | 138-142 | 4 copies, 5/5, on turn 7 | Nothing | 19.97 € |
+| Broodbirth Viper | 5 | 16.4 | 24 | 13-62 | 4 copies, 3/3 | A card for each one that hits: 2 or 3 | 0.43 € |
+| Polygoyf | 3 | 13.0 | 38 | 24-76 | 4 copies with trample, as big as the types of card in all the graveyards | Nothing | 0.51 € |
+| Scurry of Squirrels | 3 | 11.8 | 48 | 29-92 | 8 copies, 2/2, because it has myriad twice | A +1/+1 counter for each one that hits: 3 or 4 | 1.29 € |
+| Auton Soldier | 6 | 10.6 | 72 | 40-112 | It enters as a copy of the commander that is not legendary, and makes 8 more when it attacks | The Soldier, and the tokens made in that combat: with 10 commanders, each one is 1,024 | 11.48 € |
+| Blade of Selves | 2 + 4 | 9.0 | 93 | 70-119 | 4 copies of the creature that carries it | What they do when they enter: see below | 3.47 € |
+| Caller of the Pack | 7 | 4.8 | 153 | 128-157 | 4 copies with trample, 8/6, on turn 7 | Nothing | 0.63 € |
+| Cybermen Squadron | 7 | 2.6 | 158 | 155-159 | 4 copies, 5/5, on turn 7 | Nothing | 19.97 € |
 
 Scion of Calamity also has myriad. It is in the main list, because the owner accepted it.
 
@@ -108,7 +152,7 @@ It is apart until the owner decides:
 
 **Cards of 6 or more mana**
 
-Those of the deck, and those above the median of the main list, 10.3:
+Those of the deck, and those above the median of the main list, 10.1:
 
 | Card | Mana paid | Pressure | Hit on arrival | In the deck | Price |
 | --- | ---: | ---: | ---: | :---: | ---: |
@@ -151,4 +195,4 @@ Those of the deck, and those above the median of the main list, 10.3:
 1. The owner decides whether another card with myriad or similar enters the main list, and Elder Gargaroth.
 2. When the mana base is decided, `cast_turn` in `run.py` has to change. With the lands and ramp of 24 December, a cost of 4 keeps 0.91 of its value, one of 5 keeps 0.77, one of 5 with four green mana keeps 0.50, one of 6 keeps 0.41 and one of 7 keeps 0.19. The cards of 4 mana will go up: with those numbers, Esika's Chariot would go from the 12th place to the 6th, and Biowaste Blob from the 10th to the 5th.
 
-Run it with `python tests/test_bomb_ranking/run.py` (about ten seconds). `results.csv` has the 171 cards, and `cards.csv` their costs and prices, from Scryfall on 24 and 25 December 2026.
+Run it with `python tests/test_bomb_ranking/run.py` (about ten seconds). `results.csv` has the 205 cards, and `cards.csv` their costs and prices, from Scryfall on 24, 25 and 27 December 2026. `python tests/test_bomb_ranking/four_mana.py` measures the Bombs of 4 mana in the simulator, and writes `four_mana.csv`.
