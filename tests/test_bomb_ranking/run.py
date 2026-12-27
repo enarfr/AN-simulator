@@ -39,12 +39,20 @@ OWNER = {
     "Scion of Calamity": 2, "Wan Shi Tong, All-Knowing": 0,
     "Karn, Scion of Urza": 0.5, "Mu Yanling, Wind Rider": 0.5, "Wizards of Thay": 0.5,
     "Precursor Golem": 0, "Selvala's Charge": 0, "Spontaneous Generation": 0,
-    "Biowaste Blob": 2,
+    "Biowaste Blob": 2, "Inscription of Insight": 2, "Bestial Incursion": 1, "Shadowbeast Sighting": 0.5,
+    "Garruk, Unleashed": 1, "Kasmina, Enigmatic Mentor": 1, "Talrand's Invocation": 0, "Phyrexian Processor": 0,
+    "Bristlebud Farmer": 0, "Hermes, Overseer of Elpis": 0.5, "Talrand, Sky Summoner": 0.5, "The Unbeatable Squirrel Girl": 0.5,
 }
-# Made for artifacts, vehicles or libraries, and this deck does not use them. Urza, and Wrenn and Seven, are not here:
-# what they do with artifacts and graveyards already counts nothing
+# The cards that the owner does not want as Bombs. They are not in the main list, but their opinions still count. Council
+# of Reeds and Chittering Dispatcher have no value in OWNER: the opinion is about what they are for in the deck
+RULED_OUT = {name for name, value in OWNER.items() if value == 0} | {
+    "Karn, Scion of Urza", "Mu Yanling, Wind Rider", "Wizards of Thay", "Hermes, Overseer of Elpis", "Talrand, Sky Summoner",
+    "The Unbeatable Squirrel Girl", "Garruk, Unleashed", "Kasmina, Enigmatic Mentor", "Council of Reeds", "Chittering Dispatcher"}
+# Made for artifacts, vehicles, libraries, birds, squirrels or many cheap spells, and this deck does not use them. Urza,
+# and Wrenn and Seven, are not here: what they do with artifacts and graveyards already counts nothing
 OFF_THEME = {"Wan Shi Tong, All-Knowing", "Karn, Scion of Urza", "Mu Yanling, Wind Rider", "Tezzeret, Artifice Master",
-             "Whirler Rogue", "Ich-Tekik, Salvage Splicer"}
+             "Whirler Rogue", "Ich-Tekik, Salvage Splicer", "Hermes, Overseer of Elpis", "Talrand, Sky Summoner",
+             "Murmuring Mystic", "Tolabow, Loch Rascal", "The Unbeatable Squirrel Girl"}
 COMPARABLE = {"Deep Forest Hermit", "Tyranid Invasion"}      # the owner finds these two similar
 # Value of each effect: the limits between which it can be chosen
 LIMITS = dict(
@@ -363,10 +371,9 @@ def deck_cards(v):
     add("Seed the Land", 4, growth=each_turn(1.3 * c(1)), needs="lands, and the rivals also get Snakes")
     treasures = pair(once(3) * mass(3), once(1.5) * mass(1.5))
     add("Tempting Contract", 4, growth=[(1, 1, *treasures), (2, 2, *treasures)], needs="rivals who accept (1.5 on average, a guess)")
-    # With 10 life paid, 4 mana on each turn make a 10/10. The mana is not there for another card
-    minions = pair(2 * c(10) - once(4), c(10) - once(4))
-    add("Phyrexian Processor", 4, growth=[(1, 2, *minions), (2, 3, *minions)], needs="10 life, and 4 mana on each turn")
-    add("Moonsilver Spear", 4, growth=[(1, 2, *pair(2 * f(4) - once(4), f(4) - once(4))), (2, 3, f(4), 0)], needs="4 mana to equip, and an attack")
+    # What has to be paid again on turn 5, for creatures that attack on turn 6, does not count: that mana is for another Bomb
+    add("Phyrexian Processor", 4, needs="life, and 4 mana on each turn")
+    add("Moonsilver Spear", 4, needs="4 mana to equip, and an attack")
 
     # First token when they attack on turn 5. Myriad: one copy for each other rival, only for that attack, so of the
     # share of attacks (1, 0.6 and 0.2 from turns 5, 6 and 7) each one has 0.4, 0.4 and 0.2
@@ -455,14 +462,12 @@ LATE = {"Elder Gargaroth", "Talrand, Sky Summoner", "Murmuring Mystic", "Tolabow
         "Grandmother Goby", "Homunculus Horde", "Alandra, Sky Dreamer", "Data, Professor of Humanities", "Radagast, Wizard of Wilds",
         "Bramble Sovereign", "Master of the Wild Hunt", "Wolfcaller's Howl", "From Beyond", "Seed the Land", "Tempting Contract",
         "Phyrexian Processor", "Moonsilver Spear"}
-# The owner accepted Scion of Calamity and Biowaste Blob as Bombs, so they are in the main list. The owner has
-# ruled out two: Council of Reeds is one of the Others, and the cost and effect of Chittering Dispatcher do not fit. They
-# are not in OWNER, because the opinion is about what they are for in the deck. The rest are apart until the owner decides
+# The owner accepted Scion of Calamity and Biowaste Blob as Bombs, so they are in the main list
 MYRIAD = {"Chittering Dispatcher", "Scurry of Squirrels", "Polygoyf", "Wizards of Thay", "Broodbirth Viper",
           "Blade of Selves", "Auton Soldier", "Caller of the Pack", "Cybermen Squadron",
           "Council of Reeds", "Giant Space Amoeba"}          # these two do not have myriad, but they copy themselves too
-GROUPS = ["main", "myriad and similar", "first token on turn 5", "6 or more mana"]
-group = lambda name, cost: GROUPS[1 if name in MYRIAD else 3 if cost >= 6 else 2 if name in LATE else 0]
+GROUPS = ["main", "myriad and similar", "first token on turn 5", "6 or more mana", "ruled out"]
+group = lambda name, cost: GROUPS[4 if name in RULED_OUT else 1 if name in MYRIAD else 3 if cost >= 6 else 2 if name in LATE else 0]
 PAIRS = [(a, b) for a in OWNER for b in OWNER if OWNER[a] - OWNER[b] >= 1 and {a, b} != COMPARABLE]      # the first is better
 
 
@@ -511,7 +516,7 @@ def main():
         other = {n: pressure(card, v) for n, card in deck_cards(v).items()}
         for i, n in enumerate(sorted(top, key=other.get, reverse=True), 1):
             ranks[n].append(i)
-        for n in MYRIAD:                                                          # the place that they would have
+        for n in MYRIAD | RULED_OUT:                                                          # the place that they would have
             ranks.setdefault(n, []).append(1 + sum(other[m] > other[n] for m in top))
     facts = {r["name"]: r for r in csv.DictReader(open(HERE / "cards.csv", encoding="utf-8"))}
     rows = []

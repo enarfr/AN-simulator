@@ -15,11 +15,14 @@ Neither the simulator nor the results change.
 
 ## Biowaste Blob in the ranking of Bombs (2026-12-27)
 
-- **`test_bomb_ranking`**: Biowaste Blob is now in the main list, 10th of 158. Each of its upkeeps
+- **`test_bomb_ranking`**: Biowaste Blob is now in the main list, 10th of 140. Each of its upkeeps
   needs a Blob and the commander, so its growth counts less than before. Council of Reeds and
   Chittering Dispatcher stay out, because the owner has ruled them out as Bombs.
 - **The best 20 Bombs of 4 mana**: a wider search adds 34 cards to the ranking, and `four_mana.py`
   measures what a Bomb of 4 mana gives in place of one of 5: about 1 point of plan success.
+- The owner's comments on 11 of those cards are in the metric. The cards that the owner has ruled out
+  have their own group in `results.csv`, so the main list has only the ones that are wanted or that
+  have no comment yet.
 
 ## Documentation in two documents (2026-12-27)
 
