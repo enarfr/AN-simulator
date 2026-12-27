@@ -23,7 +23,7 @@ NONLAND = 62 / 99                            # cards of the deck that are not la
 CREATURES = 20 / 99                          # cards of the deck that are creatures, without the commander
 BOMBS, MAX_POWER = 17, 10
 
-# What the owner of the deck thinks of each card (24 and 25 December 2026): 3 very good, 2 good, 1 fine, 0 bad. It is
+# What the owner of the deck thinks of each card (24 to 27 December 2026): 3 very good, 2 good, 1 fine, 0 bad. It is
 # 0.5 if the owner only said that this deck does not use it: it is worse than the good ones, and we do not know more
 OWNER = {
     "Quantum Misalignment": 3, "Awaken the Woods": 3, "Springleaf Parade": 3, "Esika's Chariot": 3,
@@ -39,11 +39,20 @@ OWNER = {
     "Scion of Calamity": 2, "Wan Shi Tong, All-Knowing": 0,
     "Karn, Scion of Urza": 0.5, "Mu Yanling, Wind Rider": 0.5, "Wizards of Thay": 0.5,
     "Precursor Golem": 0, "Selvala's Charge": 0, "Spontaneous Generation": 0,
+    "Biowaste Blob": 2, "Inscription of Insight": 2, "Bestial Incursion": 1, "Shadowbeast Sighting": 0.5,
+    "Garruk, Unleashed": 1, "Kasmina, Enigmatic Mentor": 1, "Talrand's Invocation": 0, "Phyrexian Processor": 0,
+    "Bristlebud Farmer": 0, "Hermes, Overseer of Elpis": 0.5, "Talrand, Sky Summoner": 0.5, "The Unbeatable Squirrel Girl": 0.5,
 }
-# Made for artifacts, vehicles or libraries, and this deck does not use them. Urza, and Wrenn and Seven, are not here:
-# what they do with artifacts and graveyards already counts nothing
+# The cards that the owner does not want as Bombs. They are not in the main list, but their opinions still count. Council
+# of Reeds and Chittering Dispatcher have no value in OWNER: the opinion is about what they are for in the deck
+RULED_OUT = {name for name, value in OWNER.items() if value == 0} | {
+    "Karn, Scion of Urza", "Mu Yanling, Wind Rider", "Wizards of Thay", "Hermes, Overseer of Elpis", "Talrand, Sky Summoner",
+    "The Unbeatable Squirrel Girl", "Garruk, Unleashed", "Kasmina, Enigmatic Mentor", "Council of Reeds", "Chittering Dispatcher"}
+# Made for artifacts, vehicles, libraries, birds, squirrels or many cheap spells, and this deck does not use them. Urza,
+# and Wrenn and Seven, are not here: what they do with artifacts and graveyards already counts nothing
 OFF_THEME = {"Wan Shi Tong, All-Knowing", "Karn, Scion of Urza", "Mu Yanling, Wind Rider", "Tezzeret, Artifice Master",
-             "Whirler Rogue", "Ich-Tekik, Salvage Splicer"}
+             "Whirler Rogue", "Ich-Tekik, Salvage Splicer", "Hermes, Overseer of Elpis", "Talrand, Sky Summoner",
+             "Murmuring Mystic", "Tolabow, Loch Rascal", "The Unbeatable Squirrel Girl"}
 COMPARABLE = {"Deep Forest Hermit", "Tyranid Invasion"}      # the owner finds these two similar
 # Value of each effect: the limits between which it can be chosen
 LIMITS = dict(
@@ -136,6 +145,7 @@ def deck_cards(v):
         more = jobs * job + once(max(0, 5 - cost))
         out[name] = [cost, *(safe * x + more for x in both), [(k, a, 2 * n + r, n + r) for k, a, n, r in growth], needs]
 
+    pair = lambda both, alone: (both - alone, 2 * alone - both)                   # for what the commander does not just double
     each_turn = lambda n, r=0.0: [(1, 2, n, r), (2, 3, n, r)]                    # the same again on turns 5 and 6
 
     lands = [(1, 2, once(1), 0), (1, 3, once(1), 0), (2, 3, once(1), 0)]          # a land in each attack, and it stays
@@ -300,6 +310,25 @@ def deck_cards(v):
     for name in set(out) - walkers:
         out[name][3] = [(2 * k, a, both, alone) for k, a, both, alone in out[name][3]]
 
+    # More cards of 4 mana, from the wider search of 27 December. A flashback is another use
+    add("Shadowbeast Sighting", 4, c(4), jobs=1)
+    add("Retrieve the Esper", 4, c(3), jobs=1)
+    add("Elephant Ambush", 4, c(3), jobs=1)
+    add("Phantom Interference", 4, f(2), jobs=1)                                  # the other use is a small counterspell
+    add("Roost of Drakes", 4, f(2))
+    add("Predator's Howl", 4, c(2))
+    add("Serpentine Curve", 4, c(2), needs="instants and sorceries in the graveyard (1 on average)")
+    add("Spore Burst", 4, 2 * c(1))
+    add("Saproling Symbiosis", 4, 1.4 * c(1), needs="creatures")
+    add("Carrion Call", 4, 2 * c(1))
+    add("Aquatic Incursion", 4, 2 * c(1))
+    add("Patagia Viper", 4, 2 * c(1), f(2))
+    add("Osgood, Operation Double", 4, c(2), c(2))
+    add("Canoptek Scarab Swarm", 4, f(1), f(1), safe=unsafe, needs="lands or artifacts in a graveyard")
+    add("Class-4 Tactical Cube", 4, 2 * c(1), growth=[(2, 2, 2 * (c(2) - c(1)), f(4))])
+    add("Tempt with Reflections", 4, 1.5 * (c(4) + 1), safe=win_more, needs="a good creature on the table")
+    add("Rally the Galadhrim", 4, 1.5 * (c(4) + 1), safe=win_more, needs="a good creature on the table")
+
     # Copies of the best creature on the table, a 4/4 with some ability
     for name in ("Rite of Replication", "Relm's Sketching", "Flash Photography", "See Double"):
         add(name, 4, c(4) + 1, safe=win_more, needs="a good creature on the table")
@@ -315,9 +344,36 @@ def deck_cards(v):
     out["Quantum Misalignment"][3].extend([(1, 2, 8 * c(2), c(1)), (1, 1, extra(10) * LATER, 0)])
 
     # First token in the upkeep of turn 5: it cannot attack until turn 6. With the commander there are 3, 9 and 27 Blobs
-    # of that same size on turns 5, 6 and 7, and those of the turn before attack: one 3/3, three 9/9 and nine 27/27
+    # of that same size on turns 5, 6 and 7, and those of the turn before attack: one 3/3, three 9/9 and nine 27/27.
+    # Each upkeep needs both a Blob and the commander, so each round counts as two that have to survive
     add("Biowaste Blob", 4, hit=(c(1), c(1)))
-    out["Biowaste Blob"][3].extend([(1, 1, c(3) - c(1), 0), (2, 2, 3 * c(9) - c(3), 0), (3, 3, 9 * c(27) - 3 * c(9), 0)])
+    out["Biowaste Blob"][3].extend([(2, 1, c(3) - c(1), 0), (4, 2, 3 * c(9) - c(3), 0), (6, 3, 9 * c(27) - 3 * c(9), 0)])
+
+    # Cards of 4 mana that work from turn 5. The numbers of spells come from dealing 40,000 hands of the deck and casting
+    # the cheapest ones first: on turns 4, 5 and 6 there are 0.25, 1.2 and 0.8 instants and sorceries, and 0.33, 1.76
+    # and 1.59 spells that are not creatures. On 19% and 11% of turns 5 and 6 a second card is drawn
+    casts = lambda n, counts: [(0, 1, counts[0] * n, 0), (1, 2, counts[1] * n, 0), (2, 3, counts[2] * n, 0)]
+    spells, all_spells, second_draw = (0.25, 1.22, 0.8), (0.33, 1.76, 1.59), (0, 0.19, 0.11)
+    add("Talrand, Sky Summoner", 4, 0, c(2), growth=casts(f(2), spells), needs="instants and sorceries in hand")
+    add("Murmuring Mystic", 4, 0, c(1, 5), growth=casts(f(1), spells), needs="instants and sorceries in hand")
+    add("Tolabow, Loch Rascal", 4, 0, c(3, 2), growth=casts(c(1), spells), needs="instants and sorceries in hand")
+    add("Hermes, Overseer of Elpis", 4, 0, c(2, 4), growth=casts(f(1), all_spells), needs="spells that are not creatures")
+    # It counters our own spells: one 1/1 for each mana. Only those that are not Bombs count
+    add("Grandmother Goby", 4, 0, c(2), growth=casts(unsafe * c(1), (0.31, 3.91, 3.27)), needs="spells to lose, and it also counters our Bombs")
+    add("Homunculus Horde", 4, 0, c(2), growth=casts(c(2), second_draw), needs="to draw two cards in a turn")
+    add("Alandra, Sky Dreamer", 4, 0, c(2, 4), growth=casts(f(2), second_draw), needs="to draw two cards in a turn")
+    add("Data, Professor of Humanities", 4, 0, c(3, 4), growth=casts(2 * f(1), second_draw), needs="to draw two cards in a turn")
+    add("Radagast, Wizard of Wilds", 4, 0, c(3, 5), growth=casts(f(2), (0, 0.87, 0.94)), needs="spells of 5 mana or more")
+    add("Bramble Sovereign", 4, 0, c(4), growth=casts(c(3), (0, 0.39, 0.68)), needs="creatures, and 2 more mana for each one")
+    add("Master of the Wild Hunt", 4, 0, c(3), jobs=1, growth=each_turn(c(2)))
+    add("Wolfcaller's Howl", 4, growth=each_turn(1.7 * c(2)), needs="rivals with 4 cards in hand (1.7 on average, a guess)")
+    add("From Beyond", 4, growth=each_turn(max(c(1), spawn)))
+    add("Seed the Land", 4, growth=each_turn(1.3 * c(1)), needs="lands, and the rivals also get Snakes")
+    treasures = pair(once(3) * mass(3), once(1.5) * mass(1.5))
+    add("Tempting Contract", 4, growth=[(1, 1, *treasures), (2, 2, *treasures)], needs="rivals who accept (1.5 on average, a guess)")
+    # What has to be paid again on turn 5, for creatures that attack on turn 6, does not count: that mana is for another Bomb
+    add("Phyrexian Processor", 4, needs="life, and 4 mana on each turn")
+    add("Moonsilver Spear", 4, needs="4 mana to equip, and an attack")
 
     # First token when they attack on turn 5. Myriad: one copy for each other rival, only for that attack, so of the
     # share of attacks (1, 0.6 and 0.2 from turns 5, 6 and 7) each one has 0.4, 0.4 and 0.2
@@ -325,8 +381,6 @@ def deck_cards(v):
         """`attacker` is the value of the creature, and `turn` when it is cast. The copies do not leave a body."""
         copies = 2 * (attacker - body) * v["fleeting"]
         return [(k, k, copies * share, 0) for k, share in enumerate((0.4, 2 / 3, 1)[turn - 4:], 1)]
-
-    pair = lambda both, alone: (both - alone, 2 * alone - both)                   # for what the commander does not just double
 
     add("Scion of Calamity", 5, 0, c(5), jobs=1, growth=myriad(c(5)))
     hits = (c(3) - body) / 3                                                      # share of the 3/3 that get through, and draw
@@ -404,13 +458,16 @@ def pressure(card, v):
                        * (v["engine"] if first > 1 and a > 0 else 1) for k, first, a, b in growth)
 
 
-LATE = {"Biowaste Blob", "Elder Gargaroth"}
-# The owner accepted Scion of Calamity as a Bomb, and asked for the others. They are apart until the owner decides
+LATE = {"Elder Gargaroth", "Talrand, Sky Summoner", "Murmuring Mystic", "Tolabow, Loch Rascal", "Hermes, Overseer of Elpis",
+        "Grandmother Goby", "Homunculus Horde", "Alandra, Sky Dreamer", "Data, Professor of Humanities", "Radagast, Wizard of Wilds",
+        "Bramble Sovereign", "Master of the Wild Hunt", "Wolfcaller's Howl", "From Beyond", "Seed the Land", "Tempting Contract",
+        "Phyrexian Processor", "Moonsilver Spear"}
+# The owner accepted Scion of Calamity and Biowaste Blob as Bombs, so they are in the main list
 MYRIAD = {"Chittering Dispatcher", "Scurry of Squirrels", "Polygoyf", "Wizards of Thay", "Broodbirth Viper",
           "Blade of Selves", "Auton Soldier", "Caller of the Pack", "Cybermen Squadron",
           "Council of Reeds", "Giant Space Amoeba"}          # these two do not have myriad, but they copy themselves too
-GROUPS = ["main", "myriad and similar", "first token on turn 5", "6 or more mana"]
-group = lambda name, cost: GROUPS[1 if name in MYRIAD else 3 if cost >= 6 else 2 if name in LATE else 0]
+GROUPS = ["main", "myriad and similar", "first token on turn 5", "6 or more mana", "ruled out"]
+group = lambda name, cost: GROUPS[4 if name in RULED_OUT else 1 if name in MYRIAD else 3 if cost >= 6 else 2 if name in LATE else 0]
 PAIRS = [(a, b) for a in OWNER for b in OWNER if OWNER[a] - OWNER[b] >= 1 and {a, b} != COMPARABLE]      # the first is better
 
 
@@ -459,7 +516,7 @@ def main():
         other = {n: pressure(card, v) for n, card in deck_cards(v).items()}
         for i, n in enumerate(sorted(top, key=other.get, reverse=True), 1):
             ranks[n].append(i)
-        for n in MYRIAD:                                                          # the place that they would have
+        for n in MYRIAD | RULED_OUT:                                                          # the place that they would have
             ranks.setdefault(n, []).append(1 + sum(other[m] > other[n] for m in top))
     facts = {r["name"]: r for r in csv.DictReader(open(HERE / "cards.csv", encoding="utf-8"))}
     rows = []
