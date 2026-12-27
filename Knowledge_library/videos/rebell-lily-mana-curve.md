@@ -7,7 +7,7 @@ published: 2026-03-12
 duration: 24:32
 read: 2026-12-23
 deck: f23f7eaf
-report: 7853f59f
+report: 1d7c81a7
 topics: mana curve, commander cost
 cards:
 - Meren of Clan Nel Toth
@@ -94,7 +94,7 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 
 | Rule | In this deck |
 | --- | --- |
-| RL-CURVE-1 | Met. It has three cards of 4 mana, counting what they really cost: X spells are 5, and 4 only on turn 4 |
+| RL-CURVE-1 | Met. It has three cards of 4 mana, counting what they really cost: X spells are 5, or 4 if there is no more mana |
 | RL-CURVE-2 and 3 | It has 25 cards of 5 mana or more where the table has 7. In Karsten's model this is better than the table, both in games of 7 turns and in games of 10. In short games, four of the most expensive cards could cost less, for a gain of 0.9%. In long games the change makes it worse |
 | RL-CURVE-4 | Adrix and Nev, Twincasters needs nothing before it, except mana. It needs token makers *after* it. That is why the deck can do with few cards of 3 mana: turn 2 is for ramp and turn 3 for the commander |
 
