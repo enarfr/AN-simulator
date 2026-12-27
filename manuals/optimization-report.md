@@ -6,7 +6,7 @@
 
 The plan of the deck is to have **the commander and a Bomb in play by turn 4** (a Bomb is one of its main threats). With the lands that it has, the plan works today in 63.1% of games. With the deck and the mulligan recommended here it works in 66.4%. What improves most is the hand that is left: the games that complete the plan *and* still have 3 or more useful cards in hand, neither lands nor ramp, go from 45.6% to 52.8%.
 
-**What changes in this version.** The simulator now follows three decisions of yours. An X spell costs 5 mana in all, or 4 on turn 4 if that is all the mana. On turn 1, Vineglimmer Snarl enters tapped if there is nothing to cast with it. And blue mana is the last to be spent, to leave a counterspell open. Plan success stays the same and success with cards left goes up 0.1 points, but turns 5 and 6 fall by about a point, because an X spell now waits when there are only 4 mana (section 1). The recommendation is the same: the numbers of cards, the mulligan and the four cards to take out do not change.
+**What changes in this version.** The simulator now follows three decisions of yours. An X spell costs 5 mana in all, or 4 if that is all the mana. On turn 1, Vineglimmer Snarl enters tapped if there is nothing to cast with it. And blue mana is the last to be spent, to leave a counterspell open. Success with cards left goes up 0.1 points, and the other rates below stay the same (section 1). So does the recommendation: the numbers of cards, the mulligan and the four cards to take out do not change.
 
 **What the real mana base costs.** Each spell needs its colours, and a land that enters tapped gives no mana until the next turn. That takes 8.1 points of plan success from today's deck and 6.3 from the recommended one (section 1). It also says which ramp pieces to take out, and that asking for a land that makes green helps a little (section 6).
 
@@ -39,8 +39,8 @@ The first mulligan is free, so there are two hands of 7 cards, with the same rul
 | --- | ---: | ---: | ---: |
 | **Plan success:** commander and a Bomb in play by turn 4 | 63.1 | **66.4** | +3.3 |
 | **Success with cards left:** the same, and 3 or more useful cards still in hand | 45.6 | **52.8** | +7.2 |
-| Plan completed by turn 5 | 81.3 | 86.6 | +5.3 |
-| Second Bomb cast by turn 6 | 57.8 | 70.5 | +12.8 |
+| Plan completed by turn 5 | 82.3 | 87.8 | +5.5 |
+| Second Bomb cast by turn 6 | 58.7 | 71.6 | +12.9 |
 | Commander in play on turn 3 | 84.1 | 78.6 | −5.5 |
 
 *Changes are calculated before rounding.*
@@ -48,7 +48,7 @@ The first mulligan is free, so there are two hands of 7 cards, with the same rul
 - **How to read them.** Both success rates come from one model and from the same games; the second one just asks for one more thing. The recommended deck completes the plan in 66.4% of games: in 52.8% with 3 or more useful cards left, and in 13.6% with fewer.
 - **What it costs.** The commander is slower. Section 3 explains why the plan still works more often.
 - **What comes next.** With four better lands and cheaper Bombs, the same numbers of cards reach 73.0% and 58.8% (section 6).
-- **What is still open.** How many ramp pieces to play: from 10 to 12, success with cards left changes by 0.6 points at most. And how many draw spells: with two of the five, both rates would go up 0.9 points, but the simulator does not measure what the others find later in the game (section 4).
+- **What is still open.** How many ramp pieces to play: from 10 to 12, success with cards left changes by less than 0.7 points. And how many draw spells: with two of the five, both rates would go up 0.9 points, but the simulator does not measure what the others find later in the game (section 4).
 
 ## 1. What is being optimized
 
@@ -67,8 +67,8 @@ If only plan success counted, the deck would play more lands and fewer Bombs. Th
 | --- | ---: | ---: | ---: |
 | Lands / ramp / Bombs | 36 / 15 / 17 | 41 / 11 / 16 | 37 / 11 / 20 |
 | Plan success (%) | 63.1 | 71.8 | 66.4 |
-| Success with cards left (%) | 45.6 | 46.2 | 52.8 |
-| No useful card left after turn 8 (%) | 49.8 | 61.7 | 43.3 |
+| Success with cards left (%) | 45.6 | 46.1 | 52.8 |
+| No useful card left after turn 8 (%) | 49.9 | 61.7 | 43.3 |
 | Average opening hand (cards) | 6.60 | 6.07 | 6.46 |
 
 It completes the plan more often, but it has less left to play. The recommended version gives up part of that speed to have cards for the rest of the game.
@@ -78,7 +78,7 @@ It completes the plan more often, but it has less left to play. The recommended 
 The criteria were agreed before the search, and the study set the exact figures. They apply in this order:
 
 1. **The highest success with cards left wins.**
-2. **If two options are less than 0.5 points apart, the one that does better on turns 5 and 6 wins.** This is measured with the average of two other rates, "plan completed by turn 5" and "second Bomb cast by turn 6". That average is higher than the success rates (69.5% today) because it gives the deck more turns, not because the result is better. It only serves to choose between two similar options. If they are less than 0.1 points apart there too, the first criterion decides.
+2. **If two options are less than 0.5 points apart, the one that does better on turns 5 and 6 wins.** This is measured with the average of two other rates, "plan completed by turn 5" and "second Bomb cast by turn 6". That average is higher than the success rates (70.5% today) because it gives the deck more turns, not because the result is better. It only serves to choose between two similar options. If they are less than 0.1 points apart there too, the first criterion decides.
 3. **Two limits.** At most 5.3% of games with 3 or more spare lands in hand on turn 4, and an average opening hand of at least 6.4 cards.
 4. **The 26 Others and the 5 draw spells stay.** The simulator does not know what the Others do in a real game, or what the draw spells find later, so it must not decide how many there are.
 
@@ -86,7 +86,7 @@ The criteria were agreed before the search, and the study set the exact figures.
 
 All the success rates come from the same simulator and the same decklist, card by card, with its real mana and the text of its draw spells:
 
-- **Spells.** Each one needs the mana that it really costs, with its colours. An X spell costs 5 in all, or 4 on turn 4 with exactly 4 mana to spend.
+- **Spells.** Each one needs the mana that it really costs, with its colours. An X spell costs 5 in all, or 4 with exactly 4 mana to spend.
 - **Lands.** Each one makes the colours that its text says. A land that enters tapped gives no mana until the next turn. Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape always do. Dreamroot Cascade, Hinterland Harbor and Vineglimmer Snarl depend on the other lands, and the simulator checks it in every game. On turn 1, Vineglimmer Snarl also enters tapped if there is nothing to cast with it.
 - **Ramp.** Each piece does what its text says. Nature's Lore brings a land that can be used at once, the one of Rampant Growth enters tapped, and Fanatic of Rhonas only makes green.
 - **Draw spells.** Each one does what its text says. Opt and Preordain scry, Ponder puts three cards back in any order or shuffles, and Brainstorm draws three cards and puts two back. The player takes the option with the best chance of casting a Bomb by turn 4 and, if two are equal, the one that is more likely to leave 3 useful cards in hand.
@@ -120,7 +120,7 @@ In the first versions of this report, Ponder and Brainstorm only drew a card, wi
 
 | Percentage of games | Today: plan success | Today: with cards left | Recommended: plan success | Recommended: with cards left |
 | --- | ---: | ---: | ---: | ---: |
-| Ponder and Brainstorm only draw a card | 62.3 | 44.3 | 65.6 | 51.4 |
+| Ponder and Brainstorm only draw a card | 62.3 | 44.2 | 65.6 | 51.4 |
 | **Real text of the draw spells** | **63.1** | **45.6** | **66.4** | **52.8** |
 
 - **Both decks gain about the same,** because both play the same five spells. That is why the recommendation does not change.
@@ -130,9 +130,9 @@ In the first versions of this report, Ponder and Brainstorm only drew a card, wi
 
 ### What your three decisions change
 
-Until 27 December 2026, an X spell was cast for 4 mana on any turn, Vineglimmer Snarl always showed a card if there was one, and the simulator did not look at which mana was left. This is how you play them, and how the simulator does it now:
+Until 27 December 2026, an X spell was always cast for 4 mana, Vineglimmer Snarl always showed a card if there was one, and the simulator did not look at which mana was left. This is how you play them, and how the simulator does it now:
 
-- **X spells.** Awaken the Woods, Multiple Choice and Sylvan Offering are cast for 5 mana in all. On turn 4, with exactly 4 mana to spend, they are cast for 4. With 4 mana on a later turn, they wait. Pest Infestation always costs 5, because its X counts twice and it cannot cost 4.
+- **X spells.** Awaken the Woods, Multiple Choice and Sylvan Offering are cast for 5 mana in all, or for 4 with exactly 4 mana to spend. They do not wait for a fifth mana. Pest Infestation always costs 5, because its X counts twice and it cannot cost 4.
 - **Vineglimmer Snarl.** On turn 1, with no draw spell of 1 mana and no Sol Ring in hand, it enters tapped, so that no card is shown. In any other case it enters untapped if there is a Forest or an Island to show.
 - **Blue mana.** The generic part of a cost is paid first with colourless and green mana, so that as much blue as possible is left for a counterspell. No spell of the same turn is lost because of it.
 
@@ -142,10 +142,11 @@ These are the rates before and after, with the same games:
 | --- | ---: | ---: | ---: | ---: |
 | Plan success | 63.1 | 63.1 | 66.4 | 66.4 |
 | Success with cards left | 45.5 | 45.6 | 52.7 | 52.8 |
-| Plan completed by turn 5 | 82.3 | 81.3 | 87.8 | 86.6 |
-| Second Bomb cast by turn 6 | 58.7 | 57.8 | 71.6 | 70.5 |
+| Plan completed by turn 5 | 82.3 | 82.3 | 87.8 | 87.8 |
+| Second Bomb cast by turn 6 | 58.7 | 58.7 | 71.6 | 71.6 |
+| No useful card left after turn 8 | 50.7 | 49.9 | 44.3 | 43.3 |
 
-- **What turns 5 and 6 lose comes from the X spells,** when there are only 4 mana after turn 4. Casting them for 4 then too would give it back.
+- **A larger X leaves less mana for the other spells,** so there are a few more cards left, on turn 4 and later. It does not delay the plan or the second Bomb.
 - **Vineglimmer Snarl hardly matters,** and the order of the mana changes no rate, because nobody casts anything against the deck in the simulator.
 - **The recommendation does not change.** Of the 120 decks, 37 / 11 / 20 is still the one with the highest success with cards left, and the mulligan rule is the same.
 
@@ -157,12 +158,12 @@ Each one follows from the one before. Today's deck has more ramp than it needs a
 
 | Step | Decision | Plan success | Success with cards left | Commander on turn 3 | Second Bomb by turn 6 | Opening hand |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-|  | Today's deck and mulligan | 63.1 | 45.6 | 84.1 | 57.8 | 6.60 |
-| 1 | 4 ramp out, 3 Bombs and 1 land in | 68.0 (+4.9) | 49.7 (+4.1) | 85.7 | 65.4 | 6.36 |
-| 2 | Put back ramp and lands before Others | 67.1 (−1.0) | 51.2 (+1.5) | 82.9 | 65.4 | 6.34 |
-| 3 | Ask for a Bomb with 7 cards | 67.9 (+0.8) | 51.5 (+0.3) | 81.6 | 67.1 | 6.18 |
-| 4 | Accept small hands without ramp | 66.4 (−1.5) | 52.8 (+1.3) | 78.6 | 70.5 | 6.46 |
-|  | **Total change** | **+3.3** | **+7.2** | −5.5 | +12.8 | −0.14 |
+|  | Today's deck and mulligan | 63.1 | 45.6 | 84.1 | 58.7 | 6.60 |
+| 1 | 4 ramp out, 3 Bombs and 1 land in | 68.0 (+4.9) | 49.7 (+4.1) | 85.7 | 66.1 | 6.36 |
+| 2 | Put back ramp and lands before Others | 67.1 (−1.0) | 51.2 (+1.5) | 82.9 | 66.2 | 6.34 |
+| 3 | Ask for a Bomb with 7 cards | 67.9 (+0.8) | 51.5 (+0.3) | 81.6 | 68.0 | 6.18 |
+| 4 | Accept small hands without ramp | 66.4 (−1.5) | 52.8 (+1.3) | 78.6 | 71.6 | 6.46 |
+|  | **Total change** | **+3.3** | **+7.2** | −5.5 | +12.9 | −0.14 |
 
 *Percentage of games; the opening hand is in cards. In brackets, the points gained or lost in that step, calculated before rounding. They depend on the steps that come before.*
 
@@ -251,9 +252,9 @@ The line also includes five rare hands that are worse than a mulligan. Rejecting
 - **5 cards:** 2+ lands, or 1 land and 1+ ramp.
 - **4 cards:** any hand.
 
-**Consequence.** After the first mulligan, which is free, each one costs a card. That is why a slower hand is better than a smaller one. The average opening hand goes back to 6.46 cards, within the limit, and turns 5 and 6 improve: the second Bomb arrives by turn 6 in 70.5% of games instead of 67.1%. In exchange, the commander is in play on turn 3 in only 78.6% of games, and plan success falls 1.5 points.
+**Consequence.** After the first mulligan, which is free, each one costs a card. That is why a slower hand is better than a smaller one. The average opening hand goes back to 6.46 cards, within the limit, and turns 5 and 6 improve: the second Bomb arrives by turn 6 in 71.6% of games instead of 68.0%. In exchange, the commander is in play on turn 3 in only 78.6% of games, and plan success falls 1.5 points.
 
-This is the step that costs most plan success, and the one to reconsider if turn 4 matters most to you. There is an option in between: always ask for ramp with 6 cards. Success with cards left stays at 52.7% and plan success goes back to 67.8%. It was not chosen because it does a little worse on turns 5 and 6, and because its average opening hand, 6.37 cards, is just below the limit.
+This is the step that costs most plan success, and the one to reconsider if turn 4 matters most to you. There is an option in between: always ask for ramp with 6 cards. Success with cards left stays at 52.6% and plan success goes back to 67.8%. It was not chosen because it does a little worse on turns 5 and 6, and because its average opening hand, 6.37 cards, is just below the limit.
 
 ### What the deck and the mulligan give separately
 
@@ -265,7 +266,7 @@ This is the step that costs most plan success, and the one to reconsider if turn
 | **New deck and new mulligan** | **66.4** | **52.8** |
 
 - **The mulligan gives half of the improvement** in success with cards left (3.6 of 7.2 points), and it needs no new cards.
-- **The new deck gives the other half.** With the new mulligan, it completes the plan 2.1 points more often than today's deck, and casts a second Bomb by turn 6 in 70.5% of games instead of 62.8%.
+- **The new deck gives the other half.** With the new mulligan, it completes the plan 2.1 points more often than today's deck, and casts a second Bomb by turn 6 in 71.6% of games instead of 64.1%.
 
 ## 3. Why the plan works more often with a slower commander
 
@@ -286,9 +287,9 @@ The slower games are the ones that start with 6 or 5 cards, which are now more c
 
 | Cards kept | Games (%) | Commander on turn 3 (%) | Plan success (%) | Success with cards left (%) |
 | --- | ---: | ---: | ---: | ---: |
-| 7 | 77.8 → 61.0 | 85.2 → 88.3 | 65.3 → 76.1 | 52.1 → 65.5 |
-| 6 | 11.7 → 25.1 | 85.0 → 68.7 | 64.3 → 56.1 | 35.0 → 41.4 |
-| 5 | 5.5 → 12.8 | 84.0 → 55.9 | 58.6 → 43.9 | 16.3 → 19.1 |
+| 7 | 77.8 → 61.0 | 85.2 → 88.2 | 65.3 → 76.1 | 52.1 → 65.5 |
+| 6 | 11.7 → 25.1 | 84.9 → 68.7 | 64.3 → 56.2 | 34.9 → 41.4 |
+| 5 | 5.5 → 12.8 | 83.9 → 56.0 | 58.6 → 43.9 | 16.3 → 19.1 |
 | 4 or 3 | 5.0 → 1.2 | 65.3 → 38.4 | 31.2 → 26.6 | 1.8 → 3.3 |
 
 *Each cell goes from today to the recommended version.*
@@ -311,11 +312,11 @@ Each row changes one thing in the recommended version. With another number of Ot
 | There are no draw spells | 39 / 10 / 24 | 66.6 | 53.3 |
 | Only the first two changes of step 1 are made (13 ramp pieces) | 36 / 13 / 19 | 65.5 | 51.5 |
 
-- **The new Bombs have to be cheap.** With the commander in play on turn 3, a Bomb that costs 4 can be cast on turn 4 even if the fourth land does not arrive. One that costs 6 usually has to wait. In this report, a *cheap Bomb* costs 4 or less. Today's deck has two, Scute Swarm and Esika's Chariot, and three more that can be cast for 4 on turn 4: Awaken the Woods (X = 2), Multiple Choice (X = 3) and Sylvan Offering (X = 3).
+- **The new Bombs have to be cheap.** With the commander in play on turn 3, a Bomb that costs 4 can be cast on turn 4 even if the fourth land does not arrive. One that costs 6 usually has to wait. In this report, a *cheap Bomb* costs 4 or less. Today's deck has two, Scute Swarm and Esika's Chariot, and three more that can be cast for 4: Awaken the Woods (X = 2), Multiple Choice (X = 3) and Sylvan Offering (X = 3).
 - **Three lands matter as much as the whole new deck.** Basics in place of the three that always enter tapped add 3.3 points of plan success. All the changes of section 2 together add 3.3.
 - **The 26 Others are what limits the deck most.** With 20, plan success goes up 4.4 points, because most of the free places go to Bombs. Whether that is worth it depends on what those six cards do in a real game.
 - **Two draw spells would be enough for this plan, but the difference is small.** If only Ponder and Preordain stay, both rates go up 0.9 points. With none, plan success is practically the same and success with cards left goes up 0.5 (with the old rules, 1.9). The five stay because the simulator does not measure what they find later in the game, such as protection. If you need the places, the first to leave are Gitaxian Probe, Opt and Brainstorm.
-- **The number of ramp pieces is still under review.** It is not a strong result: from 10 to 12 pieces, success with cards left changes by 0.6 points at most, and with 13 it loses 1.3. What is clear is that 15 are more than this plan needs.
+- **The number of ramp pieces is still under review.** It is not a strong result: from 10 to 12 pieces, success with cards left changes by less than 0.7 points, and with 13 it loses 1.3. What is clear is that 15 are more than this plan needs.
 
 ## 5. What one more card of each type adds
 
@@ -411,7 +412,7 @@ Points gained with each card in place of an Other, with the new mulligan:
 | Sol Ring | 1 | +3.7 | +1.5 |
 | Breeding Pool | – | +3.1 | +1.7 |
 | Scute Swarm and Esika's Chariot | 3 or 4 | +2.4 to +2.5 | +1.9 to +2.1 |
-| Sylvan Offering, Multiple Choice and Awaken the Woods | 5 (4 on turn 4) | +2.3 to +2.4 | +1.9 to +2.0 |
+| Sylvan Offering, Multiple Choice and Awaken the Woods | 5 (or 4) | +2.3 to +2.4 | +1.9 |
 | The other eight lands that make both colours | – | +1.8 to +2.2 | +0.6 to +1.0 |
 | Forest and Yavimaya, Cradle of Growth | – | +2.0 | +0.8 |
 | Tangled Florahedron | 2 | +1.9 | +1.1 |
@@ -457,4 +458,4 @@ deck = real_deck(["Planar Genesis", "Growth Spiral", "Island"],
 print(summary(simulate(deck, rule)))
 ```
 
-It prints 67.1% plan success (`T4`) and 53.0% success with cards left (`T4g3`), give or take 0.1 points. New cards go by name if they are in `data/candidates.txt`. To use another one, add its name there and run `python -m lib.cards`.
+It prints 67.1% plan success (`T4`) and 52.9% success with cards left (`T4g3`), give or take 0.1 points. New cards go by name if they are in `data/candidates.txt`. To use another one, add its name there and run `python -m lib.cards`.

@@ -1,32 +1,32 @@
 deck,what,in hand by turn 7,turn 4,turn 5,turn 6,turn 7,turn 8
 today,4 mana or more,,93.7,96.8,98.2,99.0,99.4
-today,5 mana or more,,64.9,83.8,92.5,95.8,97.6
-today,6 mana or more,,7.7,51.2,70.2,80.9,88.2
-today,7 mana or more,,2.0,11.4,41.0,57.2,70.4
-today,8 mana or more,,0.4,3.7,13.3,34.0,49.2
-today,Gruff Triplets (6),12.7,3.7,34.8,56.5,74.4,
-today,Rampaging Baloths (6),12.7,4.6,37.0,59.0,76.9,
-today,Season of Weaving (6),12.7,4.4,36.1,58.0,76.0,
-today,Avenger of Zendikar (7),12.7,1.3,8.6,32.5,52.4,
-today,Hornet Queen (7),14.8,1.5,9.7,33.1,52.1,
-today,"Koma, Cosmos Serpent (7)",12.7,1.2,8.3,32.0,51.8,
-today,Somberwald Beastmaster (7),12.7,1.3,8.7,32.7,52.6,
-today,Craterhoof Behemoth (8),12.7,0.2,2.4,10.5,29.0,
+today,5 mana or more,,64.8,83.6,92.3,95.7,97.6
+today,6 mana or more,,7.8,51.2,70.1,80.7,88.1
+today,7 mana or more,,2.0,11.4,40.8,57.1,70.3
+today,8 mana or more,,0.4,3.6,13.3,33.9,49.1
+today,Gruff Triplets (6),12.7,3.7,34.7,56.4,74.3,
+today,Rampaging Baloths (6),12.7,4.7,36.9,58.9,76.8,
+today,Season of Weaving (6),12.7,4.4,36.1,57.9,75.8,
+today,Avenger of Zendikar (7),12.7,1.2,8.5,32.4,52.2,
+today,Hornet Queen (7),14.8,1.5,9.7,33.0,52.0,
+today,"Koma, Cosmos Serpent (7)",12.7,1.1,8.3,31.9,51.7,
+today,Somberwald Beastmaster (7),12.7,1.3,8.7,32.6,52.4,
+today,Craterhoof Behemoth (8),12.7,0.2,2.4,10.5,28.9,
 today,Ezuri's Predation (8),12.6,0.2,2.4,10.5,29.0,
-today,one or more of them stuck in hand,,,,44.2,35.3,
+today,one or more of them stuck in hand,,,,44.2,35.4,
 with the proposed changes,4 mana or more,,94.2,97.1,98.5,99.2,99.6
-with the proposed changes,5 mana or more,,71.3,83.1,92.2,95.6,97.6
-with the proposed changes,6 mana or more,,8.8,54.4,69.7,79.9,87.3
-with the proposed changes,7 mana or more,,1.6,9.5,40.8,56.3,69.2
+with the proposed changes,5 mana or more,,71.3,83.1,92.1,95.5,97.5
+with the proposed changes,6 mana or more,,8.8,54.4,69.6,79.8,87.2
+with the proposed changes,7 mana or more,,1.6,9.5,40.7,56.2,69.1
 with the proposed changes,8 mana or more,,0.4,3.1,12.2,33.4,48.0
-with the proposed changes,Rampaging Baloths (6),12.7,5.4,39.0,58.8,76.4,
-with the proposed changes,Season of Weaving (6),12.7,5.0,37.7,57.5,75.1,
-with the proposed changes,Avenger of Zendikar (7),12.6,1.0,7.1,31.9,51.5,
-with the proposed changes,Hornet Queen (7),14.4,1.3,7.7,32.4,51.4,
-with the proposed changes,Somberwald Beastmaster (7),12.7,1.1,7.2,32.1,51.5,
-with the proposed changes,Craterhoof Behemoth (8),12.7,0.2,2.2,9.9,28.6,
-with the proposed changes,Ezuri's Predation (8),12.6,0.2,2.1,9.9,28.6,
-with the proposed changes,one or more of them stuck in hand,,,,39.4,32.0,
-finishers,"Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster",,0.7,5.9,12.3,18.8,24.7
-finishers,and another one of 5 mana,,6.2,13.7,21.6,28.7,35.1
-finishers,"and Garruk Wildspeaker: 4 mana, and he finishes a turn later",,6.6,13.7,20.9,28.0,34.3
+with the proposed changes,Rampaging Baloths (6),12.7,5.4,38.9,58.8,76.3,
+with the proposed changes,Season of Weaving (6),12.7,5.0,37.7,57.4,75.0,
+with the proposed changes,Avenger of Zendikar (7),12.6,1.0,7.1,31.9,51.4,
+with the proposed changes,Hornet Queen (7),14.4,1.2,7.7,32.3,51.3,
+with the proposed changes,Somberwald Beastmaster (7),12.7,1.0,7.2,32.0,51.4,
+with the proposed changes,Craterhoof Behemoth (8),12.6,0.2,2.2,9.9,28.6,
+with the proposed changes,Ezuri's Predation (8),12.6,0.2,2.1,9.8,28.6,
+with the proposed changes,one or more of them stuck in hand,,,,39.4,32.1,
+finishers,"Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster",,0.7,5.9,12.3,18.7,24.7
+finishers,and another one of 5 mana,,6.1,13.7,21.5,28.7,35.0
+finishers,"and Garruk Wildspeaker: 4 mana, and he finishes a turn later",,6.6,13.6,20.9,27.9,34.2

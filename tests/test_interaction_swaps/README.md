@@ -9,8 +9,8 @@
 | Change | Plan success | With cards left | Cheap counterspell in hand |
 | --- | ---: | ---: | ---: |
 | None | 66.4 | 52.8 | 37.9 |
-| 2 answers become a land and a ramp piece | 69.5 | 53.7 | 32.2 |
-| 2 answers become Bombs | 67.8 | 53.7 | 31.5 |
+| 2 answers become a land and a ramp piece | 69.5 | 53.6 | 32.2 |
+| 2 answers become Bombs | 67.8 | 53.7 | 31.6 |
 | 4 answers become a land, a ramp piece and 2 Bombs | 70.9 | 54.5 | 25.1 |
 | 4 answers become Bombs | 68.9 | 54.4 | 24.6 |
 | 3 Others become counterspells of 2 mana | 66.4 | 52.8 | 54.0 |

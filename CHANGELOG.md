@@ -1,5 +1,49 @@
 # Changelog
 
+## X spells do not wait for a fifth mana (2026-12-27)
+
+### Simulator
+
+- **X spells** are cast for 4 whenever there are exactly 4 mana to spend, on any turn. Until now
+  that was only so on turn 4, and on later turns they waited. With 5 mana or more they are still
+  cast for 5, and Pest Infestation always costs 5.
+- **Mana spent on turns 5 to 8** (`mana58`): an X spell counts for the mana that it was cast with.
+- **Checks**: `tests/test_color_sources/check.py` follows the new rule. In 26,000 games it finds no
+  illegal play, and no spell left in hand that could be cast. The previous simulator, with only five
+  lines changed to follow the same rule, plays the same 1,080,000 games, one by one. Only `mana58`
+  differs.
+
+### Results
+
+The notebook of Test 7 and the tests that use the simulator were run again. By turn 4 no rate
+changes by more than 0.1 points. The table has the plan completed by turn 5 and a second Bomb cast
+by turn 6:
+
+| Version | Before | Now |
+|---|---|---|
+| Today's deck and mulligan | 81.3 / 57.8 | 82.3 / 58.7 |
+| Recommended deck and mulligan | 86.6 / 70.5 | 87.8 / 71.6 |
+| The ten changes of `tests/test_deck_changes` | 90.8 / 78.5 | 91.4 / 79.5 |
+
+- These are again the rates from before the three decisions of the owner, so all that those took
+  from turns 5 and 6 was the wait.
+- No recommendation changes: the numbers of cards, the mulligan and the cards to take out are the
+  same.
+- The numbers are new in the three documents of `manuals/`, in their figures and in the knowledge
+  library.
+
+### Changes that affect existing code
+
+- `price`, `pay_card` and `dearest` of `lib/mana.py` do not need the turn any more, and `SHORT_TURN`
+  is gone.
+- In `lib/draw.py`, the X spells are again Bombs that 4 mana can cast. `X_SPELL` and the field
+  `late` of `Notes` are gone.
+
+## The Earth King and Oko in the ranking of Bombs (2026-12-27)
+
+- **`test_bomb_ranking`**: the owner's opinions on The Earth King (good) and Oko, the Ringleader (fine)
+  are in the metric. The best 25 are the same cards, and these two stay 25th and 26th.
+
 ## X spells, Vineglimmer Snarl and blue mana (2026-12-27)
 
 ### Simulator

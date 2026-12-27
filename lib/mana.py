@@ -33,7 +33,7 @@ from lib.simulation import RAMP_LAND, leave
 
 L, R, B, D = 1, 2, 3, 4                       # type codes of lib.simulation
 COMMANDER_MANA = 4
-SHORT_TURN, SHORT_MANA = 4, 4                 # when an X spell is cast for less than usual, and for how much (see `price`)
+SHORT_MANA = 4                                # an X spell is cast for this if there is no more mana (see `price`)
 
 # Colours of a source, as bits (0 is colourless). A search finds a land type, or any basic land
 GREEN, BLUE, EITHER, ANY_BASIC = 1, 2, 3, 4
@@ -235,15 +235,14 @@ def pay(pool, cost, green, blue):
 
 
 @in_game
-def price(pool, cards, c, turn):
-    """The mana that a card costs now. An X spell waits until there is mana for a good X, but on turn 4 the plan needs a Bomb:
-    if exactly 4 mana are left, it is cast for 4."""
-    return SHORT_MANA if cards.short[c] and turn == SHORT_TURN and total(pool) == SHORT_MANA else cards.cost[c]
+def price(pool, cards, c):
+    """The mana that a card costs now. An X spell does not wait for a better X: if exactly 4 mana are left, it is cast for 4."""
+    return SHORT_MANA if cards.short[c] and total(pool) == SHORT_MANA else cards.cost[c]
 
 
 @in_game
-def pay_card(pool, cards, c, turn):
-    return pay(pool, price(pool, cards, c, turn), cards.mana[c, NEEDS_GREEN], cards.mana[c, NEEDS_BLUE])
+def pay_card(pool, cards, c):
+    return pay(pool, price(pool, cards, c), cards.mana[c, NEEDS_GREEN], cards.mana[c, NEEDS_BLUE])
 
 
 @in_game
@@ -431,15 +430,15 @@ def expected(board, pool, card):
 # --------------------------------------------------------------------------------------
 
 @in_game
-def dearest(hand, size, cards, code, pool, turn):
+def dearest(hand, size, cards, code, pool):
     """Position in hand of the most expensive card of that type that can be paid, or -1. If two cost the same, an X spell
     goes last, because it can be cast for more later."""
     best, most = -1, -1
     for j in range(size):
         c = hand[j]
         if cards.types[c] == code:
-            worth = 2 * price(pool, cards, c, turn) - cards.short[c]
-            if worth > most and pay_card(pool, cards, c, turn).free >= 0:
+            worth = 2 * price(pool, cards, c) - cards.short[c]
+            if worth > most and pay_card(pool, cards, c).free >= 0:
                 best, most = j, worth
     return best
 
@@ -507,7 +506,7 @@ def new_memory(cards):
 @in_game
 def find_plays(hand, size, cards, memory):
     """The spells of the hand, in the order in which they are cast, and the lands. An X spell is there twice: with its usual
-    cost, and with the one that it has on turn 4 if there is no more mana."""
+    cost, and with the one that it has if there is no more mana."""
     spells, lands, n_spells, n_lands = memory.spells, memory.lands, 0, 0
     for j in range(size):
         card = memory.facts[hand[j]] | j
@@ -548,8 +547,7 @@ def _cast_all(board, pool, commander, used, plays):
         if used & mark(card) or (code == B and not commander) or (
                 code == D and (draws > 0 or (fact(card, NEEDS_BASIC) and not count(board.rest, BASICS)))):
             continue
-        if fact(card, SHORT) and fact(card, COST) == SHORT_MANA and not (
-                count(board.rest, TURN) == SHORT_TURN and total(pool) == SHORT_MANA):
+        if fact(card, SHORT) and fact(card, COST) == SHORT_MANA and total(pool) != SHORT_MANA:
             continue                                   # an X spell for less, when it has its usual cost (see `price`)
         rest = pay(pool, fact(card, COST), fact(card, NEEDS_GREEN), fact(card, NEEDS_BLUE))
         if rest.free < 0:
@@ -719,11 +717,11 @@ def put_best_land(n, hand, size, deck, pos, cards, board, pool, untouched, comma
 def choose_ramp(hand, size, cards, deck, pos, board, pool, commander, memory):
     """Position in hand of the ramp piece to cast, or -1. Among the ones with the best score, the one that helps
     most to cast the rest of the hand."""
-    best, best_score, kinds, seen, turn = -1, -1, 0, 0, count(board.rest, TURN)
+    best, best_score, kinds, seen = -1, -1, 0, 0
     for j in range(size):
         c = hand[j]
         score = ramp_score(cards, c)
-        if score >= 0 and score >= best_score and pay_card(pool, cards, c, turn).free >= 0:
+        if score >= 0 and score >= best_score and pay_card(pool, cards, c).free >= 0:
             if score > best_score:
                 best, best_score, kinds, seen = j, score, 0, 0
             kinds += not (seen >> cards.mana[c, KIND]) & 1
@@ -735,7 +733,7 @@ def choose_ramp(hand, size, cards, deck, pos, board, pool, commander, memory):
         c = hand[j]
         if ramp_score(cards, c) == best_score and (seen >> cards.mana[c, KIND]) & 1:
             seen ^= 1 << cards.mana[c, KIND]
-            after, rest = expected(board, pay_card(pool, cards, c, turn), memory.facts[c])
+            after, rest = expected(board, pay_card(pool, cards, c), memory.facts[c])
             value = look_ahead(DEPTH, after, rest, commander, 1 << j, plays)
             if value > best_value:
                 best, best_value = j, value

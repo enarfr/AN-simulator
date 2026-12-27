@@ -20,13 +20,13 @@
 
    | Lands | Plan success | With cards left | Second Bomb | 3 or more spare lands |
    | ---: | ---: | ---: | ---: | ---: |
-   | 36 | 64.6 | 52.0 | 69.0 | 3.0 |
-   | 37 (recommended) | 66.5 | 52.8 | 70.6 | 3.5 |
-   | 38 | 67.9 | 53.2 | 71.7 | 4.0 |
-   | 39 | 69.6 | 53.7 | 73.1 | 4.6 |
-   | 40 | 70.9 | 53.7 | 74.1 | 5.3 |
-   | 41 | 72.4 | 53.9 | 75.3 | 6.1 |
-   | 43 | 74.9 | 53.4 | 77.3 | 7.9 |
+   | 36 | 64.6 | 52.0 | 70.2 | 3.0 |
+   | 37 (recommended) | 66.5 | 52.8 | 71.6 | 3.5 |
+   | 38 | 67.9 | 53.1 | 72.7 | 4.0 |
+   | 39 | 69.6 | 53.7 | 74.0 | 4.6 |
+   | 40 | 70.9 | 53.7 | 74.9 | 5.3 |
+   | 41 | 72.4 | 53.9 | 76.0 | 6.1 |
+   | 43 | 74.9 | 53.4 | 77.9 | 7.9 |
 
 4. Exchanges, with everything else equal:
    - One land for one cheap draw spell loses 1.5 points of plan success. Three for three lose 4.4. If the spell also chooses the card, as Preordain does, one for one loses 1.0.
@@ -42,7 +42,7 @@
      | 3 ramp pieces | 68.6 | 52.9 |
      | 4 ramp pieces | 69.6 | 52.8 |
 
-   - With 48 lands and ramp pieces in total, the best split is 37 and 11 (66.5 and 52.8, in the grid of the report). With 38 and 10 it is almost the same (66.3 and 52.6), with 36 and 12 it loses a point (65.5 and 52.2), and it is clearly worse at both ends: 61.0 with 33/15 and 62.3 with 41/7.
+   - With 48 lands and ramp pieces in total, the best split is 37 and 11 (66.5 and 52.8, in the grid of the report). With 38 and 10 it is almost the same (66.3 and 52.5), with 36 and 12 it loses a point (65.5 and 52.2), and it is clearly worse at both ends: 61.0 with 33/15 and 62.3 with 41/7.
 
 **Conclusion**
 

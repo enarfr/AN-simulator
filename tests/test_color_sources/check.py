@@ -186,7 +186,8 @@ class Referee:
 
     def __init__(self, names, types, costs):
         self.names, self.types, self.costs = names, types, costs
-        self.count = dict.fromkeys(("games", "lands", "tapped", "payments", "illegal", "missed", "for 4", "not shown"), 0)
+        self.count = dict.fromkeys(("games", "lands", "tapped", "payments", "illegal", "missed", "for 4", "for 4, late",
+                                    "not shown"), 0)
 
     def wrong(self, *what, kind="illegal"):
         self.count[kind] += 1
@@ -232,13 +233,13 @@ class Referee:
         return max(len(sources) + groves for sources, groves in self.mana.left)
 
     def cost(self, c):
-        """What a card costs now. An X spell costs 5 in all, but on turn 4, if there are 4 mana and no more, it costs 4. The two X
-        of Pest Infestation cannot make 4."""
+        """What a card costs now. An X spell costs 5 in all, but if there are 4 mana and no more, it costs 4. The two X of Pest
+        Infestation cannot make 4."""
         if self.names[c] not in X_SPELLS:
             return self.costs[c]
         many, green, blue = X_SPELLS[self.names[c]]
         totals = [green + blue + many * x for x in range(1, 6)]
-        four = self.turn == 4 and self.mana_left() == 4 and 4 in totals
+        four = self.mana_left() == 4 and 4 in totals
         return 4 if four else max(t for t in totals if t <= 5), green, blue
 
     def spells_of_one(self):
@@ -312,7 +313,9 @@ class Referee:
                 before = self.cost(k)[0] > cost[0] or cost[0] == 4 == self.cost(k)[0] and self.names[c] in X_SPELLS and (
                     self.names[k] not in X_SPELLS) if self.types[k] == B else False
                 self.check(not before or not self.mana.after(self.cost(k)), self.names[k], "goes before", self.names[c])
-            self.count["for 4"] += self.names[c] in X_SPELLS and cost[0] == 4
+            if self.names[c] in X_SPELLS and cost[0] == 4:
+                self.count["for 4"] += 1
+                self.count["for 4, late"] += self.turn > 4
         self.pay(cost, untapped, self.names[c])
         if self.types[c] == B:
             self.check(self.commander <= self.turn, "a Bomb before the commander")
@@ -453,7 +456,7 @@ def watch(referee):
         log.append(("shuffle", cards_of(deck, pos)))
 
     @after(sim, "pay_card")
-    def _(result, pool, cards, c, turn):
+    def _(result, pool, cards, c):
         log.append(("cast", int(c), tuple(map(int, mana.untapped(result)))))
 
     @after(sim, "pay_commander")
@@ -523,7 +526,8 @@ def play_games(name, n, seed):
     count = referee.count
     assert count["games"] == n
     return (f"{name}: {n:,} games, {count['lands']:,} lands ({count['tapped']:,} tapped) and {count['payments']:,} payments. "
-            f"X spells for 4 mana: {count['for 4']}. Snarls that show no card: {count['not shown']}. "
+            f"X spells for 4 mana: {count['for 4']}, {count['for 4, late']} of them after turn 4. "
+            f"Snarls that show no card: {count['not shown']}. "
             f"Illegal plays: {count['illegal']}. Spells that could still be cast: {count['missed']}", digest(games), count)
 
 

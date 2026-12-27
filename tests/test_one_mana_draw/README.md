@@ -18,9 +18,9 @@ The player takes the option with the best chance of casting a Bomb by turn 4. If
 
 | Today's deck and mulligan (% of games) | Plan success | Success with cards left | Plan by turn 5 |
 | --- | ---: | ---: | ---: |
-| Without the five | 58.7 | 43.7 | 75.9 |
-| With them | 63.1 | 45.6 | 81.3 |
-| **They add** | **+4.4** | **+1.9** | **+5.4** |
+| Without the five | 58.7 | 43.7 | 77.1 |
+| With them | 63.1 | 45.6 | 82.3 |
+| **They add** | **+4.4** | **+1.9** | **+5.2** |
 
 What each one adds, in points. The last column is the part that comes from choosing the card, instead of only drawing the next one:
 
