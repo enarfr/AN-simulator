@@ -1,0 +1,172 @@
+group,rank,card,mana cost,mana paid,pressure,hit with the commander,hit without,rank in the best variants,owner,in the deck,needs,eur
+main,1,Quantum Misalignment,{4}{U},5,40.5,3.6,1.2,1-2,3,yes,"the commander, and another Bomb",3.70
+main,2,Tendershoot Dryad,{4}{G},5,34.8,1.8,1.8,1-3,3,yes,,1.71
+main,3,Octomancer,{3}{G}{U},5,28.8,22.7,14.5,2-4,3,yes,,0.76
+main,4,"The Theorist, Jace Beleren",{2}{U}{U},4,25.2,7.6,6.4,3-14,3,,,38.56
+main,5,Awaken the Woods,{X}{G}{G},5,23.5,26.2,12.9,4-12,3,yes,,12.27
+main,6,Springleaf Parade,{X}{G}{G},5,23.5,26.2,12.9,5-13,3,,,9.48
+main,7,"Nissa, Ascended Animist",{3}{G}{G}{G/P}{G/P},5,22.6,14.6,10.8,5-15,2,yes,4 life,2.40
+main,8,"Garruk, Curse Breaker",{3}{G}{G},5,22.2,17.5,10.5,5-15,3,,,3.01
+main,9,Access Denied,{3}{U}{U},5,22.1,24.0,14.5,4-13,2,yes,a spell to counter,1.89
+main,10,Esika's Chariot,{3}{G},4,21.1,15.2,11.6,6-17,3,yes,,0.97
+main,11,Overlord of the Hauntwoods,{3}{G}{G},5,20.9,17.4,13.4,6-17,2,,,8.36
+main,12,Sylvan Offering,{X}{G},5,20.4,22.5,12.0,7-17,2,yes,,0.28
+main,13,Ember Island Production,{3}{U}{U},5,20.4,11.1,4.6,7-17,2,,"the commander, and another Bomb",0.19
+main,14,Invoke the Ancients,{1}{G}{G}{G}{G},5,19.2,20.9,12.2,11-19,2,yes,,0.18
+main,15,Multiversal Recruitment,{3}{U},4,18.8,8.8,6.4,12-21,2,,"the commander, and another Bomb",10.50
+main,16,The Notary Hobbits,{3}{G}{G},5,18.4,19.0,15.7,6-28,2,,something to spend the mana on,0.29
+main,17,Spell Swindle,{3}{U}{U},5,18.1,19.4,12.6,8-24,2,yes,a spell to counter,1.30
+main,18,Scion of Calamity,{3}{G}{G},5,18.0,8.4,8.4,10-28,2,,,2.41
+main,19,Irenicus's Vile Duplication,{3}{U},4,18.0,8.6,2.9,13-23,2,,"the commander, and another Bomb",9.30
+main,20,"Vivien, Monsters' Advocate",{3}{G}{G},5,18.0,12.7,9.8,15-24,3,yes,,2.73
+main,21,Applied Geometry,{2}{G}{U},4,17.9,19.1,13.0,13-23,2,,,0.18
+main,22,Tyranid Invasion,{3}{G},4,17.3,19.1,10.4,15-29,1,,three opponents,0.34
+main,23,Pest Infestation,{X}{X}{G},5,16.3,17.5,11.8,17-31,2,yes,2 artifacts or enchantments to destroy,0.85
+main,24,The Earth King,{3}{G},4,14.7,11.2,7.4,23-35,,,,1.35
+main,25,Garruk Wildspeaker,{2}{G}{G},4,14.7,10.7,8.0,23-37,0,,,2.46
+main,26,"Oko, the Ringleader",{2}{G}{U},4,14.7,10.7,8.0,24-38,,,,0.54
+main,27,Path of Annihilation,{3}{G},4,14.4,16.4,6.5,22-52,0,,,0.17
+main,28,Feywild Caretaker,{4}{U},5,14.3,8.4,6.2,23-45,,,to keep the initiative,0.24
+main,29,Biogenic Ooze,{3}{G}{G},5,14.2,11.7,8.9,25-38,,,,0.21
+main,30,Talrand's Invocation,{2}{U}{U},4,14.0,15.4,8.6,22-42,,,,0.21
+main,31,Verdant Embrace,{3}{G}{G},5,13.8,2.1,2.1,18-86,,,a creature to enchant,0.31
+main,32,"Garruk, Unleashed",{2}{G}{G},4,13.8,10.7,8.0,30-44,,,,1.00
+main,33,Deep Forest Hermit,{3}{G}{G},5,13.7,16.4,8.3,24-59,2,yes,,0.45
+main,34,"Autumn Willow, Harmony",{3}{G}{G},5,13.5,15.3,6.4,25-64,1,,,3.84
+main,35,Inscription of Insight,{3}{U},4,13.5,14.5,9.8,26-47,,,cards in hand (4.7 on average),0.22
+main,36,"Freyalise, Llanowar's Fury",{3}{G}{G},5,13.5,11.7,8.4,22-59,1,,,2.49
+main,37,The Unbeatable Squirrel Girl,{1}{G}{G}{G},4,13.5,11.4,10.2,31-47,,,,2.01
+main,38,Spontaneous Generation,{3}{G},4,13.0,14.5,7.3,25-70,0,,cards in hand (4.7 on average),1.69
+main,39,"Garruk, Primal Hunter",{2}{G}{G}{G},5,13.0,8.9,6.2,34-58,,yes,,1.86
+main,40,Bestial Incursion,{3}{G},4,12.9,13.7,9.5,32-55,,,,0.05
+main,41,Paradox Zone,{4}{G},5,12.7,3.6,1.8,29-78,,,,0.83
+main,42,"Kasmina, Enigmatic Mentor",{3}{U},4,12.5,9.8,8.0,39-56,,,,0.14
+main,43,Mystic Genesis,{2}{G}{U}{U},5,12.5,13.2,9.5,24-67,1,,a spell to counter,0.13
+main,44,Kozilek's Command,{X}{C}{C},5,12.2,13.1,8.4,24-75,,,two colourless mana,6.69
+main,45,Bristlebud Farmer,{2}{G}{G},4,12.1,9.2,8.2,36-64,,,,1.33
+main,46,Manifestation Sage,{G/U}{G/U}{G/U}{G/U},4,11.8,12.8,8.1,40-61,,,cards in hand (4.7 on average),0.17
+main,47,Gargoyle Flock,{2}{G}{U},4,11.8,9.6,7.4,37-67,,,,0.36
+main,48,"Urza, Lord High Artificer",{2}{U}{U},4,11.8,12.6,8.4,29-78,1,,,18.96
+main,49,Brightcap Badger // Fungus Frolic,{3}{G} // {2}{G},4,11.7,9.4,6.2,29-77,0,,,2.02
+main,50,Eldrazi Confluence,{2}{C}{C},4,11.6,12.4,8.8,29-65,,,two colourless mana,15.09
+main,51,Wrenn and Seven,{3}{G}{G},5,11.6,9.9,5.0,42-69,1,,,1.65
+main,52,Geist Snatch,{2}{U}{U},4,11.6,12.0,9.8,31-75,,,a spell to counter,0.06
+main,53,Glen Elendra's Answer,{2}{U}{U},4,11.6,12.0,9.8,32-76,,,a spell to counter,1.15
+main,54,Hunting Triad,{3}{G},4,11.6,12.3,8.7,41-75,,,,0.25
+main,55,Rootcast Apprenticeship,{3}{G},4,11.6,12.3,8.7,42-76,,,,0.95
+main,56,"Thranduil, Sindarin Liege // Silvan Rally",{2}{G/U}{G/U} // {1}{G/U}{G/U},4,11.5,7.3,5.5,41-77,,,to keep the land of the turn,0.21
+main,57,The Goose Mother,{X}{G}{U},5,11.4,8.9,7.9,35-77,,,,0.33
+main,58,Trumpeting Herd,{2}{G}{G},4,11.4,7.2,4.5,42-75,,,,0.03
+main,59,Scute Swarm,{2}{G},3,11.2,7.0,5.8,40-86,,yes,to keep the land of the turn,6.72
+main,60,Confirm Suspicions,{3}{U}{U},5,11.2,11.8,8.8,31-90,,,a spell to counter,0.17
+main,61,Wing Splicer,{3}{U},4,11.2,12.1,7.5,41-71,,,,0.33
+main,62,Dance of the Tumbleweeds,{1}{G},5,11.2,12.0,7.7,47-76,,,,0.14
+main,63,Multiple Choice,{X}{U},5,11.1,12.0,7.1,45-80,,yes,,0.16
+main,64,Shark Typhoon,{5}{U},5,10.9,12.0,6.4,40-82,0,,,0.30
+main,65,"Teferi, Temporal Pilgrim",{3}{U}{U},5,10.8,3.6,1.8,46-99,,,,4.55
+main,66,Holo-Engineer,{2}{G}{G},4,10.8,10.0,7.2,53-75,,,,0.23
+main,67,Summoner's Bane,{2}{U}{U},4,10.7,11.1,9.3,41-87,,,a spell to counter,0.14
+main,68,Aether Mutation,{3}{G}{U},5,10.7,11.8,6.3,39-92,,,a creature to return,
+main,69,Ethereal Investigator,{3}{U},4,10.6,11.2,8.2,47-79,,,,0.39
+main,70,Arasta of the Endless Web,{2}{G}{G},4,10.6,4.9,4.9,51-87,,,instants and sorceries of the rivals,0.42
+main,71,Fugitive of the Judoon,{4}{G},5,10.5,10.0,5.0,60-78,,,,0.22
+main,72,Wurmcalling,{X}{G},5,10.4,11.1,7.3,58-87,,,,1.12
+main,73,Way of the Wildspeaker,{4}{G},5,10.3,8.5,4.2,60-91,,,,0.11
+main,74,Bestial Menace,{3}{G}{G},5,10.2,11.4,5.7,57-88,,,,0.11
+main,75,Robotics Mastery,{4}{U},5,10.1,11.0,6.5,60-85,,,,0.11
+main,76,Consuming Blob,{3}{G}{G},5,10.0,6.0,4.0,57-100,,,,0.75
+main,77,Fated Intervention,{2}{G}{G}{G},5,9.8,10.9,5.5,65-90,,,,0.12
+main,78,"Cynette, Jelly Drover",{3}{U},4,9.7,10.3,6.9,66-88,,,,0.18
+main,79,Faerie Artisans,{3}{U},4,9.5,5.2,5.2,73-91,,,creatures of the rivals,1.32
+main,80,Acorn Harvest,{3}{G},4,9.4,9.9,7.6,68-100,,,,0.70
+main,81,"Mysterio, Master of Illusion",{3}{U},4,9.4,10.0,7.2,72-91,,,,0.33
+main,82,Muse's Encouragement,{4}{U},5,9.3,10.2,5.6,62-101,,,,0.06
+main,83,Prosperous Pirates,{4}{U},5,9.3,10.0,6.5,62-100,,,,0.06
+main,84,Lictor,{3}{G},4,9.2,9.7,7.1,75-99,,,a creature that entered under a rival's control,0.28
+main,85,"Wan Shi Tong, All-Knowing",{3}{U}{U},5,9.2,9.6,7.3,37-127,0,,a card to put into a library,2.14
+main,86,Experimental Aviator,{3}{U}{U},5,9.1,10.0,5.5,71-103,,,,0.08
+main,87,Stolen by the Fae,{X}{U}{U},5,9.0,9.8,5.5,58-112,,,a creature with a cost of 3,0.21
+main,88,Kimoyo Beads,{4},4,9.0,6.4,4.1,79-104,,,,0.24
+main,89,Cultivator of Blades,{3}{G}{G},5,8.9,9.3,7.0,78-110,,,,0.19
+main,90,"Jyoti, Moag Ancient",{2}{G}{U},4,8.8,9.4,6.7,83-99,,,,0.19
+main,91,Kozilek's Predator,{3}{G},4,8.8,9.2,6.9,64-100,,,,0.07
+main,92,Summon: Fat Chocobo,{4}{G},5,8.7,7.4,5.6,83-107,,,,0.09
+main,93,Into the Fae Court,{3}{U}{U},5,8.6,9.7,4.3,54-125,0,,,0.04
+main,94,Master of Waves,{3}{U},4,8.5,9.4,4.8,85-105,,,blue permanents,0.98
+main,95,Intrude on the Mind,{3}{U}{U},5,8.3,9.2,4.7,65-126,0,,"a rival, who chooses the pile",0.34
+main,96,"Karn, Scion of Urza",{4},4,8.3,4.6,3.4,47-133,0.5,,,3.47
+main,97,"Mu Yanling, Wind Rider",{2}{U}{U},4,8.3,6.7,4.4,46-132,0.5,,,0.59
+main,98,Precursor Golem,{5},5,8.2,8.9,5.3,77-120,0,,no removal: a spell on one Golem hits them all,0.17
+main,99,"Mutagen Man, Living Ooze",{X}{G}{G},5,8.2,8.8,5.6,83-113,,,,1.60
+main,100,Curious Herd,{3}{G},4,8.2,8.9,5.3,83-114,,,a rival with 2 artifacts,0.47
+main,101,Spore Swarm,{3}{G},4,8.1,8.8,5.3,85-117,,,,0.15
+main,102,Crested Herdcaller,{3}{G}{G},5,8.1,8.7,5.8,90-115,,,,0.18
+main,103,Selvala's Charge,{4}{G},5,8.0,8.9,4.5,80-122,0,,"luck, and the rivals draw",0.17
+main,104,Occult Epiphany,{X}{U},5,8.0,8.8,4.7,78-123,,,to discard 3 types of card,0.22
+main,105,Wild Hypothesis,{X}{G},5,7.9,8.7,4.8,93-113,,,,0.05
+main,106,Vital Splicer,{3}{G},4,7.8,8.4,5.7,95-109,,,,0.28
+main,107,Enchanted Carriage,{5},5,7.6,8.0,5.7,97-119,,,,0.08
+main,108,Sicarian Infiltrator,{2}{U},5,7.5,8.3,4.3,64-133,,yes,,4.69
+main,109,Infestation Expert // Infested Werewolf,{4}{G},5,7.4,5.3,4.1,97-125,,,,0.13
+main,110,Turtle Blimp,{5},5,7.3,7.6,5.9,99-120,,,,0.16
+main,111,Eyeless Watcher,{3}{G},4,7.2,7.7,5.3,87-118,,,,0.06
+main,112,Pirate's Prize,{3}{U},4,7.2,7.9,4.4,76-130,,,,0.13
+main,113,Saproling Burst,{4}{G},5,7.2,8.0,4.0,97-129,,,to stay in play: the tokens die with it,5.90
+main,114,Wolfbriar Elemental,{2}{G}{G},5,7.0,7.4,5.6,106-122,,,,0.34
+main,115,Baloth Cage Trap,{3}{G}{G},5,6.9,7.7,3.8,103-126,,,,0.13
+main,116,Slime Molding,{X}{G},5,6.9,7.7,3.8,104-127,,,,0.09
+main,117,Fertile Imagination,{2}{G}{G},4,6.8,7.4,4.4,102-129,,,cards of the type that you name,0.20
+main,118,Rural Recruit,{3}{G},4,6.8,7.2,5.1,108-124,,,,0.05
+main,119,Raised by Wolves,{3}{G}{G},5,6.7,7.4,3.6,104-133,,,a creature to enchant,0.33
+main,120,Beacon of Creation,{3}{G},4,6.4,6.9,4.3,109-129,,,Forests (2.2 on average),2.81
+main,121,Gelatinous Genesis,{X}{X}{G},5,6.4,7.1,3.6,114-129,,,,0.32
+main,122,Scatter the Seeds,{3}{G}{G},5,6.3,7.0,3.5,106-133,,,,0.14
+main,123,A Killer Among Us,{4}{G},5,6.3,7.0,3.5,107-134,,,,0.08
+main,124,Whirler Rogue,{2}{U}{U},4,6.1,6.6,4.2,91-136,0,,,0.18
+main,125,Rite of Replication,{2}{U}{U},4,6.1,6.6,4.2,101-133,,,a good creature on the table,0.23
+main,126,Relm's Sketching,{2}{U}{U},4,6.1,6.6,4.2,102-134,,,a good creature on the table,0.27
+main,127,Flash Photography,{2}{U}{U},4,6.1,6.6,4.2,103-135,,,a good creature on the table,33.79
+main,128,See Double,{2}{U}{U},4,6.1,6.6,4.2,104-136,,,a good creature on the table,0.72
+main,129,Deranged Hermit,{3}{G}{G},5,6.0,7.6,-0.5,91-139,,,5 more mana on turn 5,63.62
+main,130,Fungal Sprouting,{3}{G},4,6.0,6.4,4.1,117-133,,,a creature with power,1.40
+main,131,"Tezzeret, Artifice Master",{3}{U}{U},5,6.0,4.2,3.0,97-137,,,,3.95
+main,132,Turntimber Ranger,{3}{G}{G},5,5.9,6.3,4.5,121-133,,,,0.67
+main,133,Clown Car,{X},5,5.2,5.6,3.7,123-138,,,luck: half of the dice,11.27
+main,134,Glimmerburst,{3}{U},4,5.1,5.6,3.4,111-136,,,,0.06
+main,135,Make It So,{3}{U},4,5.1,5.6,3.4,112-137,,,,0.18
+main,136,Glistening Dawn,{2}{G}{G},4,4.6,4.9,3.3,126-139,,,2 more mana for each token,0.11
+main,137,Doppelgang,{X}{X}{X}{G}{U},5,4.3,4.8,2.4,125-139,,,a good creature on the table,1.62
+main,138,Unfathomable Truths,{4}{U},5,4.1,4.7,1.9,103-140,,,,0.12
+main,139,"Ich-Tekik, Salvage Splicer",{4}{G},5,3.2,3.5,2.1,135-140,,,,0.12
+main,140,Tangled Skyline,{4}{G},5,2.6,2.9,1.5,138-140,,,2 more mana for each token,0.06
+myriad and similar,,Council of Reeds,{2}{U},3,23.8,11.8,10.3,4-14,,,another spell on each turn,0.62
+myriad and similar,,Chittering Dispatcher,{2}{G},3,20.6,5.5,5.5,5-21,,,,0.54
+myriad and similar,,Giant Space Amoeba,{4}{U},5,17.5,4.6,4.6,9-39,,,,0.26
+myriad and similar,,Wizards of Thay,{3}{U},4,17.0,4.5,4.5,15-29,0.5,,instants and sorceries in hand,1.20
+myriad and similar,,Broodbirth Viper,{4}{U},5,16.9,2.7,2.7,12-58,,,,0.43
+myriad and similar,,Polygoyf,{2}{G},3,13.2,6.6,6.6,23-71,,,3 or 4 types of card in the graveyards,0.51
+myriad and similar,,Scurry of Squirrels,{2}{G},3,12.1,5.3,5.3,28-85,,,,1.29
+myriad and similar,,Auton Soldier,{4}{U}{U},6,10.9,1.8,2.4,37-99,,,"the commander, and an instant that makes a token",11.48
+myriad and similar,,Blade of Selves,{2},6,9.0,11.7,4.6,62-110,,,a creature that does something when it enters,3.47
+myriad and similar,,Caller of the Pack,{5}{G}{G},7,4.9,8.7,8.7,118-139,,,,0.63
+myriad and similar,,Cybermen Squadron,{7},7,2.6,5.0,5.0,137-141,,,,19.97
+first token on turn 5,,Biowaste Blob,{2}{G}{G},4,31.4,2.9,2.9,,,,,0.48
+first token on turn 5,,Elder Gargaroth,{3}{G}{G},5,15.5,10.1,10.1,,,,,3.58
+6 or more mana,,Will of the Temur,{5}{U},6,14.1,25.3,15.9,,,,,1.68
+6 or more mana,,Titania's Command,{4}{G}{G},6,14.1,25.0,17.3,,,,,0.74
+6 or more mana,,Old One Eye,{5}{G},6,12.0,21.0,15.6,,,,,2.27
+6 or more mana,,Body of Research,{G}{G}{G}{U}{U}{U},6,11.9,22.1,11.0,,,,,1.17
+6 or more mana,,Thunderhawk Gunship,{6},6,11.5,14.7,11.2,,,,,12.20
+6 or more mana,,Elemental Spectacle,{5}{G},6,10.7,19.8,9.9,,,,,0.14
+6 or more mana,,Sublime Epiphany,{4}{U}{U},6,9.6,16.6,13.8,,,,a spell to counter,0.25
+6 or more mana,,"Bonny Pall, Clearcutter",{3}{G}{U}{U},6,9.2,12.1,12.1,,,,,0.55
+6 or more mana,,Gruff Triplets,{3}{G}{G}{G},6,8.0,14.4,8.7,,,yes,,0.55
+6 or more mana,,Wolverine Riders,{4}{G}{G},6,7.8,3.8,3.8,,,,,16.09
+6 or more mana,,Tovolar's Huntmaster // Tovolar's Packleader,{4}{G}{G},6,7.5,13.2,9.6,,,,,0.32
+6 or more mana,,Rampaging Baloths,{4}{G}{G},6,6.5,6.6,6.6,,,yes,,0.31
+6 or more mana,,Brood Monitor,{4}{G}{G},6,5.5,9.9,6.3,,,,,0.13
+6 or more mana,,Avenger of Zendikar,{5}{G}{G},7,4.6,23.7,12.8,,,yes,,0.68
+6 or more mana,,Hornet Queen,{4}{G}{G}{G},7,4.1,22.2,12.3,,,yes,,0.30
+6 or more mana,,Echocasting Symposium,{4}{U}{U},6,4.0,3.8,1.9,,,,a creature worth copying,2.59
+6 or more mana,,"Koma, Cosmos Serpent",{3}{G}{G}{U}{U},7,3.8,6.1,6.1,,,yes,,5.05
+6 or more mana,,Verdant Kraken,{4}{G}{G}{G},7,3.8,6.1,6.1,,,,,1.74
