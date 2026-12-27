@@ -1,5 +1,196 @@
 # Changelog
 
+## Documentation in two documents (2026-12-27)
+
+Neither the simulator nor the results change.
+
+- **Simulation manual** (`manuals/simulation-manual.md`): rewritten. It explains the code and the
+  simulation with one real game, from the decklist to the percentage, and 12 figures. The results of
+  the tests are no longer in it.
+- **Tests and results** (`manuals/test-results.md`): new. All the tests as one story, from today's
+  deck to the proposed one. It has a one-page summary, an index of the tests, and a table that says
+  which percentages can be compared. The pilot of `test_new_categories` is there too.
+- **Figures**: in `manuals/figures/`, with the programs that draw them. `make_figures.py` draws them
+  all, and `example_game.py` plays the manual's game and prints each decision.
+- All the tests were run again before writing, and they give the stored results.
+- **README**: a table says which document to read, and `conda activate` is now among the steps.
+- **Texts of the tests**: the commands are now `python tests/...`, for any computer with the
+  environment active. Four sentences that did not match the code or the data are corrected, in the
+  READMEs of `test_color_sources`, `test_bomb_ranking` and `test_ramp_draw_split`, and in the
+  Test 1 notebook.
+
+## Faster simulator (2026-12-27)
+
+### Simulator
+
+- **The same games in a quarter of the time.** A million games of the recommended deck take 0.8
+  seconds instead of 3.1. The whole notebook of Test 7 takes 14 minutes instead of 44, and less
+  than 5 if it is run again. No game changes, and they still have 8 turns.
+- **Mana base**: the board is three whole numbers (`Board` in `lib/mana.py`), so the options for a
+  land are tried without tables or copies.
+- **Draw spells**: the chances of each spot of the game are calculated only once (`Notes` in
+  `lib/draw.py`).
+- **Memory**: no game reserves memory. The parts of a game are compiled with `in_game`, of the new
+  `lib/compiled.py`, and Numba refuses to compile the ones that do it.
+- **What is kept on disk**: the compiled code and the rates of `summary`, in
+  `~/.cache/an-simulator`. A program starts in 0.9 seconds instead of 24. Any change of `lib/`, of
+  the libraries or of the processor starts from zero. If the cards change, only the games are played
+  again.
+
+### Results
+
+The notebook of Test 7 and the ten tests that use the simulator were run again, with the code of
+before and with the new one. Both give the same results.
+
+- The published figures change by hundredths because of the two changes of the entry below,
+  Brainstorm and the order of casting. The reports did not have them yet.
+- Today's deck goes from 63.0 to 63.1 in plan success, and the recommended one stays at 66.4. The
+  figure that moves most, 0.18 points, is the success of a first hand that is never kept.
+- The recommendation is the same: 37 lands, 11 ramp pieces, 20 Bombs and 5 draw spells, with the
+  same mulligan.
+
+### Changes that affect existing code
+
+- `simulate` returns a `Games`. It is used like the table of before, but the games are only
+  played when something needs them. `summary` does not if it finds the rates on the disk.
+- `HORIZON` is still 8. The tests that play fewer turns set it as before, and now it reaches the
+  compiled code as an argument, so what is kept on disk is right for them too.
+- To change a rule of `lib/mana.py` or `lib/draw.py` from a program gives an error: the change has
+  to be in the file.
+- The board is not a table that is changed in place: `start_turn`, `put_land`, `cast_ramp` and the
+  rest of the functions of `lib/mana.py` and `lib/draw.py` return the new one. The five programs of
+  `tests/` that used them have been adapted.
+- `tests/test_run_time` measures the time, compares the games and checks what is kept on disk.
+
+## Ranking of the draw cards of 0 and 1 mana (2026-12-26)
+
+### Simulator
+
+- **28 draw cards** with their real text and the real mana: the five of the deck, three of Test 6
+  and 20 more. `lib/draw.py` has ten new rules: draw and then scry, draw if it is a creature,
+  draw on the next turn, order three cards and draw on the next turn, draw and discard, take one
+  of the next cards, take the next land or nonland, and three ways of fixing the mana.
+  `lib/cards.py` reads them from the text.
+- **Mana of any color**: `lib/mana.py` knows the filters of Chromatic Star and Arcum's Astrolabe,
+  the land that Abundant Growth improves, and the snow mana.
+- **Choices**: the first source of blue counts too, besides the first one of green, because now
+  there are draw cards that are not blue.
+- **Order of casting**: the mana of turn 1 pays for one draw card. With several in hand, the best
+  one goes first (`BEST_FIRST` in `lib/draw.py`). Until now, it was the one that sees most cards.
+  Gitaxian Probe waits for turn 2 if the land of turn 1 pays for another draw card.
+
+### Results
+
+New test, `tests/test_draw_ranking`, with its own check of the text and the choices.
+
+- Ponder is the best card to have in hand on turn 1: it adds 13.9 points of plan success in
+  today's deck. Portent, Preordain, Serum Visions and Abundant Harvest follow it.
+- Next to another draw card, the best one is Gitaxian Probe, because it costs no mana.
+- Portent and Serum Visions instead of Brainstorm and Opt add 0.5 points of plan success.
+
+### Changes that affect existing code
+
+- Brainstorm puts back the land that makes fewer colors when two are worth the same for the
+  plan. It changes 0.3% of the games and adds 0.03 points to today's deck.
+- The new order of casting changes 1.8% of the games of today's deck, and adds 0.02 points of plan
+  success. The other reports have not been calculated again with these two changes.
+- `Cards` has one more field, `first`: the place of each draw card in the order of casting.
+- The results of a game have two more columns, `DRAW_SEEN` and `DRAW_TURN`.
+- `lib/optimization.py` uses `cast_free` of `lib/draw.py` instead of `cast_draw`, and
+  `_draw_spell` also needs the board. The tests that used them have been adapted, and
+  `tests/test_landfall_ramp/late_game.py` and `tests/test_one_mana_draw/independent.py` follow
+  the same order of casting.
+
+## Real text of the draw spells (2026-12-26)
+
+### Simulator
+
+- **Draw spells**: `lib/optimization.py` resolves Opt, Preordain, Ponder and Brainstorm as their
+  text says. Until now, Ponder and Brainstorm only drew a card. The rules are in the new
+  `lib/draw.py`, and `lib/cards.py` reads from the text of each card which one it follows.
+- **Choices**: the player takes the option with the best chance of casting a Bomb by turn 4 and,
+  between equal ones, the one that is more likely to leave 3 useful cards in hand. What is known
+  of the top of the library is lost when a card looks for a land.
+- **Two independent checks** in `tests/test_one_mana_draw`: `check.py` repeats every spell and
+  every choice, and `independent.py` plays the plan with a program written apart.
+
+### Fixes
+
+- In `lib/optimization.py`, the scry of Opt and Preordain sent away a Bomb that it saw from turn 4
+  on. It changes 3% of the games, almost all of them after turn 4.
+
+### Results
+
+All the versions of Test 7 and of the deck tests were calculated again. Percentage of games
+with the commander and a Bomb in play by turn 4, and the same with 3 or more useful cards left:
+
+| Version | Before | Now |
+|---|---|---|
+| Today's deck and mulligan | 62.3 / 44.0 | 63.0 / 45.5 |
+| Recommended deck and mulligan | 65.6 / 51.2 | 66.4 / 52.7 |
+| The ten changes of `tests/test_deck_changes` | 74.2 / 56.9 | 74.9 / 58.8 |
+
+- The recommendation of Test 7 does not change: 37 lands, 11 ramp pieces and 20 Bombs, the same
+  mulligan, and the same four cards to take out.
+- The five cheap draw spells add 4.4 points of plan success to today's deck and 1.8 of success
+  with cards left. With the old rules they were 3.6 and 0.4.
+- With another number of draw spells, two are the best for the plan (Ponder and Preordain), with
+  0.9 points more in both rates. The five stay, because the simulator does not measure what they
+  find later in the game.
+- Tests 1 to 6 do not change. They use `lib/simulation.py`, where Ponder and Brainstorm still
+  count as "draw a card".
+
+### Changes that affect existing code
+
+- `real_deck(..., real_costs=True)` uses the text of the draw spells. `texts=False` turns it off
+  and gives the previous results, except in the games that the fix changes.
+- `data/deck_cards.json` has a new field in the draw spells, `draw`, and `Cards` a new array with
+  the same name. A draw spell with a text that is not modelled raises an error.
+- `_shuffle` of `lib/optimization.py` is now `shuffle` in `lib/draw.py`.
+- `data/test7_no_draw.csv` compares now from 0 to 5 draw spells.
+
+## Real mana base (2026-12-24)
+
+### Simulator
+
+- **Colors**: the simulator knows the colored cost of every card and the colors that every
+  land makes, read from the Scryfall text (`lib/cards.py`). A spell is cast only if the lands
+  and the ramp in play can pay for its amount and for its colors (`lib/mana.py`).
+- **Lands that enter tapped** give no mana until the next turn. Each land enters always
+  tapped, always untapped, or depending on the others, which is checked in every game.
+- **Ramp pieces with their own rules**: what each one brings, in which colors, and whether it
+  can be used at once.
+- **Real cards from outside the deck** can be tried by name. They are listed in
+  `data/candidates.txt`, and `python -m lib.cards` prepares them.
+- **An independent check**: `tests/test_color_sources/check.py` repeats games and payments
+  with a second program and its own table of cards.
+
+### Results
+
+All the versions of Test 7 and of the deck tests were calculated again. Percentage of games
+with the commander and a Bomb in play by turn 4, and the same with 3 or more useful cards left:
+
+| Version | Before | Now |
+|---|---|---|
+| Today's deck and mulligan | 70.3 / 50.1 | 62.3 / 44.0 |
+| Recommended deck and mulligan | 71.9 / 56.4 | 65.6 / 51.2 |
+
+- The best numbers of cards (37 lands, 11 ramp pieces, 20 Bombs) do not change, and the mulligan
+  stays, although asking for a land that makes green with 7 cards now helps a little. The ramp
+  pieces to take out do change: Planar Genesis, Growth Spiral, Lotus Cobra and Explore.
+- The three lands that always enter tapped cost about 3 points of plan success between them.
+- The ten changes proposed in `tests/test_deck_changes` reach 74.2 / 56.9. That test already
+  counted colors, with a program of its own, and gave 75.3 / 58.1.
+
+### Changes that affect existing code
+
+- `real_deck(..., real_costs=True)` counts colors and tapped lands. `colours=False` and
+  `tapped=False` turn them off, and give the previous results game by game.
+- `real_deck` accepts card names and generic cards with a cost and colors, such as
+  `("B", 4, "GU")`, besides card types.
+- `simulate` has a new argument, `need`: the colors that the lands of a hand of 7 must make.
+- `build_deck_cards()` is now `build_cards(source, target, refresh)`.
+
 ## Individual cards and tests (2026-12-22)
 
 ### Simulator

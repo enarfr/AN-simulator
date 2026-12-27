@@ -11,6 +11,21 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 
 ---
 
+## 📚 Documentation
+
+| To know... | Read |
+| --- | --- |
+| How many cards of each type to play, which hands to keep and which cards could change | [Tests and results](manuals/test-results.md) ([PDF](manuals/test-results.pdf)) |
+| How the simulator works, how to use it and how to change a rule | [Simulation manual](manuals/simulation-manual.md) ([PDF](manuals/simulation-manual.pdf)) |
+| How the recommended numbers and mulligan were found, in full detail | [Optimization report](manuals/optimization-report.md) ([PDF](manuals/optimization-report.pdf)) |
+| What some videos advise for building and playing Commander decks, turned into rules | [Knowledge library](Knowledge_library/README.md) |
+| What has changed in the project, and when | [Changelog](CHANGELOG.md) |
+
+The first two are the main ones, and each can be read without the other. *Tests and results* starts
+with a one-page summary.
+
+---
+
 ## 📌 Features
 
 - Numba-accelerated Monte Carlo simulation
@@ -19,6 +34,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 - Detailed failure diagnostics (turn + operation)
 - Grid search optimization over deck compositions
 - Sensitivity analysis of card counts
+- The real decklist with its mana base: costs, colors and lands that enter tapped
 ---
 
 ## 🎴 Deck Model
@@ -45,6 +61,8 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 - After editing the decklist, run `python -m lib.cards` to rebuild the JSON (add
   `--refresh` to download the card data again). It queries the Scryfall API, which needs no account or key
 
+In `main-simulator.ipynb`, which has the other parameters:
+
 ```python
 from lib.cards import load_deck
 from lib.simulation import simulate_games
@@ -59,14 +77,83 @@ the current model does with it:
 
 - Draw: only the draw spells castable on turn 1 (mana value 1). The other Draw
   cards count as Other
-- FreeDraw: Gitaxian Probe, cast for free on any turn
+- FreeDraw: Gitaxian Probe, cast for free on any turn. Also the draw cards of mana
+  value 0 that are not in the deck, such as Mishra's Bauble
 - RampLand: Tangled Florahedron, either a ramp piece or the turn-1 land drop. As
   a land it enters tapped, so no 1-mana draw spell can be cast that turn
 
-Scry and surveil of the simulated draw spells (Opt and Preordain) are resolved
-before drawing. Cards the gameplan still misses stay on top, in mulligan priority
-order; the rest go to the bottom or the graveyard. Ponder and Brainstorm are not
-scry and still count as plain "draw a card".
+In `lib/simulation.py`, the scry of Opt and Preordain is resolved before drawing. Cards
+the gameplan still misses stay on top, in mulligan priority order; the rest go to the
+bottom. Ponder and Brainstorm count there as plain "draw a card". `lib/optimization.py`
+follows the real text of the four (see [Draw spells](#draw-spells)).
+
+### Mana base
+
+`lib/simulation.py` only counts cards of each type. `lib/optimization.py` pays for every
+spell with the lands and the ramp in play:
+
+- Each spell needs its amount of mana and its colors
+- A land that enters tapped gives no mana until the next turn. Some depend on what is in
+  play or in hand, such as Dreamroot Cascade or Vineglimmer Snarl
+- If there are several lands in hand, it plays the one that helps most in this turn and
+  the next two
+
+`lib/cards.py` reads all this from the text of the cards, and leaves it in the JSON:
+`color_identity` is the color identity of the card, checked against the commander's, and
+`mana` has the colors of its cost, the ones that it makes and how it enters.
+`python -m lib.cards` prints what it has understood of each land. The rules are in
+`lib/mana.py`, and `tests/test_color_sources/check.py` tests them.
+
+```python
+from lib.optimization import real_deck, rule_policy, simulate, summary
+
+keep = rule_policy({"L": 2, "R": 1}, 5)       # 2+ lands and 1+ ramp, up to 5 mulligans
+deck = real_deck(real_costs=True)
+print(summary(simulate(deck, keep), ("T4",)))
+
+# One land for another. New cards go in data/candidates.txt, and then python -m lib.cards
+deck = real_deck(["Mosswort Bridge"], ["Waterlogged Grove"], real_costs=True)
+
+# Any land pays for anything, and at once
+deck = real_deck(real_costs=True, colours=False, tapped=False)
+
+# Ponder and Brainstorm only draw a card, as in lib/simulation.py
+deck = real_deck(real_costs=True, texts=False)
+```
+
+`T4` is the success rate of the gameplan. `summary` without a second argument gives all
+the metrics, and the [optimization report](manuals/optimization-report.md) uses them to
+choose the numbers of cards and the mulligan.
+
+### Draw spells
+
+`lib/optimization.py` resolves each draw card of 0 or 1 mana as its text says (`lib/draw.py`).
+Those of the deck:
+
+- Opt and Preordain: scry 1 or 2, then draw a card
+- Ponder: look at the top three cards and put them back in any order, or shuffle. Then draw
+  a card
+- Brainstorm: draw three cards, then put two cards from the hand on top of the library
+- Gitaxian Probe: draw a card, for no mana
+
+The mana of turn 1 pays for only one of them. With several in hand, the best one for turn 1
+goes first (`BEST_FIRST`, in the order of [test_draw_ranking](tests/test_draw_ranking/README.md)).
+Gitaxian Probe costs no mana, so it can wait: if the land of turn 1 pays for another draw card,
+that one is cast, and Probe is cast on turn 2. If not, Probe is cast on turn 1.
+
+It also knows 23 other cards, to try them in the deck: some draw first and scry later, take
+one of the next cards, bring their card on the next turn or fix the mana.
+The same test compares all of them. To add one more, put it in `data/candidates.txt` and run
+`python -m lib.cards`.
+
+The player takes the option with the best chance of casting a Bomb by turn 4. Between equal
+ones, the one that is most likely to leave 3 useful cards in hand. What the player knows of
+the top of the library is lost when a card looks for a land, because the library is shuffled.
+
+`lib/cards.py` reads the rule from the text of the card and leaves it in the field `draw` of
+the JSON. A draw card with another kind of text raises an error, so that it is never played
+wrong. `tests/test_one_mana_draw/check.py` and `tests/test_draw_ranking/check.py` test the
+text and the choices.
 
 ---
 
@@ -81,6 +168,7 @@ cd AN-simulator
 ### 2. Create a Conda environment (recommended)
 ```
 conda env create -f environment.yml
+conda activate AN-simulator
 ```
 
 ### 3. Run the notebook
@@ -98,15 +186,18 @@ The simulator reports:
 * Mulligan usage statistics
 
 ## 🧠 Performance Notes
-* Core simulation is compiled with Numba
-* First execution includes compilation overhead
-* Subsequent runs are significantly faster
-* Parallel execution uses prange
+* The simulation is compiled with Numba, and uses all the cores of the processor
+* A million games with the real mana take about 0.8 seconds on an 8-core Ryzen 7 3800X
+* The compiled code and the rates of the decks that have been played are kept in
+  `~/.cache/an-simulator`, or in the folder that the variable `AN_SIMULATOR_CACHE` says. The first
+  run after a change of `lib/` takes 18 seconds more
+* `tests/test_run_time` measures the speed, and checks that nothing out of date is used
 
 ## ⚠️ Disclaimer
 This tool evaluates only the modeled gameplan.
-It does not account for interaction, mana color constraints,
-opponent disruption, or alternative lines of play.
+It does not account for interaction, opponent disruption,
+or alternative lines of play. Mana colors and tapped lands count
+in `lib/optimization.py`, but not in `lib/simulation.py`.
 
 Use results as decision support, not absolute truth.
 
