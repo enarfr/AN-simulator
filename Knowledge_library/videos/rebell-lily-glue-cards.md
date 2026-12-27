@@ -7,7 +7,7 @@ published: 2026-07-16
 duration: 8:51
 read: 2026-12-23
 deck: f23f7eaf
-report: 3fb3402e
+report: 7853f59f
 topics: mulligan, consistency, card selection
 cards:
 - Heraldic Banner
@@ -72,7 +72,7 @@ If one half of the deck wants to win early and the other half late, you will oft
 | A Bomb, or a Bomb or a land | 19% | 11% |
 | Two changes | 17% | 16% |
 
-**Does cheap draw work as glue?** A little, and more if it also chooses the card. Eight spells that only draw one, in place of the most expensive Others of the recommended deck, add 2.4 points of plan success and take 1.2 from success with cards left. Eight copies of Preordain would add 5.1 and 2.4, at least as much as eight Bombs of 5 mana (3.9 and 2.4), although a real deck can only have one. Two lands, two ramp pieces and four Bombs in the same places add 8.6 and 2.6.
+**Does cheap draw work as glue?** A little, and more if it also chooses the card. Eight spells that only draw one, in place of the most expensive Others of the recommended deck, add 2.4 points of plan success and take 1.0 from success with cards left. Eight copies of Preordain would add 5.0 and 2.6, more than eight Bombs of 5 mana (3.9 and 2.3), although a real deck can only have one. Two lands, two ramp pieces and four Bombs in the same places add 8.6 and 2.6.
 
 **It disagrees with two earlier videos only in appearance.** RL-DRAW-3 and RL-SCALE-2 say that cheap card selection gives little. They talk about the whole game, and this one about the first hand.
 

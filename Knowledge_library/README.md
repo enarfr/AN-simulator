@@ -82,8 +82,8 @@ What the videos say, tried on this deck. Each folder has the program, the result
 | How much is a card with two jobs worth? | Almost two cards if there are few of them, and one and a half if there are many | [test_overlap_cards](../tests/test_overlap_cards/README.md) |
 | What do the bad hands lack? | A ramp piece, in about half of them | [test_glue_cards](../tests/test_glue_cards/README.md) |
 | What is a late ramp piece worth, if it triggers landfall? | It does it one time in eight. Counting it, 12 or 13 pieces are the best number, and with 14 it hardly changes | [test_landfall_ramp](../tests/test_landfall_ramp/README.md) |
-| Do the expensive cards arrive in time? | By turn 7, those of 6 mana in 76% of the games in which you draw them, those of 7 in 53% and those of 8 in 29% | [test_expensive_cards](../tests/test_expensive_cards/README.md) |
-| What changes with the owner's answers? | Ten cards. Plan success goes from 63.1 to 74.9 | [test_deck_changes](../tests/test_deck_changes/README.md) |
+| Do the expensive cards arrive in time? | By turn 7, those of 6 mana in 76% of the games in which you draw them, those of 7 in 52% and those of 8 in 29% | [test_expensive_cards](../tests/test_expensive_cards/README.md) |
+| What changes with the owner's answers? | Ten cards. Plan success goes from 63.1 to 75.0 | [test_deck_changes](../tests/test_deck_changes/README.md) |
 
 ## The owner's answers
 

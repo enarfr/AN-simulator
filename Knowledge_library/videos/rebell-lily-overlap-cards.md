@@ -7,7 +7,7 @@ published: 2026-04-04
 duration: 17:47
 read: 2026-12-23
 deck: f23f7eaf
-report: 3fb3402e
+report: 7853f59f
 topics: cards with several jobs, themes, template
 cards:
 - Elvish Visionary
