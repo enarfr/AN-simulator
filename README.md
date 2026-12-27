@@ -94,7 +94,7 @@ follows the real text of the four (see [Draw spells](#draw-spells)).
 spell with the lands and the ramp in play:
 
 - Each spell needs its amount of mana and its colors
-- An X spell costs 5 mana in all. On turn 4, with exactly 4 mana to spend, it is cast for 4
+- An X spell costs 5 mana in all. With exactly 4 mana to spend, it is cast for 4
 - Generic mana comes from green sources before blue ones, to leave blue mana for a counterspell
 - A land that enters tapped gives no mana until the next turn. Some depend on what is in
   play or in hand, such as Dreamroot Cascade or Vineglimmer Snarl. The Snarl shows no card on
