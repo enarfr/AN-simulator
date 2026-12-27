@@ -28,4 +28,4 @@ Cards that cost the same as a 4-mana commander: with none the result is 100.0, w
 
 **Limits.** The model has no opponents, so it does not punish the hands that do nothing while the others attack, and it does not reward keeping mana for an answer. It says nothing about what the cards do. Karsten's has no cards above 6 mana: here those of 7 and 8 count a little more than their cost, as his 6-mana ones do.
 
-Run it with `/home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_mana_curve/run.py` (40 seconds).
+Run it with `python tests/test_mana_curve/run.py` (40 seconds).

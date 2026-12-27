@@ -32,8 +32,8 @@ With a 4-mana commander, 12 draw spells add this much, compared with 12 blank ca
 - **The scale of the video holds in long games,** and so does its idea: the more the commander costs, the more ramp. It is notable, because the two methods have nothing in common.
 - **The length of the game matters more than the commander.** If the game is decided by turn 7, draw has little time to pay for itself, and more ramp is always better.
 - **Drawing every turn is better only in long games,** and by little (RL-DRAW-3). In a real game, a card like Rhystic Study draws more than one per turn.
-- **For this deck,** 11 or 12 ramp pieces fit a long game, and today's 15 a shorter one. The difference is small in both cases: with 16 pieces instead of 12, the mana in play goes down by about 1% in 10 turns and up by about 1.5% in 7. The owner says that its games are decided on turn 6 or 7, so here a little more ramp than 12 is reasonable. A mistake of two or three pieces costs little.
+- **For this deck,** 11 or 12 ramp pieces fit a long game, and today's 15 a shorter one. The difference is small in both cases: with 16 pieces instead of 12, the mana in play goes down by 0.4% to 1.3% in 10 turns and up by 1.5% to 1.7% in 7. The owner says that its games are decided on turn 6 or 7, so here a little more ramp than 12 is reasonable. A mistake of two or three pieces costs little.
 
 **Limits.** Here ramp is exchanged for draw. In the report it is exchanged for Bombs and a land, which is another question. The model has no opponents and no text on the cards. All the ramp costs 2 mana, also with a commander of 2 or 3, which it does not help. A draw spell is worth only the cards that it lets you cast, so the model does not see that it also finds the card you need.
 
-Run it with `/home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_ramp_draw_split/run.py` (20 seconds).
+Run it with `python tests/test_ramp_draw_split/run.py` (20 seconds).

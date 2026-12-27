@@ -1,9 +1,10 @@
 """How many dual lands does the deck need, and what do colours and tapped lands cost it?
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_color_sources/run.py
+    python tests/test_color_sources/run.py
 
-Three minutes. It prints the five parts of the test, and writes cards.csv, results.csv, lands.csv and ramp.csv
-here. To run only some of the parts, in a minute or less each, give their numbers: run.py 1 2
+A minute and a half. It prints the five parts of the test, and writes cards.csv, results.csv, lands.csv and ramp.csv
+here. To run only some of the parts, give their numbers: run.py 1 2
+The games are those of lib/optimization.py, with the mana of lib/mana.py. check.py tests both of them.
 """
 import csv
 import sys
@@ -14,14 +15,15 @@ from pathlib import Path
 
 import numpy as np
 
-from colors import ANY, G, LANDS, PIPS, U, build, play_games
-from lib.cards import load_deck
-from lib.optimization import B, BOMB_MANA, D, L, O, R, rule_policy
+HERE, ROOT = Path(__file__).parent, Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from lib.cards import load_commander, load_deck
+from lib.optimization import B, BOMB_MANA, D, L, O, R, real_deck, rule_policy, simulate, summary
 
-HERE = Path(__file__).parent
 SEVEN = [{"L": 2, "R": 1, "B": 1}, {"L": 3, "Lmax": 4, "R": 1, "Rmax": 1}]
 RULE = rule_policy((SEVEN, SEVEN, [{"L": 2, "R": 1}, {"L": 3, "B": 1}], [{"L": 2}, {"L": 1, "R": 1}], {}),
                    n_mulligans=4, priority=(R, L, O, D, B), hold={"L": 3, "R": 1, "B": 1})
+OLD_RULE = rule_policy({"L": 2, "R": 1}, 5)  # today's mulligan
 
 # Karsten 2022, 99 cards: sources of a colour for 1, 2, 3 or 4 coloured mana, by total cost
 KARSTEN = {(1, 1): 19, (2, 1): 19, (3, 1): 18, (4, 1): 16, (5, 1): 15, (6, 1): 14, (2, 2): 30, (3, 2): 28,
@@ -87,10 +89,10 @@ if "1" in PARTS:
 
 # --- 2. What each card of the deck asks for ------------------------------------------------
 cards = load_deck()[0]
-count = Counter()
+count = Counter()                            # lands by the colours that they make: "G", "U", "GU" or ""
 for c in cards:
-    if c["name"] in LANDS and c["simulation_category"] == "Land":
-        count[LANDS[c["name"]][0]] += c["quantity"]
+    if c["simulation_category"] == "Land":
+        count[c["mana"]["makes"]] += c["quantity"]
 total_lands = sum(count.values())
 
 
@@ -101,7 +103,7 @@ def colours_ok(green, blue, n):
         for u in range(n + 1 - g):
             for both in range(n + 1 - g - u):
                 if g + both >= green and u + both >= blue and g + u + both >= green + blue:
-                    good += comb(count[G], g) * comb(count[U], u) * comb(count[ANY], both) * comb(count[0], n - g - u - both)
+                    good += comb(count["G"], g) * comb(count["U"], u) * comb(count["GU"], both) * comb(count[""], n - g - u - both)
     return 100 * good / comb(total_lands, n)
 
 
@@ -110,17 +112,16 @@ if "2" in PARTS:
     # from turn 3 on, creatures that make mana 1/2, and spells that look for a land and auras 3/4
     extra = {"G": 0.8 - 0.25, "U": -0.25}
     late = {"G": 4 * 0.5 + 6 * 0.75, "U": 3 * 0.5 + 4 * 0.75}
-    base = {"G": count[G] + count[ANY] + extra["G"], "U": count[U] + count[ANY] + extra["U"]}
-    print(f"\n2. Lands: green {count[G]}, blue {count[U]}, both {count[ANY]}, neither {count[0]}. "
+    base = {c: count[c] + count["GU"] + extra[c] for c in "GU"}
+    print(f"\n2. Lands: green {count['G']}, blue {count['U']}, both {count['GU']}, neither {count['']}. "
           f"Sources by Karsten's weights: green {base['G']:.1f}, or {base['G'] + late['G']:.1f} from turn 3; "
           f"blue {base['U']:.1f}, or {base['U'] + late['U']:.1f}")
     own_table = lru_cache(None)(lambda cost, pips: needed(cost, pips, total_lands + 1))      # with the Florahedron
     rows = []
-    for c in cards + [{"name": "Adrix and Nev, Twincasters", "mana_cost": "{2}{G}{U}", "cmc": 4, "category": "Commander"}]:
-        text = c.get("mana_cost") or (c.get("card_faces") or [{}])[0].get("mana_cost", "")
-        green, blue = PIPS.get(c["name"], (text.count("{G}"), text.count("{U}")))
+    for c in cards + [load_commander()]:
+        green, blue = (c["mana"].get("cost", "").count(x) for x in "GU")
         cost = {**BOMB_MANA, "Three Steps Ahead": 3}.get(c["name"], int(c["cmc"]))
-        if green + blue == 0 or c.get("simulation_category") == "Land":
+        if green + blue == 0:
             continue
         gold = green > 0 and blue > 0
         row = {"card": c["name"], "paid mana": cost, "green": green, "blue": blue,
@@ -139,75 +140,84 @@ if "2" in PARTS:
             print("  ", r)
     green, blue = (sum(c["quantity"] for c in cards if x in (c.get("mana_cost") or "") and c["simulation_category"] != "Land")
                    for x in "GU")
-    print(f"   spells with green {green}, with blue {blue}; "
-          f"with 2 mana or less {[sum(c['quantity'] for c in cards if x in (c.get('mana_cost') or '') and c['cmc'] <= 2 and c['simulation_category'] != 'Land') for x in 'GU']}")
+    cheap = [sum(c["quantity"] for c in cards if x in (c.get("mana_cost") or "") and c["cmc"] <= 2
+                 and c["simulation_category"] != "Land") for x in "GU"]
+    print(f"   spells with green {green}, with blue {blue}; with 2 mana or less {cheap}")
 
 # --- 3. The plan with real lands -----------------------------------------------------------
-F, I, DUAL = "Forest", "Island", "untapped dual"
-to_basic = [("Exotic Orchard", F, 1), ("Vineglimmer Snarl", I, 1), ("Dreamroot Cascade", F, 1), ("Hinterland Harbor", I, 1),
-            ("Flooded Grove", F, 1), ("Yavimaya Coast", I, 1), ("Rejuvenating Springs", F, 1), ("Breeding Pool", I, 1),
-            ("Command Tower", F, 1)]
-half = lambda k, new=DUAL: [(F, new, k - k // 2), (I, new, k // 2)]
-utility = [("Littjara Mirrorlake", I, 1), ("Mosswort Bridge", F, 1), ("Myriad Landscape", F, 1), ("Fountainport", I, 1)]
-REC = dict(cut=["Explore", "Growth Spiral", "Rampant Growth", "Farseek"], add="BBBL")
-REC2 = dict(cut=["Explore", "Growth Spiral", "Fanatic of Rhonas", "Planar Genesis"], add="BBBL")
+F, I = "Forest", "Island"
+DUAL, SLOW_DUAL = "Waterlogged Grove", "Simic Guildgate"      # they make both colours. The second one always enters tapped
+to_basic = [("Exotic Orchard", F), ("Vineglimmer Snarl", I), ("Dreamroot Cascade", F), ("Hinterland Harbor", I),
+            ("Flooded Grove", F), ("Yavimaya Coast", I), ("Rejuvenating Springs", F), ("Breeding Pool", I), ("Command Tower", F)]
+half = lambda k, new=DUAL: [(F, new)] * (k - k // 2) + [(I, new)] * (k // 2)
+TAPPED = [("Littjara Mirrorlake", I), ("Mosswort Bridge", F), ("Myriad Landscape", F)]        # the three that always enter tapped
+CHOSEN = [("Littjara Mirrorlake", "Willowrush Verge"), ("Mosswort Bridge", DUAL), ("Myriad Landscape", "Barkchannel Pathway"),
+          (I, "Misty Rainforest")]
+REPORT = [("Planar Genesis", "B"), ("Growth Spiral", "B"), ("Lotus Cobra", "B"), ("Explore", "L")]    # the recommended deck
+BEFORE = [("Explore", "B"), ("Growth Spiral", "B"), ("Rampant Growth", "B"), ("Farseek", "L")]        # and before it had colours
+
+
+def play(swaps=(), rule=RULE, need="", colours=True, tapped=True):
+    """Rates of today's deck with those cards changed: [(card that leaves, card that comes in), ...]
+    All the versions play the first million games of the report."""
+    cut, add = [old for old, _ in swaps], [new for _, new in swaps]
+    r = summary(simulate(real_deck(cut, add, True, colours, tapped), rule, 1_000_000, 2027, need))
+    return {name: round(r[key], 2) for name, key in (("commander T3", "C3"), ("plan", "T4"), ("plan, cards left", "T4g3"),
+                                                     ("plan T5", "T5"), ("second Bomb", "B2"))}
+
+
+MANA = (("any land pays for anything, none enters tapped", dict(colours=False, tapped=False)),
+        ("tapped lands only", dict(colours=False)), ("colours only", dict(tapped=False)), ("both", {}))
 scenarios = [
-    ("cost", "any land pays for anything, none enters tapped", dict(colours=False, tapped=False), 0),
-    ("cost", "tapped lands only", dict(colours=False), 0),
-    ("cost", "colours only", dict(tapped=False), 0),
-    ("cost", "today's deck, with both", {}, 0),
-    ("mulligan", "the hands of 7 also need a land that makes green", {}, G),
-    ("mulligan", "the hands of 7 also need lands for both colours", {}, ANY),
-    *[("duals", f"{9 - k} dual lands ({k} fewer)", dict(swaps=to_basic[:k]), 0) for k in (9, 6, 3)],
-    *[("duals", f"{9 + k} dual lands ({k} more, untapped)", dict(swaps=half(k)), 0) for k in (3, 6, 9, 12, 21)],
-    *[("tapped", f"{9 + k} dual lands ({k} more, tapped)", dict(swaps=half(k, "tapped dual")), 0) for k in (3, 6)],
-    ("tapped", "basics instead of the 4 lands with abilities", dict(swaps=utility), 0),
-    ("tapped", "basics instead of the 3 that always enter tapped", dict(swaps=utility[:3]), 0),
-    ("tapped", "a basic instead of Fountainport", dict(swaps=utility[3:]), 0),
-    ("tapped", "basics instead of those 3, and 15 dual lands", dict(swaps=utility[:3] + half(6)), 0),
-    *[("basics", f"{11 + k} Forests and {10 - k} Islands", dict(swaps=[(I, F, k)] if k > 0 else [(F, I, -k)]), 0) for k in (-2, 2, 4, 6)],
-    ("recommended", "any land pays for anything, none enters tapped", dict(colours=False, tapped=False, **REC), 0),
-    ("recommended", "without Rampant Growth and Farseek", REC, 0),
-    ("recommended", "without Fanatic of Rhonas and Planar Genesis", REC2, 0),
+    *[("cost", name, options) for name, options in MANA],
+    *[("cost, today's mulligan", name, dict(rule=OLD_RULE, **options)) for name, options in MANA],
+    *[("cost, recommended deck", name, dict(swaps=REPORT, **options)) for name, options in MANA],
+    ("recommended", "without Explore, Growth Spiral, Rampant Growth and Farseek instead", dict(swaps=BEFORE)),
+    ("mulligan", "the hands of 7 also need a land that makes green", dict(need="G")),
+    ("mulligan", "the hands of 7 also need lands for both colours", dict(need="GU")),
+    *[("duals", f"{9 - k} dual lands ({k} fewer)", dict(swaps=to_basic[:k])) for k in (9, 6, 3)],
+    *[("duals", f"{9 + k} dual lands ({k} more, untapped)", dict(swaps=half(k))) for k in (3, 6, 9, 12, 21)],
+    *[("tapped", f"{9 + k} dual lands ({k} more, tapped)", dict(swaps=half(k, SLOW_DUAL))) for k in (3, 6)],
+    ("tapped", "basics instead of the 3 that always enter tapped", dict(swaps=TAPPED)),
+    ("tapped", "a basic instead of Fountainport", dict(swaps=[("Fountainport", I)])),
+    ("tapped", "basics instead of those 3, and 15 dual lands", dict(swaps=TAPPED + half(6))),
+    *[("basics", f"{11 + k} Forests and {10 - k} Islands", dict(swaps=[(I, F)] * k + [(F, I)] * -k)) for k in (-2, 2, 4, 6)],
 ]
 if "3" in PARTS:
     print("\n3. The plan by turn 4 (%)")
     rows = []
-    for group, label, options, need in scenarios:
-        r = play_games(build(**options), RULE, n=300_000, need=need)
-        rows.append({"group": group, "deck": label, **{k: round(float(v), 2) for k, v in r.items()}})
+    for group, label, options in scenarios:
+        rows.append({"group": group, "deck": label, **play(**options)})
         print("  ", *rows[-1].values(), sep=" | ", flush=True)
     save("results.csv", rows)
 
+
 # --- 4. Dual lands that exist --------------------------------------------------------------
-def play(name, scenarios, n=400_000):
+def compare(name, versions):
+    """Rates of each version, and how much they change from the first one."""
     rows = []
-    for label, options in scenarios:
-        r = play_games(build(**options), RULE, n=n)
-        rows.append({"deck": label, **{k: round(float(v), 2) for k, v in r.items()}})
+    for label, swaps in versions:
+        rows.append({"deck": label, **play(swaps)})
         rows[-1] |= {f"{k}, change": round(rows[-1][k] - rows[0][k], 2) for k in ("plan", "plan, cards left")}
         print("  ", *rows[-1].values(), sep=" | ", flush=True)
     save(name, rows)
 
 
-TAPPED = utility[:3]                         # basics instead of the three that always enter tapped
-CHOSEN = [("Littjara Mirrorlake", "Willowrush Verge", 1), ("Mosswort Bridge", "Waterlogged Grove", 1),
-          ("Myriad Landscape", "Barkchannel Pathway", 1), (I, "Misty Rainforest", 1)]
 if "4" in PARTS:
     print("\n4. Real dual lands. The changes are from the first row")
-    play("lands.csv", [
-        ("basics instead of the 3 that always enter tapped", dict(swaps=TAPPED)),
-        *[(f"the same, and {new} instead of an Island", dict(swaps=TAPPED + [(I, new, 1)])) for new in (
-            DUAL, "Waterlogged Grove", "Misty Rainforest", "Willowrush Verge", "Barkchannel Pathway", "Turbulent Wilderness",
-            "Sodden Verdure", "Botanical Sanctum")],
-        ("Verge, Grove and Pathway instead of the 3 that enter tapped", dict(swaps=CHOSEN[:3])),
-        ("the same, and Misty Rainforest instead of an Island", dict(swaps=CHOSEN)),
-        ("the same four places, with ideal dual lands", dict(swaps=[(old, DUAL, k) for old, _, k in CHOSEN])),
+    compare("lands.csv", [
+        ("basics instead of the 3 that always enter tapped", TAPPED),
+        *[(f"the same, and {new} instead of an Island", TAPPED + [(I, new)]) for new in (
+            DUAL, "Misty Rainforest", "Willowrush Verge", "Barkchannel Pathway", "Turbulent Wilderness", "Sodden Verdure",
+            "Botanical Sanctum", SLOW_DUAL)],
+        ("Verge, Grove and Pathway instead of the 3 that enter tapped", CHOSEN[:3]),
+        ("the same, and Misty Rainforest instead of an Island", CHOSEN),
+        ("the same four places, with Waterlogged Grove in all of them", [(old, DUAL) for old, _ in CHOSEN]),
     ])
 
 # --- 5. Each ramp piece, with a Bomb of 5 mana in its place --------------------------------
 if "5" in PARTS:
     print("\n5. Without one ramp piece, and with a Bomb of 5 mana in its place. The lands are the four of part 4")
-    names = [c["name"] for c in cards if c["simulation_category"] == "Ramp" or c["name"] == "Tangled Florahedron"]
+    names = [c["name"] for c in cards if c["simulation_category"] in ("Ramp", "RampLand")]
     assert len(names) == 15
-    play("ramp.csv", [("the 15 pieces", dict(swaps=CHOSEN))] + [(name, dict(swaps=CHOSEN, cut=[name], add="B")) for name in names])
+    compare("ramp.csv", [("the 15 pieces", CHOSEN)] + [(name, CHOSEN + [(name, "B")]) for name in names])

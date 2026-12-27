@@ -20,24 +20,37 @@
 
    | Lands | Plan success | With cards left | Second Bomb | 3 or more spare lands |
    | ---: | ---: | ---: | ---: | ---: |
-   | 36 | 70.3 | 56.0 | 72.1 | 3.4 |
-   | 37 (recommended) | 71.8 | 56.4 | 73.3 | 4.0 |
-   | 38 | 73.2 | 56.6 | 74.5 | 4.6 |
-   | 39 | 74.6 | 56.7 | 75.5 | 5.3 |
-   | 40 | 75.9 | 56.6 | 76.4 | 6.1 |
-   | 43 | 79.2 | 55.2 | 78.9 | 8.9 |
+   | 36 | 64.6 | 51.9 | 70.1 | 3.0 |
+   | 37 (recommended) | 66.4 | 52.7 | 71.6 | 3.5 |
+   | 38 | 67.9 | 53.0 | 72.7 | 4.0 |
+   | 39 | 69.6 | 53.6 | 74.0 | 4.7 |
+   | 40 | 70.9 | 53.6 | 74.9 | 5.4 |
+   | 41 | 72.4 | 53.8 | 76.0 | 6.1 |
+   | 43 | 74.9 | 53.2 | 77.9 | 8.0 |
 
 4. Exchanges, with everything else equal:
-   - One land for one cheap draw spell loses 1.0 points of plan success. Three for three lose 3.5.
-   - Karsten's exchange is one land for three or four cheap spells, with the other places taken from Others. With draw spells it gives 71.6 and 55.8 for three, and 72.0 and 55.7 for four. With ramp pieces it gives 74.5 and 56.7, and 75.5 and 56.5. Without the exchange they are 71.8 and 56.4.
-   - With 48 lands and ramp pieces in total, the best split is 36 and 12 (71.9 and 56.5). It hardly changes between 35/13 and 38/10, and it is worse at both ends: 69.2 with 33/15 and 68.7 with 40/8.
+   - One land for one cheap draw spell loses 1.5 points of plan success. Three for three lose 4.4. If the spell also chooses the card, as Preordain does, one for one loses 1.0.
+   - Karsten's exchange is one land for three or four cheap spells, with the other places taken from Others:
+
+     | One land and some Others become... | Plan success | With cards left |
+     | --- | ---: | ---: |
+     | *Nothing changes* | 66.4 | 52.7 |
+     | 3 spells that only draw a card | 65.6 | 51.6 |
+     | 4 spells that only draw a card | 66.0 | 51.5 |
+     | 3 copies of Preordain | 66.9 | 53.1 |
+     | 4 copies of Preordain | 67.5 | 53.5 |
+     | 3 ramp pieces | 68.6 | 52.8 |
+     | 4 ramp pieces | 69.6 | 52.6 |
+
+   - With 48 lands and ramp pieces in total, the best split is 37 and 11 (66.5 and 52.7, in the grid of the report, which plays fewer games). With 38 and 10 it is almost the same (66.3 and 52.5), with 36 and 12 it loses a point (65.4 and 52.1), and it is clearly worse at both ends: 61.0 with 33/15 and 62.3 with 41/7.
 
 **Conclusion**
 
-- **38 or 39 lands are a good number for this deck** if they replace Others. Success with cards left does not fall until 41, and the report's limit of 5.3% of games with 3 or more spare lands is reached at 39. The 40 of RL-LAND-2 already breaks it.
-- **"Do not cut lands for draw" is right one for one.** Karsten's slower exchange breaks even: the plan stays the same, and success with cards left loses 0.6 points.
-- **"Do not cut lands for ramp" is right one for one too.** Between 35 and 38 lands it changes almost nothing in either direction, and beyond them it is worse. Karsten's exchange does gain here, 3 or 4 points of plan success, because it brings two or three more ramp pieces in place of Others.
+- **38 or 39 lands are a good number for this deck** if they replace Others. Success with cards left hardly changes between 39 and 41, and the 40 of RL-LAND-2 is already just above the report's limit of 5.3% of games with 3 or more spare lands.
+- **"Do not cut lands for draw" is right one for one.** It loses between 1.0 and 1.5 points of plan success: a land also brings the colours, and a draw spell needs them.
+- **Karsten's slower exchange depends on the spell.** With spells that only draw a card it loses between 0.5 and 0.8 points, and 1 point of success with cards left. With copies of Preordain, which stand for spells that also choose the card, it gains between 0.4 and 1.1. The gain comes from the Others that leave, not from the land.
+- **"Do not cut lands for ramp" is right one for one too.** From 37 lands down, each land that becomes a ramp piece loses about a point, and more below 35. Karsten's exchange does gain here, 2 or 3 points of plan success, because it brings two or three more ramp pieces in place of Others. Success with cards left stays the same.
 
-**Limits.** Each land added here takes the place of an Other, and the simulator does not know what an Other is worth. It ignores colours and tapped lands (see [test_color_sources](../test_color_sources/README.md)).
+**Limits.** Each land added here takes the place of an Other, and the simulator does not know what an Other is worth. All the lands that come in or leave are basics, Forests and Islands in turns. Which land it is matters more than one land more or less (see [test_color_sources](../test_color_sources/README.md)).
 
-Run it with `/home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_land_count/run.py` (15 seconds).
+Run it with `python tests/test_land_count/run.py` (15 seconds).

@@ -1,6 +1,6 @@
 """How should 24 places be shared between ramp and draw? By cost of the commander and length of the game.
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_ramp_draw_split/run.py
+    python tests/test_ramp_draw_split/run.py
 
 Less than a minute. It uses the model of tests/test_mana_curve/goldfish.py and writes results.csv here.
 """

@@ -17,8 +17,10 @@ from numba import njit, prange
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from lib.cards import load_deck
+from lib.draw import shuffle as _shuffle
 from lib.optimization import (B, D, FREE_DRAW, GOLDEN, HAND_INDEX, L, O, PRIORITY, R, RAMP_LAND, _PLAN,
-                              _mix, _shuffle, cast_draw, count_type, real_deck)
+                              _mix, count_type, real_deck)
+from lib.simulation import cast_draw
 
 G, U, ANY = 1, 2, 3                          # colours that a card makes, as bits
 # How a land enters: untapped if you have two lands, a Forest or Island, one of them in hand, at most two
@@ -68,7 +70,7 @@ def build(swaps=(), cut=(), add="", colours=True, tapped=True, new_pips=(1, 0)):
     `add` are those of real_deck. Without `colours`, any land pays for anything; without `tapped`,
     every land can be used at once. `new_pips` is the coloured mana of the Bombs in `add`."""
     cards = load_deck()[0]
-    base, info = real_deck(cut, add, real_costs=True)
+    base, info = real_deck(cut, add, real_costs=True, texts=False)
     base = base.astype(np.int64)
     n = len(info.types)
     names = [c["name"] for c in cards] + [f"new {t}" for t in add]

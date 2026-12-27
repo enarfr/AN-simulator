@@ -1,8 +1,8 @@
 """How often does a late ramp piece find a landfall card, and how many ramp pieces does that justify?
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_landfall_ramp/run.py
+    python tests/test_landfall_ramp/run.py
 
-Less than half a minute. It writes results.csv here. The games are played by late_game.py.
+Half a minute. It writes results.csv here. The games are played by late_game.py, with the real mana.
 """
 import csv
 from pathlib import Path
@@ -13,7 +13,7 @@ from late_game import DONE, FALLS7, FROM_HAND4, LAND_RAMP4, LATE_FALLS, LATE_RAM
 from lib import optimization as report
 
 HERE = Path(__file__).parent
-N = 1_000_000
+N = 500_000
 rows = []
 
 
@@ -31,8 +31,8 @@ def rates(deck, landfall_first):
         "games with some landfall by turn 7": pct(out[:, FALLS7] > 0)}
 
 
-def test(part, label, cut=(), add=(), landfall_first=False):
-    deck = late_deck(cut, add)
+def test(part, label, cut=(), add=(), landfall_first=False, landfall=0):
+    deck = late_deck(cut, add, landfall)
     out, r = rates(deck, landfall_first)
     if not landfall_first:                   # the first four turns have to be those of the report, game by game
         games = report.simulate(deck[:2], RULE, n_sim=N)
@@ -50,13 +50,13 @@ for first in (False, True):
     test("landfall cards", "3: today", landfall_first=first)
     for mana in (5, 3):
         for k in (1, 2, 3):
-            test("landfall cards", f"{3 + k}: {k} more of {mana} mana", bombs[:k], [("B", mana, True)] * k, first)
+            test("landfall cards", f"{3 + k}: {k} more of {mana} mana", bombs[:k], [("B", mana)] * k, first, k)
 
 print("2. Fewer ramp pieces, with Bombs of 5 mana in their place. First the ones that do not bring a land")
 out_first = ["Fertile Ground", "Ilysian Caryatid", "Fanatic of Rhonas", "Twitching Doll", "Rampant Growth"]
 for more, name in ((0, "3 landfall cards"), (3, "6 landfall cards")):
     for k in range(6):
-        test("ramp pieces", f"{15 - k} ramp pieces, {name}", bombs[:more] + out_first[:k], [("B", 5, True)] * more + ["B"] * k)
+        test("ramp pieces", f"{15 - k} ramp pieces, {name}", bombs[:more] + out_first[:k], ["B"] * (more + k), landfall=more)
 
 with open(HERE / "results.csv", "w", newline="") as f:
     writer = csv.DictWriter(f, rows[0])

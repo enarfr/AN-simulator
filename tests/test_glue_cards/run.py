@@ -1,8 +1,8 @@
 """Do glue cards repair the hands of this deck? What its bad hands lack, and what 8 places can give.
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_glue_cards/run.py
+    python tests/test_glue_cards/run.py
 
-Less than a minute. It writes results.csv here.
+10 seconds. It writes results.csv here.
 """
 import csv
 import sys
@@ -51,14 +51,15 @@ for label, deck in (("today's deck", counts(36, 15, 17, 5)), ("recommended deck"
         rows.append({"part": "what the bad hands lack", "deck": label, "change": what, "share of the bad hands (%)": round(100 * p / bad, 1)})
 
 # --- 2. The same 8 places, used in other ways --------------------------------------------------
-CUT, ADD = ["Explore", "Growth Spiral", "Rampant Growth", "Farseek"], "BBBL"
+CUT, ADD = ["Planar Genesis", "Growth Spiral", "Lotus Cobra", "Explore"], "BBBL"
 EIGHT = ["Ezuri's Predation", "Craterhoof Behemoth", "Somberwald Beastmaster", "Avenger of Zendikar", "Koma, Cosmos Serpent",
          "Rampaging Baloths", "Gruff Triplets", "Season of Weaving"]
 print("\n2. Recommended deck. Its 8 most expensive Others become...")
 print("   change | plan | with cards left | second Bomb | first hand kept | cards in the hand kept | spent turns 5-8 | nothing useful T8")
-for label, add in (("nothing changes", ""), ("8 cheap draw spells", "D" * 8), ("8 Bombs of 5 mana", "B" * 8), ("8 ramp pieces", "R" * 8),
+# "D" costs 1 and only draws a card. Preordain also chooses it: scry 2
+for label, add in (("nothing changes", ""), ("8 cheap draw spells", "D" * 8), ("8 copies of Preordain", ["Preordain"] * 8), ("8 Bombs of 5 mana", "B" * 8), ("8 ramp pieces", "R" * 8),
                    ("4 cheap draw spells and 4 Bombs", "DDDDBBBB"), ("2 lands, 2 ramp pieces and 4 Bombs", "LLRRBBBB")):
-    games = simulate(real_deck(CUT + EIGHT[:len(add)], ADD + add, real_costs=True), RULE, n_sim=1_000_000)
+    games = simulate(real_deck(CUT + EIGHT[:len(add)], [*ADD, *add], real_costs=True), RULE, n_sim=1_000_000)
     s = summary(games, ("T4", "T4g3", "B2", "hand", "mana58", "empty8"))
     first = 100 * (games[:, 10] == 0).mean()                 # column of the mulligans taken
     rows.append({"part": "eight places", "deck": "recommended deck", "change": label, "plan success": round(s["T4"], 1),

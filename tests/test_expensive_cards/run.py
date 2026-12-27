@@ -1,8 +1,8 @@
 """Do the nine cards of 6 or more mana arrive in time, if the games end on turn 6 or 7? And the finishers?
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_expensive_cards/run.py
+    python tests/test_expensive_cards/run.py
 
-A few seconds. It writes results.csv here. The games are those of test_landfall_ramp/late_game.py.
+10 seconds. It writes results.csv here. The games are those of test_landfall_ramp/late_game.py, with the real mana.
 """
 import csv
 import sys
@@ -13,12 +13,16 @@ import numpy as np
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "test_landfall_ramp"))
 from late_game import EXPENSIVE, MANA, late_deck, play_games
+from lib.mana import NEEDS_BLUE, NEEDS_GREEN
 
 N = 2_000_000
 COST = {"Gruff Triplets": 6, "Rampaging Baloths": 6, "Season of Weaving": 6, "Avenger of Zendikar": 7, "Hornet Queen": 7,
         "Koma, Cosmos Serpent": 7, "Somberwald Beastmaster": 7, "Craterhoof Behemoth": 8, "Ezuri's Predation": 8}
 PROPOSED = dict(cut=["Koma, Cosmos Serpent", "Gruff Triplets", "Fertile Ground", "Ilysian Caryatid", "Kenrith's Transformation",
-                     "Rapid Hybridization"], add=[("B", 4, False)] * 5 + ["L"])             # see test_deck_changes
+                     "Rapid Hybridization", "Littjara Mirrorlake", "Mosswort Bridge", "Myriad Landscape", "Island"],
+                add=["Applied Geometry", "Biowaste Blob", "Garruk Wildspeaker", "Forest", "Rite of Replication",
+                     "Irenicus's Vile Duplication", "Willowrush Verge", "Waterlogged Grove", "Barkchannel Pathway",
+                     "Misty Rainforest"])                                                   # see test_deck_changes
 # The three expensive finishers that the owner named, and a cheaper one in Koma's place
 FINISHERS = [EXPENSIVE.index(c) for c in ("Craterhoof Behemoth", "Season of Weaving", "Somberwald Beastmaster")]
 EXTRA = EXPENSIVE.index("Koma, Cosmos Serpent")
@@ -49,11 +53,13 @@ for name, changes in (("today", {}), ("with the proposed changes", PROPOSED)):
     print("  ", *list(r.values())[1:], sep=" | ")
 
 print("\nOne finisher or more, with mana for it (% of games)")
-for name, mana, wait in (("Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster", None, 0),
-                         ("and another one of 5 mana", 5, 0), ("and Garruk Wildspeaker: 4 mana, and he finishes a turn later", 4, 1)):
+for name, mana, green, wait in (("Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster", 0, 0, 0),
+                                ("and another one of 5 mana", 5, 1, 0),
+                                ("and Garruk Wildspeaker: 4 mana, and he finishes a turn later", 4, 2, 1)):
     base, info, extra = late_deck()
     if mana:
-        info.cost[extra.track == EXTRA] = mana
+        koma = extra.track == EXTRA
+        info.cost[koma], info.mana[koma, NEEDS_GREEN], info.mana[koma, NEEDS_BLUE] = mana, green, 0
     turns = play_games((base, info, extra), N)[2].astype(int)
     could = turns[:, FINISHERS].min(axis=1)
     if mana:

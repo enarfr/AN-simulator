@@ -1,8 +1,8 @@
 """The templates of the author, one by one, with the plan of the report. And how many answers?
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_templates/run.py
+    python tests/test_templates/run.py
 
-Less than a minute. It writes results.csv here.
+10 seconds. It writes results.csv here.
 """
 import csv
 import sys
@@ -17,7 +17,7 @@ from lib.optimization import B, D, L, O, R, real_deck, rule_policy, simulate, su
 SEVEN = [{"L": 2, "R": 1, "B": 1}, {"L": 3, "Lmax": 4, "R": 1, "Rmax": 1}]
 RULE = rule_policy((SEVEN, SEVEN, [{"L": 2, "R": 1}, {"L": 3, "B": 1}], [{"L": 2}, {"L": 1, "R": 1}], {}),
                    n_mulligans=4, priority=(R, L, O, D, B), hold={"L": 3, "R": 1, "B": 1})
-RAMP = ["Explore", "Growth Spiral", "Rampant Growth", "Farseek", "Fanatic of Rhonas"]        # first cuts
+RAMP = ["Planar Genesis", "Growth Spiral", "Lotus Cobra", "Explore", "Fanatic of Rhonas"]    # first cuts
 OTHERS = ["Ezuri's Predation", "Craterhoof Behemoth", "Somberwald Beastmaster", "Avenger of Zendikar", "Koma, Cosmos Serpent",
           "Rampaging Baloths", "Gruff Triplets", "Season of Weaving", "Ohran Frostfang", "Garruk, Primal Hunter", "Parallel Lives",
           "Toski, Bearer of Secrets", "Beast Within"]

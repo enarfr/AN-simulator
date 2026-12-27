@@ -1,8 +1,8 @@
 """How many lands? The scale of the video, Karsten's formula and the plan of the report.
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_land_count/run.py
+    python tests/test_land_count/run.py
 
-Less than a minute. It writes results.csv here.
+15 seconds. It writes results.csv here.
 """
 import csv
 import sys
@@ -62,14 +62,14 @@ for label, n, mana, few, has in (("today's deck", n, mana, len(cheap), 35),
                  "lands that it has": has + 0.38})
 
 # --- 3. The plan with more lands -----------------------------------------------------------
-CUT, ADD = ["Explore", "Growth Spiral", "Rampant Growth", "Farseek"], "BBB"
+CUT, ADD = ["Planar Genesis", "Growth Spiral", "Lotus Cobra", "Explore"], "BBB"
 OTHERS = ["Ezuri's Predation", "Craterhoof Behemoth", "Somberwald Beastmaster", "Avenger of Zendikar", "Koma, Cosmos Serpent",
           "Rampaging Baloths"]
 CANTRIPS = ["Brainstorm", "Opt", "Ponder", "Preordain"]
 
 
 def test(part, label, cut, add):
-    s = summary(simulate(real_deck(CUT + cut, ADD + add, real_costs=True), RULE, n_sim=1_000_000),
+    s = summary(simulate(real_deck(CUT + cut, [*ADD, *add], real_costs=True), RULE, n_sim=1_000_000),
                 ("T4", "T4g3", "T5", "B2", "C3", "flood"))
     rows.append({"part": part, "deck": label, "plan success": round(s["T4"], 1), "with cards left": round(s["T4g3"], 1),
                  "plan by turn 5": round(s["T5"], 1), "second Bomb": round(s["B2"], 1), "commander T3": round(s["C3"], 1),
@@ -85,10 +85,12 @@ for k in range(0, 7):
         test("lands for Others", f"{37 + k} lands", OTHERS[:k], "L" * (k + 1))
 print("   Lands out for cheap draw (1 mana, draws a card), with 37 lands at the start")
 test("cheap draw for lands", "36 lands, 1 more cantrips", [], "D")
-test("cheap draw for lands", "34 lands, 3 more cantrips", ["Mosswort Bridge", "Littjara Mirrorlake"], "DDD")
+test("cheap draw for lands", "36 lands, 1 more copy of Preordain", [], ["Preordain"])     # it also chooses the card: scry 2
+test("cheap draw for lands", "34 lands, 3 more cantrips", ["Island", "Forest"], "DDD")
 print("   Karsten's exchange: one land out for 3 or 4 cheap cards, and the other places come from Others")
 for k in (3, 4):
     test("Karsten's exchange", f"36 lands, {k} more cantrips", OTHERS[:k - 1], "D" * k)
+    test("Karsten's exchange", f"36 lands, {k} more copies of Preordain", OTHERS[:k - 1], ["Preordain"] * k)
     test("Karsten's exchange", f"36 lands, {k} more ramp pieces", OTHERS[:k - 1], "R" * k)
 
 # --- 4. Lands or ramp, with the same number of the two together (data of the report) ----------

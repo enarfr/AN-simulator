@@ -1,6 +1,6 @@
 """Is the curve of the deck wrong? The two tables of the videos, Karsten's and the deck's, compared.
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_mana_curve/run.py
+    python tests/test_mana_curve/run.py
 
 Less than a minute. It uses the model of goldfish.py and writes results.csv here.
 """

@@ -1,8 +1,8 @@
 """What changes in the plan when interaction cards leave, or when they are exchanged for counterspells?
 
-    /home/enarf/miniforge3/envs/AN-simulator/bin/python tests/test_interaction_swaps/run.py
+    python tests/test_interaction_swaps/run.py
 
-Less than a minute. It writes results.csv here.
+20 seconds. It writes results.csv here.
 """
 import csv
 import sys
@@ -16,7 +16,7 @@ from lib.optimization import ANSWERS4, B, D, DONE, L, O, R, real_deck, rule_poli
 SEVEN = [{"L": 2, "R": 1, "B": 1}, {"L": 3, "Lmax": 4, "R": 1, "Rmax": 1}]
 RULE = rule_policy((SEVEN, SEVEN, [{"L": 2, "R": 1}, {"L": 3, "B": 1}], [{"L": 2}, {"L": 1, "R": 1}], {}),
                    n_mulligans=4, priority=(R, L, O, D, B), hold={"L": 3, "R": 1, "B": 1})
-CUT, ADD = ["Explore", "Growth Spiral", "Rampant Growth", "Farseek"], "BBBL"          # the recommended deck
+CUT, ADD = ["Planar Genesis", "Growth Spiral", "Lotus Cobra", "Explore"], "BBBL"          # the recommended deck
 COUNTERS = {"An Offer You Can't Refuse", "Counterspell", "Mana Leak", "Negate", "Three Steps Ahead"}
 NAMES = [c["name"] for c in load_deck()[0]]
 rows = []
@@ -31,7 +31,7 @@ def test(part, label, cut=(), add="", counters=0):
         info.answer[i] = name in COUNTERS
     if counters:
         info.cost[-counters:], info.answer[-counters:] = 2, 1
-    games = simulate((deck, info), RULE, n_sim=2_000_000)
+    games = simulate((deck, info), RULE, 2_000_000, seed=2027)           # the same games as the report
     s = summary(games)
     rows.append({"part": part, "deck": label, "plan success": round(s["T4"], 1), "with cards left": round(s["T4g3"], 1),
                  "a cheap counterspell in hand after turn 4": round(100 * float((games[:, ANSWERS4] >= 1).mean()), 1),
