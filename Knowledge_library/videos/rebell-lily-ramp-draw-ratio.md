@@ -7,7 +7,7 @@ published: 2026-03-26
 duration: 22:38
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: ramp, draw, lands, mana curve, template
 cards:
 - Divination
@@ -90,7 +90,7 @@ Ramp and draw share 24 places, over at least 38 lands. What decides the split is
 
 ## Checks
 
-**Does the split of RL-RATIO-2 hold?** The video argues it and does not calculate it, so we did, in [test_ramp_draw_split](../../tests/test_ramp_draw_split/README.md). The measure is the mana in play, with 38 lands and 24 places.
+**Does the split of RL-RATIO-2 hold?** The video argues it and does not calculate it, so we did, in [5.3_ramp_draw_split](../../tests/5.3_ramp_draw_split/README.md). The measure is the mana in play, with 38 lands and 24 places.
 
 - **In games of 10 turns, yes.** For every commander from 2 to 8 mana, the author's split reaches at least 99.5% of the best result.
 - **In games of 7 turns, no.** There, almost everything should be ramp. The author's split still keeps 94 to 99%.
@@ -115,6 +115,6 @@ Ramp and draw share 24 places, over at least 38 lands. What decides the split is
 | Ramp and draw | 24 | 30 | 25 |
 
 - **The report goes in the author's direction** in the three groups, with a different method.
-- **Is 11 or 12 ramp enough?** This video and our model say yes for long games, and that more is better if the games are decided around turn 7. The owner says that they are, on turn 6 or 7. Counting also what late ramp does with landfall, the best number is 12 or 13 ([test_landfall_ramp](../../tests/test_landfall_ramp/README.md)). In both cases the difference between 12 and 16 pieces is small: between 1 and 2% of the mana in play. The report takes ramp out for Bombs and a land, not for draw, so this alone does not close its question.
+- **Is 11 or 12 ramp enough?** This video and our model say yes for long games, and that more is better if the games are decided around turn 7. The owner says that they are, on turn 6 or 7. Counting also what late ramp does with landfall, the best number is 12 or 13 ([5.2_landfall_ramp](../../tests/5.2_landfall_ramp/README.md)). In both cases the difference between 12 and 16 pieces is small: between 1 and 2% of the mana in play. The report takes ramp out for Bombs and a land, not for draw, so this alone does not close its question.
 - **RL-RATIO-6 misleads in this deck.** By that count, Explore and Growth Spiral are worth twice as much as a Rampant Growth. In the report they are two of the three worst ramp pieces (appendix C), because they only put a land into play if you have a spare one in hand.
 - **RL-RATIO-4 is met.** All the ramp costs 2 or less, below the 4 of Adrix and Nev, Twincasters.

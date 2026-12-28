@@ -1,5 +1,5 @@
 """
-What a 1-mana scry or surveil card adds to the gameplan (test6-scry-cards.ipynb).
+What a 1-mana scry or surveil card adds to the gameplan (tests/earlier_versions/test6-scry-cards.ipynb).
 
 The game is the one of lib.simulation, extended with effects its draw spells do not
 have: scry without drawing, scry after drawing, scry every upkeep and scry on

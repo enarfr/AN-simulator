@@ -7,7 +7,7 @@ published: 2026-12-03
 duration: 15:48
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: counterspells, interaction, protection
 cards:
 - An Offer You Can't Refuse
@@ -163,7 +163,7 @@ The number of counterspells depends on the turn that decides your games: about 1
 
 ## Applied to this project
 
-The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* and *success with cards left* are the two rates of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4, and the same with 3 or more useful cards still in hand. The simulations are in [test_interaction_swaps](../../tests/test_interaction_swaps/README.md).
+The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* and *success with cards left* are the two rates of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4, and the same with 3 or more useful cards still in hand. The simulations are in [7.2_interaction_swaps](../../tests/7.2_interaction_swaps/README.md).
 
 ### Does the deck need more counterspells?
 
@@ -183,7 +183,7 @@ The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* a
 | 3 Others → 3 counterspells of 2 mana | 66.4% | 52.8% | 54.0% |
 | Without the 3 new Bombs, with 3 more Others in their place | 63.6% | 50.8% | 37.9% |
 
-The Others taken out in the test were Ezuri's Predation, Avenger of Zendikar and Gruff Triplets, and taking out three cheap ones instead gave the same rates. The simulator does not know what is lost with them. Of those three, the owner only gives up Gruff Triplets, and its place goes to a Bomb. The changes proposed in [test_deck_changes](../../tests/test_deck_changes/README.md) leave the seven counterspells as they are and take the places from removal.
+The Others taken out in the test were Ezuri's Predation, Avenger of Zendikar and Gruff Triplets, and taking out three cheap ones instead gave the same rates. The simulator does not know what is lost with them. Of those three, the owner only gives up Gruff Triplets, and its place goes to a Bomb. The changes proposed in [8.1_deck_changes](../../tests/8.1_deck_changes/README.md) leave the seven counterspells as they are and take the places from removal.
 
 ### When is there mana for one?
 

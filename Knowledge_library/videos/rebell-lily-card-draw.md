@@ -7,7 +7,7 @@ published: 2025-04-10
 duration: 8:46
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: draw, engines
 cards:
 - Archmage Emeritus
@@ -97,7 +97,7 @@ Drawing cards does not repair a deck, it makes a good one better. In a game of f
 
 **Numbers.** The three percentages are right, and they count the 11 cards of turn 4. The video on lands, three months older, counts 12 (see its [entry](rebell-lily-how-many-lands.md)).
 
-**Is an engine better than a single-use spell?** We compared them in a model that only counts the mana in play, with a 4-mana commander and 12 draw spells of 3 mana. Drawing two cards once adds 4% in games of 7 turns and 11% in games of 10. Drawing a card every turn adds 3% and 13%. So RL-DRAW-3 is right in long games, and the difference is small for an engine that draws only one card per turn. See [test_ramp_draw_split](../../tests/test_ramp_draw_split/README.md).
+**Is an engine better than a single-use spell?** We compared them in a model that only counts the mana in play, with a 4-mana commander and 12 draw spells of 3 mana. Drawing two cards once adds 4% in games of 7 turns and 11% in games of 10. Drawing a card every turn adds 3% and 13%. So RL-DRAW-3 is right in long games, and the difference is small for an engine that draws only one card per turn. See [5.3_ramp_draw_split](../../tests/5.3_ramp_draw_split/README.md).
 
 **From the screen.** At [8:11](https://www.youtube.com/watch?v=TK35fgkHbEQ&t=491s) there is an early version of the author's template: 40 lands and 8 draw spells.
 

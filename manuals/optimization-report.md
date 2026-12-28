@@ -1,6 +1,6 @@
 # AN-simulator: Optimization Report
 
-*How many cards of each type the Adrix and Nev, Twincasters deck should play, and which opening hands it should keep. Test 7, 22 December 2026. Calculated again on 24 December 2026 with the real mana base (the colours of every card, and the lands that enter tapped), on 26 and 27 December 2026 with the real text of the draw spells, and on 27 December 2026 with your three decisions about X spells, Vineglimmer Snarl and blue mana.*
+*How many cards of each type the Adrix and Nev, Twincasters deck should play, and which opening hands it should keep. Test 2.1, which was called Test 7 until 28 December 2026. Written on 22 December 2026. Calculated again on 24 December 2026 with the real mana base (the colours of every card, and the lands that enter tapped), on 26 and 27 December 2026 with the real text of the draw spells, and on 27 December 2026 with your three decisions about X spells, Vineglimmer Snarl and blue mana.*
 
 ## Summary
 
@@ -112,7 +112,7 @@ The same games, first without the real mana base and then with each part of it:
 
 - **Colours and tapped lands cost today's deck about 4 points of plan success each,** and 8.1 together.
 - **Almost all that tapped lands cost comes from three of them.** With basics in place of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape, the recommended deck completes the plan 3.3 points more often. The three that only enter tapped sometimes are practically as good as a basic, because they make both colours.
-- **The recommended deck loses less, because of the ramp pieces that leave.** In the first version of this report two of the four were your choice, because the simulator could not tell them apart. Now it can. If Rampant Growth and Farseek leave instead of Planar Genesis and Lotus Cobra, the plan works 1.7 points less often ([test_color_sources](../tests/test_color_sources/README.md)).
+- **The recommended deck loses less, because of the ramp pieces that leave.** In the first version of this report two of the four were your choice, because the simulator could not tell them apart. Now it can. If Rampant Growth and Farseek leave instead of Planar Genesis and Lotus Cobra, the plan works 1.7 points less often ([3.1_color_sources](../tests/3.1_color_sources/README.md)).
 
 ### What the text of the draw spells adds
 
@@ -124,9 +124,9 @@ In the first versions of this report, Ponder and Brainstorm only drew a card, wi
 | **Real text of the draw spells** | **63.1** | **45.6** | **66.4** | **52.8** |
 
 - **Both decks gain about the same,** because both play the same five spells. That is why the recommendation does not change.
-- **The five spells give today's deck 4.4 points of plan success and 1.9 with cards left,** compared with five cards that do nothing for the plan. With the old rules, the simulator said 3.6 and 0.5 ([test_one_mana_draw](../tests/test_one_mana_draw/README.md)).
+- **The five spells give today's deck 4.4 points of plan success and 1.9 with cards left,** compared with five cards that do nothing for the plan. With the old rules, the simulator said 3.6 and 0.5 ([4.3_one_mana_draw](../tests/4.3_one_mana_draw/README.md)).
 - **An error is corrected too.** From turn 4 on, the scry of Opt and Preordain sent away the Bombs that it saw. The correction changes 3% of the games, almost all of them after turn 4, and adds less than 0.1 points to these rates.
-- **On 27 December it was calculated again with two more details.** On turn 1 the best draw spell goes first, so Gitaxian Probe can wait, and Brainstorm puts back the land that makes fewer colours. Together they add less than 0.05 points, and no decision changes ([test_draw_ranking](../tests/test_draw_ranking/README.md)).
+- **On 27 December it was calculated again with two more details.** On turn 1 the best draw spell goes first, so Gitaxian Probe can wait, and Brainstorm puts back the land that makes fewer colours. Together they add less than 0.05 points, and no decision changes ([4.1_draw_ranking](../tests/4.1_draw_ranking/README.md)).
 
 ### What your three decisions change
 
@@ -167,7 +167,7 @@ Each one follows from the one before. Today's deck has more ramp than it needs a
 
 *Percentage of games; the opening hand is in cards. In brackets, the points gained or lost in that step, calculated before rounding. They depend on the steps that come before.*
 
-![How games end on turn 4 after each step](../data/test7_steps.png)
+![How games end on turn 4 after each step](../tests/2.1_deck_optimization/steps.png)
 
 *Figure 1. How games end on turn 4 after each step. In the blue ones the plan is complete. The others are sorted by the first thing that is missing.*
 
@@ -179,7 +179,7 @@ Each one follows from the one before. Today's deck has more ramp than it needs a
 
 **Test.** 120 decks, with 32 to 43 lands, 7 to 16 ramp pieces and Bombs in the places that are left.
 
-![Success rates with more lands or more ramp pieces](../data/test7_lands_ramp.png)
+![Success rates with more lands or more ramp pieces](../tests/2.1_deck_optimization/lands_ramp.png)
 
 *Figure 2. What happens with more lands (left) or more ramp (right) in place of Bombs, always with the final mulligan. The dots mark the best value of each line.*
 
@@ -228,7 +228,7 @@ The last change is also a safety margin. If every Bomb in the deck cost 5 mana, 
 
 **Test.** Every possible hand of 7 cards: what happens if it is kept, against what happens after a mulligan.
 
-![Success with cards left of each opening hand](../data/test7_hands.png)
+![Success with cards left of each opening hand](../tests/2.1_deck_optimization/hands.png)
 
 *Figure 3. Success with cards left (%) of each first hand of 7 cards, if it is kept. Taking a mulligan gives 45%: blue hands are better than that, and red ones are worse. The black line surrounds the hands that the new rule keeps.*
 
@@ -354,21 +354,20 @@ This study decided how many cards of each type to play, not which ones. Choosing
 
 The first two need new cards, and the simulator only sees what those cost and which colours they need or make. The last two are free, because they only change which hands you keep. The third one follows from the colours: on turn 2, every ramp piece except Sol Ring needs green. With the cards of the recommended version, it gives 66.9% and 52.8%, and turns 5 and 6 improve by 0.5 points. By the criteria of section 1 it is better than the recommended rule, so it is worth adding if you do not mind one more thing to remember. The fourth one is the option described in step 4: more speed on turn 4 in exchange for slightly worse turns 5 and 6.
 
-**With your answers.** [test_deck_changes](../tests/test_deck_changes/README.md) starts from the first two rows and adds what you told us about your games: which cards cannot leave, and that ramp has to bring lands. Its ten changes (37 lands, 13 ramp pieces, 22 Bombs and 22 Others) reach 75.0% plan success and 58.9% with cards left. For the same reason, two ideas of the first version of this report are out:
+**What came after.** The study goes on in [Tests and results](test-results.md). It takes this mulligan rule, and then it chooses real cards, one type at a time: the lands, the draw spells, the ramp, the Bombs and the answers. With 17 other cards, the deck has 36 lands, 13 ramp pieces, 23 Bombs and 23 Others, counting Tangled Florahedron twice, and it reaches 79.7% plan success and 63.6% with cards left ([8.1_deck_changes](../tests/8.1_deck_changes/README.md)). Your answers settled two ideas of the first version of this report:
 
 - **A Bomb of 4 mana in place of Hornet Queen.** It would add 1.9 points of plan success and 1.5 with cards left, but Hornet Queen stays.
-- **Creatures of 1 mana that make mana,** such as Birds of Paradise. Three of them in place of ramp pieces of 2 mana would add 3.1 and 2.9, but they do not bring a land.
+- **Creatures of 1 mana that make mana.** Three of them in place of ramp pieces of 2 mana would add 3.1 and 2.9, but they do not bring a land, and they die in a board wipe. Only Birds of Paradise comes in, because it makes both colours. The other new pieces of 1 mana survive a wipe: Wild Growth, Utopia Sprawl and Search for Tomorrow.
 
 ### What to optimize next
 
-The first two could change the number of lands and ramp pieces, so they go first:
+Some ideas of the first versions are already done: which ramp pieces to play ([5.1_ramp_ranking](../tests/5.1_ramp_ranking/README.md)), which draw spells ([4.1_draw_ranking](../tests/4.1_draw_ranking/README.md) and [4.2_scry_cards](../tests/4.2_scry_cards/README.md)), and how good each Bomb is ([6.1_bomb_ranking](../tests/6.1_bomb_ranking/README.md)). These are left:
 
-1. **Ramp (pending review).** The simulator may be too hard on ramp. A spare piece counts as a useless card, and extra mana cannot go into larger X spells or into casting the commander again. If the landfall of late ramp counts, 12 or 13 pieces are the best number ([test_landfall_ramp](../tests/test_landfall_ramp/README.md)). There is a more cautious version with 13: change only Planar Genesis and Growth Spiral for two Bombs, and always ask for ramp with 6 cards. It gives 66.4% plan success and 51.2% with cards left.
-2. **The lands themselves.** This version counts them as they are, but the search only chose how many there are. The next step is to choose the basics and the two-colour lands together with the new cards. In today's deck, 13 Forests and 8 Islands instead of 11 and 10 already add 0.3 points of plan success ([test_color_sources](../tests/test_color_sources/README.md)).
+1. **The numbers of cards, with the new ones.** This search used generic Bombs of 5 mana and the ramp of today, and it may be too hard on ramp. A spare piece counts as a useless card, and extra mana cannot go into larger X spells or into casting the commander again. If the landfall of late ramp counts, 12 or 13 pieces are the best number ([5.2_landfall_ramp](../tests/5.2_landfall_ramp/README.md)), and the final deck plays 13. With the cards of this report there is also a more cautious version with 13: change only Planar Genesis and Growth Spiral for two Bombs, and always ask for ramp with 6 cards. It gives 66.4% plan success and 51.2% with cards left.
+2. **The basics.** In today's deck, 13 Forests and 8 Islands instead of 11 and 10 already add 0.3 points of plan success ([3.1_color_sources](../tests/3.1_color_sources/README.md)). The best numbers have not been searched for together with the new lands.
 3. **Protection for the plan.** Nobody removes the commander in the simulator. The deck has 10 protection or removal cards that cost 3 or less, and one is in hand in 59% of the games that complete the plan. With a chance of losing the commander or the Bomb, the search could say how many of the 26 Others should be protection. They are a quarter of the deck, and this study has not touched them.
-4. **Draw spells.** They already have their real text, and two would be enough for the plan (section 4). Of 28 draw cards of 0 and 1 mana, Ponder, Portent, Preordain, Serum Visions and Abundant Harvest are the best ones on turn 1. In the recommended deck, Portent and Serum Visions instead of Brainstorm and Opt add 0.5 points of plan success and 0.4 with cards left ([test_draw_ranking](../tests/test_draw_ranking/README.md)). The next step is to decide on that change, and to try the cards that look at cards without drawing one, such as Eye of Jace.
-5. **The quality of each Bomb.** All Bombs count the same once they are cast. [test_bomb_ranking](../tests/test_bomb_ranking/README.md) already gives a value to each one, but with perfect mana. The next ranking can use this mana base.
-6. **Real games.** Note the cards kept, the turn of the commander and of the first Bomb, and the useful cards in hand on turn 4. With 30 games the margin is ±17 points, and with 100, ±9. That is enough to find a large error in the simulator, not to choose between two similar decks.
+4. **The Bombs with real mana.** The ranking gives a value to each one, but with perfect mana. The next one can use this mana base.
+5. **Real games.** Note the cards kept, the turn of the commander and of the first Bomb, and the useful cards in hand on turn 4. With 30 games the margin is ±17 points, and with 100, ±9. That is enough to find a large error in the simulator, not to choose between two similar decks.
 
 ## Appendix
 
@@ -385,13 +384,13 @@ The first two could change the number of lands and ramp pieces, so they go first
 **Checks.**
 
 - Without your three decisions, the simulator plays the same games as before them, one by one: 1.5 million were compared. In the same way, with the old rules of the draw spells and without colours or tapped lands, it played those of the first version, except for the corrected error and when Gitaxian Probe waits for turn 2. The simplified deck still gives the same results as the exact calculation.
-- `tests/test_one_mana_draw/check.py` looks at every draw spell of more than 80,000 games. The hand and the library only change as the text of the card allows, and the option taken is always one of the best. `independent.py`, another program that plays the whole plan, gives the same rates.
-- `tests/test_color_sources/check.py` repeats 6,000 games with another program and its own table of the cards. It finds no illegal play, no spell left in hand that could be paid, and no payment that could have left more blue mana.
-- The table of colour sources of Frank Karsten, used by many players, comes out again: 17 of its 19 numbers are the same, and the other two differ by one ([test_color_sources](../tests/test_color_sources/README.md)).
+- `tests/4.3_one_mana_draw/check.py` looks at every draw spell of more than 80,000 games. The hand and the library only change as the text of the card allows, and the option taken is always one of the best. `independent.py`, another program that plays the whole plan, gives the same rates.
+- `tests/3.1_color_sources/check.py` repeats 6,000 games with another program and its own table of the cards. It finds no illegal play, no spell left in hand that could be paid, and no payment that could have left more blue mana.
+- The table of colour sources of Frank Karsten, used by many players, comes out again: 17 of its 19 numbers are the same, and the other two differ by one ([3.1_color_sources](../tests/3.1_color_sources/README.md)).
 
 ### B. Names and files
 
-The study is in `test7-deck-optimization.ipynb`, and the simulator in `lib/optimization.py`, with the rules of the mana in `lib/mana.py` and those of the draw spells in `lib/draw.py`. What each card costs, makes, needs or draws is read from its text by `lib/cards.py`. The tables use these short names:
+The study is in `tests/2.1_deck_optimization/deck-optimization.ipynb`, and the simulator in `lib/optimization.py`, with the rules of the mana in `lib/mana.py` and those of the draw spells in `lib/draw.py`. What each card costs, makes, needs or draws is read from its text by `lib/cards.py`. The tables use these short names:
 
 | In this report | Column in the tables |
 | --- | --- |
@@ -401,7 +400,7 @@ The study is in `test7-deck-optimization.ipynb`, and the simulator in `lib/optim
 | The average of those two (turns 5 and 6) | `tie` |
 | Commander in play on turn 3 | `C3` |
 
-All the versions quoted in this report are in `data/test7_report.csv`, and the table on colours and tapped lands in `data/test7_mana.csv`. Each of the other `data/test7_*.csv` is explained in the cell of the notebook that writes it.
+All the versions quoted in this report are in `tests/2.1_deck_optimization/report.csv`, and the table on colours and tapped lands in `mana.csv`, in the same folder. Each of the other tables of that folder is explained in the cell of the notebook that writes it.
 
 ### C. What each card of today's deck adds
 

@@ -15,14 +15,15 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 
 | To know... | Read |
 | --- | --- |
-| How many cards of each type to play, which hands to keep and which cards could change | [Tests and results](manuals/test-results.md) ([PDF](manuals/test-results.pdf)) |
+| Which cards could change, which hands to keep and why, in the order of a game | [Tests and results](manuals/test-results.md) ([PDF](manuals/test-results.pdf)) |
 | How the simulator works, how to use it and how to change a rule | [Simulation manual](manuals/simulation-manual.md) ([PDF](manuals/simulation-manual.pdf)) |
 | How the recommended numbers and mulligan were found, in full detail | [Optimization report](manuals/optimization-report.md) ([PDF](manuals/optimization-report.pdf)) |
+| What each test asks, how to run it and how to add another one | [Tests](tests/README.md) |
 | What some videos advise for building and playing Commander decks, turned into rules | [Knowledge library](Knowledge_library/README.md) |
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
 
 The first two are the main ones, and each can be read without the other. *Tests and results* starts
-with a one-page summary. After a change in them, `python manuals/figures/make_figures.py` draws their
+with a summary of the final deck. After a change in them, `python manuals/figures/make_figures.py` draws their
 figures again, and `python manuals/make_pdf.py` makes the three PDFs.
 
 ---
@@ -106,7 +107,7 @@ spell with the lands and the ramp in play:
 `color_identity` is the color identity of the card, checked against the commander's, and
 `mana` has the colors of its cost, the ones that it makes and how it enters.
 `python -m lib.cards` prints what it has understood of each land. The rules are in
-`lib/mana.py`, and `tests/test_color_sources/check.py` tests them.
+`lib/mana.py`, and `tests/3.1_color_sources/check.py` tests them.
 
 ```python
 from lib.optimization import real_deck, rule_policy, simulate, summary
@@ -141,12 +142,12 @@ Those of the deck:
 - Gitaxian Probe: draw a card, for no mana
 
 The mana of turn 1 pays for only one of them. With several in hand, the best one for turn 1
-goes first (`BEST_FIRST`, in the order of [test_draw_ranking](tests/test_draw_ranking/README.md)).
+goes first (`BEST_FIRST`, in the order of [4.1_draw_ranking](tests/4.1_draw_ranking/README.md)).
 Gitaxian Probe costs no mana, so it can wait: if the land of turn 1 pays for another draw card,
 that one is cast, and Probe is cast on turn 2. If not, Probe is cast on turn 1.
 
 The best ramp pieces of 1 and 2 mana are in
-[test_ramp_ranking](tests/test_ramp_ranking/README.md).
+[5.1_ramp_ranking](tests/5.1_ramp_ranking/README.md).
 
 It also knows 23 other cards, to try them in the deck: some draw first and scry later, take
 one of the next cards, bring their card on the next turn or fix the mana.
@@ -159,7 +160,7 @@ the top of the library is lost when a card looks for a land, because the library
 
 `lib/cards.py` reads the rule from the text of the card and leaves it in the field `draw` of
 the JSON. A draw card with another kind of text raises an error, so that it is never played
-wrong. `tests/test_one_mana_draw/check.py` and `tests/test_draw_ranking/check.py` test the
+wrong. `tests/4.3_one_mana_draw/check.py` and `tests/4.1_draw_ranking/check.py` test the
 text and the choices.
 
 ---
@@ -198,7 +199,7 @@ The simulator reports:
 * The compiled code and the rates of the decks that have been played are kept in
   `~/.cache/an-simulator`, or in the folder that the variable `AN_SIMULATOR_CACHE` says. The first
   run after a change of `lib/` takes 18 seconds more
-* `tests/test_run_time` measures the speed, and checks that nothing out of date is used
+* `tests/run_time` measures the speed, and checks that nothing out of date is used
 
 ## ⚠️ Disclaimer
 This tool evaluates only the modeled gameplan.

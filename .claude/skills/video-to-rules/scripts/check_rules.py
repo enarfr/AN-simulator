@@ -12,6 +12,7 @@ from pathlib import Path
 from deck_facts import DECK, REPORT, ROOT, version
 
 LIBRARY, TESTS = ROOT / "Knowledge_library", ROOT / "tests"
+OTHER_FOLDERS = ("run_time", "earlier_versions")          # in tests/, but they are not tests of the deck
 
 FIELDS = ("title", "author", "channel", "url", "published", "duration", "read", "deck", "report", "topics")
 PARTS = ("When", "Do", "Why", "Basis", "Source")
@@ -139,13 +140,16 @@ def check_index(index, headers, rules):
     return problems
 
 
-def check_tests(library_text):
+def check_tests(index):
+    """Each test has the number of its step and its place in it, a README.md and a line in the index of the tests."""
     problems = []
     for folder in sorted(p for p in TESTS.glob("*") if p.is_dir() and p.name != "__pycache__"):
-        if not folder.name.startswith("test_") or not (folder / "README.md").exists():
-            problems.append(f"tests/{folder.name}: must be called test_<reason> and have a README.md")
-        elif f"tests/{folder.name}/" not in library_text:
-            problems.append(f"tests/{folder.name}: no file of the library links to it")
+        if folder.name not in OTHER_FOLDERS and not re.match(r"\d\.\d_[a-z_]+$", folder.name):
+            problems.append(f"tests/{folder.name}: must be called <step>.<place>_<reason>")
+        if not (folder / "README.md").exists():
+            problems.append(f"tests/{folder.name}: must have a README.md")
+        if f"({folder.name}/README.md)" not in index:
+            problems.append(f"tests/{folder.name}: it is not in tests/README.md")
     return problems
 
 
@@ -179,7 +183,7 @@ def main(args):
     texts = {p: p.read_text(encoding="utf-8") for p in [*library, *readmes]}
     if chosen == library:
         problems["the index"] = check_index(texts[readmes[0]], headers, seen_ids)
-        problems["tests"] = check_tests("".join(texts[p] for p in [*library, readmes[0]]))
+        problems["tests"] = check_tests(texts[TESTS / "README.md"])
         for path in readmes[1:]:
             problems["tests"] += [f"{path.parent.name}: {p}" for p in broken_links(path, texts[path])]
     for path, text in texts.items():

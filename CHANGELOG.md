@@ -1,8 +1,72 @@
 # Changelog
 
+## All the tests in the order of a game (2026-12-28)
+
+The tests are now one study with eight steps: the starting point, the opening hand, the lands, turns 1,
+2 and 4, turns 5 to 7, and the final deck. Each step starts with the deck that the one before has left.
+The decklist does not change: the final deck is a proposal.
+
+### Results
+
+Plan success, and with cards left, after each step, in the same 2 million games:
+
+| Step | Before | After |
+|---|---|---|
+| 2. The new mulligan rule | 63.1 / 45.6 | 64.3 / 49.2 |
+| 3. Four lands that enter untapped | 64.3 / 49.2 | 68.8 / 53.0 |
+| 4. Two draw cards | 68.8 / 53.0 | 69.4 / 53.5 |
+| 5. Seven ramp pieces become five better ones and two Bombs | 69.4 / 53.5 | 75.0 / 59.9 |
+| 6. Two expensive cards become Bombs of 4 mana | 75.0 / 59.9 | 77.7 / 62.1 |
+| 7. Two answers become Bombs of 4 mana | 77.7 / 62.1 | 79.7 / 63.6 |
+
+- **The final deck** has 36 lands, 13 ramp pieces, 23 Bombs, 5 draw cards and 23 Others. 17 cards change.
+  It takes the place of the ten changes of 24 December (75.0 / 58.9), which did not know the rankings of
+  ramp and Bombs.
+- **The order of the changes**: the new mulligan rule and nine of the 17 cards give 89% of the gain in
+  plan success. Those nine cost 32 €, and the 17 cost 74 €.
+- **What could come next**: with four spells that are also lands, the final deck would reach 83.2 / 67.9.
+
+### Tests
+
+- **Names**: each folder of `tests/` has the number of its step and its place in it, such as
+  `3.1_color_sources`. [Their index](tests/README.md) has the old name of each one.
+- **Repeated with today's simulator**: Tests 1 to 6, which are now 1.1, 1.2, 2.2, 2.3 and 4.2, and the
+  one of new categories, now 8.2. The first versions are in `tests/earlier_versions/`.
+- **Test 7** is now 2.1, and its notebook and its results are together in `tests/2.1_deck_optimization/`.
+- **One program for all the steps**: `tests/8.1_deck_changes/run.py`. It has the changes of each step,
+  other options, what each card adds on its own, and the changes one after another.
+- **Any ramp piece in any deck**: the games of the ramp ranking are now in `tests/5.1_ramp_ranking/pieces.py`,
+  apart from its three programs. With the setting `SIMULATOR`, they are the ones of `lib/optimization.py`,
+  one by one. It also plays the spells that are lands on the other face.
+
+### Simulator
+
+- A new rule for draw cards, `only scry`: they choose the next cards, but do not draw. Only
+  `tests/4.2_scry_cards` uses it, and no other game changes.
+
+### Documentation
+
+- **Tests and results** is written again, with a section for each step, 13 figures, and the deck after
+  each step. The speed of the simulator is now only in the simulation manual.
+- The end of the optimization report, the knowledge library and the skill `video-to-rules` follow the
+  final deck and the new names.
+
+### Changes that affect existing code
+
+- The paths `tests/test_<name>/` and `data/test<number>_*` do not exist any more.
+- `test_deck_changes` had ten changes in five steps, and `tests/8.1_deck_changes` has 17 cards in seven.
+
+## Late game program: draw cards that wait a turn (2026-12-27)
+
+`tests/5.2_landfall_ramp/late_game.py` lost the card that Portent, Mishra's Bauble, Urza's Bauble and
+Chromatic Star leave for the next turn. With the recommended mulligan and Portent instead of
+Brainstorm, it gave 64.0% of plan success, and the simulator 64.7%. Now its first four turns are the
+ones of the simulator, game by game, with the 23 draw cards of `data/candidates.txt`, and `run.py`
+checks it with two of those four. No published result changes, because the deck plays none of them.
+
 ## Ranking of ramp pieces of 1 and 2 mana (2026-12-27)
 
-New test, [tests/test_ramp_ranking](tests/test_ramp_ranking/README.md), with what the owner asks of ramp: 2 mana or
+New test, [tests/5.1_ramp_ranking](tests/5.1_ramp_ranking/README.md), with what the owner asks of ramp: 2 mana or
 less, and lands from the library if possible. `lib/` does not change, nor does the decklist.
 
 - **Ranking**: 33 cards, with and without a board wipe that destroys the ramp creatures. After Sol
@@ -22,7 +86,7 @@ less, and lands from the library if possible. `lib/` does not change, nor does t
   that was only so on turn 4, and on later turns they waited. With 5 mana or more they are still
   cast for 5, and Pest Infestation always costs 5.
 - **Mana spent on turns 5 to 8** (`mana58`): an X spell counts for the mana that it was cast with.
-- **Checks**: `tests/test_color_sources/check.py` follows the new rule. In 26,000 games it finds no
+- **Checks**: `tests/3.1_color_sources/check.py` follows the new rule. In 26,000 games it finds no
   illegal play, and no spell left in hand that could be cast. The previous simulator, with only five
   lines changed to follow the same rule, plays the same 1,080,000 games, one by one. Only `mana58`
   differs.
@@ -55,7 +119,7 @@ by turn 6:
 
 ## The Earth King and Oko in the ranking of Bombs (2026-12-27)
 
-- **`test_bomb_ranking`**: the owner's opinions on The Earth King (good) and Oko, the Ringleader (fine)
+- **`6.1_bomb_ranking`**: the owner's opinions on The Earth King (good) and Oko, the Ringleader (fine)
   are in the metric. The best 25 are the same cards, and these two stay 25th and 26th.
 
 ## X spells, Vineglimmer Snarl and blue mana (2026-12-27)
@@ -73,7 +137,7 @@ by turn 6:
 - **Blue mana** is left for a counterspell whenever it can be. The generic part of a cost is paid
   with colorless mana, then green, then blue, and at the end with the sources that make both. No
   spell of the same turn is lost because of it.
-- **Checks**: `tests/test_color_sources/check.py` follows the three rules in 6,000 games, and finds
+- **Checks**: `tests/3.1_color_sources/check.py` follows the three rules in 6,000 games, and finds
   no illegal play and no payment that could have left more blue mana. Without the three rules, 1.5
   million games are the same as before, one by one. A million games take 3% longer.
 
@@ -95,8 +159,8 @@ turn 6:
   Snarl hardly matters, and the order of the mana changes no rate, because the simulator has no
   opponents.
 - X spells count as 5 in the curve, so the deck has 25 cards of 5 mana or more, not 22
-  (`test_mana_curve`). Karsten's formula asks then for 36.5 lands in today's deck and 38.2 in the
-  recommended one (`test_land_count`).
+  (`6.3_mana_curve`). Karsten's formula asks then for 36.5 lands in today's deck and 38.2 in the
+  recommended one (`3.2_land_count`).
 
 ### Documentation
 
@@ -114,7 +178,7 @@ turn 6:
   (`price`). `untapped` says which sources are left after paying.
 - In `lib/draw.py`, the X spells are a kind of card of their own, `X_SPELL`, and `Notes` has one
   more field, `late`, with the kinds after turn 4.
-- `tests/test_landfall_ramp/late_game.py` and `tests/test_one_mana_draw/independent.py` follow the
+- `tests/5.2_landfall_ramp/late_game.py` and `tests/4.3_one_mana_draw/independent.py` follow the
   same rules.
 
 ## Manuals for technical Commander players (2026-12-27)
@@ -132,7 +196,7 @@ Neither the simulator nor the results change.
 
 ## Biowaste Blob in the ranking of Bombs (2026-12-27)
 
-- **`test_bomb_ranking`**: Biowaste Blob is now in the main list, 10th of 140. Each of its upkeeps
+- **`6.1_bomb_ranking`**: Biowaste Blob is now in the main list, 10th of 140. Each of its upkeeps
   needs a Blob and the commander, so its growth counts less than before. Council of Reeds and
   Chittering Dispatcher stay out, because the owner has ruled them out as Bombs.
 - **The best 20 Bombs of 4 mana**: a wider search adds 34 cards to the ranking, and `four_mana.py`
@@ -150,14 +214,14 @@ Neither the simulator nor the results change.
   the tests are no longer in it.
 - **Tests and results** (`manuals/test-results.md`): new. All the tests as one story, from today's
   deck to the proposed one. It has a one-page summary, an index of the tests, and a table that says
-  which percentages can be compared. The pilot of `test_new_categories` is there too.
+  which percentages can be compared. The pilot of new categories is there too.
 - **Figures**: in `manuals/figures/`, with the programs that draw them. `make_figures.py` draws them
   all, and `example_game.py` plays the manual's game and prints each decision.
 - All the tests were run again before writing, and they give the stored results.
 - **README**: a table says which document to read, and `conda activate` is now among the steps.
 - **Texts of the tests**: the commands are now `python tests/...`, for any computer with the
   environment active. Four sentences that did not match the code or the data are corrected, in the
-  READMEs of `test_color_sources`, `test_bomb_ranking` and `test_ramp_draw_split`, and in the
+  READMEs of `3.1_color_sources`, `6.1_bomb_ranking` and `5.3_ramp_draw_split`, and in the
   Test 1 notebook.
 
 ## Faster simulator (2026-12-27)
@@ -201,7 +265,7 @@ before and with the new one. Both give the same results.
 - The board is not a table that is changed in place: `start_turn`, `put_land`, `cast_ramp` and the
   rest of the functions of `lib/mana.py` and `lib/draw.py` return the new one. The five programs of
   `tests/` that used them have been adapted.
-- `tests/test_run_time` measures the time, compares the games and checks what is kept on disk.
+- `tests/run_time` measures the time, compares the games and checks what is kept on disk.
 
 ## Ranking of the draw cards of 0 and 1 mana (2026-12-26)
 
@@ -222,7 +286,7 @@ before and with the new one. Both give the same results.
 
 ### Results
 
-New test, `tests/test_draw_ranking`, with its own check of the text and the choices.
+New test, `tests/4.1_draw_ranking`, with its own check of the text and the choices.
 
 - Ponder is the best card to have in hand on turn 1: it adds 13.9 points of plan success in
   today's deck. Portent, Preordain, Serum Visions and Abundant Harvest follow it.
@@ -239,7 +303,7 @@ New test, `tests/test_draw_ranking`, with its own check of the text and the choi
 - The results of a game have two more columns, `DRAW_SEEN` and `DRAW_TURN`.
 - `lib/optimization.py` uses `cast_free` of `lib/draw.py` instead of `cast_draw`, and
   `_draw_spell` also needs the board. The tests that used them have been adapted, and
-  `tests/test_landfall_ramp/late_game.py` and `tests/test_one_mana_draw/independent.py` follow
+  `tests/5.2_landfall_ramp/late_game.py` and `tests/4.3_one_mana_draw/independent.py` follow
   the same order of casting.
 
 ## Real text of the draw spells (2026-12-26)
@@ -252,7 +316,7 @@ New test, `tests/test_draw_ranking`, with its own check of the text and the choi
 - **Choices**: the player takes the option with the best chance of casting a Bomb by turn 4 and,
   between equal ones, the one that is more likely to leave 3 useful cards in hand. What is known
   of the top of the library is lost when a card looks for a land.
-- **Two independent checks** in `tests/test_one_mana_draw`: `check.py` repeats every spell and
+- **Two independent checks** in `tests/4.3_one_mana_draw`: `check.py` repeats every spell and
   every choice, and `independent.py` plays the plan with a program written apart.
 
 ### Fixes
@@ -288,7 +352,7 @@ with the commander and a Bomb in play by turn 4, and the same with 3 or more use
 - `data/deck_cards.json` has a new field in the draw spells, `draw`, and `Cards` a new array with
   the same name. A draw spell with a text that is not modelled raises an error.
 - `_shuffle` of `lib/optimization.py` is now `shuffle` in `lib/draw.py`.
-- `data/test7_no_draw.csv` compares now from 0 to 5 draw spells.
+- `tests/2.1_deck_optimization/no_draw.csv` compares now from 0 to 5 draw spells.
 
 ## Real mana base (2026-12-24)
 
@@ -303,7 +367,7 @@ with the commander and a Bomb in play by turn 4, and the same with 3 or more use
   can be used at once.
 - **Real cards from outside the deck** can be tried by name. They are listed in
   `data/candidates.txt`, and `python -m lib.cards` prepares them.
-- **An independent check**: `tests/test_color_sources/check.py` repeats games and payments
+- **An independent check**: `tests/3.1_color_sources/check.py` repeats games and payments
   with a second program and its own table of cards.
 
 ### Results

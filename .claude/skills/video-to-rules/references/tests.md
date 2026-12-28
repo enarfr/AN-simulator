@@ -6,10 +6,12 @@
 
 ## Where it goes
 
-Everything about a test goes in `tests/test_<reason>/`, at the root of the repository: the scripts, the results and a `README.md`. The entries that use it link to that folder. If a test on the same subject exists, extend it.
+Everything about a test goes in `tests/<step>.<place>_<reason>/`, at the root of the repository: the scripts, the results and a `README.md`. The step is the part of the game that it is about, and the place is the next free one: `tests/README.md` has the eight steps and how to add a test. The entries that use it link to that folder. If a test on the same subject exists, extend it.
 
 ```markdown
-# <The question, in a few words>
+# Test <step>.<place>. <The question, in a few words>
+
+*<Its step. Whether it decides it or supports it, and a link to `manuals/test-results.md` and to the index.>*
 
 **Question.** <What the video says, with the rule, and what is in doubt.>
 **Test.** <How it was measured, and what each number means.>
@@ -54,4 +56,4 @@ Without changes it gives 66.4 and 52.8, the report's rates. The cards that come 
 
 Every spell is paid with the lands and the ramp in play, with its colours, and a land that enters tapped gives nothing until the next turn. What the simulator does not see: opponents, what a card does once it is in play, and any difference between the Others apart from their cost.
 
-`tests/test_deck_changes/run.py` is an example with several changes in the deck. `tests/test_landfall_ramp/late_game.py` plays the same games up to turn 8, and follows the landfall cards and the expensive ones.
+`tests/8.1_deck_changes/run.py` has the whole study, one deck that changes step by step, and its function `play` plays the deck after any changes. `tests/5.2_landfall_ramp/late_game.py` plays the same games up to turn 8, and follows the landfall cards and the expensive ones.

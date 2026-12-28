@@ -36,7 +36,7 @@ This step is what makes the rules worth more than the captions.
 
 ## 4. Test what matters for the deck
 
-If a claim would change a decision about this deck and nothing in the library or the report answers it, test it. [references/tests.md](references/tests.md) says when it is worth it, how to run the simulator and what to write. The files of each test go in `tests/test_<reason>/`.
+If a claim would change a decision about this deck and nothing in the library or the report answers it, test it. [references/tests.md](references/tests.md) says when it is worth it, how to run the simulator and what to write. The files of each test go in `tests/<step>.<place>_<reason>/`, with the number of the step of the study that it belongs to.
 
 ## 5. Write the file
 
