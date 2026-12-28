@@ -1,5 +1,5 @@
 """
-Joint optimization of the card counts and the mulligan (test7-deck-optimization.ipynb).
+Joint optimization of the card counts and the mulligan (tests/2.1_deck_optimization).
 
 The deck is described by its number of Others, Lands, Ramp, Bombs and Draw spells. The
 gameplan is the one of lib.simulation (land every turn, ramp on turn 2, commander on
@@ -43,7 +43,7 @@ DECK_SIZE = 99
 MAX_MULLIGANS = 6                 # the sixth leaves 2 cards
 HORIZON = 8                       # last simulated turn
 COST_RAMP, COST_BOMB = 2, 5
-PRIORITY = (O, R, D, B, L)        # bottoming order of Tests 1 and 3
+PRIORITY = (O, R, D, B, L)        # bottoming order of today's mulligan (tests/2.2_bottom_order)
 
 
 def _vectors(total):
@@ -505,7 +505,7 @@ def real_deck(cut=(), add="", real_costs=False, colours=None, tapped=None, texts
     spells (see lib.draw), unless they are left out: without `colours`, any mana pays for anything;
     without `tapped`, every land can be used at once and ramp gives its mana from the next turn on;
     without `texts`, Ponder and Brainstorm only draw a card, and the scry of the others keeps what the
-    gameplan lacks. Without the three, it is the model of the first version of Test 7, except that a
+    gameplan lacks. Without the three, it is the model of the first version of Test 2.1, except that a
     scry no longer sends away the Bombs from turn 4 on, and that Gitaxian Probe may wait on turn 1."""
     from lib.cards import CATEGORY_CODE, load_candidates, load_commander, load_deck
     cards, deck, types, scry = load_deck()

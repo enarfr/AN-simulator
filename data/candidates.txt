@@ -1,6 +1,7 @@
 # Cards that are not in the deck, to try them with real_deck() in lib/optimization.py. Same format as decklist.txt:
 # after adding one, run `python -m lib.cards`.
-# The changes proposed in tests/test_deck_changes
+# Lands and Bombs of the changes in tests/8.1_deck_changes, and two other Bombs of 4 mana: Garruk Wildspeaker and Rite of
+# Replication, for tests/3.1_color_sources and tests/6.2_expensive_cards
 1 Willowrush Verge
 1 Waterlogged Grove
 1 Barkchannel Pathway
@@ -10,12 +11,12 @@
 1 Garruk Wildspeaker #Bomb
 1 Rite of Replication #Bomb
 1 Irenicus's Vile Duplication #Bomb
-# Other dual lands of tests/test_color_sources
+# Other dual lands of tests/3.1_color_sources
 1 Botanical Sanctum
 1 Sodden Verdure
 1 Turbulent Wilderness
 1 Simic Guildgate
-# The draw cards of 0 and 1 mana of tests/test_draw_ranking
+# The draw cards of 0 and 1 mana of tests/4.1_draw_ranking
 1 Consider #Draw
 1 Serum Visions #Draw
 1 Elven Farsight #Draw

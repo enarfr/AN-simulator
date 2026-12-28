@@ -114,7 +114,7 @@ def mana_table(cards, types, others=(), colours=True, tapped=True):
     """One row per card, from what lib.cards has read. `others` are more columns that tell two
     cards apart (cost, mana that they give...). Without `colours`, any mana pays for anything.
     Without `tapped`, every land can be used at once, and every ramp piece gives its mana from
-    the next turn on. Without both, it is the model of Tests 1 to 7."""
+    the next turn on. Without both, it is the mana of the first versions of the tests."""
     table = np.zeros((len(cards), KIND + 1), dtype=np.int64)
     for card, kind, row in zip(cards, types, table):
         data = card["mana"]
