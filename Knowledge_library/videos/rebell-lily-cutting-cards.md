@@ -7,7 +7,7 @@ published: 2026-10-15
 duration: 11:44
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: cuts, template, mana curve, lands, interaction, draw, ramp
 cards:
 - Magma Opus
@@ -82,7 +82,7 @@ Never cut lands. Look first at the mana value where the deck has too many cards.
 - **When:** You still need places after looking at the curve.
 - **Do:** Take out 2 to 4 interaction cards, starting with single-target removal. Keep one or two board wipes and the most flexible removal.
 - **Why:** Carrying out your own plan is worth more than stopping the others'. The deck is just as much fun, although it may lose a little more.
-- **Limits:** Going from 12 to 8 lowers the chance of having seen one by turn 5 from 81% to 66%. RL-COUNTER-2 and 3 ask for about 12, up to 8 of them counterspells, and RL-REMOVAL-2 for 12 to 18. In this deck, 12 is where cutting stops paying ([test_templates](../../tests/test_templates/README.md)).
+- **Limits:** Going from 12 to 8 lowers the chance of having seen one by turn 5 from 81% to 66%. RL-COUNTER-2 and 3 ask for about 12, up to 8 of them counterspells, and RL-REMOVAL-2 for 12 to 18. In this deck, 12 is where cutting stops paying ([7.1_templates](../../tests/7.1_templates/README.md)).
 - **Basis:** Judgement
 - **Source:** [6:42](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=402s), [7:59](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=479s), [8:39](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=519s), [8:55](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=535s)
 
@@ -147,7 +147,7 @@ So the change helps the ramp and costs nothing in the opening hand. Take 38 as t
 
 ## Applied to this project
 
-The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* and *success with cards left* are the two rates of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4, and the same with 3 or more useful cards still in hand. The simulations are in [test_interaction_swaps](../../tests/test_interaction_swaps/README.md).
+The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* and *success with cards left* are the two rates of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4, and the same with 3 or more useful cards still in hand. The simulations are in [7.2_interaction_swaps](../../tests/7.2_interaction_swaps/README.md).
 
 ### Where is the deck above the template?
 
@@ -173,7 +173,7 @@ These are the cards left without lands, ramp and the five draw spells, with the 
 | The author's table (39) | 4 | 10 | 11 | 7 | 6 | 1 | 7 |
 | Karsten's calculation (52) | 6 | 12 | 13 | 0 | 13 | 8 | 21 |
 
-- **At 5 and above, the two references disagree.** By the author's table the deck has more than three times as many as it should. By Karsten's calculation the number is right, and we tested it: this deck keeps 97.8% of the best result in 7 turns, and the author's table 96.2% ([test_mana_curve](../../tests/test_mana_curve/README.md)). So the curve is no reason to cut.
+- **At 5 and above, the two references disagree.** By the author's table the deck has more than three times as many as it should. By Karsten's calculation the number is right, and we tested it: this deck keeps 97.8% of the best result in 7 turns, and the author's table 96.2% ([6.3_mana_curve](../../tests/6.3_mana_curve/README.md)). So the curve is no reason to cut.
 - **What neither of them has is cards above 6 mana.** The deck has six: Avenger of Zendikar, Craterhoof Behemoth, Ezuri's Predation, Hornet Queen, Somberwald Beastmaster and Koma, Cosmos Serpent. The other three of the nine cost 6: Gruff Triplets, Rampaging Baloths and Season of Weaving.
 - **At 3, they agree: there are few.** It is partly on purpose. With ramp on turn 2, turn 3 is for Adrix and Nev, Twincasters.
 - **The report also prefers cheaper Bombs, with another measure.** The best card to add is a Bomb that costs 4 (section 5), and putting one in place of Hornet Queen would add 1.9 points of plan success (section 6).
@@ -208,4 +208,4 @@ What interaction is worth, with the protection model that the report proposes (s
 
 ### What the owner answered
 
-The games are decided on turn 6 or 7, and the other players also stop threats. Of the nine cards of 6 or more mana, only Koma, Cosmos Serpent, Gruff Triplets and Rampaging Baloths may leave. All the answers are in the [README](../README.md), and [test_deck_changes](../../tests/test_deck_changes/README.md) measures the changes that follow from them.
+The games are decided on turn 6 or 7, and the other players also stop threats. Of the nine cards of 6 or more mana, only Koma, Cosmos Serpent, Gruff Triplets and Rampaging Baloths may leave. All the answers are in the [README](../README.md), and [8.1_deck_changes](../../tests/8.1_deck_changes/README.md) measures the changes that follow from them.

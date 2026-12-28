@@ -7,7 +7,7 @@ published: 2025-04-24
 duration: 8:52
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: pace of the game, scaling, threat assessment
 cards:
 - Coalition Victory
@@ -69,4 +69,4 @@ Each player's board grows along a curve, turn after turn, and the game is good w
 ## Applied to this project
 
 - **RL-SCALE-1.** Several Bombs keep making tokens after the turn on which they arrive, such as Scute Swarm, Octomancer or Tendershoot Dryad. Others make them all at once. The [report](../../manuals/optimization-report.md) counts a Bomb as cast and nothing else, and section 6 leaves the quality of the Bombs for later. This rule is a criterion for that step.
-- **RL-SCALE-4 works in the deck's favour,** because it leaves its creatures in play. It would also be a reason not to go below a minimum of answers, because nobody else will have them. The owner's tables are different: there, the other players do stop threats. So the deck can come closer to 12 answers, the number at which cutting stops paying (see [test_templates](../../tests/test_templates/README.md)).
+- **RL-SCALE-4 works in the deck's favour,** because it leaves its creatures in play. It would also be a reason not to go below a minimum of answers, because nobody else will have them. The owner's tables are different: there, the other players do stop threats. So the deck can come closer to 12 answers, the number at which cutting stops paying (see [7.1_templates](../../tests/7.1_templates/README.md)).

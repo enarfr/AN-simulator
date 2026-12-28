@@ -524,7 +524,7 @@ def the_cache(name):
 
 
 def first_simulator_fails():
-    """Give the cards of the example, in the same order, to the simulator of Tests 1 to 6. It says on which turn and in which
+    """Give the cards of the example, in the same order, to the first simulator. It says on which turn and in which
     step of the plan it fails."""
     import numpy as np
     from lib import simulation

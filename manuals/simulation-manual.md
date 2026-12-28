@@ -377,9 +377,9 @@ In game 311, Ponder shows Nissa, Fertile Ground and Sylvan Offering (Figure 8). 
 
 Three more details:
 
-- **With several draw spells in hand**, the one that adds the most on turn 1 goes first: Ponder, Preordain, Opt and Brainstorm, in this deck. The order comes from a test ([test_draw_ranking](../tests/test_draw_ranking/README.md)).
+- **With several draw spells in hand**, the one that adds the most on turn 1 goes first: Ponder, Preordain, Opt and Brainstorm, in this deck. The order comes from a test ([4.1_draw_ranking](../tests/4.1_draw_ranking/README.md)).
 - **A shuffle makes the simulator forget the top of the library.** If a ramp piece searches for a land, the cards that a draw spell had left on top are no longer there.
-- **Another 23 draw cards can be tried** without writing any code. They cost zero or one mana and are not in the deck, but their texts are already known.
+- **Another 23 draw cards can be tried** without writing any code. They cost zero or one mana and are not in the deck, but their texts are already known. Cards that only scry, without drawing, need a few lines: `tests/4.2_scry_cards/run.py` has them.
 
 ## 8. Record the game
 
@@ -483,20 +483,20 @@ If only the type of each card counts, the probability of completing the plan can
 
 **An example.** Today's deck in this form has 36 lands, 15 ramp pieces, 17 Bombs, 5 draw spells and 26 Others. Tangled Florahedron counts as a land and as a ramp piece, so there is one fewer Other. The first hand of game 311, with four lands and three Others, completes the plan in 14.8% of the games if it is kept, and in 63.3% after a mulligan with the best decisions from then on. The third hand, once it has six cards, completes it in 56.5%, and another mulligan in 47.9%. So the best rule sends back the first and keeps the third, as today's rule does.
 
-**What it is for.** It evaluates thousands of decks and rules without noise, and it finds the best mulligan rule for each one. Test 7 starts from it. It is also a check of the simulator: for this simplified deck, the exact plan success is 60.90%, and a million games give 60.84%.
+**What it is for.** It evaluates thousands of decks and rules without noise, and it finds the best mulligan rule for each one. Test 2.1, the search for the best numbers of cards and the best mulligan, starts from it. It is also a check of the simulator: for this simplified deck, the exact plan success is 60.90%, and a million games give 60.84%.
 
 **What it cannot do.** It ignores costs, colours and texts, and it stops at turn 4. With real cards, the number of branches is too large, and the games have to be simulated.
 
 ## 12. Performance and cache
 
-The simulator is written in Python and compiled with Numba. These are its times on a computer with 16 threads (Ryzen 7 3800X), from [test_run_time](../tests/test_run_time/README.md):
+The simulator is written in Python and compiled with Numba. These are its times on a computer with 16 threads (Ryzen 7 3800X), from [run_time](../tests/run_time/README.md):
 
 | | Time |
 | --- | ---: |
 | A million games | 0.8 s |
 | Importing the simulator | 0.9 s |
 | Importing it after a change in `lib/`, which compiles it again | 19 s |
-| The notebook of Test 7, the first time | 14 min |
+| The notebook of Test 2.1, the first time | 14 min |
 | The same notebook, with its percentages in the cache | 4.4 min |
 
 Four design decisions determine the time of a game:
@@ -519,7 +519,7 @@ The folder can be deleted at any time, and what has not been used for 30 days is
 
 ## 13. The first simulator
 
-Tests 1 to 6 and most of `main-simulator.ipynb` use an earlier and simpler simulator, `lib/simulation.py`. Its percentages cannot be compared with today's, because it answers a simpler question.
+The first versions of some tests, which are in `tests/earlier_versions/`, and most of `main-simulator.ipynb` use an earlier and simpler simulator, `lib/simulation.py`. Its percentages cannot be compared with today's, because it answers a simpler question.
 
 The first simulator counts cards, not mana. It goes through the plan asking for one land each turn, a ramp piece on turn 2 and a Bomb on turn 4. If one of them is missing, the game is a failure and ends. Figure 12 shows the difference with the cards of game 311. Until turn 3, both simulators do the same. On turn 4 there is no land in hand, so the first simulator counts a failure. Today's simulator has four mana, casts Sylvan Offering and completes the plan.
 
@@ -538,22 +538,22 @@ The first simulator counts cards, not mana. It goes through the plan asking for 
 
 For the simplified version of today's deck, the first simulator gives a plan success of 60.9%. Today's simulator gives 63.1% for the real one. They are close because two effects cancel out: some Bombs cost less than five mana, which helps, and colours and tapped lands do the opposite.
 
-The first simulator also says why each game fails: on which turn, and with which card missing. `print_simulation_report`, in `lib/analysis.py`, prints it. Test 6 has its own version, `lib/scry_study.py`, with more ways of looking at the library and with the colour of the mana of turn 1.
+The first simulator also says why each game fails: on which turn, and with which card missing. `print_simulation_report`, in `lib/analysis.py`, prints it. `tests/earlier_versions/test6-scry-cards.ipynb` has its own version, `lib/scry_study.py`, with more ways of looking at the library and with the colour of the mana of turn 1.
 
 ## 14. Validation
 
-The main checks do not use the simulator's own code. They read the cards and make the decisions with a separate implementation, and then compare the results. Each one takes a minute or two, for example `python tests/test_color_sources/check.py`, and they should be run after any change in `lib/`.
+The main checks do not use the simulator's own code. They read the cards and make the decisions with a separate implementation, and then compare the results. Each one takes a minute or two, for example `python tests/3.1_color_sources/check.py`, and they should be run after any change in `lib/`.
 
 | Question | Check | Result |
 | --- | --- | --- |
-| Is every play legal? | `tests/test_color_sources/check.py` replays 6,000 games with its own table of cards, and looks at every land and every payment | No illegal play, and no spell left in hand that could be paid for |
+| Is every play legal? | `tests/3.1_color_sources/check.py` replays 6,000 games with its own table of cards, and looks at every land and every payment | No illegal play, and no spell left in hand that could be paid for |
 | Is it right about what can be paid for? | The same program compares `pay` with every way of tapping the sources, in about a million payments | They always agree, and none leaves more blue mana |
-| Do the draw spells follow their text, and is the best option chosen? | `tests/test_one_mana_draw/check.py` values each option in another way, in more than 80,000 games | No wrong text, and no wrong choice |
-| And the other draw cards that can be tried? | `tests/test_draw_ranking/check.py` does the same with 28 cards | No wrong text, and no wrong choice |
-| Does an independent simulator give the same percentages? | `tests/test_one_mana_draw/independent.py` plays the plan without colours | 71.2% in both, and 66.0% without the five draw cards |
+| Do the draw spells follow their text, and is the best option chosen? | `tests/4.3_one_mana_draw/check.py` values each option in another way, in more than 80,000 games | No wrong text, and no wrong choice |
+| And the other draw cards that can be tried? | `tests/4.1_draw_ranking/check.py` does the same with 28 cards | No wrong text, and no wrong choice |
+| Does an independent simulator give the same percentages? | `tests/4.3_one_mana_draw/independent.py` plays the plan without colours | 71.2% in both, and 66.0% without the five draw cards |
 | Does it agree with the exact calculator? | Both calculate the same simplified deck (section 11) | 60.84% and 60.90%, within the margin |
-| Are the games still the same after a change that should not affect them? | `tests/test_run_time/run.py` compares 1,080,000 games of 18 decks with the stored ones | All of them are the same |
-| Can an old result be used after a change? | `tests/test_run_time/check.py` changes a rule in each file, and the cost of a card | The percentages are always the new ones |
+| Are the games still the same after a change that should not affect them? | `tests/run_time/run.py` compares 1,080,000 games of 18 decks with the stored ones | All of them are the same |
+| Can an old result be used after a change? | `tests/run_time/check.py` changes a rule in each file, and the cost of a card | The percentages are always the new ones |
 | Is the example of this manual a real game? | `manuals/figures/example_game.py` compares its game with the one of the compiled simulator | The same row |
 
 To verify that the first check can find errors, some rules were broken on purpose, one at a time, and 1,200 games were replayed. If tapped lands give mana at once, it finds 3,746 illegal plays. If X spells are cast for four even with more mana, it finds 2,014. If Vineglimmer Snarl always reveals a card, 77. If the commander needs no blue mana, 66. And if Dreamroot Cascade asks for one other land instead of two, 35.
@@ -614,7 +614,7 @@ Both calls to `simulate` use the default seed, so both decks see the same shuffl
 
 ### 15.5 Another mulligan rule
 
-A rule can be a tuple with one condition for each number of mulligans taken. This is the one that Test 7 recommends:
+A rule can be a tuple with one condition for each number of mulligans taken. This is the one that Test 2.1 recommends:
 
 ```python
 from lib.optimization import B, D, L, O, R
@@ -635,7 +635,7 @@ print(summary(simulate(deck, rule), ("T4", "T4g3")))           # {'T4': 64.3159,
 
 A rule has to be changed in its file. The next program that uses the simulator compiles the new code and plays the games again. Something like `mana.COMMANDER_MANA = 3` in another program would not reach the compiled code, so `simulate` stops with an error.
 
-After the change, run the checks in [section 14](#14-validation). If the games are meant to change, `python tests/test_run_time/run.py save` stores the new ones as the reference.
+After the change, run the checks in [section 14](#14-validation). If the games are meant to change, `python tests/run_time/run.py save` stores the new ones as the reference.
 
 | What to change | Where |
 | --- | --- |
@@ -650,7 +650,7 @@ After the change, run the checks in [section 14](#14-validation). If the games a
 
 ### 15.7 Notebooks and tests
 
-The notebooks are opened with `jupyter lab`. `main-simulator.ipynb` is an introduction to the first simulator, and its last cell uses today's. `test1` to `test7` and the folders in `tests/` are the studies of the deck. Each folder has a `run.py` that repeats the study and a `README.md` with its results. [Tests and results](test-results.md) puts all of them in order.
+The notebooks are opened with `jupyter lab`. `main-simulator.ipynb` is an introduction to the first simulator, and its last cell uses today's. The folders in `tests/` are the studies of the deck, numbered by the step of the deck that they belong to: [their index](../tests/README.md) has the list. Each folder has the program that repeats the study, a `run.py` or a notebook, and a `README.md` with its results. [Tests and results](test-results.md) tells what all of them say together.
 
 ## 16. Limitations
 
@@ -698,10 +698,11 @@ Everything that `summary` returns, with the columns of [section 8](#8-record-the
 | `lib/compiled.py` | Compilation and cache | 12 |
 | `lib/simulation.py` | The first simulator | 13 |
 | `lib/analysis.py` | Its reports, searches and plots | 13 |
-| `lib/scry_study.py` | Its version for Test 6 | 13 |
-| `tests/test_run_time/` | The times, and a check of the games | 12, 14 |
-| `tests/*/check.py`, `tests/test_one_mana_draw/independent.py` | The checks | 14 |
-| `tests/test_mana_curve/goldfish.py`, `tests/test_landfall_ramp/late_game.py` | Two other models that some tests need, explained in [Tests and results](test-results.md) | |
-| `main-simulator.ipynb`, `test1` to `test7` | The introduction, and the main studies | 15 |
-| `manuals/figures/` | The figures, and `make_figures.py` to draw them | |
-| `manuals/make_pdf.py` | Makes the PDFs of the three documents in `manuals/` | |
+| `lib/scry_study.py` | Its version for the cards that scry or surveil | 13 |
+| `tests/run_time/` | The times, and a check of the games | 12, 14 |
+| `tests/*/check.py`, `tests/4.3_one_mana_draw/independent.py` | The checks | 14 |
+| `tests/5.2_landfall_ramp/late_game.py`, `tests/5.1_ramp_ranking/pieces.py` | The games of today's simulator with landfall, and with any ramp piece of one or two mana. [Tests and results](test-results.md) explains them | |
+| `tests/6.3_mana_curve/goldfish.py` | Another model, for the curve | |
+| `main-simulator.ipynb` | An introduction to the first simulator | 15 |
+| `manuals/figures/make_figures.py` | Draws the figures of the documents | |
+| `manuals/make_pdf.py` | Makes their PDFs | |

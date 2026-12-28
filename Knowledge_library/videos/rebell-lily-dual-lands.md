@@ -7,7 +7,7 @@ published: 2025-01-09
 duration: 10:55
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: colours, dual lands, lands
 cards:
 - Dauthi Slayer
@@ -39,7 +39,7 @@ By Rebell Lily, published on YouTube on 9 January 2025: <https://www.youtube.com
 
 Do not share the lands evenly between the colours, or in proportion to the cards of each colour. Give more to the colours that you need early or several times in the same spell, starting with the commander. Frank Karsten's table gives the exact numbers. The quick way is to fill the deck with basics, compare percentages, draw test hands and then change basics for dual lands.
 
-**For this deck:** the split of its basics is good, and the commander has sources to spare. Even so, colours take about 4 points of plan success, because the plan needs the right colour on three turns in a row. The title's question has an answer here: each dual land adds about 0.3 points up to 15 of them, but only if it always enters untapped, and few of the real ones do. Of the seven that we tried, four are worth it (see the last section).
+**For this deck:** the split of its basics is good, and the commander has sources to spare. Even so, colours take about 4 points of plan success, because the plan needs the right colour on three turns in a row. The title's question has an answer here: each dual land adds about 0.3 points up to 15 of them, but only if it always enters untapped, and few of the real ones do. Of the eight that we tried, four are worth it (see the last section).
 
 ## Rules
 
@@ -62,7 +62,7 @@ Do not share the lands evenly between the colours, or in proportion to the cards
 
 - **Why:** With that number of sources the colours are right on that turn at least 9 times out of 10.
 - **Limits:** It assumes that you already have enough lands for the spell, and it looks at one spell at a time. Meeting it does not make a whole plan run smoothly (see the last section).
-- **Basis:** Calculation, checked in [test_color_sources](../../tests/test_color_sources/README.md): all the numbers come out the same except two, which differ by one source (one symbol at 1 mana, and two at 4). The video quotes the numbers for 60 cards
+- **Basis:** Calculation, checked in [3.1_color_sources](../../tests/3.1_color_sources/README.md): all the numbers come out the same except two, which differ by one source (one symbol at 1 mana, and two at 4). The video quotes the numbers for 60 cards
 - **Source:** [2:05](https://www.youtube.com/watch?v=OZej1qGSfYk&t=125s), [2:30](https://www.youtube.com/watch?v=OZej1qGSfYk&t=150s)
 
 ### RL-COLOR-3: Count each land for every colour it can make, and ramp as half
@@ -108,7 +108,7 @@ Do not share the lands evenly between the colours, or in proportion to the cards
 
 ## Applied to this project
 
-*Plan success* is the rate of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4. Its simulator counts the colours of the mana and the lands that enter tapped, and these tests are in [test_color_sources](../../tests/test_color_sources/README.md).
+*Plan success* is the rate of the [optimization report](../../manuals/optimization-report.md): the commander and a Bomb in play by turn 4. Its simulator counts the colours of the mana and the lands that enter tapped, and these tests are in [3.1_color_sources](../../tests/3.1_color_sources/README.md).
 
 | Rule | In this deck |
 | --- | --- |

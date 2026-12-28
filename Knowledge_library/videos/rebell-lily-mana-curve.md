@@ -7,7 +7,7 @@ published: 2026-03-12
 duration: 24:32
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: mana curve, commander cost
 cards:
 - Meren of Clan Nel Toth
@@ -80,7 +80,7 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 
 **The averages of real decks do not say what the video says.** At [15:36](https://www.youtube.com/watch?v=n-lkO7rysVE&t=936s) it explains that decks with a 4-mana commander go down from about ten cards of 4 mana to seven or eight. Its source is [an article by MtGDS on EDHREC](https://edhrec.com/articles/paradigm-shift-how-your-commanders-mana-value-alters-your-curve) (April 2022), and there those decks have 9.7, a little *more* than the 9.5 of the average deck. The article concludes that players do not follow the advice, except with 3-mana commanders. So the 7 of the table is the author's choice. It can still be a good one, but real decks do not support it.
 
-**The calculation does support it, with a small effect.** We repeated [Frank Karsten's model](https://www.tcgplayer.com/content/article/What-s-an-Optimal-Mana-Curve-and-Land-Ramp-Count-for-Commander/e22caad1-b04b-4f8a-951b-a41e9f08da14/) in [test_mana_curve](../../tests/test_mana_curve/README.md). With a 4-mana commander and no other card of 4 mana, the mana in play is 100. With 4 of them it is 99.8, with 8 it is 99.4 and with 12 it is 98.6.
+**The calculation does support it, with a small effect.** We repeated [Frank Karsten's model](https://www.tcgplayer.com/content/article/What-s-an-Optimal-Mana-Curve-and-Land-Ramp-Count-for-Commander/e22caad1-b04b-4f8a-951b-a41e9f08da14/) in [6.3_mana_curve](../../tests/6.3_mana_curve/README.md). With a 4-mana commander and no other card of 4 mana, the mana in play is 100. With 4 of them it is 99.8, with 8 it is 99.4 and with 12 it is 98.6.
 
 **The table is not the result of the calculation.** With a 4-mana commander, 40% of the cards in Karsten's deck cost 5 or 6, and in the author's table 18%. In that same model, over 7 turns, Karsten's curve gets 99.5% of the best result, the table 96.2% and this deck 97.8%.
 
@@ -98,4 +98,4 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 | RL-CURVE-2 and 3 | It has 25 cards of 5 mana or more where the table has 7. In Karsten's model this is better than the table, both in games of 7 turns and in games of 10. In short games, four of the most expensive cards could cost less, for a gain of 0.9%. In long games the change makes it worse |
 | RL-CURVE-4 | Adrix and Nev, Twincasters needs nothing before it, except mana. It needs token makers *after* it. That is why the deck can do with few cards of 3 mana: turn 2 is for ramp and turn 3 for the commander |
 
-**So the curve does not say which cards to cut.** What the expensive cards do, and whether they arrive in time, matters more. The games are decided on turn 6 or 7. By turn 7 there has been mana for a card of 6 in 81% of games, for one of 7 in 57% and for one of 8 in 34% ([test_expensive_cards](../../tests/test_expensive_cards/README.md)). The owner keeps those that finish the game or fill the board, and gives up Koma, Cosmos Serpent and Gruff Triplets.
+**So the curve does not say which cards to cut.** What the expensive cards do, and whether they arrive in time, matters more. The games are decided on turn 6 or 7. By turn 7 there has been mana for a card of 6 in 81% of games, for one of 7 in 57% and for one of 8 in 34% ([6.2_expensive_cards](../../tests/6.2_expensive_cards/README.md)). The owner keeps those that finish the game or fill the board, and gives up Koma, Cosmos Serpent and Gruff Triplets.

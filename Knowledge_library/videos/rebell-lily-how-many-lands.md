@@ -7,7 +7,7 @@ published: 2025-01-02
 duration: 11:16
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: lands, tapped lands, flood
 cards:
 - Fountainport
@@ -72,13 +72,13 @@ Commander decks play too few lands. The ideal number would be 43, but hardly any
 
 ## Checks
 
-**The scale counts one card too many.** With 12 cards its figures are right. But by turn 4 you have seen 11: 7 in the hand and 4 draws. The author counts 11 in the video on card draw, three months later. The free mulligan, which the video leaves out, more than makes up for it: with 40 lands the chance is 88%. The complete table is in [test_land_count](../../tests/test_land_count/README.md).
+**The scale counts one card too many.** With 12 cards its figures are right. But by turn 4 you have seen 11: 7 in the hand and 4 draws. The author counts 11 in the video on card draw, three months later. The free mulligan, which the video leaves out, more than makes up for it: with 40 lands the chance is 88%. The complete table is in [3.2_land_count](../../tests/3.2_land_count/README.md).
 
 **43 is a proportion for 100 cards.** With the 99 of a real deck it is 42.
 
 **The cited source does not say 43.** The video says that Frank Karsten's updated formula still gives 43 lands. In [the article](https://www.tcgplayer.com/content/article/How-Many-Lands-Do-You-Need-in-Your-Deck-An-Updated-Analysis/cd1c1a24-d439-4a8e-b369-b936edb0b38a/), 43.35 is a step on the way, before taking away 1.35 for the free mulligan and the first draw. The final formula is 31.42 + 3.13 × mean mana value − 0.28 × cheap draw and ramp spells. For a mean of 3 it recommends 40 or 41, minus one for every three or four of those cheap spells. Karsten calls the Commander version a rough estimate, because it comes from 60-card decks.
 
-**So the video and its source disagree about cutting lands.** The video says never to cut one for ramp or draw. Karsten does, at a slow rate. In our [test](../../tests/test_land_count/README.md), exchanging them one for one loses with draw and gains nothing with ramp, as the video says. Karsten's rate gains with ramp. With cheap draw it loses a little if the spell only draws a card, and gains a little if it also chooses it, as Preordain does. So he is right as well, as long as the spells are good.
+**So the video and its source disagree about cutting lands.** The video says never to cut one for ramp or draw. Karsten does, at a slow rate. In our [test](../../tests/3.2_land_count/README.md), exchanging them one for one loses with draw and gains nothing with ramp, as the video says. Karsten's rate gains with ramp. With cheap draw it loses a little if the spell only draws a card, and gains a little if it also chooses it, as Preordain does. So he is right as well, as long as the spells are good.
 
 **Already in the library**
 
@@ -91,9 +91,9 @@ Commander decks play too few lands. The ideal number would be 43, but hardly any
 
 | Rule | In this deck |
 | --- | --- |
-| RL-LAND-1 and 2 | It has 35 lands and Tangled Florahedron: at the border even if that card counts as a whole land. The report asks for 37. If the places come from Others, 38 or 39 are better still: plan success goes from 66.5 to 67.9 or 69.6, and success with cards left from 52.8 to 53.1 or 53.7. At 40 the games with three or more spare lands reach the report's limit ([test_land_count](../../tests/test_land_count/README.md)) |
+| RL-LAND-1 and 2 | It has 35 lands and Tangled Florahedron: at the border even if that card counts as a whole land. The report asks for 37. If the places come from Others, 38 or 39 are better still: plan success goes from 66.5 to 67.9 or 69.6, and success with cards left from 52.8 to 53.1 or 53.7. At 40 the games with three or more spare lands reach the report's limit ([3.2_land_count](../../tests/3.2_land_count/README.md)) |
 | RL-LAND-3 | It has no landcycler. Generous Ent and Lórien Revealed cost 1 mana to turn into a land, and they fit its colours. With 37 lands and both of them, you have four lands by turn 4 as often as with 39 (70%, instead of 65%), and you flood as with 37: 8 or more lands by turn 7 in 9% of games, instead of 12% |
 | RL-LAND-4 | 5 of the 36 do something else, against almost half in the example: Fountainport, Littjara Mirrorlake, Mosswort Bridge, Myriad Landscape and Tangled Florahedron |
-| RL-LAND-5 | Met: 4 always enter tapped, and three more do it sometimes. But three of the first four (Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape) cost 3.4 points of plan success compared with basics ([test_color_sources](../../tests/test_color_sources/README.md)). The owner does not use their abilities, so they are the first lands to leave ([test_deck_changes](../../tests/test_deck_changes/README.md)) |
+| RL-LAND-5 | Met: 4 always enter tapped, and three more do it sometimes. But three of the first four (Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape) cost 3.4 points of plan success compared with basics ([3.1_color_sources](../../tests/3.1_color_sources/README.md)). The owner does not use their abilities, so they are the first lands to leave ([8.1_deck_changes](../../tests/8.1_deck_changes/README.md)) |
 
 **What could be tested.** Landcyclers in the simulator, with the 1 mana that they cost. The figures above only count cards.

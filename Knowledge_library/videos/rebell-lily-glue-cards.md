@@ -7,7 +7,7 @@ published: 2026-07-16
 duration: 8:51
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: mulligan, consistency, card selection
 cards:
 - Heraldic Banner
@@ -63,7 +63,7 @@ If one half of the deck wants to win early and the other half late, you will oft
 
 ## Checks
 
-**The video has no numbers,** so we tried its method on this deck, in [test_glue_cards](../../tests/test_glue_cards/README.md). Instead of ten hands we looked at all the possible ones that the mulligan of the report sends back.
+**The video has no numbers,** so we tried its method on this deck, in [2.4_glue_cards](../../tests/2.4_glue_cards/README.md). Instead of ten hands we looked at all the possible ones that the mulligan of the report sends back.
 
 | What would have saved the hand | Today's deck | Recommended deck |
 | --- | ---: | ---: |

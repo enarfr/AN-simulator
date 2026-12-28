@@ -7,7 +7,7 @@ published: 2025-07-31
 duration: 11:38
 read: 2026-12-22
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: ramp, lands, mulligan
 cards:
 - Ad Nauseam
@@ -183,7 +183,7 @@ Ramp buys time, so choose first which card it has to bring forward, usually the 
 
 **What the video leaves out.** Draw spells. The author joins them to ramp eight months later, in RL-RATIO-1 and 2.
 
-**Lands or ramp, with another measure.** In the plan of the report, the best way to share 48 places between lands and ramp is 37 and 11, and with 36 and 12 or 38 and 10 it loses a point at most ([test_land_count](../../tests/test_land_count/README.md)).
+**Lands or ramp, with another measure.** In the plan of the report, the best way to share 48 places between lands and ramp is 37 and 11, and with 36 and 12 or 38 and 10 it loses a point at most ([3.2_land_count](../../tests/3.2_land_count/README.md)).
 
 ## Applied to this project
 
@@ -196,14 +196,14 @@ The deck is the one in `data/decklist.txt` on 22 December 2026: 36 lands and 15 
 | RL-RAMP-4 | The deck has 3 pieces more than the starting point and the same lands. See below |
 | RL-RAMP-5 | Met: 36 lands. The recommended deck (37 lands, 11 ramp) also respects it |
 | RL-RAMP-6 | Does not apply: the commander costs 4 |
-| RL-RAMP-8 | It already has the three green spells. Arcane Signet and Fellwar Stone are out on purpose: the owner wants ramp that brings a land, because of the landfall of Scute Swarm, Rampaging Baloths, Avenger of Zendikar and Lotus Cobra. For the same reason, the first pieces to leave are Fertile Ground and Ilysian Caryatid. The report cuts Planar Genesis, Growth Spiral, Lotus Cobra and Explore first (step 1 of section 2), because it only sees the first turns: later on, Explore and Growth Spiral put a land into play and draw a card |
+| RL-RAMP-8 | It already has the three green spells. Arcane Signet and Fellwar Stone are out on purpose: the owner wants ramp that brings a land, because of the landfall of Scute Swarm, Rampaging Baloths, Avenger of Zendikar and Lotus Cobra. The report cuts Planar Genesis, Growth Spiral, Lotus Cobra and Explore first (step 1 of section 2), and the ranking of the pieces agrees: they are among the worst, with Fanatic of Rhonas ([5.1_ramp_ranking](../../tests/5.1_ramp_ranking/README.md)). Explore and Growth Spiral need another land in hand. Ilysian Caryatid and Twitching Doll can leave too, because they die in a board wipe. Fertile Ground stays: it brings no land, but it gives as much as Farseek |
 
 **Does it support playing less ramp?** Not by itself. The number is still the owner's decision (section 6, "What to optimize next"), and there are arguments in both directions:
 
-- **For less:** with 36 lands, the simulator's best decks for success with cards left have 11 or 12 ramp pieces (`data/test7_grid.csv`). The two methods measure different things, so the match may be a coincidence.
-- **Against using the 12 as proof:** it comes from keeping hands with 3 lands and no ramp. In this deck those hands should be mulliganed: with 7 cards they reach success with cards left in 25% of games with a Bomb and 17% without one, and a mulligan gives 45% (step 3 of section 2, and `data/test7_hands.csv`). Without them, the same calculation asks for more ramp, 18 pieces.
+- **For less:** with 36 lands, the simulator's best decks for success with cards left have 11 or 12 ramp pieces (`tests/2.1_deck_optimization/grid.csv`). The two methods measure different things, so the match may be a coincidence.
+- **Against using the 12 as proof:** it comes from keeping hands with 3 lands and no ramp. In this deck those hands should be mulliganed: with 7 cards they reach success with cards left in 25% of games with a Bomb and 17% without one, and a mulligan gives 45% (step 3 of section 2, and `tests/2.1_deck_optimization/hands.csv`). Without them, the same calculation asks for more ramp, 18 pieces.
 - **Against that 18 as well:** it only looks at the opening hand. It does not see what happens to spare ramp later, and how much that ramp is worth is exactly what section 6 leaves open.
-- **It depends on how long the games are.** A later test counts the mana in play, with 24 places for ramp and draw. In games of 10 turns, 10 to 12 ramp pieces are the best. In games of 7 turns, the more ramp the better. In both cases, 16 pieces instead of 12 change the result by less than 2% ([test_ramp_draw_split](../../tests/test_ramp_draw_split/README.md)).
-- **With what the owner told us, 12 or 13 fit best.** The games are decided on turn 6 or 7, and that asks for some more ramp than a long game. A late piece that brings a land triggers landfall one time in eight. Counting it, the best number is 12 or 13, and with 14 it hardly changes ([test_landfall_ramp](../../tests/test_landfall_ramp/README.md)).
+- **It depends on how long the games are.** A later test counts the mana in play, with 24 places for ramp and draw. In games of 10 turns, 10 to 12 ramp pieces are the best. In games of 7 turns, the more ramp the better. In both cases, 16 pieces instead of 12 change the result by less than 2% ([5.3_ramp_draw_split](../../tests/5.3_ramp_draw_split/README.md)).
+- **With what the owner told us, 12 or 13 fit best.** The games are decided on turn 6 or 7, and that asks for some more ramp than a long game. A late piece that brings a land triggers landfall one time in eight. Counting it, the best number is 12 or 13, and with 14 it hardly changes ([5.2_landfall_ramp](../../tests/5.2_landfall_ramp/README.md)).
 
 **What could be tested.** The video's keepable hands as a mulligan rule in `lib/optimization.py`, against the recommended rule.

@@ -7,7 +7,7 @@ published: 2026-04-04
 duration: 17:47
 read: 2026-12-23
 deck: f23f7eaf
-report: 1d7c81a7
+report: 25f20ee1
 topics: cards with several jobs, themes, template
 cards:
 - Elvish Visionary
@@ -42,7 +42,7 @@ Cards that belong to two groups at once make room for your theme, but they also 
 - **Do:** Count how many cards do *only* that job, and look at the total with suspicion. Avoid cards that you have counted in three groups: using one leaves three gaps.
 - **Why:** You can use each card once. If Scavenger Regent is one of your three board wipes and you cast it as a creature, you have two left.
 - **Limits:** RL-CUT-9 and RL-COUNTER-10 prefer cards with more than one job, and they are right as well: such a card is still better than one with a single job in the same place. In our calculation, counting each one as one and a half is closer to the truth than one or two.
-- **Basis:** Judgement: the video gives an example. We calculated it in [test_overlap_cards](../../tests/test_overlap_cards/README.md)
+- **Basis:** Judgement: the video gives an example. We calculated it in [7.3_overlap_cards](../../tests/7.3_overlap_cards/README.md)
 - **Source:** [13:20](https://www.youtube.com/watch?v=-AIaqN4N100&t=800s), [13:31](https://www.youtube.com/watch?v=-AIaqN4N100&t=811s), [13:57](https://www.youtube.com/watch?v=-AIaqN4N100&t=837s), [14:08](https://www.youtube.com/watch?v=-AIaqN4N100&t=848s)
 
 ### RL-OVERLAP-2: Look for overlap in the theme, and keep the utility cards simple
@@ -86,7 +86,7 @@ Cards that belong to two groups at once make room for your theme, but they also 
 
 The first one counts a turn too many. The second is the chance of finding one of *14* cards in a hand of 7, so two numbers were exchanged in the calculator. Neither changes the advice.
 
-**How big is the trap?** With 12 ramp, 12 draw and 12 answers on paper, the chance of having one of each by turn 5 is 50.6% if no card has two jobs, 49.6% if four do, and 45.4% if eight do. Asking for more of each makes the difference grow. See [test_overlap_cards](../../tests/test_overlap_cards/README.md).
+**How big is the trap?** With 12 ramp, 12 draw and 12 answers on paper, the chance of having one of each by turn 5 is 50.6% if no card has two jobs, 49.6% if four do, and 45.4% if eight do. Asking for more of each makes the difference grow. See [7.3_overlap_cards](../../tests/7.3_overlap_cards/README.md).
 
 **From the screen.** At [2:03](https://www.youtube.com/watch?v=-AIaqN4N100&t=123s) there is the author's template of March 2026: 38 lands and never fewer, 12 ramp, 12 draw, 12 removal and 25 theme cards. A few minutes later the voice says 10 removal cards.
 
