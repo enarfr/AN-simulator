@@ -2,10 +2,10 @@
 
 ## Git agent (2026-12-28)
 
-The skill [git-agent](.claude/skills/git-agent/SKILL.md) has the rules that take a change to `main`. It is used in the
-hourly check of the owner's computer and of GitHub. Finished work goes to a branch, with its commits and a pull request,
-and nothing is merged until the owner has read what is in it and says yes. After the merge, the owner's computer is
-brought up to date.
+The skill [git-agent](.claude/skills/git-agent/SKILL.md) takes a change to `main`, once each time that the owner calls it
+with `/git-agent`. It looks at the owner's computer and at GitHub. Finished work goes to a branch, with its commits and a
+pull request, and nothing is merged until the owner has read what is in it and says yes. After the merge, the owner's
+computer is brought up to date.
 
 - **Checks before each push and each merge**: `.claude/skills/git-agent/scripts/check.py` looks for private data, files
   that do not belong in the project, programs and notebooks with errors, broken links, and a deck that is not the one of
