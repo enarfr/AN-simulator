@@ -101,7 +101,7 @@ by turn 6:
 |---|---|---|
 | Today's deck and mulligan | 81.3 / 57.8 | 82.3 / 58.7 |
 | Recommended deck and mulligan | 86.6 / 70.5 | 87.8 / 71.6 |
-| The ten changes of `tests/8.1_deck_changes` | 90.8 / 78.5 | 91.4 / 79.5 |
+| The ten changes of `tests/test_deck_changes` | 90.8 / 78.5 | 91.4 / 79.5 |
 
 - These are again the rates from before the three decisions of the owner, so all that those took
   from turns 5 and 6 was the wait.
@@ -151,7 +151,7 @@ turn 6:
 |---|---|---|---|---|
 | Today's deck and mulligan | 63.1 / 45.5 | 63.1 / 45.6 | 82.3 / 58.7 | 81.3 / 57.8 |
 | Recommended deck and mulligan | 66.4 / 52.7 | 66.4 / 52.8 | 87.8 / 71.6 | 86.6 / 70.5 |
-| The ten changes of `tests/8.1_deck_changes` | 74.9 / 58.8 | 75.0 / 58.9 | 91.4 / 79.5 | 90.8 / 78.5 |
+| The ten changes of `tests/test_deck_changes` | 74.9 / 58.8 | 75.0 / 58.9 | 91.4 / 79.5 | 90.8 / 78.5 |
 
 - No recommendation changes: the numbers of cards, the mulligan and the cards to take out are the
   same.
@@ -333,7 +333,7 @@ with the commander and a Bomb in play by turn 4, and the same with 3 or more use
 |---|---|---|
 | Today's deck and mulligan | 62.3 / 44.0 | 63.0 / 45.5 |
 | Recommended deck and mulligan | 65.6 / 51.2 | 66.4 / 52.7 |
-| The ten changes of `tests/8.1_deck_changes` | 74.2 / 56.9 | 74.9 / 58.8 |
+| The ten changes of `tests/test_deck_changes` | 74.2 / 56.9 | 74.9 / 58.8 |
 
 - The recommendation of Test 7 does not change: 37 lands, 11 ramp pieces and 20 Bombs, the same
   mulligan, and the same four cards to take out.
@@ -384,7 +384,7 @@ with the commander and a Bomb in play by turn 4, and the same with 3 or more use
   stays, although asking for a land that makes green with 7 cards now helps a little. The ramp
   pieces to take out do change: Planar Genesis, Growth Spiral, Lotus Cobra and Explore.
 - The three lands that always enter tapped cost about 3 points of plan success between them.
-- The ten changes proposed in `tests/8.1_deck_changes` reach 74.2 / 56.9. That test already
+- The ten changes proposed in `tests/test_deck_changes` reach 74.2 / 56.9. That test already
   counted colors, with a program of its own, and gave 75.3 / 58.1.
 
 ### Changes that affect existing code
