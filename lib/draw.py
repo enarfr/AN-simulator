@@ -6,7 +6,8 @@ lib.cards reads what each one does:
   - "scry" (Opt, Preordain): look at the first cards of the library, and leave each one on top, in any
     order, or put it at the bottom. Draw a card. Surveil is the same, because the graveyard is not used.
     With "then scry" (Serum Visions) the card is drawn before. With "creature" (Elven Farsight) the card on
-    top is only drawn if it is a creature.
+    top is only drawn if it is a creature. With "only scry" (Mystic Speculation) no card is drawn. lib.cards does not
+    read this one: it is only for tests/4.2_scry_cards.
   - "any order" (Ponder): look at three cards, and put them back in any order or shuffle. Draw a card.
     With "any order, later" (Portent) the card comes at the start of the next turn.
   - "put back" (Brainstorm): draw three cards, and put two from the hand on top, in any order.
@@ -44,12 +45,12 @@ O, L, R, B, D = range(5)                      # type codes of lib.simulation
 # What a draw spell does besides drawing a card. The names are those of lib.cards, in the order of their codes. With
 # "plan" it is resolved as in lib.simulation: its scry keeps what the gameplan still lacks
 DRAW_RULES = ("scry", "any order", "put back", "plan", "then scry", "creature", "any order, later", "discard", "take",
-              "land or nonland", "later", "fix", "filter", "filter once")
+              "land or nonland", "later", "fix", "filter", "filter once", "only scry")
 (SCRY, ANY_ORDER, PUT_BACK, PLAN, THEN_SCRY, CREATURE, ORDER_LATER, DISCARD, TAKE, LAND_OR_NOT, LATER_CARD, FIX, FILTER_CARD,
- FILTER_ONCE) = range(len(DRAW_RULES))
+ FILTER_ONCE, ONLY_SCRY) = range(len(DRAW_RULES))
 
 # With several cards of 1 mana in hand, the first one of this list is cast first: the one that adds most to the plan when
-# it is cast on turn 1 (tests/test_draw_ranking)
+# it is cast on turn 1 (tests/4.1_draw_ranking)
 BEST_FIRST = ("Ponder", "Portent", "Preordain", "Serum Visions", "Abundant Harvest", "Sleight of Hand", "Elven Farsight",
               "Opt", "Consider", "Careful Study", "Commune with Beavers", "Oath of Nissa", "Ancient Stirrings",
               "Commune with Dinosaurs", "Adventurous Impulse", "Commune with Spirits", "Seed of Hope", "Arcum's Astrolabe",
@@ -476,7 +477,7 @@ def cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn
         s = look(hand, size, cards, board, pool, played, turn, commander, c, notes)
         if rule == ANY_ORDER or rule == ORDER_LATER:
             known, state = any_order(np.int64(rule == ANY_ORDER), s, deck, pos, notes, state)
-        elif rule == SCRY or rule == THEN_SCRY or rule == CREATURE:
+        elif rule == SCRY or rule == THEN_SCRY or rule == CREATURE or rule == ONLY_SCRY:
             pos, known = scry(n, rule, s, deck, pos, known, cards, takes, notes)
         elif rule == TAKE or rule == LAND_OR_NOT:
             if rule == TAKE:
@@ -493,7 +494,7 @@ def cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn
                 hand[size] = deck[i]
                 size += 1
             return size, pos, max(known, pos), board, state
-    if rule == THEN_SCRY or rule == ORDER_LATER or (rule == CREATURE and not cards.is_a[deck[pos]] & takes):
+    if rule == THEN_SCRY or rule == ORDER_LATER or rule == ONLY_SCRY or (rule == CREATURE and not cards.is_a[deck[pos]] & takes):
         return size, pos, known, board, state
     hand[size] = deck[pos]
     return size + 1, pos + 1, known, board, state

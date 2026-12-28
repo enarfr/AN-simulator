@@ -1,0 +1,13 @@
+card,sees,draws a card,"plan success, instead of an Other","with cards left, instead of an Other","plan success, instead of Brainstorm","with cards left, instead of Brainstorm"
+Eye of Jace,3,no,0.69,-0.11,0.13,-0.35
+Mystic Speculation,3,no,0.57,-0.13,0.02,-0.36
+Candy Trail,2,no,0.5,-0.35,-0.06,-0.59
+Wild Hypothesis,2,no,0.43,-0.35,-0.13,-0.6
+Faerie Seer,2,no,0.42,-0.31,-0.14,-0.57
+Sentinel Totem,1,no,0.26,-0.62,-0.31,-0.87
+Wall of Runes,1,no,0.23,-0.54,-0.34,-0.8
+Portent,,yes,0.87,0.37,0.33,0.13
+Serum Visions,,yes,0.82,0.45,0.27,0.2
+Elven Farsight,,yes,0.69,0.11,0.14,-0.12
+Consider,,yes,0.65,0.18,0.1,-0.06
+Forest,,no,1.81,0.51,1.23,0.27
