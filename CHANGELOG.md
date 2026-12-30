@@ -1,5 +1,48 @@
 # Changelog
 
+## 38 lands in the final deck, and what Brainstorm is worth later (2026-12-30)
+
+The deck that the study proposes has now 38 lands, two more than today's. The owner has accepted the
+number, but not the cards one by one, and the decklist does not change.
+
+### Results
+
+Plan success, and with cards left, in the deck that step 7 leaves, with Forests in place of Others:
+
+| Lands | Plan success / with cards left | 3 or more spare lands on turn 4 |
+|---|---|---|
+| 36 (today) | 79.7 / 63.6 | 3.1 |
+| 37 | 81.0 / 63.7 | 3.6 |
+| **38** | 82.2 / 63.5 | 4.2 |
+| 39 | 83.2 / 63.1 | 4.9 |
+| 40 | 84.2 / 62.5 | 5.6 |
+
+- **The final deck** has two cards more that change, 19 in all: Sink into Stupor and Bridgeworks Battle,
+  two spells that are also lands, in the places of two Others. It goes from 79.7 / 63.6 to 81.6 / 66.0.
+  The two cards are a suggestion, and the owner has to choose which two Others leave.
+- **The order of the changes**: the new mulligan rule and eleven of the 19 cards give 92% of the gain in
+  plan success. Those eleven cost 41 €, and the 19 cost 83 €.
+
+### Tests
+
+- **3.2** decides now the number of lands. It used to say 38 or 39 for another deck, and the final deck
+  stayed at 36 without a clear reason.
+- **8.1** has one step more, and a new part, `lands`: how many, which ones, and in whose places. In
+  `run.py`, `FINAL` has the two new cards, and `until(7)` is the final deck of before.
+- **8.2** starts from the deck of step 7, which is the same as before, so its results do not change.
+
+### Documentation
+
+- **Tests and results**: the summary, sections 3.2 and 8, what is still open, and figures 1, 2, 12 and 13.
+- **Brainstorm**: the owner's conclusion is that its value is to find an answer at instant speed, in the middle
+  or at the end of the game. The simulator does not measure it, and the report says so in the summary, in 4.1
+  and in the decisions that are left. If it stays instead of Portent, the final deck loses 0.2 points of plan
+  success, and almost nothing with cards left. Opt and Planar Genesis are instants that look for a card too: if
+  the three stay, it loses 1.0 and 0.7.
+- **A correction in 2.4**: ramp is the glue of this deck for the plan, but not to have cards left, where
+  eight copies of Preordain give more than eight ramp pieces (55.3 and 50.1). And the test does not say if
+  ramp that does something else is better: that was only a deduction.
+
 ## Git agent (2026-12-28)
 
 The skill [git-agent](.claude/skills/git-agent/SKILL.md) takes a change to `main`, once each time that the owner calls it

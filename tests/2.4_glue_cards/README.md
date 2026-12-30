@@ -29,10 +29,10 @@
 
 **Conclusion**
 
-- **The glue of this deck is ramp, not draw.** More than half of the hands that the recommended mulligan rejects only lacked a ramp piece.
+- **For the plan, the glue of this deck is ramp.** More than half of the hands that the recommended mulligan rejects only lacked a ramp piece, and eight pieces more give 74.4, against 71.5 with eight copies of Preordain. **With cards left it is the other way round,** 50.1 against 55.3, because ramp empties the hand.
 - **Cheap draw is good here if it also chooses the card.** Eight spells that only draw a card help the plan (+2.4) and spend the hand (−1.0 with cards left). Eight copies of Preordain give +5.0 and +2.5, although a real deck can only have one. Neither saves more first hands. The same places still give more plan success, and as many cards left, when shared between lands, ramp and Bombs.
-- **The method of RL-GLUE-3 is the most useful part of the video.** Cards that are ramp and something else, such as Tangled Florahedron, are the ones that answer its question here.
+- **The method of RL-GLUE-3 is the most useful part of the video.** Its question has a clear answer here.
 
-**Limits.** The mulligan rule is demanding: it asks for ramp in almost every hand, so it is natural that ramp is what is missing. The simulator does not know what the eight Others were worth late in the game.
+**Limits.** The mulligan rule is demanding: it asks for ramp in almost every hand, so it is natural that ramp is what is missing. The simulator does not know what the eight Others were worth late in the game. It only counts the mana of a ramp piece, so the test does not say if ramp that does something else is better.
 
 Run it with `python tests/2.4_glue_cards/run.py` (10 seconds).

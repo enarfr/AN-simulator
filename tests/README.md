@@ -8,12 +8,12 @@ All the tests of the deck, in the order of a game. The number of a test is its s
 | --- | ---: | ---: | --- | --- |
 | 1. The starting point | 63.1 | 45.6 | [1.1 Mulligans, and what is missing](1.1_mulligan_count/README.md) · [1.2 One more card of each type](1.2_one_more_card/README.md) | [2.1 The best numbers of each type](2.1_deck_optimization/README.md) |
 | 2. The opening hand | 64.3 | 49.2 | [2.1 The hands that leave cards](2.1_deck_optimization/README.md) | [2.2 What goes to the bottom first](2.2_bottom_order/README.md) · [2.3 The same rule for every hand](2.3_keep_rule/README.md) · [2.4 What the bad hands lack](2.4_glue_cards/README.md) |
-| 3. The lands | 68.8 | 53.0 | [3.1 Colours and tapped lands](3.1_color_sources/README.md) | [3.2 How many lands](3.2_land_count/README.md) |
+| 3. The lands | 68.8 | 53.0 | [3.1 Colours and tapped lands](3.1_color_sources/README.md) · [3.2 How many lands](3.2_land_count/README.md) | |
 | 4. Turn 1: the draw cards | 69.4 | 53.5 | [4.1 Ranking of draw cards](4.1_draw_ranking/README.md) | [4.2 Cards that only scry](4.2_scry_cards/README.md) · [4.3 What the five of the deck add](4.3_one_mana_draw/README.md) |
 | 5. Turn 2: the ramp | 75.0 | 59.9 | [5.1 Ranking of ramp pieces](5.1_ramp_ranking/README.md) · [5.2 Landfall, and how many pieces](5.2_landfall_ramp/README.md) | [5.3 Ramp or draw](5.3_ramp_draw_split/README.md) |
 | 6. Turn 4: the Bombs | 77.7 | 62.1 | [6.1 Ranking of Bombs](6.1_bomb_ranking/README.md) · [6.2 Expensive cards](6.2_expensive_cards/README.md) | [6.3 The curve](6.3_mana_curve/README.md) |
 | 7. Turns 5 to 7: the answers | 79.7 | 63.6 | [7.1 How many answers](7.1_templates/README.md) | [7.2 What takes their places](7.2_interaction_swaps/README.md) · [7.3 Cards with two jobs](7.3_overlap_cards/README.md) |
-| 8. The final deck | 79.7 | 63.6 | [8.1 The 17 changes, in order](8.1_deck_changes/README.md) | [8.2 Spells that are also lands](8.2_new_categories/README.md) |
+| 8. The final deck, with 38 lands | 81.6 | 66.0 | [8.1 The 19 changes, in order](8.1_deck_changes/README.md) · [8.2 Spells that are also lands](8.2_new_categories/README.md) | |
 
 There are two more folders. [run_time](run_time/README.md) measures how fast the simulator is, and checks that its games do not change. [earlier_versions](earlier_versions/README.md) has the first tests, which used a simpler simulator.
 
@@ -60,6 +60,6 @@ The tests used to have a name without a number, and the first ones were notebook
 | `test_templates` | [7.1_templates](7.1_templates/README.md) |
 | `test_interaction_swaps` | [7.2_interaction_swaps](7.2_interaction_swaps/README.md) |
 | `test_overlap_cards` | [7.3_overlap_cards](7.3_overlap_cards/README.md) |
-| `test_deck_changes` | [8.1_deck_changes](8.1_deck_changes/README.md), with the 17 changes |
+| `test_deck_changes` | [8.1_deck_changes](8.1_deck_changes/README.md), with the 19 changes |
 | `test_new_categories` | [8.2_new_categories](8.2_new_categories/README.md), with today's simulator |
 | `test_run_time` | [run_time](run_time/README.md) |

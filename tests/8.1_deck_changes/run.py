@@ -10,6 +10,7 @@ they also know Search for Tomorrow and Utopia Sprawl. The parts:
     check       the same games with lib/optimization.py, for the decks without those two cards
     steps       the deck after each step
     options     what else could be done in each step
+    lands       the deck after step 7 with more lands: which ones, and in whose places
     changes     each change alone in today's deck, and what the final deck loses without it
     order       the changes one after another, from the one that adds most to the one that adds least
     final       the final deck with something different
@@ -27,7 +28,7 @@ import pieces
 from lib import optimization as simulator
 from lib.mana import bits
 from lib.optimization import B, D, L, O, R, real_deck, rule_policy, simulate
-from pieces import BOMBS4, BOMBS6, COMMANDER, DONE, HAND, LANDS4, PIECES, SIMULATOR, USEFUL4, make_deck
+from pieces import BOMBS4, BOMBS6, COMMANDER, DONE, HAND, LANDS4, PIECES, SIMULATOR, USEFUL4, make_deck, spell_land
 
 N, SEED = 2_000_000, 2027                                # the same games as tests/2.1_deck_optimization
 
@@ -50,14 +51,21 @@ RAMP = {"Explore": "Wild Growth", "Growth Spiral": "Utopia Sprawl", "Planar Gene
         "Twitching Doll": "The Earth King"}
 BOMBS = {"Koma, Cosmos Serpent": "Applied Geometry", "Gruff Triplets": "Biowaste Blob"}
 ANSWERS = {"Kenrith's Transformation": "Multiversal Recruitment", "Rapid Hybridization": "Tyranid Invasion"}
-FINAL = LANDS | DRAW | RAMP | BOMBS | ANSWERS
-# The Bombs that are not in data/candidates.txt. All that the simulator needs of them is their cost
-GENERIC = {"Multiversal Recruitment": ("B", 4, "U"), "Tyranid Invasion": ("B", 4, "G"), "The Earth King": ("B", 4, "G")}
+# Two lands more, in the places of two Others. To the simulator all the Others are the same card, so these names only hold the places:
+# the owner has not chosen which two leave
+PLACES = ["Combine Chrysalis", "Idol of Oblivion", "Up the Beanstalk", "Rhystic Study", "Toski, Bearer of Secrets"]
+MORE_LANDS = dict(zip(PLACES, ("Sink into Stupor", "Bridgeworks Battle")))
+FINAL = LANDS | DRAW | RAMP | BOMBS | ANSWERS | MORE_LANDS
+# The cards that are not in data/candidates.txt. All that the simulator needs of a Bomb is its cost, and of the two spells with a land on
+# the other face, the colour of the land and the cost of the spell
+GENERIC = {"Multiversal Recruitment": ("B", 4, "U"), "Tyranid Invasion": ("B", 4, "G"), "The Earth King": ("B", 4, "G"),
+           "Sink into Stupor": spell_land("U", 3), "Bridgeworks Battle": spell_land("G", 3)}
 MORE_BOMBS = [("B", 4, "U"), ("B", 4, "G")]              # any other Bombs of 4 mana
 AT_FIVE = {"Irenicus's Vile Duplication": ("B", 5, "U"), "The Earth King": ("B", 5, "G"), "Applied Geometry": ("B", 5, "GU"),
            "Biowaste Blob": ("B", 5, "GG"), "Multiversal Recruitment": ("B", 5, "U"), "Tyranid Invasion": ("B", 5, "G")}
 at_five = lambda changes: {old: AT_FIVE.get(new, new) for old, new in changes.items()}
 without = lambda changes, *names: {old: new for old, new in changes.items() if old not in names}
+swap = lambda old, new: f"{'an Other' if old in PLACES else old} -> {new}"
 
 COLUMNS = ("part", "step", "deck", "plan success", "with cards left", "commander on turn 3", "plan by turn 5", "second Bomb by turn 6",
            "fails: no commander on turn 3", "fails: no Bomb", "fails: no mana for the Bomb", "3 or more spare lands on turn 4",
@@ -107,7 +115,7 @@ def ideal(part, step, deck, changes, **mana):
 
 STEPS = [("today's deck", {}), ("the new mulligan", {}), ("four lands that enter untapped", LANDS), ("two draw cards", DRAW),
          ("seven ramp pieces become five better ones and two Bombs", RAMP), ("two expensive threats become Bombs of 4", BOMBS),
-         ("two answers become Bombs of 4", ANSWERS)]
+         ("two answers become Bombs of 4", ANSWERS), ("two Others become lands", MORE_LANDS)]
 
 
 def until(step):
@@ -184,24 +192,42 @@ def options():
     test(part, 7, "two answers more -> two Bombs of 4", now | ANSWERS | {"Beast Within": MORE_BOMBS[0], "Negate": MORE_BOMBS[1]})
 
 
+def lands():
+    """How many lands, from the 36 of the deck after step 7. Tangled Florahedron counts as one."""
+    part, now = "lands", until(7)
+    test(part, 8, "36 lands: the deck after step 7", now)
+    for k, how in enumerate(("a Forest instead of an Other", "two Forests instead of two Others", "three", "four", "five"), 1):
+        test(part, 8, f"{36 + k} lands: {how}", now | dict.fromkeys(PLACES[:k], "Forest"))
+    test(part, 8, "38 lands: a Forest and an Island instead of two Others", now | dict(zip(PLACES, ("Forest", "Island"))))
+    test(part, 8, "37 lands: a Forest instead of a Bomb", now | {"Twitching Doll": "Forest"})
+    test(part, 8, "38 lands: two Forests instead of two Bombs", now | {"Twitching Doll": "Forest", "Ilysian Caryatid": "Forest"})
+    test(part, 8, "37 lands: Sink into Stupor instead of an Other", now | dict(list(MORE_LANDS.items())[:1]))
+    test(part, 8, "38 lands: Sink into Stupor and Bridgeworks Battle instead of two Others", now | MORE_LANDS)
+    test(part, 8, "39 lands: the two, and a Forest instead of another Other", now | MORE_LANDS | {PLACES[2]: "Forest"})
+    test(part, 8, "40 lands: the two, and two Forests instead of two Others more", now | MORE_LANDS | dict.fromkeys(PLACES[2:4], "Forest"))
+    test(part, 8, "38 lands: the two instead of the two answers, that do not become Bombs", now | dict(zip(ANSWERS, MORE_LANDS.values())))
+    test(part, 8, "38 lands: two Forests instead of the two answers, that do not become Bombs", now | dict.fromkeys(ANSWERS, "Forest"))
+
+
 def changes():
-    """The mulligan and the seventeen cards: what each one adds to today's deck, and what the final deck loses without it."""
+    """The mulligan and the nineteen cards: what each one adds to today's deck, and what the final deck loses without it."""
     today, final = test("changes", 0, "today", {}, OLD_RULE), test("changes", 0, "final", FINAL)
     gain = {}
     for old, new in [("mulligan", "")] + list(FINAL.items()):
-        name = f"{old} -> {new}" if new else "the new mulligan"
+        name = swap(old, new) if new else "the new mulligan"
         first = test("changes", 0, f"only {name}", {old: new} if new else {}, OLD_RULE if new else NEW_RULE)
         last = test("changes", 0, f"without {name}", without(FINAL, old), NEW_RULE if new else OLD_RULE)
         gain[old] = [first[0] - today[0], first[1] - today[1], final[0] - last[0], final[1] - last[1]]
     print("\nPoints of plan success and with cards left: as the first change, as the last one, and the mean of the four")
     for old, values in sorted(gain.items(), key=lambda x: -sum(x[1])):
-        print(f"  {old:28}{FINAL.get(old, ''):28}", *(f"{v:+6.2f}" for v in values), f"{sum(values) / 4:+7.2f}", flush=True)
+        print(f"  {swap(old, FINAL.get(old, '')):58}", *(f"{v:+6.2f}" for v in values), f"{sum(values) / 4:+7.2f}", flush=True)
 
 
-# From the one that adds most to the one that adds least, in the mean of `changes`. The mulligan goes first, because it is free
-ORDER = ["Lotus Cobra", "Koma, Cosmos Serpent", "Kenrith's Transformation", "Rapid Hybridization", "Gruff Triplets", "Myriad Landscape",
-         "Explore", "Littjara Mirrorlake", "Mosswort Bridge", "Twitching Doll", "Planar Genesis", "Ilysian Caryatid", "Growth Spiral",
-         "Island", "Opt", "Brainstorm", "Fanatic of Rhonas"]
+# From the one that adds most to the one that adds least, in the mean of `changes`. The mulligan goes first, because it is free. The first
+# two PLACES are the Others that leave for Sink into Stupor and Bridgeworks Battle
+ORDER = ["Lotus Cobra", "Koma, Cosmos Serpent", "Kenrith's Transformation", PLACES[1], "Rapid Hybridization", "Gruff Triplets",
+         "Myriad Landscape", "Explore", PLACES[0], "Littjara Mirrorlake", "Mosswort Bridge", "Twitching Doll", "Planar Genesis",
+         "Ilysian Caryatid", "Growth Spiral", "Island", "Opt", "Brainstorm", "Fanatic of Rhonas"]
 assert sorted(ORDER) == sorted(FINAL)
 
 
@@ -211,7 +237,7 @@ def order():
     test("order", 0, "the new mulligan", {})
     for k, old in enumerate(ORDER, 1):
         done[old] = FINAL[old]
-        test("order", k, f"{old} -> {FINAL[old]}", done)
+        test("order", k, swap(old, FINAL[old]), done)
 
 
 def final():
@@ -219,15 +245,18 @@ def final():
     test(part, 8, "the final deck", FINAL)
     test(part, 8, "the six new Bombs cost 5", at_five(FINAL))
     test(part, 8, "without Misty Rainforest: the Island stays", without(FINAL, "Island"))
+    test(part, 8, "Brainstorm stays, instead of Portent", without(FINAL, "Brainstorm"))
+    test(part, 8, "the three instants that look for a card stay: Brainstorm, Opt and Planar Genesis", without(FINAL, "Brainstorm", "Opt", "Planar Genesis"))
     test(part, 8, "Fertile Ground is Into the North", FINAL | {"Fertile Ground": "Into the North"})
     test(part, 8, "15 ramp pieces: Into the North and Edge of Autumn instead of two Bombs", FINAL | {
         "Ilysian Caryatid": "Into the North", "Twitching Doll": "Edge of Autumn"})
     test(part, 8, "14 ramp pieces: Into the North instead of a Bomb", FINAL | {"Twitching Doll": "Into the North"})
     test(part, 8, "12 ramp pieces: another Bomb instead of Shared Roots", FINAL | {"Fanatic of Rhonas": MORE_BOMBS[0]})
     test(part, 8, "11 ramp pieces: and another one instead of Fertile Ground", FINAL | {"Fanatic of Rhonas": MORE_BOMBS[0], "Fertile Ground": MORE_BOMBS[1]})
-    test(part, 8, "37 lands: a Forest instead of a Bomb", FINAL | {"Twitching Doll": "Forest"})
-    test(part, 8, "38 lands: two Forests instead of two Bombs", FINAL | {"Twitching Doll": "Forest", "Ilysian Caryatid": "Forest"})
-    test(part, 8, "37 lands: a Forest instead of one of the Others", FINAL | {"Beast Within": "Forest"})
+    test(part, 8, "36 lands: the two Others stay", without(FINAL, *MORE_LANDS))
+    test(part, 8, "two Forests instead of the two spells with a land", FINAL | dict.fromkeys(MORE_LANDS, "Forest"))
+    test(part, 8, "39 lands: a Forest instead of a Bomb", FINAL | {"Twitching Doll": "Forest"})
+    test(part, 8, "39 lands: a Forest instead of one of the Others", FINAL | {PLACES[2]: "Forest"})
     test(part, 8, "Rampaging Baloths becomes a Bomb of 4 too", FINAL | {"Rampaging Baloths": MORE_BOMBS[1]})
     test(part, 8, "two answers more become Bombs of 4", FINAL | {"Beast Within": MORE_BOMBS[0], "Negate": MORE_BOMBS[1]})
     test(part, 8, "with today's mulligan", FINAL, OLD_RULE)
@@ -238,14 +267,14 @@ def final():
 
 
 if __name__ == "__main__":
-    PARTS = sys.argv[1:] or ["check", "steps", "options", "changes", "order", "final"]
+    PARTS = sys.argv[1:] or ["check", "steps", "options", "lands", "changes", "order", "final"]
     for name in PARTS:
         globals()[name]()
     table = HERE / "results.csv"
     if table.exists():
         with open(table, newline="") as f:
             rows = [r for r in csv.DictReader(f) if r["part"] not in PARTS] + rows
-    places = ["steps", "options", "changes", "order", "final"]
+    places = ["steps", "options", "lands", "changes", "order", "final"]
     with open(table, "w", newline="") as f:
         writer = csv.DictWriter(f, COLUMNS)
         writer.writeheader()

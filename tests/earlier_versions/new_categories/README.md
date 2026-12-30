@@ -1,6 +1,6 @@
 # Which new categories of cards help the plan?
 
-*A pilot from 26 December 2026. [Test 8.2](../../8.2_new_categories/README.md) repeats the spell-lands with today's simulator and the final deck. The rest is only here, and the numbers cannot be compared with those of the other tests, because the simulator has changed.*
+*A pilot from 26 December 2026. [Test 8.2](../../8.2_new_categories/README.md) repeats the spell-lands with today's simulator and the deck that step 7 of the study leaves. The rest is only here, and the numbers cannot be compared with those of the other tests, because the simulator has changed.*
 
 **Question.** The simulator knows lands, ramp, Bombs and draw spells. Is there another category that makes the plan work more often?
 
