@@ -11,7 +11,7 @@
 - **Tutor:** with spare mana, looks for a Bomb, or for ramp on turn 1 if there is none. Those of 1 mana are Worldly, Sylvan, Mystical and Personal Tutor, with what each one can find.
 - **Shield:** saves the commander if its mana is left when an opponent removes it.
 
-The *ten changes* were the proposal of those days. The four lands were already the ones of the [final deck](../../8.1_deck_changes/README.md). The other six cards that left were Fertile Ground, Ilysian Caryatid, Koma, Cosmos Serpent, Gruff Triplets, Kenrith's Transformation and Rapid Hybridization, and a Forest and five Bombs of 4 mana came in.
+The *ten changes* were the proposal of those days. The four lands were already the ones of today's [proposed deck](../../8.1_deck_changes/README.md). The other six cards that left were Fertile Ground, Ilysian Caryatid, Koma, Cosmos Serpent, Gruff Triplets, Kenrith's Transformation and Rapid Hybridization, and a Forest and five Bombs of 4 mana came in.
 
 **Result**
 

@@ -5,27 +5,27 @@ four,today,4 basics,70.93,50.21,84.11,88.89,68.98,15.88,5.34,7.86,5.42,6.63
 four,today,4 Bombs of 4 mana,71.12,54.54,79.72,89.76,76.41,20.28,2.81,5.79,3.02,6.59
 four,today,4 ramp pieces of 2 mana,67.93,47.53,82.58,88.29,68.0,17.41,4.95,9.71,3.21,6.63
 four,today,4 draw cards,66.94,49.74,81.19,88.26,69.17,18.8,4.69,9.57,3.23,6.55
-four,step 7,nothing,79.71,63.64,84.51,93.49,82.94,15.48,2.31,2.49,3.08,6.55
-four,step 7,4 spell-lands,83.19,67.91,87.12,95.4,85.74,12.88,2.08,1.85,2.83,6.63
-four,step 7,4 basics,83.69,62.04,87.55,95.49,86.06,12.44,2.06,1.81,5.63,6.63
-four,step 7,4 Bombs of 4 mana,82.38,65.55,84.73,95.04,89.27,15.27,1.09,1.25,3.13,6.57
-four,step 7,4 ramp pieces of 2 mana,84.13,62.58,88.48,95.38,85.84,11.51,1.9,2.46,3.31,6.66
-four,step 7,4 draw cards,81.98,63.47,85.94,95.2,86.62,14.06,1.74,2.22,3.33,6.55
-how many,step 7,1 spell-lands,80.8,64.95,85.38,94.13,83.82,14.62,2.26,2.32,3.01,6.57
-how many,step 7,2 spell-lands,81.59,65.97,85.93,94.55,84.46,14.06,2.2,2.15,2.95,6.59
-how many,step 7,3 spell-lands,82.54,67.09,86.67,95.06,85.2,13.32,2.14,2.0,2.89,6.61
-how many,step 7,4 spell-lands,83.19,67.91,87.12,95.4,85.74,12.88,2.08,1.85,2.83,6.63
-how many,step 7,5 spell-lands,84.04,68.86,87.75,95.83,86.39,12.24,2.01,1.71,2.78,6.64
-how many,step 7,6 spell-lands,84.6,69.56,88.11,96.11,86.88,11.88,1.94,1.58,2.73,6.66
+four,step 7,nothing,79.67,63.56,84.47,93.49,82.9,15.52,2.3,2.51,3.09,6.55
+four,step 7,4 spell-lands,83.15,67.82,87.07,95.39,85.71,12.92,2.07,1.86,2.84,6.63
+four,step 7,4 basics,83.65,61.94,87.52,95.48,86.02,12.47,2.06,1.81,5.66,6.63
+four,step 7,4 Bombs of 4 mana,82.34,65.47,84.69,95.04,89.24,15.3,1.09,1.26,3.14,6.57
+four,step 7,4 ramp pieces of 2 mana,84.06,62.47,88.43,95.36,85.8,11.56,1.9,2.47,3.32,6.66
+four,step 7,4 draw cards,81.92,63.4,85.89,95.19,86.6,14.1,1.74,2.24,3.35,6.55
+how many,step 7,1 spell-lands,80.75,64.86,85.33,94.11,83.78,14.66,2.25,2.33,3.03,6.57
+how many,step 7,2 spell-lands,81.54,65.88,85.89,94.55,84.43,14.11,2.19,2.16,2.96,6.59
+how many,step 7,3 spell-lands,82.49,67.0,86.63,95.05,85.17,13.36,2.13,2.01,2.9,6.61
+how many,step 7,4 spell-lands,83.15,67.82,87.07,95.39,85.71,12.92,2.07,1.86,2.84,6.63
+how many,step 7,5 spell-lands,83.99,68.79,87.71,95.82,86.37,12.29,2.0,1.72,2.79,6.64
+how many,step 7,6 spell-lands,84.56,69.49,88.08,96.1,86.85,11.92,1.93,1.59,2.74,6.66
 owner,today,Sink into Stupor,65.74,50.78,80.5,86.09,65.12,19.5,5.6,9.17,2.91,6.57
 owner,today,"Sink into Stupor, Bridgeworks Battle",67.44,52.57,81.69,87.18,66.42,18.3,5.53,8.73,2.83,6.59
 owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise",69.02,54.21,82.78,88.13,67.59,17.21,5.45,8.32,2.76,6.61
 owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration",70.27,55.52,83.48,88.81,68.49,16.51,5.35,7.87,2.7,6.63
 owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Turntimber Symbiosis",70.52,55.73,83.77,89.0,68.69,16.22,5.36,7.9,2.7,6.63
 owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration, Turntimber Symbiosis",71.74,56.98,84.44,89.65,69.6,15.55,5.25,7.47,2.64,6.64
-owner,step 7,Sink into Stupor,80.54,64.73,85.11,93.97,83.64,14.88,2.25,2.32,3.01,6.57
-owner,step 7,"Sink into Stupor, Bridgeworks Battle",81.59,65.97,85.93,94.56,84.47,14.06,2.2,2.15,2.95,6.59
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise",82.54,67.09,86.68,95.06,85.2,13.32,2.14,2.0,2.89,6.61
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration",83.19,67.91,87.11,95.4,85.74,12.88,2.08,1.85,2.83,6.63
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Turntimber Symbiosis",83.41,68.09,87.34,95.51,85.87,12.66,2.08,1.85,2.83,6.63
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration, Turntimber Symbiosis",84.04,68.87,87.75,95.83,86.4,12.24,2.01,1.71,2.78,6.64
+owner,step 7,Sink into Stupor,80.49,64.64,85.07,93.96,83.6,14.93,2.25,2.34,3.02,6.57
+owner,step 7,"Sink into Stupor, Bridgeworks Battle",81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
+owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise",82.5,67.01,86.63,95.05,85.17,13.36,2.13,2.01,2.9,6.61
+owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration",83.15,67.83,87.07,95.38,85.71,12.92,2.07,1.86,2.84,6.63
+owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Turntimber Symbiosis",83.37,68.02,87.3,95.5,85.84,12.7,2.07,1.86,2.84,6.63
+owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration, Turntimber Symbiosis",83.99,68.79,87.71,95.82,86.37,12.29,2.0,1.72,2.79,6.64

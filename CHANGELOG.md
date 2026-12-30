@@ -1,47 +1,69 @@
 # Changelog
 
-## 38 lands in the final deck, and what Brainstorm is worth later (2026-12-30)
+## The proposed deck, type by type (2026-12-30)
 
-The deck that the study proposes has now 38 lands, two more than today's. The owner has accepted the
-number, but not the cards one by one, and the decklist does not change.
+The last section of *Tests and results* is no longer a closed list of changes. It has how many cards of each type the deck
+should have, how many leave and how many come in, and the ranking of each type, so that the owner can decide the changes one
+by one. The decklist does not change.
+
+### What the owner has decided
+
+- **The new mulligan rule** will be used.
+- **38 lands**, two more than today's, are the suggestion for the upgrade.
+- **Koma, Cosmos Serpent stays**, because it finishes games. In its place, another Other leaves for Applied Geometry.
+- **Twitching Doll stays**, because it is ramp that also makes tokens. Shared Roots does not come in.
 
 ### Results
 
-Plan success, and with cards left, in the deck that step 7 leaves, with Forests in place of Others:
+| | Lands | Ramp | Bombs | Draw | Others |
+|---|---|---|---|---|---|
+| Today | 36 | 15 | 17 | 5 | 27 |
+| Leave / come in | 4 / 6 | 6 / 4 | 0 / 6 | 2 / 2 | 6 / 2 |
+| **Proposed** | **38** | **13** | **23** | **5** | **23** |
 
-| Lands | Plan success / with cards left | 3 or more spare lands on turn 4 |
-|---|---|---|
-| 36 (today) | 79.7 / 63.6 | 3.1 |
-| 37 | 81.0 / 63.7 | 3.6 |
-| **38** | 82.2 / 63.5 | 4.2 |
-| 39 | 83.2 / 63.1 | 4.9 |
-| 40 | 84.2 / 62.5 | 5.6 |
+- **The proposed deck** changes 18 cards. With the new hands, plan success and success with cards left go from
+  63.1 / 45.6 to 81.5 / 65.9. If six cards are only kept with a ramp piece, it gets 83.1 / 65.9.
+- **The number of lands**, in the deck that step 7 leaves, with Forests in place of Others:
 
-- **The final deck** has two cards more that change, 19 in all: Sink into Stupor and Bridgeworks Battle,
-  two spells that are also lands, in the places of two Others. It goes from 79.7 / 63.6 to 81.6 / 66.0.
-  The two cards are a suggestion, and the owner has to choose which two Others leave.
-- **The order of the changes**: the new mulligan rule and eleven of the 19 cards give 92% of the gain in
-  plan success. Those eleven cost 41 €, and the 19 cost 83 €.
+  | Lands | Plan success / with cards left | 3 or more spare lands on turn 4 |
+  |---|---|---|
+  | 36 (today) | 79.7 / 63.6 | 3.1 |
+  | 37 | 80.9 / 63.6 | 3.6 |
+  | **38** | 82.1 / 63.4 | 4.2 |
+  | 39 | 83.2 / 63.0 | 4.9 |
+  | 40 | 84.2 / 62.4 | 5.6 |
+
+  The two new ones are a suggestion: Sink into Stupor and Bridgeworks Battle, two spells that are also lands.
+- **Search for Tomorrow and Utopia Sprawl** are the weakest of the four new ramp pieces. With two land searchers of two mana
+  in their places, such as Shared Roots and Into the North, the proposed deck gains 0.8 points of plan success, and 0.8 with cards left.
+- **Brainstorm**: the owner's conclusion is that its value is to find an answer at instant speed, in the middle or at the end
+  of the game. The simulator does not measure it, and the report says so. If it stays instead of Portent, the proposed deck
+  loses 0.3 points of plan success. If Opt and Planar Genesis, the other two instants that look for a card, stay too, it
+  loses 1.0, and 0.8 with cards left.
 
 ### Tests
 
-- **3.2** decides now the number of lands. It used to say 38 or 39 for another deck, and the final deck
-  stayed at 36 without a clear reason.
-- **8.1** has one step more, and a new part, `lands`: how many, which ones, and in whose places. In
-  `run.py`, `FINAL` has the two new cards, and `until(7)` is the final deck of before.
-- **8.2** starts from the deck of step 7, which is the same as before, so its results do not change.
+- **5.4** is new: ramp that also makes creatures or tokens. Twitching Doll is as good for the plan as Shared Roots, and it
+  leaves more creatures.
+- **Utopia Sprawl** could make green or blue in each turn, and the real card only makes the colour that was chosen when it
+  entered. Now it makes blue. In the ranking of 5.1 it goes from 144 to 131, and it is still the fourth. In the deck
+  of each step, the percentages change by less than 0.1 points. 5.1, 8.1 and 8.2 were run again.
+- **3.2** decides now the number of lands. It used to say 38 or 39 for another deck, and the study stayed at 36 without a
+  clear reason.
+- **6.2** counts Koma, Cosmos Serpent as a finisher. One of the four is ready by turn 7 in 23.8% of the games, instead of
+  18.7% with three.
+- **8.1** has one step more, and two new parts. `lands` looks at how many, which ones and in whose places, and `types` at what
+  one more card of each type is worth. Its README has the 18 changes in order, with their prices, and the 99 cards.
 
 ### Documentation
 
-- **Tests and results**: the summary, sections 3.2 and 8, what is still open, and figures 1, 2, 12 and 13.
-- **Brainstorm**: the owner's conclusion is that its value is to find an answer at instant speed, in the middle
-  or at the end of the game. The simulator does not measure it, and the report says so in the summary, in 4.1
-  and in the decisions that are left. If it stays instead of Portent, the final deck loses 0.2 points of plan
-  success, and almost nothing with cards left. Opt and Planar Genesis are instants that look for a card too: if
-  the three stay, it loses 1.0 and 0.7.
-- **A correction in 2.4**: ramp is the glue of this deck for the plan, but not to have cards left, where
-  eight copies of Preordain give more than eight ramp pieces (55.3 and 50.1). And the test does not say if
-  ramp that does something else is better: that was only a deduction.
+- **Tests and results**: the summary, section 8, the new section 5.4, what is still open, and figures 1, 2, 9 and 12. The
+  figure with the changes one by one is no longer there.
+- **A correction in 2.4**: ramp is the glue of this deck for the plan, but not to have cards left, where eight copies of
+  Preordain give more than eight ramp pieces (55.3 and 50.1). And the test does not say if ramp that does something else is
+  better: that was only a deduction.
+- **Knowledge library**: the owner's new answers, and the numbers that depend on them.
+- **Optimization report**: it no longer repeats the numbers of the proposed deck. They are in *Tests and results*.
 
 ## Git agent (2026-12-28)
 

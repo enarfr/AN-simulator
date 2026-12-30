@@ -83,7 +83,7 @@ PIECES = {
     "Sylvan Caryatid": (2, source("G", "GU", False)), "Bloom Tender": (2, source("G", "G", False)),
     "Fanatic of Rhonas": (2, source("G", "G", False)), "Lotus Cobra": (2, {"cost": "G", "rule": "landfall", "makes": "GU", "ready": True}),
     "Shimmerwilds Growth": (2, source("G", "U", False)), "Wolfwillow Haven": (2, source("G", "G", False)),
-    # only for second_function.py: ramp that is, or makes, a creature or a token
+    # only for test 5.4: ramp that is, or makes, a creature or a token
     "Nest Invader": (2, FIRST | {"cost": "G"}), "Prosperous Innkeeper": (2, FIRST | {"cost": "G"}), "Gala Greeters": (2, FIRST | {"cost": "G"}),
     "Gilded Goose": (1, FIRST | {"cost": "G"}), "Badgermole Cub": (2, source("G", "G", False)), "Wall of Roots": (2, source("G", "G", True)),
     "Tender Wildguide": (2, source("G", "GU", False)), "Twitching Doll": (2, source("G", "GU", False)),

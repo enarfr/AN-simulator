@@ -1,15 +1,15 @@
 # Test 5.4. Which ramp pieces add most, if their creatures and tokens count too?
 
-*Step 5, the ramp of turn 2. All the tests are in [their index](../README.md).*
+*Step 5, the ramp of turn 2. It supports the choice of pieces. The whole study is in [Tests and results](../../manuals/test-results.md#54-what-if-the-creatures-of-a-ramp-piece-count-too), and all the tests are in [their index](../README.md).*
 
 **Question.** Test 2.4 suggests that the glue of this deck is ramp that does something else. The deck wants many creatures, tokens that its commander doubles and, after that, landfall. Test 5.1 only counts the mana of a piece. Which ones are the best if the creatures that they leave count too?
 
-**Test.** The candidates come from Scryfall: green, blue and colourless cards of 2 mana or less, legal in Commander, that give mana or lands and are or make a creature or a token. Each one takes the place of Shared Roots in the proposed deck of [test 8.1](../8.1_deck_changes/README.md), and is compared with a card that does nothing in the same 600,000 games. Search for Tomorrow and Utopia Sprawl are measured in their own place. The impact has two parts:
+**Test.** The candidates come from Scryfall: green, blue and colourless cards of 2 mana or less, legal in Commander, that give mana or lands and are or make a creature or a token. Each one takes the place of Shared Roots in the deck that [test 8.1](../8.1_deck_changes/README.md) proposed on 28 December 2026, with 36 lands, where Shared Roots was in the place of Twitching Doll. It is compared with a card that does nothing in the same 600,000 games. Search for Tomorrow and Utopia Sprawl are measured in their own place. The impact has two parts:
 
 - **Speed** is the pressure of [test 5.1](../5.1_ramp_ranking/README.md).
 - **Creatures**: each one counts as half a mana of threat, times the attacks that it still has. This value is an assumption. The size of the creature does not count.
 
-Rampant Growth has a speed of 100. The impact is the mean of a game without a board wipe and one with it after turn 5.
+Rampant Growth has a speed of 100. A piece without creatures has an impact 2 or 3 points lower than its speed: with one more piece to cast, the other ramp creatures of the deck come a little later. The impact is the mean of a game without a board wipe and one with it after turn 5.
 
 **Result**
 
@@ -44,7 +44,7 @@ The best ones in whole decks:
 
 | Deck | Plan success | With cards left | Creatures from the new ramp, per game |
 | --- | ---: | ---: | ---: |
-| the proposed deck | 79.6 | 63.6 | 0.14 |
+| the deck proposed on 28 December | 79.6 | 63.6 | 0.14 |
 | Twitching Doll instead of Shared Roots | 79.7 | 63.6 | 0.50 |
 | Studious First-Year instead of Shared Roots | 78.6 | 62.8 | 0.28 |
 | Tender Wildguide instead of Shared Roots | 79.7 | 63.6 | 0.30 |
@@ -60,7 +60,7 @@ The best ones in whole decks:
 
 **Conclusion**
 
-- **Twitching Doll should stay, in the place of Shared Roots.** The plan works as often, and it leaves more creatures than any other cheap change: it becomes Spiders, twice as many with the commander in play.
+- **Twitching Doll should stay, in the place of Shared Roots.** The plan works as often, and it leaves more creatures than any other cheap change: it becomes Spiders, twice as many with the commander in play. The owner decided on 30 December 2026 that it stays, and the proposed deck has it now.
 - **Studious First-Year is high in the ranking, but loses a point of plan success.** Its land needs three mana in all.
 - **Ramp that gives its mana only once, or needs other creatures first, is too slow**: Nest Invader, Prosperous Innkeeper, Gala Greeters, Biomechan Engineer, Coiling Oracle, Springleaf Drum, Jaspera Sentinel and Cryptolith Rite.
 - **The order depends on what a creature is worth.** If it is worth nothing, the pieces that look for a land and the Auras go first. The file ranking.csv also has the impact if a creature is worth one mana.

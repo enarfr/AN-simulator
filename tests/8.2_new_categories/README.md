@@ -1,6 +1,6 @@
 # Test 8.2. Is there a card that is a land and something more?
 
-*Step 8, the final deck. It chooses its two new lands, and looks at what could come next. The whole study is in [Tests and results](../../manuals/test-results.md#82-which-lands-and-what-could-come-next), and all the tests are in [their index](../README.md).*
+*Step 8, the proposed deck. It chooses its two new lands, and looks at what could come next. The whole study is in [Tests and results](../../manuals/test-results.md#82-which-spells-can-also-be-lands), and all the tests are in [their index](../README.md).*
 
 **Question.** After step 7, what fails most is still the commander on turn 3, and the deck needs two lands more ([Test 3.2](../3.2_land_count/README.md)). More lands or more ramp would help, but they empty the hand. Do the spells that have a land on the other face do both things?
 
@@ -13,39 +13,39 @@ Four of them take the places of four Others, in today's deck and in the one that
 | Four Others become... | Today's deck: plan success | With cards left | Commander late | After step 7: plan success | With cards left | Commander late |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | *Nothing changes* | 64.3 | 49.2 | 20.4 | 79.7 | 63.6 | 15.5 |
-| **Spell-lands** | 70.2 | 55.5 | 16.5 | 83.2 | 67.9 | 12.9 |
-| Basic lands | 70.9 | 50.2 | 15.9 | 83.7 | 62.0 | 12.4 |
-| 4-mana Bombs | 71.1 | 54.5 | 20.3 | 82.4 | 65.5 | 15.3 |
-| 2-mana ramp pieces | 67.9 | 47.5 | 17.4 | 84.1 | 62.6 | 11.5 |
-| One-mana draw cards | 66.9 | 49.7 | 18.8 | 82.0 | 63.5 | 14.1 |
+| **Spell-lands** | 70.3 | 55.5 | 16.5 | 83.1 | 67.8 | 12.9 |
+| Basic lands | 70.9 | 50.2 | 15.9 | 83.7 | 61.9 | 12.5 |
+| 4-mana Bombs | 71.1 | 54.5 | 20.3 | 82.3 | 65.5 | 15.3 |
+| 2-mana ramp pieces | 67.9 | 47.5 | 17.4 | 84.1 | 62.5 | 11.6 |
+| One-mana draw cards | 66.9 | 49.7 | 18.8 | 81.9 | 63.4 | 14.1 |
 
 With more or fewer spell-lands in the deck of step 7, half of each colour:
 
 | Spell-lands | Plan success | With cards left |
 | ---: | ---: | ---: |
 | 0 | 79.7 | 63.6 |
-| 1 | 80.8 | 65.0 |
-| 2 | 81.6 | 66.0 |
-| 3 | 82.5 | 67.1 |
-| 4 | 83.2 | 67.9 |
-| 5 | 84.0 | 68.9 |
-| 6 | 84.6 | 69.6 |
+| 1 | 80.8 | 64.9 |
+| 2 | 81.5 | 65.9 |
+| 3 | 82.5 | 67.0 |
+| 4 | 83.1 | 67.8 |
+| 5 | 84.0 | 68.8 |
+| 6 | 84.6 | 69.5 |
 
-These are the five that the owner has not ruled out, added one after another in place of Others. With the first two, the deck of step 7 has 38 lands and is the final deck of the study:
+These are the five that the owner has not ruled out, added one after another in place of Others. With the first two, the deck of step 7 has 38 lands and is the one that the study proposes:
 
 | Spell-lands | Today's deck: plan success | With cards left | After step 7: plan success | With cards left |
 | --- | ---: | ---: | ---: | ---: |
 | *None* | 64.3 | 49.2 | 79.7 | 63.6 |
-| Sink into Stupor | 65.7 | 50.8 | 80.5 | 64.7 |
-| **The same, and Bridgeworks Battle: the final deck** | 67.4 | 52.6 | 81.6 | 66.0 |
-| The same, and Disciple of Freyalise | 69.0 | 54.2 | 82.5 | 67.1 |
-| The same, and Sea Gate Restoration | 70.3 | 55.5 | 83.2 | 67.9 |
-| Turntimber Symbiosis instead of Sea Gate Restoration | 70.5 | 55.7 | 83.4 | 68.1 |
-| All five | 71.7 | 57.0 | 84.0 | 68.9 |
+| Sink into Stupor | 65.7 | 50.8 | 80.5 | 64.6 |
+| **The same, and Bridgeworks Battle: the proposed deck** | 67.4 | 52.6 | 81.5 | 65.9 |
+| The same, and Disciple of Freyalise | 69.0 | 54.2 | 82.5 | 67.0 |
+| The same, and Sea Gate Restoration | 70.3 | 55.5 | 83.1 | 67.8 |
+| Turntimber Symbiosis instead of Sea Gate Restoration | 70.5 | 55.7 | 83.4 | 68.0 |
+| All five | 71.7 | 57.0 | 84.0 | 68.8 |
 
 **Conclusion**
 
-- **Spell-lands are the best lands to add.** They help the plan almost as much as four basics, and they are the ones that leave the most cards. So the two lands that the final deck needs can be Sink into Stupor and Bridgeworks Battle.
+- **Spell-lands are the best lands to add.** They help the plan almost as much as four basics, and they are the ones that leave the most cards. So the two lands that the proposed deck needs can be Sink into Stupor and Bridgeworks Battle.
 - **They repair what the deck lacks.** With four, the commander is late in 12.9% of the games instead of 15.5%.
 - **Each one adds between 0.6 and 1.1 points of plan success,** and between 0.7 and 1.3 with cards left, up to the six that were tried.
 - **Which ones they are hardly matters for the plan.** The simulator only sees the colour of the land and the cost of the spell.

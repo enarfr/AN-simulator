@@ -35,7 +35,7 @@ All the rules are by the same author, so most of these are changes of mind or di
 
 | Question | What they say | What to use |
 | --- | --- | --- |
-| How many lands | RL-LAND-2: 40. RL-RAMP-4: 36. RL-RATIO-1 and RL-CUT-3, the latest: 38 | 38, and the proposed deck has them. Each land up to 38 adds more than a point of plan success if it takes the place of an Other, and from 39 on fewer games have cards left ([test](../tests/3.2_land_count/README.md)). In the place of a Bomb of 4 mana, one more land gains 0.4 points and loses 0.6 with cards left ([test](../tests/8.1_deck_changes/README.md)) |
+| How many lands | RL-LAND-2: 40. RL-RAMP-4: 36. RL-RATIO-1 and RL-CUT-3, the latest: 38 | 38, and the proposed deck has them. Each land up to 38 adds more than a point of plan success if it takes the place of an Other, and from 39 on fewer games have cards left ([test](../tests/3.2_land_count/README.md)). In the place of a Bomb of 4 mana, one more land gains 0.3 points and loses 0.7 with cards left ([test](../tests/8.1_deck_changes/README.md)) |
 | May a land leave for ramp or draw? | RL-RAMP-5 and RL-CUT-3: never. Frank Karsten, their source: one for every three or four cheap spells | Not one for one: in the [test](../tests/3.2_land_count/README.md) it loses with both. Karsten's exchange loses between 0.5 and 0.8 points with spells that only draw a card. It gains between 0.4 and 1.1 with others like Preordain, that also choose it, and 2 or 3 with ramp, because most of the places come from Others |
 | How many lands may enter tapped | RL-LAND-5: up to a quarter. Our [test](../tests/3.1_color_sources/README.md): each one costs about 1.1 points of plan success | As few as possible. Each one has to earn its place with what else it does. The three that always enter tapped do not: their owner never uses their abilities |
 | How many answers | RL-REMOVAL-2: 12 to 18. RL-COUNTER-2: about 12. RL-CUT-5: 8 to 12, and the first thing to cut | 12, which is where cutting stops paying ([test](../tests/7.1_templates/README.md)). The deck has 15, 4 of them also Bombs, so two or three can leave. The first ones are the removal for a single creature |
@@ -84,30 +84,32 @@ What the videos say, tried on this deck, in the order of a game. Each folder has
 | What does each template give? How many answers? | Each version is better than the one before, except the one of July 2025. 12 answers | [7.1_templates](../tests/7.1_templates/README.md) |
 | What if answers leave, or become counterspells? | Each one that leaves gives 0.6 or 0.7 points if it becomes a Bomb, and about 1.5 if it becomes a land or a ramp piece. Counterspells in place of Others cost nothing | [7.2_interaction_swaps](../tests/7.2_interaction_swaps/README.md) |
 | How much is a card with two jobs worth? | Almost two cards if there are few of them, and one and a half if there are many | [7.3_overlap_cards](../tests/7.3_overlap_cards/README.md) |
-| Which cards should change, with the owner's answers? | 19. With the new mulligan rule, plan success goes from 63.1 to 81.6 | [8.1_deck_changes](../tests/8.1_deck_changes/README.md) |
+| Which cards should change, with the owner's answers? | The study proposes 18, and the owner decides them one by one. With them and the new mulligan rule, plan success goes from 63.1 to 81.5 | [8.1_deck_changes](../tests/8.1_deck_changes/README.md) |
 
 ## The owner's answers
 
-The videos left six doubts that only the owner of the deck could settle. These are the answers, of 23, 24 and 27 December 2026. The points are of plan success, measured step by step in [8.1_deck_changes](../tests/8.1_deck_changes/README.md).
+The videos left six doubts that only the owner of the deck could settle. These are the answers, of 23, 24, 27 and 30 December 2026. The points are of plan success, measured step by step in [8.1_deck_changes](../tests/8.1_deck_changes/README.md).
 
 | Question | Answer | What it changes |
 | --- | --- | --- |
 | On which turn are the games decided? | On turn 6 or 7 | There is no time for nine cards of 6 or more mana: on turn 6, 44% of the games have one stuck in hand ([test](../tests/6.2_expensive_cards/README.md)). RL-COUNTER-3 asks for 8 counterspells, and the deck has 7 |
-| Which expensive cards are untouchable? | Avenger of Zendikar, Hornet Queen, Craterhoof Behemoth, Somberwald Beastmaster, Ezuri's Predation and Season of Weaving | Koma, Cosmos Serpent and Gruff Triplets can become Bombs of 4 mana: +2.7. Rampaging Baloths is not on the list either, but it is one of the three landfall cards |
+| Which expensive cards are untouchable? | Avenger of Zendikar, Hornet Queen, Craterhoof Behemoth, Somberwald Beastmaster, Ezuri's Predation, Season of Weaving and Koma, Cosmos Serpent | Gruff Triplets can become a Bomb of 4 mana: +1.4. Rampaging Baloths is not on the list either, but it is one of the three landfall cards |
 | How much removal do the tables demand? | The other players also stop threats | About 12 answers are enough. Kenrith's Transformation and Rapid Hybridization can become Bombs of 4 mana: +2.0 |
-| What is a spare ramp piece worth late in the game? | Ramp is there to bring lands, because of landfall. That is why there are no mana rocks. It never costs more than 2 mana, and the pieces that need another land in hand should leave. The ones of 1 mana have to bring something else, because creatures die in a board wipe | 12 or 13 pieces fit best ([test](../tests/5.2_landfall_ramp/README.md)). Explore, Growth Spiral, Planar Genesis, Lotus Cobra and three creatures leave, and five better pieces and two Bombs of 4 mana come in: +5.6 ([test](../tests/5.1_ramp_ranking/README.md)) |
+| What is a spare ramp piece worth late in the game? | Ramp is there to bring lands, because of landfall. That is why there are no mana rocks. It never costs more than 2 mana, and the pieces that need another land in hand should leave. The ones of 1 mana have to bring something else, because creatures die in a board wipe | 12 or 13 pieces fit best ([test](../tests/5.2_landfall_ramp/README.md)). Explore, Growth Spiral, Planar Genesis, Lotus Cobra and two creatures leave, and four better pieces and two Bombs of 4 mana come in: +5.5 ([test](../tests/5.1_ramp_ranking/README.md)) |
 | Are the abilities of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape used? | Never | The three can leave |
 | Would more untapped dual lands be welcome? | Yes: Willowrush Verge, Waterlogged Grove and Barkchannel Pathway in those three places, and Misty Rainforest instead of an Island | +4.5 with the four |
 
-Three more things to remember when choosing cards:
+Five more things to remember when choosing cards:
 
 - For the new Bombs, the owner prefers the best ones. Landfall is an extra.
 - Ezuri's Predation is a board wipe that leaves this deck ahead, because the commander doubles its tokens and only one of each two fights. Season of Weaving and Craterhoof Behemoth finish the game, and Somberwald Beastmaster makes blocking a bad idea.
+- Koma, Cosmos Serpent also finishes the game. With the commander in play there are eight of its 3/3 by the owner's next turn, and it protects itself.
+- Twitching Doll stays, because it is ramp that also makes tokens. The owner doubts that three landfall cards are enough to prefer ramp that brings a land late in the game.
 - The value of Brainstorm is to find an answer at instant speed, in the middle or at the end of the game. The simulator does not measure it: in the [ranking](../tests/4.1_draw_ranking/README.md), it is only 21st because of what it does on turn 1.
 
-**How many lands?** On 30 December 2026 the owner accepted 38 as the suggestion for the upgrade.
+**The mulligan and the lands.** On 30 December 2026 the owner decided to use the new mulligan rule, and accepted 38 lands as the suggestion for the upgrade.
 
-**Still for the owner to decide:** the 19 changes themselves, the new mulligan rule, which Bombs come in, and which two Others leave for the lands.
+**Still for the owner to decide:** the changes, one by one. [Tests and results](../manuals/test-results.md#8-the-proposed-deck) has the number of cards of each type, and the rankings to choose them.
 
 ## Videos
 

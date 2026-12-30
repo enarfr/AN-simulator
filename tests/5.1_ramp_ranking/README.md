@@ -42,8 +42,8 @@ To compare, a land from the hand and mana that is not a land:
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Birds of Paradise | 222 | 185 | 200 | 216 | +18.5 |
 | Llanowar Elves | 190 | 160 | 177 | 186 | +16.3 |
-| Utopia Sprawl | 177 | 147 | 158 | 169 | +12.2 |
 | Arcane Signet | 173 | 152 | 146 | 171 | +10.9 |
+| Utopia Sprawl | 158 | 133 | 145 | 151 | +10.8 |
 | Fertile Ground | 105 | 104 | 104 | 105 | +7.0 |
 | Explore | 37 | 39 | 42 | 39 | +2.6 |
 | Growth Spiral | 21 | 25 | 30 | 23 | +1.4 |
@@ -82,7 +82,7 @@ Plan success in those hands, with any of the four draw cards of 1 mana. The stan
 | --- | ---: | ---: | ---: | ---: |
 | Birds of Paradise | 83.2 | 76.3 | 63.8 | 54.8 |
 | Llanowar Elves | 82.2 | 76.3 | 63.4 | 55.0 |
-| Utopia Sprawl | 83.3 | 79.8 | 63.4 | 58.0 |
+| Utopia Sprawl | 82.3 | 75.8 | 62.7 | 54.4 |
 | Search for Tomorrow | 78.1 | 42.5 | 59.3 | 27.2 |
 
 With Birds of Paradise, ramp first wins with 2 lands in hand (80.4 against 67.5), with 3 (86.3 against 80.5) and with 4 or more (81.5 against 79.2).
@@ -93,7 +93,7 @@ What each piece adds to plan success if it is in hand on turn 1:
 | --- | ---: | ---: |
 | Birds of Paradise | +20.3 | +18.1 |
 | Llanowar Elves | +16.6 | +16.2 |
-| Utopia Sprawl | +13.7 | +11.8 |
+| Utopia Sprawl | +12.2 | +10.5 |
 | Search for Tomorrow | +7.8 | +11.0 |
 | Rampant Growth (2 mana) | +7.0 | +6.8 |
 
@@ -103,7 +103,7 @@ Plan success of the deck with one, two or three copies, in the place of Explore,
 | --- | ---: | ---: | ---: |
 | Birds of Paradise | 64.9 | 66.6 | 68.4 |
 | Llanowar Elves | 64.6 | 66.1 | 67.8 |
-| Utopia Sprawl | 64.3 | 65.4 | 66.6 |
+| Utopia Sprawl | 64.1 | 65.0 | 66.1 |
 | Search for Tomorrow | 63.9 | 64.5 | 64.9 |
 | Rampant Growth (2 mana) | 63.6 | 64.1 | 64.9 |
 
@@ -122,7 +122,7 @@ Run it with `python tests/5.1_ramp_ranking/one_mana.py` (about 4 minutes on 4 co
 | Sol Ring | 1 |  | **446** | 583 | 350 | 384 | 508 |
 | Wild Growth | 1 |  | **170** | 215 | 140 | 159 | 190 |
 | Arcane Signet | 2 |  | **151** | 173 | 135 | 139 | 161 |
-| Utopia Sprawl | 1 |  | **144** | 177 | 122 | 141 | 159 |
+| Utopia Sprawl | 1 |  | **131** | 159 | 112 | 131 | 143 |
 | Search for Tomorrow | 1 |  | **119** | 137 | 106 | 115 | 127 |
 | Nature's Lore | 2 |  | **119** | 126 | 114 | 119 | 122 |
 | Three Visits | 2 |  | **119** | 126 | 114 | 119 | 122 |
@@ -160,30 +160,31 @@ The proportion, with the 15 places of today or with 13. The pieces enter in this
 | 15, today | 0 | 63.1 | 45.6 | 11.88 | 11.61 | 11.75 | 5.96 |
 | 15 | 0 | 63.1 | 45.0 | 11.94 | 12.23 | 12.09 | 6.46 |
 | 15 | 1 | 64.9 | 46.4 | 12.11 | 12.32 | 12.22 | 6.54 |
-| 15 | 2 | 66.4 | 47.6 | 12.26 | 12.39 | 12.32 | 6.59 |
-| 15 | 3 | 67.1 | 48.1 | 12.32 | 12.41 | 12.36 | 6.61 |
-| 15 | 4 | 68.3 | 49.1 | 12.44 | 12.32 | 12.38 | 6.52 |
-| 15 | 5 | 69.2 | 49.9 | 12.52 | 12.23 | 12.38 | 6.42 |
-| 15 | 6 | 69.9 | 50.4 | 12.58 | 12.12 | 12.35 | 6.32 |
-| 15 | 7 | 70.5 | 50.9 | 12.64 | 12.03 | 12.34 | 6.23 |
-| 15 | 8 | 71.0 | 51.3 | 12.69 | 11.91 | 12.30 | 6.13 |
-| 15 | 9 | 71.4 | 51.6 | 12.73 | 11.78 | 12.25 | 6.02 |
+| 15 | 2 | 66.2 | 47.4 | 12.24 | 12.38 | 12.31 | 6.59 |
+| 15 | 3 | 66.9 | 48.0 | 12.30 | 12.40 | 12.35 | 6.61 |
+| 15 | 4 | 68.2 | 49.0 | 12.42 | 12.31 | 12.37 | 6.51 |
+| 15 | 5 | 69.0 | 49.8 | 12.50 | 12.22 | 12.36 | 6.42 |
+| 15 | 6 | 69.7 | 50.3 | 12.56 | 12.11 | 12.34 | 6.31 |
+| 15 | 7 | 70.4 | 50.8 | 12.63 | 12.01 | 12.32 | 6.23 |
+| 15 | 8 | 70.9 | 51.2 | 12.68 | 11.89 | 12.29 | 6.12 |
+| 15 | 9 | 71.3 | 51.5 | 12.71 | 11.77 | 12.24 | 6.02 |
 | 13 | 0 | 63.0 | 46.0 | 11.89 | 12.13 | 12.01 | 6.42 |
 | 13 | 1 | 64.5 | 47.4 | 12.02 | 12.19 | 12.10 | 6.46 |
-| 13 | 2 | 65.4 | 48.0 | 12.11 | 12.22 | 12.16 | 6.49 |
-| 13 | 3 | 65.9 | 48.5 | 12.15 | 12.24 | 12.19 | 6.50 |
-| 13 | 4 | 66.9 | 49.3 | 12.24 | 12.12 | 12.18 | 6.39 |
-| 13 | 5 | 67.6 | 49.9 | 12.32 | 12.01 | 12.17 | 6.30 |
-| 13 | 6 | 68.3 | 50.4 | 12.38 | 11.88 | 12.13 | 6.19 |
-| 13 | 7 | 68.8 | 50.8 | 12.42 | 11.74 | 12.08 | 6.08 |
-| 13 | 8 | 69.1 | 51.0 | 12.45 | 11.60 | 12.02 | 5.96 |
-| 13 | 9 | 69.4 | 51.2 | 12.47 | 11.44 | 11.95 | 5.84 |
+| 13 | 2 | 65.2 | 47.9 | 12.09 | 12.21 | 12.15 | 6.49 |
+| 13 | 3 | 65.7 | 48.3 | 12.13 | 12.22 | 12.18 | 6.50 |
+| 13 | 4 | 66.7 | 49.2 | 12.23 | 12.11 | 12.17 | 6.39 |
+| 13 | 5 | 67.5 | 49.8 | 12.30 | 12.00 | 12.15 | 6.30 |
+| 13 | 6 | 68.1 | 50.3 | 12.36 | 11.87 | 12.11 | 6.19 |
+| 13 | 7 | 68.6 | 50.7 | 12.40 | 11.73 | 12.07 | 6.08 |
+| 13 | 8 | 69.0 | 50.9 | 12.43 | 11.58 | 12.01 | 5.96 |
+| 13 | 9 | 69.2 | 51.1 | 12.45 | 11.42 | 11.94 | 5.84 |
 
 **Conclusion**
 
 - **The best pieces of 1 mana are the ones that survive:** Wild Growth, Utopia Sprawl and Search for Tomorrow.
-- **Birds of Paradise is worth 222 without a wipe and 23 with it.** It is the best creature because it makes both colours. If only one game in four has a wipe, it is close to Utopia Sprawl.
+- **Birds of Paradise is worth 222 without a wipe and 23 with it.** It is the best creature because it makes both colours. If only one game in four has a wipe, only Sol Ring, Wild Growth and Arcane Signet are better.
 - **Four or five of 1 mana besides Sol Ring, with 15 pieces, and three or four with 13.** Each creature after that adds plan success, but takes away more when there is a wipe.
+- **All this is for today's deck.** In the deck that [Test 8.1](../8.1_deck_changes/README.md) proposes, Search for Tomorrow and Utopia Sprawl give the plan less than a land searcher of 2 mana.
 
 **Limits.** That half of the games have a wipe after turn 5 is an assumption. The owner says that the opponents usually feel threatened after the first Bomb, but the owner would try to counter the wipe, and the simulator does not play that. So the ramp creatures may be better than the mean says. Removal of one creature is not played. The mana that Fanatic of Rhonas and Ilysian Caryatid make with a big creature, the eternalize of the first one and the legendary Bombs of Delighted Halfling are not counted. Utopia Sprawl needs a Forest in play, and the first land is chosen for it. Arbor Elf counts like Llanowar Elves.
 

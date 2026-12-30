@@ -11,9 +11,10 @@ they also know Search for Tomorrow and Utopia Sprawl. The parts:
     steps       the deck after each step
     options     what else could be done in each step
     lands       the deck after step 7 with more lands: which ones, and in whose places
-    changes     each change alone in today's deck, and what the final deck loses without it
+    changes     each change alone in today's deck, and what the proposed deck loses without it
     order       the changes one after another, from the one that adds most to the one that adds least
-    final       the final deck with something different
+    final       the proposed deck with something different
+    types       the proposed deck with one card more or one fewer of each type
 """
 import csv
 import sys
@@ -47,13 +48,14 @@ LANDS = {"Littjara Mirrorlake": "Willowrush Verge", "Mosswort Bridge": "Waterlog
          "Island": "Misty Rainforest"}
 DRAW = {"Brainstorm": "Portent", "Opt": "Serum Visions"}
 RAMP = {"Explore": "Wild Growth", "Growth Spiral": "Utopia Sprawl", "Planar Genesis": "Search for Tomorrow",
-        "Lotus Cobra": "Birds of Paradise", "Fanatic of Rhonas": "Shared Roots", "Ilysian Caryatid": "Irenicus's Vile Duplication",
-        "Twitching Doll": "The Earth King"}
-BOMBS = {"Koma, Cosmos Serpent": "Applied Geometry", "Gruff Triplets": "Biowaste Blob"}
-ANSWERS = {"Kenrith's Transformation": "Multiversal Recruitment", "Rapid Hybridization": "Tyranid Invasion"}
-# Two lands more, in the places of two Others. To the simulator all the Others are the same card, so these names only hold the places:
-# the owner has not chosen which two leave
+        "Lotus Cobra": "Birds of Paradise", "Ilysian Caryatid": "Irenicus's Vile Duplication", "Fanatic of Rhonas": "The Earth King"}
+# To the simulator all the Others are the same card, so KOMA and the names of PLACES only hold the places of the Others that leave: the owner
+# has not chosen which ones. Koma, Cosmos Serpent stays in the deck, because the owner sees it as a finisher. Twitching Doll stays too,
+# also by the owner's choice, instead of Shared Roots
+KOMA = "Koma, Cosmos Serpent"
 PLACES = ["Combine Chrysalis", "Idol of Oblivion", "Up the Beanstalk", "Rhystic Study", "Toski, Bearer of Secrets"]
+BOMBS = {KOMA: "Applied Geometry", "Gruff Triplets": "Biowaste Blob"}
+ANSWERS = {"Kenrith's Transformation": "Multiversal Recruitment", "Rapid Hybridization": "Tyranid Invasion"}
 MORE_LANDS = dict(zip(PLACES, ("Sink into Stupor", "Bridgeworks Battle")))
 FINAL = LANDS | DRAW | RAMP | BOMBS | ANSWERS | MORE_LANDS
 # The cards that are not in data/candidates.txt. All that the simulator needs of a Bomb is its cost, and of the two spells with a land on
@@ -65,7 +67,7 @@ AT_FIVE = {"Irenicus's Vile Duplication": ("B", 5, "U"), "The Earth King": ("B",
            "Biowaste Blob": ("B", 5, "GG"), "Multiversal Recruitment": ("B", 5, "U"), "Tyranid Invasion": ("B", 5, "G")}
 at_five = lambda changes: {old: AT_FIVE.get(new, new) for old, new in changes.items()}
 without = lambda changes, *names: {old: new for old, new in changes.items() if old not in names}
-swap = lambda old, new: f"{'an Other' if old in PLACES else old} -> {new}"
+swap = lambda old, new: f"{'an Other' if old in (KOMA, *PLACES) else old} -> {new}"
 
 COLUMNS = ("part", "step", "deck", "plan success", "with cards left", "commander on turn 3", "plan by turn 5", "second Bomb by turn 6",
            "fails: no commander on turn 3", "fails: no Bomb", "fails: no mana for the Bomb", "3 or more spare lands on turn 4",
@@ -114,7 +116,7 @@ def ideal(part, step, deck, changes, **mana):
 
 
 STEPS = [("today's deck", {}), ("the new mulligan", {}), ("four lands that enter untapped", LANDS), ("two draw cards", DRAW),
-         ("seven ramp pieces become five better ones and two Bombs", RAMP), ("two expensive threats become Bombs of 4", BOMBS),
+         ("six ramp pieces become four better ones and two Bombs", RAMP), ("Gruff Triplets and another Other become Bombs of 4", BOMBS),
          ("two answers become Bombs of 4", ANSWERS), ("two Others become lands", MORE_LANDS)]
 
 
@@ -166,22 +168,22 @@ def options():
     test(part, 4, "the five draw cards -> cards that do nothing", now | dict.fromkeys(["Brainstorm", "Opt", "Ponder", "Preordain", "Gitaxian Probe"], "O"))
     now = until(4)
     test(part, 5, "15 pieces: Into the North and Edge of Autumn instead of the two Bombs", now | RAMP | {
-        "Ilysian Caryatid": "Into the North", "Twitching Doll": "Edge of Autumn"})
-    test(part, 5, "14 pieces: Into the North instead of one Bomb", now | RAMP | {"Twitching Doll": "Into the North"})
-    test(part, 5, "12 pieces: another Bomb instead of Shared Roots", now | RAMP | {"Fanatic of Rhonas": MORE_BOMBS[0]})
-    test(part, 5, "11 pieces: and another one instead of Fertile Ground", now | RAMP | {"Fanatic of Rhonas": MORE_BOMBS[0], "Fertile Ground": MORE_BOMBS[1]})
+        "Ilysian Caryatid": "Into the North", "Fanatic of Rhonas": "Edge of Autumn"})
+    test(part, 5, "14 pieces: Into the North instead of one Bomb", now | RAMP | {"Fanatic of Rhonas": "Into the North"})
+    test(part, 5, "12 pieces: another Bomb instead of Twitching Doll", now | RAMP | {"Twitching Doll": MORE_BOMBS[0]})
+    test(part, 5, "11 pieces: and another one instead of Fertile Ground", now | RAMP | {"Twitching Doll": MORE_BOMBS[0], "Fertile Ground": MORE_BOMBS[1]})
     test(part, 5, "13 pieces, none of 1 mana except Sol Ring", now | RAMP | {
         "Explore": "Into the North", "Growth Spiral": "Edge of Autumn", "Planar Genesis": "Shimmerwilds Growth", "Lotus Cobra": "Glimpse the Core"})
     test(part, 5, "Birds of Paradise is Into the North", now | RAMP | {"Lotus Cobra": "Into the North"})
     test(part, 5, "Fertile Ground is Into the North", now | RAMP | {"Fertile Ground": "Into the North"})
     test(part, 5, "Tangled Florahedron leaves: a Forest, and Into the North instead of a Bomb", now | RAMP | {
-        "Tangled Florahedron": "Forest", "Twitching Doll": "Into the North"})
-    test(part, 5, "a Forest instead of one Bomb", now | RAMP | {"Twitching Doll": "Forest"})
-    test(part, 5, "only the five ramp pieces: the other two stay", now | without(RAMP, "Ilysian Caryatid", "Twitching Doll"))
+        "Tangled Florahedron": "Forest", "Fanatic of Rhonas": "Into the North"})
+    test(part, 5, "a Forest instead of one Bomb", now | RAMP | {"Fanatic of Rhonas": "Forest"})
+    test(part, 5, "only the four ramp pieces: the other two stay", now | without(RAMP, "Ilysian Caryatid", "Fanatic of Rhonas"))
     test(part, 5, "the two Bombs cost 5", now | at_five(RAMP))
     now = until(5)
     for old, new in BOMBS.items():
-        test(part, 6, f"only {old} -> {new}", now | {old: new})
+        test(part, 6, f"only {swap(old, new)}", now | {old: new})
     test(part, 6, "the two new Bombs cost 5", now | at_five(BOMBS))
     test(part, 6, "Rampaging Baloths becomes a Bomb of 4 too", now | BOMBS | {"Rampaging Baloths": MORE_BOMBS[1]})
     now = until(6)
@@ -199,8 +201,8 @@ def lands():
     for k, how in enumerate(("a Forest instead of an Other", "two Forests instead of two Others", "three", "four", "five"), 1):
         test(part, 8, f"{36 + k} lands: {how}", now | dict.fromkeys(PLACES[:k], "Forest"))
     test(part, 8, "38 lands: a Forest and an Island instead of two Others", now | dict(zip(PLACES, ("Forest", "Island"))))
-    test(part, 8, "37 lands: a Forest instead of a Bomb", now | {"Twitching Doll": "Forest"})
-    test(part, 8, "38 lands: two Forests instead of two Bombs", now | {"Twitching Doll": "Forest", "Ilysian Caryatid": "Forest"})
+    test(part, 8, "37 lands: a Forest instead of a Bomb", now | {"Fanatic of Rhonas": "Forest"})
+    test(part, 8, "38 lands: two Forests instead of two Bombs", now | {"Fanatic of Rhonas": "Forest", "Ilysian Caryatid": "Forest"})
     test(part, 8, "37 lands: Sink into Stupor instead of an Other", now | dict(list(MORE_LANDS.items())[:1]))
     test(part, 8, "38 lands: Sink into Stupor and Bridgeworks Battle instead of two Others", now | MORE_LANDS)
     test(part, 8, "39 lands: the two, and a Forest instead of another Other", now | MORE_LANDS | {PLACES[2]: "Forest"})
@@ -210,7 +212,7 @@ def lands():
 
 
 def changes():
-    """The mulligan and the nineteen cards: what each one adds to today's deck, and what the final deck loses without it."""
+    """The mulligan and the eighteen cards: what each one adds to today's deck, and what the proposed deck loses without it."""
     today, final = test("changes", 0, "today", {}, OLD_RULE), test("changes", 0, "final", FINAL)
     gain = {}
     for old, new in [("mulligan", "")] + list(FINAL.items()):
@@ -223,11 +225,10 @@ def changes():
         print(f"  {swap(old, FINAL.get(old, '')):58}", *(f"{v:+6.2f}" for v in values), f"{sum(values) / 4:+7.2f}", flush=True)
 
 
-# From the one that adds most to the one that adds least, in the mean of `changes`. The mulligan goes first, because it is free. The first
-# two PLACES are the Others that leave for Sink into Stupor and Bridgeworks Battle
-ORDER = ["Lotus Cobra", "Koma, Cosmos Serpent", "Kenrith's Transformation", PLACES[1], "Rapid Hybridization", "Gruff Triplets",
-         "Myriad Landscape", "Explore", PLACES[0], "Littjara Mirrorlake", "Mosswort Bridge", "Twitching Doll", "Planar Genesis",
-         "Ilysian Caryatid", "Growth Spiral", "Island", "Opt", "Brainstorm", "Fanatic of Rhonas"]
+# From the one that adds most to the one that adds least, in the mean of `changes`. The mulligan goes first, because it is free
+ORDER = ["Lotus Cobra", KOMA, "Kenrith's Transformation", PLACES[1], "Rapid Hybridization", "Gruff Triplets",
+         "Myriad Landscape", "Explore", PLACES[0], "Littjara Mirrorlake", "Fanatic of Rhonas", "Mosswort Bridge", "Planar Genesis",
+         "Ilysian Caryatid", "Growth Spiral", "Island", "Opt", "Brainstorm"]
 assert sorted(ORDER) == sorted(FINAL)
 
 
@@ -242,20 +243,26 @@ def order():
 
 def final():
     part = "final"
-    test(part, 8, "the final deck", FINAL)
+    test(part, 8, "the proposed deck", FINAL)
     test(part, 8, "the six new Bombs cost 5", at_five(FINAL))
     test(part, 8, "without Misty Rainforest: the Island stays", without(FINAL, "Island"))
+    test(part, 8, "22 Bombs: Applied Geometry does not come in, and its Other stays", without(FINAL, KOMA))
     test(part, 8, "Brainstorm stays, instead of Portent", without(FINAL, "Brainstorm"))
     test(part, 8, "the three instants that look for a card stay: Brainstorm, Opt and Planar Genesis", without(FINAL, "Brainstorm", "Opt", "Planar Genesis"))
     test(part, 8, "Fertile Ground is Into the North", FINAL | {"Fertile Ground": "Into the North"})
+    test(part, 8, "Search for Tomorrow is Into the North", FINAL | {"Planar Genesis": "Into the North"})
+    test(part, 8, "Utopia Sprawl is Into the North", FINAL | {"Growth Spiral": "Into the North"})
+    test(part, 8, "Search for Tomorrow and Utopia Sprawl are Into the North and Shared Roots", FINAL | {
+        "Planar Genesis": "Into the North", "Growth Spiral": "Shared Roots"})
+    test(part, 8, "Shared Roots instead of Twitching Doll", FINAL | {"Twitching Doll": "Shared Roots"})
     test(part, 8, "15 ramp pieces: Into the North and Edge of Autumn instead of two Bombs", FINAL | {
-        "Ilysian Caryatid": "Into the North", "Twitching Doll": "Edge of Autumn"})
-    test(part, 8, "14 ramp pieces: Into the North instead of a Bomb", FINAL | {"Twitching Doll": "Into the North"})
-    test(part, 8, "12 ramp pieces: another Bomb instead of Shared Roots", FINAL | {"Fanatic of Rhonas": MORE_BOMBS[0]})
-    test(part, 8, "11 ramp pieces: and another one instead of Fertile Ground", FINAL | {"Fanatic of Rhonas": MORE_BOMBS[0], "Fertile Ground": MORE_BOMBS[1]})
+        "Ilysian Caryatid": "Into the North", "Fanatic of Rhonas": "Edge of Autumn"})
+    test(part, 8, "14 ramp pieces: Into the North instead of a Bomb", FINAL | {"Fanatic of Rhonas": "Into the North"})
+    test(part, 8, "12 ramp pieces: another Bomb instead of Twitching Doll", FINAL | {"Twitching Doll": MORE_BOMBS[0]})
+    test(part, 8, "11 ramp pieces: and another one instead of Fertile Ground", FINAL | {"Twitching Doll": MORE_BOMBS[0], "Fertile Ground": MORE_BOMBS[1]})
     test(part, 8, "36 lands: the two Others stay", without(FINAL, *MORE_LANDS))
     test(part, 8, "two Forests instead of the two spells with a land", FINAL | dict.fromkeys(MORE_LANDS, "Forest"))
-    test(part, 8, "39 lands: a Forest instead of a Bomb", FINAL | {"Twitching Doll": "Forest"})
+    test(part, 8, "39 lands: a Forest instead of a Bomb", FINAL | {"Fanatic of Rhonas": "Forest"})
     test(part, 8, "39 lands: a Forest instead of one of the Others", FINAL | {PLACES[2]: "Forest"})
     test(part, 8, "Rampaging Baloths becomes a Bomb of 4 too", FINAL | {"Rampaging Baloths": MORE_BOMBS[1]})
     test(part, 8, "two answers more become Bombs of 4", FINAL | {"Beast Within": MORE_BOMBS[0], "Negate": MORE_BOMBS[1]})
@@ -266,15 +273,29 @@ def final():
           {k: round(100 * (1 - comb(99 - k, 12) / comb(99, 12)), 1) for k in (15, 14, 13, 12, 11)})
 
 
+def types():
+    """What one card more of each type is worth in the proposed deck, in the place of an Other, and one fewer, with an Other in its place."""
+    part, other = "types", PLACES[2]
+    test(part, 8, "the proposed deck", FINAL)
+    test(part, 8, "39 lands: one Forest more", FINAL | {other: "Forest"})
+    test(part, 8, "37 lands: one Forest fewer", FINAL | {"Forest": "O"})
+    test(part, 8, "14 ramp pieces: Into the North too", FINAL | {other: "Into the North"})
+    test(part, 8, "12 ramp pieces: Twitching Doll leaves", FINAL | {"Twitching Doll": "O"})
+    test(part, 8, "24 Bombs: another one of 4 mana", FINAL | {other: MORE_BOMBS[1]})
+    test(part, 8, "22 Bombs: Applied Geometry does not come in", without(FINAL, KOMA))
+    test(part, 8, "6 draw cards: Abundant Harvest too", FINAL | {other: "Abundant Harvest"})
+    test(part, 8, "4 draw cards: Serum Visions does not come in", FINAL | {"Opt": "O"})
+
+
 if __name__ == "__main__":
-    PARTS = sys.argv[1:] or ["check", "steps", "options", "lands", "changes", "order", "final"]
+    PARTS = sys.argv[1:] or ["check", "steps", "options", "lands", "changes", "order", "final", "types"]
     for name in PARTS:
         globals()[name]()
     table = HERE / "results.csv"
     if table.exists():
         with open(table, newline="") as f:
             rows = [r for r in csv.DictReader(f) if r["part"] not in PARTS] + rows
-    places = ["steps", "options", "lands", "changes", "order", "final"]
+    places = ["steps", "options", "lands", "changes", "order", "final", "types"]
     with open(table, "w", newline="") as f:
         writer = csv.DictWriter(f, COLUMNS)
         writer.writeheader()

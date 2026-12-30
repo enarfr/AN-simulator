@@ -2,7 +2,7 @@
 
 *What to change in the Adrix and Nev, Twincasters deck, and why: all the tests in the order of a game, on one deck that changes step by step. Updated on 30 December 2026.*
 
-This document brings together all the tests in this repository. They follow a game. First, what stops the plan today. Then the opening hand, the lands, turns 1, 2 and 4, and turns 5 to 7. Each step starts with the deck that the one before has left, changes it, and leaves it for the next one. The last step is the final deck.
+This document brings together all the tests in this repository. They follow a game. First, what stops the plan today. Then the opening hand, the lands, turns 1, 2 and 4, and turns 5 to 7. Each step starts with the deck that the one before has left, changes it, and leaves it for the next one. The last step is the deck that this study proposes: how many cards of each type, and the rankings to choose them.
 
 It is written for Commander players with a technical background. How the simulator works is explained in another document, the [Simulation manual](simulation-manual.md), and each of the two can be read without the other.
 
@@ -10,14 +10,14 @@ It is written for Commander players with a technical background. How the simulat
 | --- | --- |
 | **The results** | [Summary](#summary) |
 | **Before the tests** | [How to read this document](#how-to-read-this-document) |
-| **The steps** | [1. The starting point](#1-the-starting-point) · [2. The opening hand](#2-the-opening-hand) · [3. The lands](#3-the-lands) · [4. Turn 1: the draw cards](#4-turn-1-the-draw-cards) · [5. Turn 2: the ramp](#5-turn-2-the-ramp) · [6. Turn 4: the Bombs](#6-turn-4-the-bombs) · [7. Turns 5 to 7: the answers](#7-turns-5-to-7-the-answers) · [8. The final deck](#8-the-final-deck) |
+| **The steps** | [1. The starting point](#1-the-starting-point) · [2. The opening hand](#2-the-opening-hand) · [3. The lands](#3-the-lands) · [4. Turn 1: the draw cards](#4-turn-1-the-draw-cards) · [5. Turn 2: the ramp](#5-turn-2-the-ramp) · [6. Turn 4: the Bombs](#6-turn-4-the-bombs) · [7. Turns 5 to 7: the answers](#7-turns-5-to-7-the-answers) · [8. The proposed deck](#8-the-proposed-deck) |
 | **What is left** | [9. What is still open](#9-what-is-still-open) · [10. Programs and data](#10-programs-and-data) |
 
 ## Summary
 
-The plan of the deck is to have its commander in play on turn 3, and to cast a **Bomb**, one of its main threats, by the end of turn 4. With today's deck, the plan works in **63.1%** of the simulated games. With another mulligan rule and 19 other cards, it would work in **81.6%**. The games that also leave three or more useful cards in hand would go from **45.6%** to **66.0%** (Figure 1). Two of those cards take the deck from 36 lands to **38**, the number that this study suggests.
+The plan of the deck is to have its commander in play on turn 3, and to cast a **Bomb**, one of its main threats, by the end of turn 4. With today's deck, the plan works in **63.1%** of the simulated games. With another mulligan rule and 18 other cards, it would work in **81.5%**. The games that also leave three or more useful cards in hand would go from **45.6%** to **65.9%** (Figure 1). Two of those cards take the deck from 36 lands to **38**, the number that this study suggests.
 
-![Plan success and success with cards left after each step. They go from 63.1 to 81.6, and from 45.6 to 66.0. The lands and the ramp are the steps that add most](figures/results-01-the-steps.png)
+![Plan success and success with cards left after each step. They go from 63.1 to 81.5, and from 45.6 to 65.9. The lands and the ramp are the steps that add most](figures/results-01-the-steps.png)
 
 *Figure 1. The two main percentages after each step. Every step starts with the deck of the one before.*
 
@@ -27,32 +27,24 @@ The plan of the deck is to have its commander in play on turn 3, and to cast a *
 | [2. The opening hand](#2-the-opening-hand) | Which hands are worth keeping? | With seven cards, ask for a Bomb too, unless the rest is very good. With fewer, accept slower hands | 64.3 | 49.2 |
 | [3. The lands](#3-the-lands) | Which ones, and how many? | Colours and tapped lands cost about 8 points, and four better lands win back more than half. The deck needs 38, and the last two come in at step 8 | 68.8 | 53.0 |
 | [4. Turn 1](#4-turn-1-the-draw-cards) | Which draw cards are the best? | The ones that choose among several cards. Two of the five change | 69.4 | 53.5 |
-| [5. Turn 2](#5-turn-2-the-ramp) | Which ramp pieces, and how many? | 13 instead of 15, with four more of one mana | 75.0 | 59.9 |
-| [6. Turn 4](#6-turn-4-the-bombs) | Which Bombs, and which expensive cards? | Bombs of four mana. Two of the nine expensive cards leave | 77.7 | 62.1 |
+| [5. Turn 2](#5-turn-2-the-ramp) | Which ramp pieces, and how many? | 13 instead of 15, with four more of one mana | 74.9 | 59.8 |
+| [6. Turn 4](#6-turn-4-the-bombs) | Which Bombs, and which expensive cards? | Bombs of four mana. Of the nine expensive cards, one leaves | 77.6 | 62.0 |
 | [7. Turns 5 to 7](#7-turns-5-to-7-the-answers) | How many answers does the deck need? | 13 instead of 15 | 79.7 | 63.6 |
-| [8. The final deck](#8-the-final-deck) | Which changes add the most? | With 38 lands, two more than today, the deck is complete. The new hands and eleven of the 19 cards give 92% of the gain in plan success | **81.6** | **66.0** |
-
-**The 19 cards that change**
-
-| Step | Leave | Come in |
-| --- | --- | --- |
-| 3. Lands | Littjara Mirrorlake, Mosswort Bridge, Myriad Landscape and an Island | Willowrush Verge, Waterlogged Grove, Barkchannel Pathway and Misty Rainforest |
-| 4. Draw cards | Brainstorm and Opt | Portent and Serum Visions |
-| 5. Ramp | Explore, Growth Spiral, Planar Genesis, Lotus Cobra, Fanatic of Rhonas, Ilysian Caryatid and Twitching Doll | Wild Growth, Utopia Sprawl, Search for Tomorrow, Birds of Paradise, Shared Roots and two Bombs of four mana |
-| 6. Expensive cards | Koma, Cosmos Serpent and Gruff Triplets | Two Bombs of four mana |
-| 7. Answers | Kenrith's Transformation and Rapid Hybridization | Two Bombs of four mana |
-| 8. Two lands more | Two Others, which the owner has to choose | Sink into Stupor and Bridgeworks Battle, two spells that are also lands |
-
-The study uses these six Bombs: Applied Geometry, Biowaste Blob, Irenicus's Vile Duplication, Multiversal Recruitment, The Earth King and Tyranid Invasion. For the plan, any others of four mana would give practically the same. [Section 8.1](#81-which-changes-add-the-most) has the 19 changes in order, from the one that adds most to the one that adds least, with the price of each card.
+| [8. The proposed deck](#8-the-proposed-deck) | How many cards of each type, and which ones? | 38 lands, 13 ramp pieces, 23 Bombs, 5 draw cards and 23 Others. Each type has its ranking, to choose the cards | **81.5** | **65.9** |
 
 **How many cards of each type**
 
 | | Lands | Ramp | Bombs | Draw | Others |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Today | 36 | 15 | 17 | 5 | 27 |
-| **The final deck** | **38** | **13** | **23** | **5** | **23** |
+| Leave | 4 | 6 | 0 | 2 | 6 |
+| Come in | 6 | 4 | 6 | 2 | 2 |
+| **The proposed deck** | **38** | **13** | **23** | **5** | **23** |
+| *Its ranking* | [Lands](#the-lands) | [Ramp](#the-ramp) | [Bombs](#the-bombs) | [Draw cards](#the-draw-cards) | [None](#the-others) |
 
-*Three cards count twice: Tangled Florahedron, as a land and as a ramp piece, and the two new spells that are also lands, as lands and as Others.*
+*In all, 18 cards leave and 18 come in. Three cards count twice: Tangled Florahedron, as a land and as a ramp piece, and two new spells that are also lands, as lands and as Others.*
+
+This is not a closed list of changes. The owner will decide them one by one, and [section 8](#8-the-proposed-deck) has the ranking of each type for that, with the cards of today's deck and the ones that this study uses.
 
 **Which hands to keep.** This is what a hand needs, with today's rule and with the recommended one:
 
@@ -60,23 +52,25 @@ The study uses these six Bombs: Applied Geometry, Biowaste Blob, Irenicus's Vile
 | --- | --- | --- |
 | 7, with a Bomb | 2 or more lands, and ramp | 2 or more lands, and ramp |
 | 7, without a Bomb | 2 or more lands, and ramp | 3 or 4 lands, and exactly 1 ramp piece |
-| 6 | 2 or more lands, and ramp | 2 or more lands and ramp, or 3 or more lands and a Bomb |
+| 6 | 2 or more lands, and ramp | 2 or more lands, and ramp |
 | 5 | 2 or more lands, and ramp | 2 or more lands, or 1 land and ramp |
 | 4 | 2 or more lands, and ramp. If not, 3 cards | Any hand |
 | *What goes to the bottom first* | Others | Ramp (keep 1), then lands (keep 3), then Others |
 
+*The steps of this study also keep six cards with three or more lands and a Bomb. For the proposed deck it is better to always ask for a ramp piece: 83.1% instead of 81.5%, with the same cards left ([section 8.1](#81-what-is-one-more-card-of-each-type-worth)).*
+
 **Conclusions**
 
 - **The plan needs its mana on time.** The changes that help most are the ones that save a mana, or a turn: lands that enter untapped, ramp of one mana, and Bombs of four mana instead of five.
-- **The new mulligan rule needs no new cards.** On its own, it adds 1.2 points of plan success and 3.6 with cards left ([section 2](#2-the-opening-hand)).
+- **The new mulligan rule needs no new cards.** On its own, it adds 1.2 points of plan success and 3.6 with cards left. The owner will use it ([section 2](#2-the-opening-hand)).
 - **Three lands that always enter tapped cost 3.4 points of plan success.** They are Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape ([section 3](#3-the-lands)).
 - **The upgrade should have 38 lands, two more than today,** counting Tangled Florahedron. They take the places of two Others. Up to 38, each land adds more than a point of plan success, and the games keep their spare cards ([section 3.2](#32-how-many-lands)).
 - **For the owner, the value of Brainstorm is not in these numbers.** It is to find an answer at instant speed, in the middle or at the end of the game, and this simulator does not measure it. For the plan, it is the weakest of the five draw cards ([section 4.1](#41-which-draw-card-is-best-on-turn-1)).
 - **The deck has too much ramp, and part of it is slow.** Explore, Growth Spiral and Planar Genesis give half of what Rampant Growth gives, or less ([section 5](#5-turn-2-the-ramp)).
-- **A new Bomb should cost four mana.** If the six new ones cost five, the final deck would lose 2.9 points ([section 6](#6-turn-4-the-bombs)).
-- **What still stops the final deck is the commander.** It is not in play on turn 3 in 14.1% of the games, and that is three quarters of the failures. The best candidates to improve it are more spells that are also lands: with two more, the plan would work in 83.2% of the games, and in 67.9% with cards left ([section 8.2](#82-which-lands-and-what-could-come-next)).
+- **A new Bomb should cost four mana.** If the six new ones cost five, the proposed deck would lose 2.9 points ([section 6](#6-turn-4-the-bombs)).
+- **What still stops the proposed deck is the commander.** It is not in play on turn 3 in 14.1% of the games, and that is three quarters of the failures. The best candidates to improve it are more spells that are also lands: with two more, the plan would work in 83.1% of the games, and in 67.8% with cards left ([section 8.2](#82-which-spells-can-also-be-lands)).
 
-**What is not decided.** The 19 changes are a proposal, and the decklist has not changed. The deck's owner has accepted 38 lands as the suggestion for the upgrade, but not the changes card by card. The mulligan rule is also only a recommendation. [Section 9](#9-what-is-still-open) has the decisions that are left.
+**What is decided, and what is not.** The owner will use the new mulligan rule, and has accepted 38 lands. Two cards stay by the owner's decision: Koma, Cosmos Serpent and Twitching Doll. The other changes are open, and the decklist has not changed. [Section 9](#9-what-is-still-open) has the decisions that are left.
 
 **What the percentages mean.** They are goldfish percentages: there are no opponents. They measure how often the deck assembles its plan, not how often it wins.
 
@@ -139,7 +133,7 @@ The number of a test is its step and its place in it. In each step, one or two t
 
 ![The eight steps in the order of a game, each one with its question, the tests that decide it and the ones that support it](figures/results-02-the-tests.png)
 
-*Figure 2. The 22 tests, by step. The ones in bold decide what changes in the deck.*
+*Figure 2. The 23 tests, by step. The ones in bold decide what changes in the deck.*
 
 Many of the questions come from videos about building Commander decks, whose advice is collected in the [Knowledge library](../Knowledge_library/README.md) of this repository. That advice is for any deck, and these tests check whether it holds for this one.
 
@@ -245,7 +239,7 @@ These numbers are for generic cards, and they depend on what the new ones cost:
 | There are six Others fewer | 38 / 11 / 25 | 70.9 | 55.0 |
 | There are six Others more | 36 / 10 / 16 | 59.4 | 48.8 |
 
-**Limits.** So the rest of this study does not copy these numbers. It chooses real cards, one type at a time, and with cheaper ramp and cheaper Bombs the numbers move: the final deck has 38 lands, 13 ramp pieces and 23 Bombs.
+**Limits.** So the rest of this study does not copy these numbers. It chooses real cards, one type at a time, and with cheaper ramp and cheaper Bombs the numbers move: the proposed deck has 38 lands, 13 ramp pieces and 23 Bombs.
 
 ### Where the deck starts
 
@@ -303,7 +297,7 @@ With a Bomb, two or more lands and one or more ramp pieces are enough. Without o
 
 The gain is larger on the next turns. The plan is done by turn 5 in 85.2% of the games instead of 82.3%, and there is a second Bomb by turn 6 in 64.1% instead of 58.7%.
 
-**Limits.** The third part gives cards and takes plan success. If turn 4 is what matters most, there is a middle way: always asking for a ramp piece with six cards too. It gives 64.9% and 48.9%. [Section 8.1](#81-which-changes-add-the-most) looks at it again with the final deck.
+**Limits.** The third part gives cards and takes plan success. If turn 4 is what matters most, there is a middle way: always asking for a ramp piece with six cards too. It gives 64.9% and 48.9%. In the proposed deck, that option is the best one ([section 8.1](#81-what-is-one-more-card-of-each-type-worth)).
 
 ### 2.2 What should go to the bottom first?
 
@@ -470,11 +464,11 @@ The new lands in that table are ideal ones, and few real lands are as good. Here
 | Lands | Plan success | With cards left | Commander on turn 3 | 3 or more spare lands |
 | ---: | ---: | ---: | ---: | ---: |
 | 36 (today) | 79.7 | 63.6 | 84.5 | 3.1 |
-| 37 | 81.0 | 63.7 | 85.6 | 3.6 |
-| **38** | **82.2** | **63.5** | **86.5** | **4.2** |
-| 39 | 83.2 | 63.1 | 87.3 | 4.9 |
-| 40 | 84.2 | 62.5 | 88.1 | 5.6 |
-| 41 | 85.1 | 61.8 | 88.7 | 6.4 |
+| 37 | 80.9 | 63.6 | 85.5 | 3.6 |
+| **38** | **82.1** | **63.4** | **86.4** | **4.2** |
+| 39 | 83.2 | 63.0 | 87.3 | 4.9 |
+| 40 | 84.2 | 62.4 | 88.0 | 5.6 |
+| 41 | 85.1 | 61.7 | 88.7 | 6.5 |
 
 In Test 2.1's deck, which has 37 lands and Bombs of five mana, the best numbers were 38 and 39. Success with cards left goes from 52.8% to 53.1% and 53.7%, and from there on it hardly changes.
 
@@ -482,9 +476,9 @@ Karsten's formula asks for 35.8 lands in today's deck and 37.4 in Test 2.1's, wi
 
 **What it means.** **The upgrade should have 38 lands, two more than today,** and the owner has accepted that suggestion. Up to 38, each land adds more than a point of plan success, and success with cards left hardly changes. From 39 on, the plan still gains, but fewer games have cards left, and with 40 more than 5% of them have three or more spare lands on turn 4.
 
-The two lands should take the places of Others. If two of the new Bombs leave instead, 38 lands give only 80.3%, and 62.1% with cards left. And no land should leave for ramp or draw: in Test 2.1's deck, swapping one for a ramp piece loses about a point of plan success, and for a cheap draw spell, between 1.0 and 1.5.
+The two lands should take the places of Others. If two of the new Bombs leave instead, 38 lands give only 80.2%, and 62.0% with cards left. And no land should leave for ramp or draw: in Test 2.1's deck, swapping one for a ramp piece loses about a point of plan success, and for a cheap draw spell, between 1.0 and 1.5.
 
-The deck of the next steps still has 36 lands. The other two come in at the end, in [step 8](#8-the-final-deck), which also looks at which ones they should be.
+The deck of the next steps still has 36 lands. The other two come in at the end, in [step 8](#8-the-proposed-deck), which also looks at which ones they should be.
 
 **Limits.** The simulator does not know what the two Others that leave are worth, so the owner has to choose them.
 
@@ -532,9 +526,9 @@ On turn 1 the plan needs only a land, so there is one spare mana. Today's deck p
 
 **What it means.** For the plan, Portent and Serum Visions should take the places of Brainstorm and Opt. At the table, if there are several one-mana draw spells in hand on turn 1, the best one should go first. Gitaxian Probe can go before it, because it is free: the other spell will then choose with one more card in hand.
 
-**What Brainstorm is worth later.** The owner's conclusion is that its value is not on turn 1. In the middle or at the end of the game, it can find an answer at instant speed, such as a counterspell in a rival's turn. **This simulator does not measure it,** because it has no rivals. If Brainstorm stays instead of Portent, the final deck loses only 0.2 points of plan success, and almost nothing with cards left.
+**What Brainstorm is worth later.** The owner's conclusion is that its value is not on turn 1. In the middle or at the end of the game, it can find an answer at instant speed, such as a counterspell in a rival's turn. **This simulator does not measure it,** because it has no rivals. If Brainstorm stays instead of Portent, the proposed deck loses only 0.3 points of plan success, and almost nothing with cards left.
 
-Opt and Planar Genesis are also instants that look for a card, and this study changes the three for sorceries: Portent, Serum Visions and Search for Tomorrow. If the three stay, the final deck loses 1.0 points of plan success, and 0.7 with cards left.
+Opt and Planar Genesis are also instants that look for a card, and this study changes the three for sorceries: Portent, Serum Visions and Search for Tomorrow. If the three stay, the proposed deck loses 1.0 points of plan success, and 0.8 with cards left.
 
 **Limits.** From seventh place on, there are many ties. Only the first turns are measured. What these cards find later, such as protection, is not.
 
@@ -607,12 +601,13 @@ It is a small step, because the deck already plays Ponder and Preordain, two of 
 
 ## 5. Turn 2: the ramp
 
-The ramp piece of turn 2 pays for the commander on turn 3 and helps with the Bomb on turn 4. The owner asks four things of it:
+The ramp piece of turn 2 pays for the commander on turn 3 and helps with the Bomb on turn 4. The owner asks five things of it:
 
 - It never costs more than two mana. Sol Ring stays.
 - If possible, it looks for a land in the library. That triggers landfall, and a land is harder to destroy than an artifact or a creature.
 - The pieces that need another land in hand should leave, because a missing land is the most common problem.
 - A piece of one mana has to bring something else, such as the colours of Birds of Paradise.
+- Ramp that also makes creatures or tokens is better, and after that, ramp that triggers landfall.
 
 ### 5.1 Which ramp pieces are the best?
 
@@ -632,7 +627,7 @@ The ramp piece of turn 2 pays for the commander on turn 3 and helps with the Bom
 - **Most of the best ones of two mana are already in the deck:** Nature's Lore, Three Visits, Farseek, Fertile Ground, Rampant Growth and Sakura-Tribe Elder. Shared Roots does the same as Rampant Growth. Arcane Signet is the best of all, but it is an artifact, and the owner prefers the ones that look for a land.
 - **Birds of Paradise is the best creature,** because it makes both colours. It is worth 222 without a wipe, and 23 with it.
 - **Five of the deck's pieces are at the bottom of the figure.** Explore and Growth Spiral need another land in hand. Growth Spiral and Planar Genesis need both colours on turn 2. Lotus Cobra gives nothing on a turn without a land, and Fanatic of Rhonas only makes green.
-- **Ilysian Caryatid and Twitching Doll** are not in the figure. By turn 6 they do the same as Sylvan Caryatid, another creature that makes any colour, which gets 39.
+- **Ilysian Caryatid and Twitching Doll** are not in the figure. By turn 6 they do the same as Sylvan Caryatid, another creature that makes any colour, which gets 39. [Test 5.4](#54-what-if-the-creatures-of-a-ramp-piece-count-too) looks at what else a piece like Twitching Doll does.
 
 **Ramp or a draw card first?** With a ramp piece and a draw card of one mana in hand on turn 1, the ramp goes first. With Birds of Paradise, the plan then works in 83.2% of the games, and in 76.3% if the draw card goes first. With the other pieces it is the same, and the draw card is cast on turn 2 with the mana that is left. So the pieces of one mana do not compete with the draw cards of step 4.
 
@@ -641,15 +636,15 @@ The ramp piece of turn 2 pays for the commander on turn 3 and helps with the Bom
 | Of one mana | Plan success | With cards left | Pressure without a wipe | With a wipe | Mean |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 63.0 | 46.0 | 11.89 | 12.13 | 12.01 |
-| 2 | 65.4 | 48.0 | 12.11 | 12.22 | 12.16 |
-| 3 | 65.9 | 48.5 | 12.15 | **12.24** | **12.19** |
-| **4** | **66.9** | **49.3** | 12.24 | 12.12 | 12.18 |
-| 6 | 68.3 | 50.4 | 12.38 | 11.88 | 12.13 |
-| 9 | 69.4 | 51.2 | 12.47 | 11.44 | 11.95 |
+| 2 | 65.2 | 47.9 | 12.09 | 12.21 | 12.15 |
+| 3 | 65.7 | 48.3 | 12.13 | **12.22** | **12.18** |
+| **4** | **66.7** | **49.2** | 12.23 | 12.11 | 12.17 |
+| 6 | 68.1 | 50.3 | 12.36 | 11.87 | 12.11 |
+| 9 | 69.2 | 51.1 | 12.45 | 11.42 | 11.94 |
 
 *Today's deck with today's hands. The first three to come in are Wild Growth, Utopia Sprawl and Search for Tomorrow, the fourth one is Birds of Paradise, and the rest are other creatures.*
 
-**What it means.** Four pieces of one mana should come in: the three that are not creatures, and Birds of Paradise. Each creature after that helps the plan, but takes away more when there is a wipe.
+**What it means.** Four pieces of one mana should come in: the three that are not creatures, and Birds of Paradise. Each creature after that helps the plan, but takes away more when there is a wipe. This is for today's deck. In the proposed one, two of the four help less than a land searcher of two mana, and [section 8](#the-ramp) compares them.
 
 **Limits.** That there is a board wipe in half of the games is an assumption. The owner says that the opponents usually feel threatened after the first Bomb, but the owner would try to counter the wipe, and the simulator does not play that. The landfall of the lands is not in the score. Search for Tomorrow is always suspended, and Utopia Sprawl needs a Forest in play.
 
@@ -680,11 +675,11 @@ If each ramp piece that leaves becomes a 5-mana Bomb:
 
 | Ramp pieces | Plan success | With cards left | Second Bomb by turn 6 |
 | ---: | ---: | ---: | ---: |
-| 15 | 74.0 | 57.3 | 68.1 |
-| 14 | 74.7 | 58.9 | 70.6 |
-| **13** | **75.0** | **59.9** | **72.9** |
-| 12 | 74.8 | 60.5 | 74.8 |
-| 11 | 74.1 | 60.6 | 76.4 |
+| 15 | 73.9 | 57.3 | 68.1 |
+| 14 | 74.6 | 58.8 | 70.6 |
+| **13** | **74.9** | **59.8** | **72.8** |
+| 12 | 74.7 | 60.4 | 74.7 |
+| 11 | 74.0 | 60.5 | 76.3 |
 
 With 13 the plan works more often than with any other number. With fewer, there are a few more games with cards left.
 
@@ -711,32 +706,54 @@ With 13 the plan works more often than with any other number. With fewer, there 
 
 **Limits.** There are no opponents, and the model does not read the texts. A draw spell is worth only the cards that it lets you cast, and finding the one you need does not count.
 
+### 5.4 What if the creatures of a ramp piece count too?
+
+> **Test 5.4** · Supports it · 600,000 games for each row · [tests/5.4_ramp_second_function](../tests/5.4_ramp_second_function/README.md)
+
+**Question.** Test 5.1 only counts the mana of a piece. But this deck wants many creatures, and its commander doubles the tokens. Which pieces are the best if what they leave in play counts too?
+
+**How it was done.** A search on Scryfall found the pieces of one or two mana that are or make a creature or a token. Each piece takes the place of Shared Roots in the deck that step 7 leaves, where Shared Roots was in the place of Twitching Doll. The score adds two things: the mana, as in Test 5.1, and the creatures that the piece leaves in play. Each creature counts as half a mana of threat, which is an assumption of the test.
+
+**Result.** [Section 8](#the-ramp) has the ranking. These are whole decks, each one with another piece in the place of Shared Roots:
+
+| Piece | Plan success | With cards left | Creatures from the new ramp, per game |
+| --- | ---: | ---: | ---: |
+| *Shared Roots* | *79.6* | *63.6* | *0.14* |
+| **Twitching Doll** | 79.7 | 63.6 | **0.50** |
+| Tender Wildguide | 79.7 | 63.6 | 0.30 |
+| Llanowar Elves | 80.0 | 63.9 | 0.28 |
+| Badgermole Cub | 79.5 | 63.5 | 0.38 |
+| Studious First-Year | 78.6 | 62.8 | 0.28 |
+
+**What it means.** **Twitching Doll can stay in the deck, and Shared Roots does not need to come in.** The plan works as often, and Twitching Doll leaves more creatures than any other piece: it becomes a Spider for each turn that it has made mana, and the commander doubles them. The owner has decided that it stays, because it is ramp that also works with the rest of the deck.
+
+**Limits.** The order depends on what a creature is worth. If it is worth nothing, the pieces that look for a land and the two Auras go first. Landfall is not in the score. Twitching Doll is always sacrificed on turn 5, if the commander is in play.
+
 ### The deck after step 5
 
 | Leaves | Comes in | Why | Score, before and after |
 | --- | --- | --- | ---: |
 | Explore | Wild Growth | It needs another land in hand | 50 → 170 |
-| Growth Spiral | Utopia Sprawl | It needs another land in hand, and both colours | 38 → 144 |
+| Growth Spiral | Utopia Sprawl | It needs another land in hand, and both colours | 38 → 131 |
 | Planar Genesis | Search for Tomorrow | It needs both colours, and its land enters tapped | 46 → 119 |
 | Lotus Cobra | Birds of Paradise | It gives nothing on a turn without a land | 6 → 103 |
-| Fanatic of Rhonas | Shared Roots | It only makes green, and it dies in a wipe | 26 → 100 |
+| Fanatic of Rhonas | A Bomb: The Earth King | It only makes green, it dies in a wipe, and 13 pieces are enough | 26 |
 | Ilysian Caryatid | A Bomb: Irenicus's Vile Duplication | It dies in a wipe, and 13 pieces are enough | 39 |
-| Twitching Doll | A Bomb: The Earth King | The same | 39 |
 
 | | Plan success | With cards left | Commander late | No Bomb | No mana for it |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Before | 69.4 | 53.5 | 16.5 | 5.7 | 8.4 |
-| **After** | **75.0** | **59.9** | 15.7 | 4.6 | 4.7 |
+| **After** | **74.9** | **59.8** | 15.8 | 4.6 | 4.7 |
 
-This is the step that adds the most. The five new pieces give 4.7 of the 5.6 points of plan success, and 3.8 of the 6.4 with cards left. The two Bombs give the rest. Some parts of the step can change:
+This is the step that adds the most. The four new pieces give 4.5 of the 5.5 points of plan success, and 3.7 of the 6.3 with cards left. The two Bombs give the rest. Some parts of the step can change:
 
 | The deck after step 5, but... | Plan success | With cards left |
 | --- | ---: | ---: |
-| *As it is* | *75.0* | *59.9* |
+| *As it is* | *74.9* | *59.8* |
 | Birds of Paradise is a land searcher of two mana, Into the North | 74.3 | 59.3 |
 | No piece of one mana, except Sol Ring | 73.5 | 58.5 |
-| Tangled Florahedron leaves too, for a Forest, and Into the North comes in instead of a Bomb | 74.5 | 58.2 |
-| The two new Bombs cost five mana | 73.5 | 58.4 |
+| Tangled Florahedron leaves too, for a Forest, and Into the North comes in instead of a Bomb | 74.4 | 58.1 |
+| The two new Bombs cost five mana | 73.4 | 58.3 |
 
 - **Birds of Paradise can be left out** for 0.6 points, if the wipes matter more than the colours.
 - **Tangled Florahedron stays,** although it dies in a wipe, because it is also a land.
@@ -795,9 +812,11 @@ When one of the nine cards reaches the hand by turn 7, this is how often there h
 
 On turn 6, 44% of the games have at least one of the nine stuck in hand, because there has never been enough mana for it.
 
-The owner finishes games with three of them: Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster. One of the three is ready in 12.3% of the games by turn 6, and in 18.7% by turn 7. With one more finisher that costs 5, it would be 21.5% and 28.7%.
+The owner finishes games with four of them: Craterhoof Behemoth, Season of Weaving, Somberwald Beastmaster and Koma, Cosmos Serpent. One of the four is ready in 15.6% of the games by turn 6, and in 23.8% by turn 7. With one more finisher that costs 5, it would be 24.6% and 33.2%.
 
-**What it means.** **Nine is too many for games that end on turn 6 or 7.** The ones that stay should win the game, or almost, when they arrive. The owner keeps six of them for that reason: Avenger of Zendikar, Hornet Queen, Craterhoof Behemoth, Somberwald Beastmaster, Ezuri's Predation and Season of Weaving. Of the other three, Koma and Gruff Triplets are the ones to leave, because Rampaging Baloths is one of the landfall cards. And a cheaper finisher would be worth more than another expensive one.
+Koma needs a little time. With the commander in play, it makes two 3/3 in every upkeep. By the owner's next turn there are eight, and six of them can attack. It can also protect itself. For the owner, the game is probably decided if Koma lasts two rounds. If Koma only counted two turns after it is cast, one of the four would be ready in 12.4% and 19.5% of the games.
+
+**What it means.** **Nine is too many for games that end on turn 6 or 7.** The ones that stay should win the game, or almost, when they arrive. The owner keeps seven of them for that reason: the four finishers, Avenger of Zendikar, Hornet Queen and Ezuri's Predation. Of the other two, Gruff Triplets is the one to leave, because Rampaging Baloths is one of the landfall cards. And a cheaper finisher would be worth more than another expensive one.
 
 **Limits.** With opponents, everything arrives a little later. The mana from Treasures is not counted.
 
@@ -819,7 +838,7 @@ The owner finishes games with three of them: Craterhoof Behemoth, Season of Weav
 | This deck, with 4 of its most expensive cards at 3 mana | 98.7 | 89.3 |
 | This deck, with 9 of its most expensive cards at 3 mana | 97.4 | 85.5 |
 
-**What it means.** **The deck's curve is not wrong.** It does better than both tables. Swapping a few of the most expensive cards for cheaper ones helps in short games, and it does the opposite in long ones. So the reason to change two of them is not the curve, but the length of the games.
+**What it means.** **The deck's curve is not wrong.** It does better than both tables. Swapping a few of the most expensive cards for cheaper ones helps in short games, and it does the opposite in long ones. So the reason to change one of them is not the curve, but the length of the games.
 
 **Limits.** This model does not punish a slow start, because nobody attacks, and it does not reward holding mana for an answer.
 
@@ -827,15 +846,15 @@ The owner finishes games with three of them: Craterhoof Behemoth, Season of Weav
 
 | Leaves | Comes in | Why |
 | --- | --- | --- |
-| Koma, Cosmos Serpent | A Bomb: Applied Geometry | It costs 7, and by turn 6 there is mana for it only one time in three |
 | Gruff Triplets | A Bomb: Biowaste Blob | It costs 6. The other two that cost 6 have another job: landfall, and finishing the game |
+| An Other | A Bomb: Applied Geometry | The games without a Bomb are still one of the causes of failure. The owner has to choose which Other leaves |
 
 | | Plan success | With cards left | Commander late | No Bomb | No mana for it |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Before | 75.0 | 59.9 | 15.7 | 4.6 | 4.7 |
-| **After** | **77.7** | **62.1** | 15.6 | 3.3 | 3.5 |
+| Before | 74.9 | 59.8 | 15.8 | 4.6 | 4.7 |
+| **After** | **77.6** | **62.0** | 15.6 | 3.3 | 3.5 |
 
-Each of the two adds the same, whichever card leaves. If they cost 5 mana, the step would give 1.6 points instead of 2.7. If Rampaging Baloths also left for another Bomb of 4 mana, plan success would be 78.8%, and 62.9% with cards left.
+Each of the two adds the same, whichever card leaves. With only one, plan success would be 76.4%, and 61.0% with cards left. If they cost 5 mana, the step would give 1.6 points instead of 2.7. If Rampaging Baloths also left for another Bomb of 4 mana, plan success would be 78.7%, and 62.9% with cards left.
 
 **What is still missing.** There is a second Bomb by turn 6 in 78.4% of the games, up from 58.7% today. The last places to look at are the answers.
 
@@ -893,7 +912,7 @@ The test also played the four versions of the advice exactly as they are, with t
 | The deck after step 6, and two answers become... | Plan success | With cards left | Second Bomb by turn 6 |
 | --- | ---: | ---: | ---: |
 | **Two 4-mana Bombs** | 79.7 | **63.6** | **82.9** |
-| Two 5-mana Bombs | 78.9 | 62.9 | 82.3 |
+| Two 5-mana Bombs | 78.8 | 62.8 | 82.3 |
 | A Forest and a ramp piece | **80.4** | 62.3 | 80.4 |
 
 The step takes the Bombs, because they also leave more to play on turns 5 to 7. If Others that are not answers become counterspells, the plan loses nothing, and there is one ready much more often.
@@ -931,132 +950,130 @@ The step takes the Bombs, because they also leave more to play on turns 5 to 7. 
 
 | | Plan success | With cards left | Commander late | No Bomb | No mana for it |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Before | 77.7 | 62.1 | 15.6 | 3.3 | 3.5 |
+| Before | 77.6 | 62.0 | 15.6 | 3.3 | 3.5 |
 | **After** | **79.7** | **63.6** | 15.5 | 2.3 | 2.5 |
 
 The price is in the answers. With 13 instead of 15, there is one in hand by turn 5 in 83.5% of the games instead of 87.8%.
 
-**What is still missing.** Of every 100 games, 20.3 do not do the plan, and in 15.5 of them the commander is not in play on turn 3. The next step brings in the two lands that are missing, and then it puts all the changes in order.
+**What is still missing.** Of every 100 games, 20.3 do not do the plan, and in 15.5 of them the commander is not in play on turn 3. The next step brings in the two lands that are missing, and then it looks at each type of card on its own.
 
-## 8. The final deck
+## 8. The proposed deck
 
-The deck that step 7 leaves has 36 lands, and what fails most is still the commander on turn 3. This step brings in the two lands of [section 3.2](#32-how-many-lands), and then it puts all the changes in order.
+The deck that step 7 leaves has 36 lands, and what fails most is still the commander on turn 3. This step brings in the two lands of [section 3.2](#32-how-many-lands), in the places of two Others. That completes the deck that this study proposes:
 
-### The two lands that were missing
-
-| Leaves | Comes in | Why |
-| --- | --- | --- |
-| An Other | Sink into Stupor | It is a land when the hand needs one, and an answer when it does not |
-| An Other | Bridgeworks Battle | The same |
-
-| | Plan success | With cards left | Commander late | No Bomb | No mana for it |
+|  | Plan success | With cards left | Commander late | No Bomb | No mana for it |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Before | 79.7 | 63.6 | 15.5 | 2.3 | 2.5 |
-| **After** | **81.6** | **66.0** | 14.1 | 2.2 | 2.1 |
+| Today's deck and hands | 63.1 | 45.6 | 15.9 | 10.7 | 10.3 |
+| The deck of step 7 | 79.7 | 63.6 | 15.5 | 2.3 | 2.5 |
+| **The proposed deck** | **81.5** | **65.9** | 14.1 | 2.2 | 2.2 |
 
-**Which lands.** The owner has accepted the number, but the two cards are only a suggestion. They are spells with a land on the other face, and [section 8.2](#82-which-lands-and-what-could-come-next) compares them with other cards. With two Forests instead, the plan would work a little more often, 82.2%, but with fewer cards left, 63.5%.
+**It is not a closed list of changes.** The owner will decide them one by one. This section has what those decisions need: how many cards of each type the deck should have, what one more or one fewer is worth, and the ranking of each type. In the rankings, the last column says what this study does with each card, and any other card of the same type can take its place.
 
-**Which Others leave is not decided.** To the simulator they are all the same card, so the owner has to choose them. The two spells that come in are answers. If two answers leave, the deck still has 13. If two slow cards leave, such as Rampaging Baloths, it has 15 again, as today.
+**What the owner has already decided:** the new mulligan rule, 38 lands, and that two cards stay: Koma, Cosmos Serpent, because it finishes games, and Twitching Doll, instead of Shared Roots. For the owner, Barkchannel Pathway is a must.
 
-If no other card should leave, the two can come in at step 7, instead of its two Bombs. That deck has 38 lands and 15 answers, with only 17 new cards. It gets 79.7% and 64.5%, and a second Bomb by turn 6 in 80.1% of the games, instead of 84.5%.
+### How many cards of each type
 
-### The deck after step 8
+| Type | Today | Leave | Come in | Proposed |
+| --- | ---: | ---: | ---: | ---: |
+| [Lands](#the-lands) | 36 | 4 | 6 | **38** |
+| [Ramp](#the-ramp) | 15 | 6 | 4 | **13** |
+| [Bombs](#the-bombs) | 17 | 0 | 6 | **23** |
+| [Draw cards](#the-draw-cards) | 5 | 2 | 2 | **5** |
+| [Others](#the-others) | 27 | 6 | 2 | **23** |
 
-These are the 99 cards after the 19 changes. The new ones are in bold:
-
-| Type | Cards |
-| --- | --- |
-| Land (38) | 11 Forest; 9 Island; Breeding Pool; Command Tower; Dreamroot Cascade; Exotic Orchard; Flooded Grove; Fountainport; Hinterland Harbor; Rejuvenating Springs; Vineglimmer Snarl; Yavimaya Coast; Yavimaya, Cradle of Growth; **Barkchannel Pathway**; **Misty Rainforest**; **Waterlogged Grove**; **Willowrush Verge**; and three that are also spells: Tangled Florahedron, **Sink into Stupor** and **Bridgeworks Battle** |
-| Ramp (13) | *One mana:* Sol Ring; **Birds of Paradise**; **Search for Tomorrow**; **Utopia Sprawl**; **Wild Growth**. *Two:* Farseek; Fertile Ground; Nature's Lore; Rampant Growth; Sakura-Tribe Elder; Three Visits; **Shared Roots**; and Tangled Florahedron |
-| Bomb (23) | *Four mana:* Esika's Chariot; **Applied Geometry**; **Biowaste Blob**; **Irenicus's Vile Duplication**; **Multiversal Recruitment**; **The Earth King**; **Tyranid Invasion**. *The rest:* Access Denied; Awaken the Woods; Deep Forest Hermit; Hornet Queen; Invoke the Ancients; Multiple Choice; Nissa, Ascended Animist; Octomancer; Pest Infestation; Quantum Misalignment; Scute Swarm; Sicarian Infiltrator; Spell Swindle; Sylvan Offering; Tendershoot Dryad; Vivien, Monsters' Advocate |
-| Draw (5) | Gitaxian Probe; Ponder; Preordain; **Portent**; **Serum Visions** |
-| Other (23) | **Sink into Stupor**; **Bridgeworks Battle**; and 21 of these 23, because two leave. *Counterspells and protection:* An Offer You Can't Refuse; Counterspell; Heroic Intervention; Mana Leak; Negate; Three Steps Ahead. *Removal:* Beast Within; Cyclonic Rift; Ezuri's Predation. *Cards that draw:* Garruk, Primal Hunter; Idol of Oblivion; Ohran Frostfang; Rhystic Study; Season of Weaving; Toski, Bearer of Secrets; Up the Beanstalk. *The rest:* Avenger of Zendikar; Combine Chrysalis; Concordant Crossroads; Craterhoof Behemoth; Parallel Lives; Rampaging Baloths; Somberwald Beastmaster |
-
-*Tangled Florahedron is in two rows, because it can be a land or a ramp piece. The two new spells that are also lands are in two rows too.*
+*In all, 18 cards leave and 18 come in. Three cards count twice: Tangled Florahedron, as a land and as a ramp piece, and two of the new ones, Sink into Stupor and Bridgeworks Battle, as lands and as Others.*
 
 Figure 12 has how the games end after each step. The games without a Bomb, or without mana for it, have almost disappeared. The commander is late only a little less often than today:
 
-![Bars with how the games end after each step. The games that do the plan with cards left grow from 45.6 to 66.0. The ones without a Bomb fall from 10.7 to 2.2, the ones without mana for it from 10.3 to 2.1, and the ones without a commander from 15.9 to 14.1](figures/results-12-how-games-end.png)
+![Bars with how the games end after each step. The games that do the plan with cards left grow from 45.6 to 65.9. The ones without a Bomb fall from 10.7 to 2.2, the ones without mana for it from 10.3 to 2.2, and the ones without a commander from 15.9 to 14.1](figures/results-12-how-games-end.png)
 
 *Figure 12. How the games end after each step. In blue, the plan is done. In the other colours, the first thing that is missing.*
 
-### 8.1 Which changes add the most?
+### 8.1 What is one more card of each type worth?
 
-> **Test 8.1** · Decides the step · 2 million games for each row · [tests/8.1_deck_changes](../tests/8.1_deck_changes/README.md)
+> **Test 8.1** · Checks the numbers of the proposed deck · 2 million games for each row · [tests/8.1_deck_changes](../tests/8.1_deck_changes/README.md)
 
-**Question.** The 19 cards do not have to change all at once. Which ones should go first, and what do they cost?
+**Question.** The deck has 99 places, so one more card of a type is one fewer of another. What does each exchange give?
 
-**How it was done.** Each change was measured on its own in today's deck, and also by taking it away from the final deck. The order comes from the mean of the two, for the two percentages. Then the changes were added in that order, one after another, after the new mulligan rule.
+**How it was done.** The proposed deck plays the same games again with one card more or one fewer of each type. An Other leaves for the card that comes in, or comes in for the card that leaves.
 
-**Result.** The two percentages after each change, with the price of the card that comes in:
+**Result.** The points that each exchange adds or takes away:
 
-| | Leaves | Comes in | Price (€) | Plan success | With cards left |
-| ---: | --- | --- | ---: | ---: | ---: |
-| | *Today's deck and hands* | | | 63.1 | 45.6 |
-| | *The new hands* | | – | 64.3 | 49.2 |
-| 1 | Lotus Cobra | Birds of Paradise | 6.95 | 65.8 | 50.6 |
-| 2 | Koma, Cosmos Serpent | Applied Geometry | 0.15 | 67.9 | 52.3 |
-| 3 | Kenrith's Transformation | Multiversal Recruitment | 10.83 | 69.8 | 53.8 |
-| 4 | An Other | Bridgeworks Battle | 1.19 | 71.4 | 55.5 |
-| 5 | Rapid Hybridization | Tyranid Invasion | 0.38 | 72.9 | 56.8 |
-| 6 | Gruff Triplets | Biowaste Blob | 0.50 | 74.3 | 57.8 |
-| 7 | Myriad Landscape | Barkchannel Pathway | 5.31 | 75.8 | 59.1 |
-| 8 | Explore | Wild Growth | 0.38 | 77.2 | 60.2 |
-| 9 | An Other | Sink into Stupor | 7.60 | 78.3 | 61.4 |
-| 10 | Littjara Mirrorlake | Willowrush Verge | 6.97 | 79.4 | 62.3 |
-| 11 | Mosswort Bridge | Waterlogged Grove | 0.68 | **80.1** | **63.0** |
-| 12 | Twitching Doll | The Earth King | 1.44 | 80.0 | 63.9 |
-| 13 | Planar Genesis | Search for Tomorrow | 0.12 | 80.7 | 64.5 |
-| 14 | Ilysian Caryatid | Irenicus's Vile Duplication | 9.48 | 80.2 | 65.0 |
-| 15 | Growth Spiral | Utopia Sprawl | 1.48 | 80.6 | 65.0 |
-| 16 | An Island | Misty Rainforest | 28.06 | 81.1 | 65.5 |
-| 17 | Opt | Serum Visions | 0.53 | 81.2 | 65.8 |
-| 18 | Brainstorm | Portent | 0.44 | 81.5 | 65.8 |
-| 19 | Fanatic of Rhonas | Shared Roots | 0.30 | **81.6** | **66.0** |
+| Type | Proposed | One more: plan success | With cards left | One fewer: plan success | With cards left |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Land | 38 | +1.1 | −0.1 | −1.2 | −0.1 |
+| Ramp piece of two mana | 13 | +1.4 | +0.1 | −1.7 | −0.5 |
+| Bomb of four mana | 23 | +0.8 | +0.6 | −0.9 | −0.7 |
+| Draw card of one mana | 5 | +0.6 | +0.1 | −0.7 | −0.3 |
 
-*The cheapest version of each card on Scryfall, on 28 December 2026. The 19 cost 83 € in all. The owner chooses which two Others leave.*
+And these are other numbers of cards, where the exchange is with the Bombs:
 
-![The two percentages after each change. Plan success goes from 64.3 with the new hands to 80.1 with eleven cards, and to 81.6 with the 19. With cards left, from 49.2 to 63.0 and to 66.0. After the eleventh, both lines grow much more slowly](figures/results-13-one-by-one.png)
-
-*Figure 13. The two percentages after each change, in the order of the table. The first eleven are shaded.*
+|  | Plan success | With cards left | Second Bomb by turn 6 |
+| --- | ---: | ---: | ---: |
+| *The proposed deck: 38 lands, 13 ramp pieces and 23 Bombs* | *81.5* | *65.9* | *84.4* |
+| 39 lands, and one Bomb fewer | 81.8 | 65.2 | 83.3 |
+| 14 ramp pieces, and one Bomb fewer | 82.0 | 65.4 | 83.2 |
+| 15 ramp pieces, and two Bombs fewer | 82.2 | 64.5 | 81.7 |
+| 12 ramp pieces, and one Bomb more | 80.7 | 66.0 | 85.5 |
+| 11 ramp pieces, and two Bombs more | 79.4 | 65.6 | 86.3 |
+| The six new Bombs cost five mana | 78.7 | 63.1 | 82.7 |
 
 **What it means**
 
-- **The first eleven cards and the new hands give most of the gain** (Figure 13): 17.0 of the 18.5 points of plan success, and 17.4 of the 20.4 with cards left. Those eleven cost 41 €.
-- **Misty Rainforest is the most expensive one, and it adds half a point.** If the Island stays, the final deck gets 81.1% and 65.5%.
-- **Changes 12 and 14 take away a ramp piece and bring in a Bomb.** They do not help the plan on turn 4, but they leave more to play later.
+- **Any type gains if an Other leaves,** because the simulator does not know what the Others do. The limit is what each of them is worth at the table, and only the owner can judge that.
+- **One more ramp piece or one more land helps the plan most,** and hardly changes how often there are cards left. A Bomb helps the plan less, but it is the one that leaves the most cards.
+- **Between lands, ramp and Bombs, the numbers are balanced.** One more land or ramp piece in place of a Bomb gains 0.3 or 0.5 points of plan success, and loses 0.7 or 0.5 with cards left. With one ramp piece fewer, the plan loses 0.9.
+- **The new Bombs have to cost four mana.** If the six cost five, plan success loses 2.9 points.
+- **With six cards, the hands should always have a ramp piece.** Then the proposed deck gets 83.1% and 65.9%. The rule that the steps of this study use also keeps six cards with three lands and a Bomb.
+- **The new hands leave more cards.** With today's rule, the plan would work in 83.5% of the games, but only 62.7% would have cards left.
 
-Each row of the next table changes one thing in the final deck:
+The test also plays the 18 changes one after another, from the one that adds most to the one that adds least. That list is in [its folder](../tests/8.1_deck_changes/README.md).
 
-| The final deck, but... | Plan success | With cards left | Second Bomb by turn 6 |
-| --- | ---: | ---: | ---: |
-| *As it is: 38 lands, 13 ramp pieces and 23 Bombs* | *81.6* | *66.0* | *84.5* |
-| The two Others stay, with 36 lands | 79.7 | 63.6 | 82.9 |
-| Two Forests instead of the two spells that are also lands | 82.2 | 63.5 | 84.8 |
-| 39 lands, and one Other fewer | 82.7 | 65.9 | 85.3 |
-| 39 lands, and one Bomb fewer | 81.9 | 65.3 | 83.3 |
-| The six new Bombs cost 5 mana | 78.7 | 63.1 | 82.7 |
-| 15 ramp pieces, and two Bombs fewer | 82.3 | 64.6 | 81.7 |
-| 14 ramp pieces, and one Bomb fewer | 82.1 | 65.5 | 83.2 |
-| 12 ramp pieces, and one more Bomb | 80.7 | 66.0 | 85.5 |
-| 11 ramp pieces, and two more Bombs | 79.4 | 65.7 | 86.3 |
-| Brainstorm stays, instead of Portent | 81.3 | 65.9 | 84.3 |
-| Brainstorm, Opt and Planar Genesis stay | 80.6 | 65.2 | 84.3 |
-| Rampaging Baloths leaves too, for a 4-mana Bomb | 82.4 | 66.5 | 86.3 |
-| Two more answers leave, for 4-mana Bombs | 83.0 | 67.0 | 87.9 |
-| Today's hands | 83.6 | 62.8 | 79.7 |
-| With six cards, always a ramp piece | 83.2 | 66.0 | 83.7 |
-| With seven cards, also a land that makes green | 82.0 | 66.0 | 84.8 |
+**Limits.** There are no opponents, so what the answers give is not in the numbers. And all the Bombs of four mana are the same here, although Applied Geometry cannot copy the commander, and Biowaste Blob does nothing until the next turn.
 
-- **The numbers of cards are balanced.** One more land or ramp piece in place of a Bomb gains 0.3 or 0.5 points of plan success, and loses 0.7 or 0.5 with cards left. One ramp piece fewer loses 0.9 and gains 0.1.
-- **A 39th land would still help, if another Other leaves.** It adds 1.1 points of plan success and takes 0.1 with cards left. The study stops at 38 because each land takes the place of an Other, and the simulator does not know what it is worth.
-- **The new Bombs have to cost four.** With six of five mana, plan success loses 2.9 points.
-- **The new hands still give more cards.** With today's rule, the plan would work a little more often, but with 3.2 points less with cards left.
-- **With six cards, the hands can ask for more.** If they always need a ramp piece, plan success gains 1.6 points and success with cards left does not change. Turns 5 and 6 are slightly worse. In this deck it is a good option, and it is easier to remember.
+### The lands
 
-**Limits.** There are no opponents. The answers that leave have a price that the simulator does not see (step 7). And all the 4-mana Bombs are the same here, although Applied Geometry cannot copy the commander, and Biowaste Blob does nothing until the next turn.
+Four leave and six come in. Each land was compared with a basic in its place. For the ones in today's deck, it is a Forest (Test 2.1, Figure 7):
 
-### 8.2 Which lands, and what could come next?
+| Land | Plan success | With cards left | Why | The study |
+| --- | ---: | ---: | --- | --- |
+| Breeding Pool | +1.3 | +1.0 | Both colours, untapped, and some ramp pieces find it | stays |
+| Yavimaya Coast | +0.2 | +0.1 | Both colours, and it always enters untapped | stays |
+| Command Tower | +0.2 | +0.1 | Both colours, and it always enters untapped | stays |
+| Rejuvenating Springs | +0.2 | +0.1 | Both colours, and it always enters untapped | stays |
+| Flooded Grove | +0.1 | +0.1 | Both colours, and it always enters untapped | stays |
+| Exotic Orchard | +0.1 | +0.1 | Both colours, and it always enters untapped | stays |
+| Yavimaya, Cradle of Growth | 0.0 | 0.0 | It makes a Forest of every land | stays |
+| Hinterland Harbor | −0.1 | −0.1 | Both colours, and it may enter tapped | stays |
+| Dreamroot Cascade | −0.1 | −0.1 | Both colours, and it may enter tapped | stays |
+| Vineglimmer Snarl | −0.2 | −0.2 | Both colours, and it may enter tapped | stays |
+| Fountainport | −0.5 | −0.4 | Colourless, and it always enters untapped | stays |
+| Mosswort Bridge | −1.0 | −0.9 | Green, and it always enters tapped | **leaves** |
+| Littjara Mirrorlake | −1.3 | −1.1 | Blue, and it always enters tapped | **leaves** |
+| Myriad Landscape | −1.4 | −1.3 | Colourless, and it always enters tapped | **leaves** |
+
+*The other lands of today are 11 Forests, 10 Islands and Tangled Florahedron.*
+
+For the new ones, it is an Island, in a deck that no longer has the three slow lands (Test 3.1):
+
+| Land | Plan success | With cards left | Why | Price (€) | The study |
+| --- | ---: | ---: | --- | ---: | --- |
+| Waterlogged Grove | +0.39 | +0.32 | Both colours, and always untapped | 0.64 | **comes in** |
+| Willowrush Verge | +0.38 | +0.31 | Its green needs a Forest or an Island in play | 6.51 | **comes in** |
+| Barkchannel Pathway | +0.36 | +0.29 | Its colour is chosen when it is played. For the owner, a must | 5.16 | **comes in** |
+| Misty Rainforest | +0.34 | +0.32 | It finds Breeding Pool, or the basic that is missing | 27.68 | **comes in** |
+| Botanical Sanctum | +0.15 | +0.11 | From the fourth land on, it enters tapped | 1.52 |  |
+| Turbulent Wilderness | +0.05 | +0.08 | It depends on the opponents' lands | 6.17 |  |
+| Sodden Verdure | −0.03 | +0.03 | It needs two basics to enter untapped | 0.29 |  |
+| Simic Guildgate | −0.54 | −0.41 | It always enters tapped | 0.07 |  |
+
+- **The three that always enter tapped are the first ones to leave.** If only one of them stays, the proposed deck loses between 0.7 and 1.0 points of plan success. The fourth land that leaves is an Island.
+- **Misty Rainforest can wait.** It costs 28 €, and without it the proposed deck loses 0.5 points.
+- **Fountainport** is worse than a basic for the plan, but the simulator does not count the tokens and the cards that it gives later.
+- **The other two new lands** are spells with a land on the other face. The next section compares them.
+- **The basics are still open.** This study has not searched for the best numbers of Forests and Islands to go with these lands and with the new ramp.
+
+### 8.2 Which spells can also be lands?
 
 > **Test 8.2** · Chooses the two lands, and looks ahead · 2 million games for each row · [tests/8.2_new_categories](../tests/8.2_new_categories/README.md)
 
@@ -1069,49 +1086,209 @@ Each row of the next table changes one thing in the final deck:
 | Four Others become... | Today's deck, new hands: plan success | With cards left | The deck of step 7: plan success | With cards left | Commander late |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | *Nothing changes* | 64.3 | 49.2 | 79.7 | 63.6 | 15.5 |
-| **Spell-lands** | **70.2** | **55.5** | **83.2** | **67.9** | **12.9** |
-| Basic lands | 70.9 | 50.2 | 83.7 | 62.0 | 12.4 |
-| 4-mana Bombs | 71.1 | 54.5 | 82.4 | 65.5 | 15.3 |
-| 2-mana ramp pieces | 67.9 | 47.5 | 84.1 | 62.6 | 11.5 |
-| One-mana draw cards | 66.9 | 49.7 | 82.0 | 63.5 | 14.1 |
+| **Spell-lands** | **70.3** | **55.5** | **83.1** | **67.8** | **12.9** |
+| Basic lands | 70.9 | 50.2 | 83.7 | 61.9 | 12.5 |
+| 4-mana Bombs | 71.1 | 54.5 | 82.3 | 65.5 | 15.3 |
+| 2-mana ramp pieces | 67.9 | 47.5 | 84.1 | 62.5 | 11.6 |
+| One-mana draw cards | 66.9 | 49.7 | 81.9 | 63.4 | 14.1 |
 
-**What it means.** **Spell-lands are the best lands to add.** They help the plan almost as much as four basics, and they are the ones that leave the most cards. In the deck of step 7, each one adds between 0.6 and 1.1 points of plan success, and between 0.7 and 1.3 with cards left, up to the six that were tried.
+**What it means.** **Spell-lands are the best lands to add.** They help the plan almost as much as four basics, and they are the ones that leave the most cards.
 
-**The owner's view.** The owner only considers the ones that can enter untapped, and does not see them as a new kind of card: each one belongs to the type of its spell. Sink into Stupor and Bridgeworks Battle are Others, and Disciple of Freyalise and Sea Gate Restoration are Draw. The owner finds Sink into Stupor good, and thinks that the other three can be useful. Turntimber Symbiosis would only be worth it with enough creatures in the deck. Hydroelectric Specimen is ruled out, because the owner prefers a counterspell against board wipes. These are the ones that are not ruled out, added one after another in place of Others. The first two take the deck to 38 lands:
+**The owner's view.** The owner only considers the ones that can enter untapped, and does not see them as a new kind of card: each one belongs to the type of its spell. The owner finds Sink into Stupor good, and thinks that Bridgeworks Battle, Disciple of Freyalise and Sea Gate Restoration can be useful. Turntimber Symbiosis would only be worth it with enough creatures in the deck. Hydroelectric Specimen is ruled out, because the owner prefers a counterspell against board wipes. These are the ones that are not ruled out, added one after another in place of Others:
 
-| Spell-lands | Lands in all | Price (€) | Plan success | With cards left |
-| --- | ---: | ---: | ---: | ---: |
-| None: the deck of step 7 | 36 | | 79.7 | 63.6 |
-| Sink into Stupor | 37 | 7.60 | 80.5 | 64.7 |
-| **The same, and Bridgeworks Battle: the final deck** | **38** | 1.19 | **81.6** | **66.0** |
-| The same, and Disciple of Freyalise | 39 | 3.22 | 82.5 | 67.1 |
-| The same, and Sea Gate Restoration | 40 | 29.42 | 83.2 | 67.9 |
-| All five: the same, and Turntimber Symbiosis | 41 | 3.40 | 84.0 | 68.9 |
+| Spell-lands | Lands in all | Its spell is | Price (€) | Plan success | With cards left |
+| --- | ---: | --- | ---: | ---: | ---: |
+| None: the deck of step 7 | 36 |  |  | 79.7 | 63.6 |
+| Sink into Stupor | 37 | Other | 7.59 | 80.5 | 64.6 |
+| **The same, and Bridgeworks Battle: the proposed deck** | **38** | Other | 1.24 | **81.5** | **65.9** |
+| The same, and Disciple of Freyalise | 39 | Draw | 3.22 | 82.5 | 67.0 |
+| The same, and Sea Gate Restoration | 40 | Draw | 27.38 | 83.1 | 67.8 |
+| All five: the same, and Turntimber Symbiosis | 41 | – | 3.30 | 84.0 | 68.8 |
 
-**More of them could come next.** They are also spells, so with them the deck can go beyond 38 lands and still have more cards left. But each one needs another Other to leave.
+Which ones they are hardly matters for the plan. With two Forests instead of the first two, the proposed deck would get 82.1% and 63.4%. **More spell-lands could come next:** with them the deck can go beyond 38 lands and still have more cards left, but each one needs another Other to leave.
 
-If Turntimber Symbiosis comes in instead of Sea Gate Restoration, the result is practically the same, 83.4% and 68.1%. On turn 6, its spell finds a creature Bomb among the seven cards that it looks at 38% of the time in today's deck, and 63% if expensive creatures that are not Bombs also count.
+If Turntimber Symbiosis comes in instead of Sea Gate Restoration, the result is practically the same, 83.4% and 68.0%. On turn 6, its spell finds a creature Bomb among the seven cards that it looks at 38% of the time in today's deck, and 63% if expensive creatures that are not Bombs also count.
 
 A pilot with an earlier version of the simulator tried [other kinds of card](../tests/earlier_versions/new_categories/README.md). Landcyclers of one mana gave between half and two thirds as much as spell-lands. Tutors came too late for the first turns. Protection for the commander helped the plan only if it was free.
 
-**Limits.** The test does not know what the Others that leave were worth, how good the spell side of each card is, or what paying 3 life for each spell-land costs in a real game. The mulligan rule was not searched again for these cards. The owner has not decided which of them come in, or which cards leave.
+**Limits.** The test does not know what the Others that leave were worth, how good the spell side of each card is, or what paying 3 life for each spell-land costs in a real game. The mulligan rule was not searched again for these cards.
+
+### The ramp
+
+Six leave and four come in. Test 5.4 put each piece in the same place of the proposed deck. *Its mana* is the score of Test 5.1, and *its creatures* are the ones that it leaves in play, with each one counted as half a mana of threat. The impact is the sum of the two, and the mana of Rampant Growth is 100. *Plan success* is what the piece adds to a card that does nothing:
+
+| Piece | Mana | Impact | Its mana | Its creatures | Plan success | Price (€) | The study |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Birds of Paradise | 1 | 166 | 89 | 76 | +2.1 | 7.44 | **comes in** |
+| Badgermole Cub | 2 | 161 | 49 | 112 | +1.5 | 47.73 |  |
+| Llanowar Elves | 1 | 155 | 79 | 76 | +2.0 | 0.18 |  |
+| Wild Growth | 1 | 137 | 140 | 0 | +2.1 | 0.38 | **comes in** |
+| Studious First-Year | 1 | 128 | 54 | 74 | +0.6 | 0.17 |  |
+| Twitching Doll | 2 | 120 | 37 | 84 | +1.7 |  | stays (decided) |
+| Tender Wildguide | 2 | 117 | 54 | 63 | +1.7 | 0.52 |  |
+| Nature's Lore; Three Visits | 2 | 112 | 114 | 0 | +1.8 |  | stays |
+| Ilysian Caryatid | 2 | 109 | 54 | 55 | +1.7 |  | **leaves** |
+| Sylvan Caryatid; Paradise Druid | 2 | 109 | 54 | 55 | +1.7 | 1.34; 0.15 |  |
+| Wall of Roots | 2 | 107 | 51 | 57 | +1.6 | 0.26 |  |
+| Emergent Sequence | 2 | 106 | 51 | 55 | +1.6 | 0.13 |  |
+| Utopia Sprawl | 1 | 103 | 105 | 0 | +1.3 | 1.44 | **comes in** |
+| Gilded Goose | 1 | 101 | 28 | 74 | +0.4 | 0.63 |  |
+| Fertile Ground | 2 | 100 | 103 | 0 | +1.7 |  | stays |
+| Fanatic of Rhonas | 2 | 100 | 45 | 55 | +1.5 |  | **leaves** |
+| Leafkin Druid | 2 | 100 | 45 | 55 | +1.5 | 0.11 |  |
+| Farseek | 2 | 100 | 103 | 0 | +1.6 |  | stays |
+| Rampant Growth; Sakura-Tribe Elder | 2 | 97 | 100 | 0 | +1.6 |  | stays |
+| Shared Roots; Into the North | 2 | 97 | 100 | 0 | +1.6 | 0.31; 0.98 |  |
+| Shimmerwilds Growth | 2 | 96 | 99 | 0 | +1.6 | 0.20 |  |
+| Edge of Autumn | 2 | 93 | 96 | 0 | +1.6 | 0.20 |  |
+| Wolfwillow Haven | 2 | 91 | 94 | 0 | +1.5 | 0.16 |  |
+| Glimpse the Core | 2 | 89 | 92 | 0 | +1.5 | 0.21 |  |
+| Search for Tomorrow | 1 | 87 | 90 | 0 | +1.1 | 0.12 | **comes in** |
+| Lotus Cobra | 2 | 70 | 15 | 55 | +0.7 |  | **leaves** |
+| Planar Genesis | 2 | 47 | 50 | 0 | +0.5 |  | **leaves** |
+| Explore | 2 | 46 | 48 | 0 | +0.9 |  | **leaves** |
+| Growth Spiral | 2 | 38 | 40 | 0 | +0.8 |  | **leaves** |
+
+*A piece without creatures has an impact 2 or 3 points lower than its mana, because the other ramp creatures of the deck come a little later. Ilysian Caryatid has the numbers of Paradise Druid, because it does the same here. Sol Ring and Tangled Florahedron are not in the table. Sol Ring stays: in Test 5.1 it got 446. Tangled Florahedron stays because it is also a land.*
+
+- **Growth Spiral, Explore, Planar Genesis and Lotus Cobra are the last four.** In today's deck they were among the last ones too.
+- **Fanatic of Rhonas and Ilysian Caryatid leave so that two Bombs come in.** If the first one stays instead of its Bomb, the plan gains 0.4 points, and success with cards left loses 0.6. With the second one, 0.5 and 0.5. As creatures, they die in a board wipe.
+- **Twitching Doll stays.** With Shared Roots in its place, the proposed deck would get 81.5% and 65.9%, practically the same. For the owner, it is interesting because it is ramp that also makes tokens if it stays in play for several turns. The owner doubts that the deck has enough landfall cards to pay for the land of Shared Roots.
+- **Search for Tomorrow and Utopia Sprawl are the two to look at again.** In today's deck they help the plan more than Rampant Growth, but in the proposed one they help less. With a land searcher of two mana in the place of Search for Tomorrow, the deck would get 82.0% and 66.4%, and in the place of Utopia Sprawl, 81.9% and 66.3%. With Shared Roots and Into the North in the places of both, 82.3% and 66.7%. Into the North needs snow basics.
+- **Badgermole Cub leaves the most creatures, but it does not help the plan more,** and it costs 48 €.
+
+### The Bombs
+
+None leaves and six come in. Test 6.1 scores what each card puts on the table if it is cast on turn 4 with the commander in play. These are the best 26 of its 140 cards, the other Bombs of the deck, and two more of four mana that the owner still considers:
+
+| Rank | Card | Mana | Pressure | The owner says | Price (€) | The study |
+| ---: | --- | ---: | ---: | --- | ---: | --- |
+| 1 | Quantum Misalignment | 5 | 39.4 | very good |  | stays |
+| 2 | Tendershoot Dryad | 5 | 33.2 | very good |  | stays |
+| 3 | Octomancer | 5 | 28.5 | very good |  | stays |
+| 4 | The Theorist, Jace Beleren | 4 | 23.1 | very good | 36.55 |  |
+| 5 | Awaken the Woods | 5 | 22.4 | very good |  | stays |
+| 6 | Springleaf Parade | 5 | 22.4 | very good | 9.21 |  |
+| 7 | Nissa, Ascended Animist | 5 | 22.1 | good |  | stays |
+| 8 | Garruk, Curse Breaker | 5 | 21.5 | very good | 1.98 |  |
+| 9 | Access Denied | 5 | 21.4 | good |  | stays |
+| 10 | Biowaste Blob | 4 | 21.3 | good | 0.52 | **comes in** |
+| 11 | Overlord of the Hauntwoods | 5 | 21.1 | good | 8.24 |  |
+| 12 | Esika's Chariot | 4 | 20.8 | very good |  | stays |
+| 13 | Sylvan Offering | 5 | 20.1 | good |  | stays |
+| 14 | Ember Island Production | 5 | 19.8 | good | 0.20 |  |
+| 15 | Invoke the Ancients | 5 | 19.3 | good |  | stays |
+| 16 | Spell Swindle | 5 | 18.7 | good |  | stays |
+| 17 | Multiversal Recruitment | 4 | 18.3 | good | 11.01 | **comes in** |
+| 18 | The Notary Hobbits | 5 | 18.2 | good | 0.29 |  |
+| 19 | Applied Geometry | 4 | 18.1 | good | 0.15 | **comes in** |
+| 20 | Scion of Calamity | 5 | 17.9 | good | 2.25 |  |
+| 21 | Vivien, Monsters' Advocate | 5 | 17.8 | very good |  | stays |
+| 22 | Tyranid Invasion | 4 | 17.6 | fine | 0.38 | **comes in** |
+| 23 | Irenicus's Vile Duplication | 4 | 17.1 | good | 9.29 | **comes in** |
+| 24 | Pest Infestation | 5 | 15.6 | good |  | stays |
+| 25 | The Earth King | 4 | 14.7 | good | 1.38 | **comes in** |
+| 26 | Oko, the Ringleader | 4 | 14.5 | fine | 0.45 |  |
+| 28 | Inscription of Insight | 4 | 13.7 | good | 0.18 |  |
+| 30 | Deep Forest Hermit | 5 | 13.4 | good |  | stays |
+| 31 | Bestial Incursion | 4 | 13.0 | fine | 0.02 |  |
+| 57 | Multiple Choice | 5 | 10.8 |  |  | stays |
+| 59 | Scute Swarm | 3 | 10.7 |  |  | stays |
+| 110 | Sicarian Infiltrator | 5 | 6.7 |  |  | stays |
+| – | Hornet Queen | 7 | 3.8 |  |  | stays |
+
+*Hornet Queen costs too much for the main list, so it has no rank.*
+
+- **For the plan, only the cost counts.** Any Bomb of four mana gives it the same, so this ranking is for choosing among them. The six of this study are the best ones of four mana that the deck does not have, without Jace, because of its price.
+- **If one of the six does not come in and its Other stays,** the proposed deck loses 0.9 points of plan success, and 0.7 with cards left.
+- **Sicarian Infiltrator is the lowest of the deck's Bombs.** In today's deck, a Bomb of four mana in its place adds a point of plan success (Test 6.1).
+- **Where the ranking and the owner disagree, the owner's opinion counts more.** Vivien, Monsters' Advocate and Deep Forest Hermit deserve better places.
+
+### The draw cards
+
+Two leave and two come in. Test 4.1 measured 28 cards that cost one mana or less. The points are for the games where the card is in hand on turn 1, which are six of every hundred. These are the best 12, and Brainstorm:
+
+| Rank | Card | Plan success | With cards left | Speed | Price (€) | The study |
+| ---: | --- | ---: | ---: | --- | ---: | --- |
+| 1 | Ponder | +13.9 | +7.7 | Sorcery |  | stays |
+| 2 | Portent | +13.3 | +6.6 | Sorcery | 0.39 | **comes in** |
+| 3 | Preordain | +13.0 | +7.7 | Sorcery |  | stays |
+| 4 | Serum Visions | +12.1 | +7.1 | Sorcery | 0.56 | **comes in** |
+| 5 | Abundant Harvest | +11.9 | +4.8 | Sorcery | 0.06 |  |
+| 6 | Gitaxian Probe | +10.9 | +1.3 | Sorcery |  | stays |
+| 7 | Elven Farsight | +10.1 | +2.3 | Sorcery | 0.16 |  |
+| 8 | Mishra's Bauble | +10.1 | +0.6 | Artifact | 1.67 |  |
+| 9 | Urza's Bauble | +10.1 | +0.6 | Artifact | 6.60 |  |
+| 10 | Sleight of Hand | +9.9 | +3.7 | Sorcery | 0.15 |  |
+| 11 | Opt | +9.7 | +3.3 | Instant |  | **leaves** |
+| 12 | Consider | +9.7 | +3.3 | Instant | 0.63 |  |
+| 21 | Brainstorm | +8.0 | +3.5 | Instant |  | **leaves** |
+
+- **The two changes are small.** If Brainstorm stays instead of Portent, the proposed deck loses 0.3 points of plan success, and if Opt stays instead of Serum Visions, 0.1.
+- **The best five are all sorceries.** The owner sees the value of Brainstorm in finding an answer at instant speed later in the game, and the simulator does not measure it. If the three instants that look for a card stay (Brainstorm, Opt and Planar Genesis), the proposed deck loses 1.0 points of plan success, and 0.8 with cards left.
+- **Abundant Harvest is the best one that does not come in.** In place of an Other, it would add 0.6 points of plan success.
+
+### The Others
+
+Six leave and two come in. **Here there is no ranking.** To the simulator all the Others are the same card, so any six can leave with the same result for the plan. What each one does at the table is for the owner to judge. These are the 27 of today's deck, by what they do. For the ones that cost six mana or more, the table has how often there has been enough mana by turn 7, if the card is in hand (Test 6.2):
+
+| Card | Mana | What it does | Mana for it by turn 7 | The study |
+| --- | ---: | --- | ---: | --- |
+| *Counterspells and protection* |  |  |  |  |
+| An Offer You Can't Refuse | 1 | Only noncreature spells |  |  |
+| Counterspell | 2 |  |  |  |
+| Mana Leak | 2 |  |  |  |
+| Negate | 2 | Only noncreature spells |  |  |
+| Three Steps Ahead | 3 | It can also draw, or copy a creature |  |  |
+| Heroic Intervention | 2 | It saves the whole board |  |  |
+| *Removal* |  |  |  |  |
+| Beast Within | 3 | Any permanent |  |  |
+| Cyclonic Rift | 2 | With 7 mana, everything that the opponents have |  |  |
+| Ezuri's Predation | 8 | Every opponent's creature | 29% |  |
+| Kenrith's Transformation | 2 | Only one creature, but it draws a card |  | **leaves** |
+| Rapid Hybridization | 1 | Only one creature |  | **leaves** |
+| *Cards that draw* |  |  |  |  |
+| Up the Beanstalk | 2 | A card when it enters, and one for each spell of 5 mana or more |  |  |
+| Idol of Oblivion | 2 | A card in each turn with a new token |  |  |
+| Rhystic Study | 3 | A card when an opponent does not pay |  |  |
+| Toski, Bearer of Secrets | 4 | A card for each creature that hits |  |  |
+| Ohran Frostfang | 5 | The same, and deathtouch in the attack |  |  |
+| Garruk, Primal Hunter | 5 | Also a 3/3 each turn. As a Bomb, it would be the 33rd of the ranking |  |  |
+| *Finishers, for the owner* |  |  |  |  |
+| Season of Weaving | 6 | It draws, copies, or returns everything that is not a token | 76% |  |
+| Koma, Cosmos Serpent | 7 | A 3/3 in every upkeep, and it protects itself | 52% | stays (decided) |
+| Somberwald Beastmaster | 7 | Three creatures, and deathtouch for the tokens | 52% |  |
+| Craterhoof Behemoth | 8 | Trample and more power for every creature | 29% |  |
+| *Other threats, and help for the tokens* |  |  |  |  |
+| Concordant Crossroads | 1 | Haste for every creature |  |  |
+| Combine Chrysalis | 2 | The tokens fly |  |  |
+| Parallel Lives | 4 | It doubles the tokens, as the commander does |  |  |
+| Rampaging Baloths | 6 | A 4/4 for each landfall | 77% |  |
+| Gruff Triplets | 6 | Three 3/3 with trample | 74% | **leaves** |
+| Avenger of Zendikar | 7 | A Plant for each land, which grows with landfall | 52% |  |
+
+- **This study takes out three of them.** Kenrith's Transformation and Rapid Hybridization leave because the deck has more answers than it needs, and these two answer only one creature. Gruff Triplets leaves because it is expensive and does not finish the game.
+- **The owner has to choose three more.** One makes room for the last Bomb, and the other two for the new lands. Rampaging Baloths is a candidate. The study kept it for its landfall, but only two other cards of the deck use landfall, Scute Swarm and Avenger of Zendikar.
+- **The two that come in, Sink into Stupor and Bridgeworks Battle, are answers and also lands.** So the deck can have 15 answers again, as today, if the three that the owner chooses are not answers. With 15, there is one in hand by turn 5 in 87.8% of the games, and with 13, in 83.5%.
 
 ## 9. What is still open
 
 ### Decisions for the owner
 
-1. **Which of the 19 changes to make.** None of them has been accepted card by card yet, although the owner sees Barkchannel Pathway as a must. The first eleven in the order of [section 8.1](#81-which-changes-add-the-most) give most of the gain, for 41 €.
-2. **Whether Brainstorm leaves.** Portent is better for the plan, by 0.2 points in the final deck, but it is a sorcery, and the owner sees the value of Brainstorm in finding an answer at instant speed ([section 4.1](#41-which-draw-card-is-best-on-turn-1)). Opt and Planar Genesis are instants too.
-3. **Whether to use the new mulligan rule,** and whether six cards should always need a ramp piece. It needs no new cards, so it can be tried in the next game.
-4. **Which Bombs of four mana come in.** The six names are only a suggestion, and any other gives the plan practically the same.
-5. **How often a board wipe comes before turn 6.** The ramp ranking assumes one in half of the games. If there are more, a land searcher of two mana is better than Birds of Paradise. If there are fewer, a second creature of one mana would also help.
-6. **Which two Others leave for the two lands,** and which lands come in. The owner has accepted the number, 38. Sink into Stupor and Bridgeworks Battle are a suggestion, and two basics would also do. More spells that are also lands could come later.
+The mulligan rule and the number of lands are decided, and Koma, Cosmos Serpent and Twitching Doll stay. These are the decisions that are left:
+
+1. **Which cards leave and which ones come in, one by one.** [Section 8](#8-the-proposed-deck) has the number and the ranking of each type. The owner already sees Barkchannel Pathway as a must.
+2. **Which three Others leave,** besides Kenrith's Transformation, Rapid Hybridization and Gruff Triplets. To the simulator they are all the same card.
+3. **Which two lands take the deck to 38.** Sink into Stupor and Bridgeworks Battle are a suggestion, and two basics would also do. More spells that are also lands could come later.
+4. **Whether Brainstorm leaves.** Portent is better for the plan, by 0.3 points in the proposed deck, but it is a sorcery, and the owner sees the value of Brainstorm in finding an answer at instant speed ([section 4.1](#41-which-draw-card-is-best-on-turn-1)). Opt and Planar Genesis are instants too.
+5. **Whether Search for Tomorrow and Utopia Sprawl come in,** or two land searchers of two mana, such as Shared Roots and Into the North. In the proposed deck, the searchers give 0.8 points more of plan success, and 0.8 more with cards left.
+6. **How often a board wipe comes before turn 6.** The ramp ranking assumes one in half of the games. If there are more, a land searcher of two mana is better than Birds of Paradise. If there are fewer, a second creature of one mana would also help.
 7. **Which other cards count as Bombs.** The ranking keeps the cards with myriad or a similar ability apart, and also Elder Gargaroth, until the owner decides.
 
 ### Questions for new tests
 
 - **Which lands, and how many basics.** The study has not searched for the best 38 lands, or for the best numbers of Forests and Islands to go with the new ramp. Utopia Sprawl also needs a Forest in play.
-- **The mulligan rule, for the final deck.** It was searched for a deck with other ramp and with Bombs of five mana.
+- **The mulligan rule, for the proposed deck.** It was searched for a deck with other ramp and with Bombs of five mana.
 - **Protection.** How many answers should there be, if somebody tries to remove the commander? Today, in 59% of the games that complete the plan, there is an answer in hand that costs three mana or less.
 - **The Bombs with real mana.** The ranking assumes that there is always enough.
 - **After turn 4.** What a draw card or an Other is worth later in the game, which decides how many of them to play. One example is how often Brainstorm finds an answer in time.
@@ -1145,15 +1322,16 @@ Until 28 December 2026, the tests had other names. The first ones were notebooks
 | 5.1 | `5.1_ramp_ranking` | ramp_ranking |
 | 5.2 | `5.2_landfall_ramp` | landfall_ramp |
 | 5.3 | `5.3_ramp_draw_split` | ramp_draw_split |
+| 5.4 | `5.4_ramp_second_function` | It is new, from 30 December |
 | 6.1 | `6.1_bomb_ranking` | bomb_ranking |
 | 6.2 | `6.2_expensive_cards` | expensive_cards |
 | 6.3 | `6.3_mana_curve` | mana_curve |
 | 7.1 | `7.1_templates` | templates |
 | 7.2 | `7.2_interaction_swaps` | interaction_swaps |
 | 7.3 | `7.3_overlap_cards` | overlap_cards |
-| 8.1 | `8.1_deck_changes` | deck_changes, now with the 19 changes |
+| 8.1 | `8.1_deck_changes` | deck_changes, now with 18 changes |
 | 8.2 | `8.2_new_categories` | new_categories, now with today's simulator |
 
 The old notebooks and the pilot of new_categories are in [`tests/earlier_versions/`](../tests/earlier_versions/README.md). `tests/run_time` measures how fast the simulator is, and the [Simulation manual](simulation-manual.md#12-performance-and-cache) explains it.
 
-All the tests were run again on 27 and 28 December 2026, and they gave the numbers in this document. The final deck with 38 lands is of 30 December. The steps are played by the program of Test 5.1, because it knows two cards that the main simulator does not have yet: Search for Tomorrow, which is suspended, and Utopia Sprawl, which needs a Forest. For the decks without those two cards, the games are the same as in the main simulator, one by one.
+All the tests were run again on 27 and 28 December 2026, and they gave the numbers in this document. On 30 December, the tests that play the proposed deck and Utopia Sprawl were run again (5.1, 6.2, 8.1 and 8.2), because the deck now has 38 lands, Koma and Twitching Doll, and Utopia Sprawl makes only one colour. The steps are played by the program of Test 5.1, because it knows two cards that the main simulator does not have yet: Search for Tomorrow, which is suspended, and Utopia Sprawl, which needs a Forest. For the decks without those two cards, the games are the same as in the main simulator, one by one.

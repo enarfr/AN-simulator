@@ -3,7 +3,7 @@
     python tests/8.2_new_categories/run.py
 
 It writes results.csv here. The cards take the places of Others in today's deck and in the one that step 7 of tests/8.1_deck_changes
-leaves, always with the new mulligan and in the same 2 million games. The final deck is the second one with the first two spell-lands.
+leaves, always with the new mulligan and in the same 2 million games. The proposed deck is the second one with the first two spell-lands.
 A spell-land is a land when there is no other in hand, or when with the others the commander, a Bomb or a ramp piece would have to wait.
 If not, it stays in hand as a useful card. For the mulligan it is a land.
 """

@@ -51,11 +51,11 @@
    | Lands | Plan success | With cards left | Commander on turn 3 | Second Bomb | 3 or more spare lands |
    | ---: | ---: | ---: | ---: | ---: | ---: |
    | 36, as after step 7 | 79.7 | 63.6 | 84.5 | 82.9 | 3.1 |
-   | 37 | 81.0 | 63.7 | 85.6 | 83.9 | 3.6 |
-   | **38** | 82.2 | 63.5 | 86.5 | 84.8 | 4.2 |
-   | 39 | 83.2 | 63.1 | 87.3 | 85.6 | 4.9 |
-   | 40 | 84.2 | 62.5 | 88.1 | 86.3 | 5.6 |
-   | 41 | 85.1 | 61.8 | 88.7 | 87.0 | 6.4 |
+   | 37 | 80.9 | 63.6 | 85.5 | 83.9 | 3.6 |
+   | **38** | 82.1 | 63.4 | 86.4 | 84.8 | 4.2 |
+   | 39 | 83.2 | 63.0 | 87.3 | 85.6 | 4.9 |
+   | 40 | 84.2 | 62.4 | 88.0 | 86.3 | 5.6 |
+   | 41 | 85.1 | 61.7 | 88.7 | 87.0 | 6.5 |
 
    The first two decks have different numbers of ramp pieces and Bombs, so the percentages of parts 3 and 5 cannot be compared with each other.
 

@@ -23,21 +23,25 @@ When one of the nine is in hand by turn 7, this is how often there has been mana
 | Avenger of Zendikar, Hornet Queen, Koma, Cosmos Serpent, Somberwald Beastmaster | 7 | 32 to 33% | 52% |
 | Craterhoof Behemoth, Ezuri's Predation | 8 | 10 to 11% | 29% |
 
-On turn 6, 44% of the games have at least one of them in hand that could never be cast. On turn 7 it is 35%. Without Koma, Cosmos Serpent and Gruff Triplets, and with four better lands and five Bombs of 4 mana, they are 39% and 32%.
+On turn 6, 44% of the games have at least one of them in hand that could never be cast. On turn 7 it is 35%. The first ten changes of [Test 8.1](../8.1_deck_changes/README.md) hardly move them: without Gruff Triplets, and with four better lands and five Bombs of 4 mana, they are 43% and 35%.
 
-The owner finishes the games with three of them. This is how often one is ready:
+The owner finishes the games with four of them. This is how often one is ready:
 
 | Finishers | By turn 6 | By turn 7 |
 | --- | ---: | ---: |
 | Craterhoof Behemoth, Season of Weaving and Somberwald Beastmaster | 12.3% | 18.7% |
-| Those three and another one of 5 mana | 21.5% | 28.7% |
-| Those three and Garruk Wildspeaker, who costs 4 and needs one more turn | 20.9% | 27.9% |
+| **Those three and Koma, Cosmos Serpent** | 15.6% | 23.8% |
+| The four, if Koma only counts two turns after it is cast | 12.4% | 19.5% |
+| The four, and another one of 5 mana | 24.6% | 33.2% |
+| The four, and Garruk Wildspeaker, who costs 4 and needs one more turn | 24.0% | 32.6% |
+
+Koma, Cosmos Serpent is one of them since 30 December 2026. With the commander in play, it makes two 3/3 in every upkeep, so there are eight by the owner's next turn, and six of them can attack. It also protects itself. For the owner, the game is probably decided if it lasts two rounds.
 
 **Conclusion**
 
 - **Nine are too many for games that end on turn 6 or 7.** In four games of every ten, one of them is stuck in hand on turn 6.
-- **The ones that stay should win the game, or almost, when they arrive.** That is what the owner's untouchable cards do. The other three are Koma, Cosmos Serpent, Gruff Triplets and Rampaging Baloths. The first two are the ones to leave, because Rampaging Baloths is also one of the three landfall cards.
-- **One cheap finisher adds more than half of what the three expensive ones give.** Garruk Wildspeaker would do it for 4 mana, but the owner has ruled him out as a Bomb ([6.1_bomb_ranking](../6.1_bomb_ranking/README.md)).
+- **The ones that stay should win the game, or almost, when they arrive.** That is what the seven that the owner keeps do. The other two are Gruff Triplets and Rampaging Baloths. The first one is the one to leave, because Rampaging Baloths is also one of the three landfall cards.
+- **By turn 6, one cheap finisher adds more than half of what the four expensive ones give.** Garruk Wildspeaker would do it for 4 mana, but the owner has ruled him out as a Bomb ([6.1_bomb_ranking](../6.1_bomb_ranking/README.md)).
 
 **Limits.** It has no opponents, so in a real game everything arrives a little later. It counts only the mana of lands and ramp, not Treasures. The deck has other ways to finish that the last table leaves out: Concordant Crossroads, Cyclonic Rift with its 7 mana, Nissa, Ascended Animist and Garruk, Primal Hunter.
 

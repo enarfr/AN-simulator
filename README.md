@@ -24,7 +24,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
 
 The first two are the main ones, and each can be read without the other. *Tests and results* starts
-with a summary of the final deck. After a change in them, `python manuals/figures/make_figures.py` draws their
+with a summary of the proposed deck. After a change in them, `python manuals/figures/make_figures.py` draws their
 figures again, and `python manuals/make_pdf.py` makes the three PDFs.
 
 ---

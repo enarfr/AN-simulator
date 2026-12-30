@@ -16,7 +16,7 @@ from pieces import (CREATURES, HERE, MANA6, MILLION, NAMES, PIECES, QUIET, REFER
 
 SCENES = {"no wipe": QUIET, "wipe after turn 5": WIPE_5, "wipe after turn 4": WIPE_4}
 OUT = {"Khalni Heart Expedition", "Embodiment of Spring", "Neverwinter Dryad", "Dawntreader Elk"}      # the last ones of run.py
-ALL = [p for p in PIECES if p not in OUT]
+ALL = [p for p in list(PIECES)[:37] if p not in OUT]                             # the rest of the pieces are for test 5.4
 RAMP = ["Explore", "Growth Spiral", "Planar Genesis", "Fertile Ground", "Ilysian Caryatid", "Fanatic of Rhonas", "Twitching Doll",
         "Lotus Cobra", "Tangled Florahedron", "Sakura-Tribe Elder", "Rampant Growth", "Farseek", "Three Visits", "Nature's Lore"]
 

@@ -27,7 +27,9 @@ from pieces import BODIES, BODY, NO_MANA, PIECES, QUIET, ROLES, TOKEN, WIPE_5, _
 spec = importlib.util.spec_from_file_location("deck_changes", TESTS / "8.1_deck_changes" / "run.py")
 changes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(changes)
-FINAL, GENERIC, RULE = changes.FINAL, changes.GENERIC, changes.NEW_RULE
+# The deck that the study proposed on 28 December, with 36 lands. This test then left Twitching Doll in it, instead of Shared Roots
+FINAL = changes.until(7) | {"Fanatic of Rhonas": "Shared Roots", "Twitching Doll": "The Earth King"}
+GENERIC, RULE = changes.GENERIC, changes.NEW_RULE
 
 N, SEED, WORTH, SLOT = 600_000, 2026, 0.5, "Fanatic of Rhonas"       # the place of Shared Roots in the proposed deck
 OUT = {"Sol Ring", "Khalni Heart Expedition", "Embodiment of Spring", "Neverwinter Dryad", "Dawntreader Elk", "Arcane Signet",
