@@ -1,5 +1,15 @@
 # Changelog
 
+## Revisions of the deck (2026-12-30)
+
+Each revision of the deck now keeps its documents apart, in [revisions/](revisions/README.md). What the project has today, the
+decklist and the 18 proposed changes, is **revision 1**. Its folder has the three documents, with their PDFs and figures, and the
+decklist. The documents in `manuals/` go on with revision 2.
+
+- **The copies do not change any more.** Their links to the tests go to the commit of that day, so they still show the results
+  of revision 1 when the tests are repeated with another list.
+- The simulator, the tests and the deck do not change.
+
 ## The proposed deck, type by type (2026-12-30)
 
 The last section of *Tests and results* is no longer a closed list of changes. It has how many cards of each type the deck
