@@ -21,6 +21,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | What each test asks, how to run it and how to add another one | [Tests](tests/README.md) |
 | What some videos advise for building and playing Commander decks, turned into rules | [Knowledge library](Knowledge_library/README.md) |
 | How to take a change to `main` with `/git-agent`, and what it can decide on its own | [Git agent](.claude/skills/git-agent/SKILL.md) |
+| What these documents said in the earlier revisions of the deck | [Revisions](revisions/README.md) |
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
 
 The first two are the main ones, and each can be read without the other. *Tests and results* starts
