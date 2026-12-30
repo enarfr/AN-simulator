@@ -7,7 +7,7 @@ published: 2026-12-03
 duration: 15:48
 read: 2026-12-23
 deck: f23f7eaf
-report: 25f20ee1
+report: 4441c422
 topics: counterspells, interaction, protection
 cards:
 - An Offer You Can't Refuse

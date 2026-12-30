@@ -20,7 +20,7 @@ WHY = {"fails: no commander on turn 3": "#8f9bab", "fails: no Bomb": TYPE_COLOUR
 WHY_TEXT = {"fails: no commander on turn 3": "No commander on turn 3", "fails: no Bomb": "No Bomb in hand",
             "fails: no mana for the Bomb": "No mana for the Bomb"}
 STEPS = ("1. Today", "2. The opening\nhand", "3. The lands", "4. Turn 1:\ndraw cards", "5. Turn 2:\nramp", "6. Turn 4:\nBombs",
-         "7. Turns 5 to 7:\nanswers")
+         "7. Turns 5 to 7:\nanswers", "8. Proposed\ndeck")
 
 
 def table(path):
@@ -36,9 +36,9 @@ def row(rows, **wanted):
     return found[0]
 
 
-def steps(part="steps"):
-    """The deck after each step, or after each change with part="order", from today's on."""
-    return [r for r in table("8.1_deck_changes/results.csv") if r["part"] == part]
+def steps():
+    """The deck after each step, from today's on."""
+    return [r for r in table("8.1_deck_changes/results.csv") if r["part"] == "steps"]
 
 
 def points(ax, y, values, colours, size=70):
@@ -53,13 +53,13 @@ def no_frame(ax, *sides):
         ax.spines[side].set_visible(False)
 
 
-def two_lines(ax, rows, marked, size=8):
-    """Plan success and success with cards left along the versions of a deck. `marked` are the ones that have their value written."""
+def two_lines(ax, rows, size=8):
+    """Plan success and success with cards left along the versions of a deck."""
     for column, colour, text in (("plan success", ACCENT, "Plan success"), ("with cards left", SECOND, "With cards left")):
         line = [float(r[column]) for r in rows]
         ax.plot(range(len(line)), line, color=colour, marker="o", markersize=size, markeredgecolor="white", markeredgewidth=1)
-        for k in marked:
-            ax.annotate(f"{line[k]:.1f}", (k, line[k]), (0, 8), textcoords="offset points", ha="center",
+        for k, value in enumerate(line):
+            ax.annotate(f"{value:.1f}", (k, value), (0, 8), textcoords="offset points", ha="center",
                         weight="bold" if k in (0, len(line) - 1) else "normal")
         ax.annotate(text, (len(line) - 1, line[-1]), (11, 0), textcoords="offset points", va="center", weight="bold")
     ax.grid(axis="y")
@@ -69,9 +69,9 @@ def two_lines(ax, rows, marked, size=8):
 @figure("results-01-the-steps")
 def the_steps(name):
     fig, ax = plt.subplots(figsize=(7.6, 3.1))
-    two_lines(ax, steps(), range(7))
-    ax.set(xlim=(-0.35, 7.25), ylim=(40, 86), ylabel="Percentage of games")
-    ax.set_xticks(range(7), STEPS, color=INK, size=7.8)
+    two_lines(ax, steps())
+    ax.set(xlim=(-0.35, 8.4), ylim=(40, 88), ylabel="Percentage of games")
+    ax.set_xticks(range(8), STEPS, color=INK, size=7.2)
     fig.tight_layout()
     save(fig, name)
 
@@ -82,16 +82,16 @@ def the_tests(name):
              ("2.1  The best numbers of each type",)),
             ("The opening hand", "Which hands are worth keeping?", ("2.1  The hands that leave cards",),
              ("2.2  What goes to the bottom first", "2.3  The same rule for every hand", "2.4  What the bad hands lack")),
-            ("The lands", "What do colours and tapped lands cost?", ("3.1  Colours and tapped lands",), ("3.2  How many lands",)),
+            ("The lands", "Which ones, and how many?", ("3.1  Colours and tapped lands", "3.2  How many lands"), ()),
             ("Turn 1: the draw cards", "Which ones are the best?", ("4.1  Ranking of draw cards",),
              ("4.2  Cards that only scry", "4.3  What the five of the deck add")),
             ("Turn 2: the ramp", "Which pieces, and how many?", ("5.1  Ranking of ramp pieces", "5.2  Landfall, and how many pieces"),
-             ("5.3  Ramp or draw",)),
+             ("5.3  Ramp or draw", "5.4  Ramp that makes creatures")),
             ("Turn 4: the Bombs", "Which ones come in, and what leaves?", ("6.1  Ranking of Bombs", "6.2  Expensive cards"),
              ("6.3  The curve",)),
             ("Turns 5 to 7: the answers", "How many does the deck need?", ("7.1  How many answers",),
              ("7.2  What takes their places", "7.3  Cards with two jobs")),
-            ("The final deck", "Which changes add the most?", ("8.1  The 17 changes, in order",), ("8.2  Spells that are also lands",))]
+            ("The proposed deck", "How many cards of each type?", ("8.1  One more card of each type", "8.2  Spells that are also lands"), ())]
     s = Sheet(760, 566)
     for x, text in ((58, "THE MOMENT, AND ITS QUESTION"), (330, "TESTS THAT DECIDE"), (548, "TESTS THAT SUPPORT")):
         s.text(x, 14, text, size=8, color=SOFT, weight="bold")
@@ -372,34 +372,20 @@ def expensive_cards(name):
 
 @figure("results-12-how-games-end")
 def how_games_end(name):
-    fig, ax = plt.subplots(figsize=(7.6, 3.5))
+    fig, ax = plt.subplots(figsize=(7.6, 3.9))
     for k, r in enumerate(steps()):
         plan, cards, x = float(r["plan success"]), float(r["with cards left"]), 0
         parts = [(cards, ACCENT), (plan - cards, SECOND)] + [(float(r[c]), colour) for c, colour in WHY.items()]
         for value, colour in parts:
             ax.barh(-k, value, left=x, height=0.68, color=colour, edgecolor="white", linewidth=1.4)
-            ax.text(x + value / 2, -k - 0.02, f"{value:.1f}", ha="center", va="center", size=8 if value > 4 else 7 if value > 3 else 6,
+            ax.text(x + value / 2, -k - 0.02, f"{value:.1f}", ha="center", va="center", size=8 if value > 4 else 7 if value > 3 else 6 if value > 2.4 else 5.4,
                     color="white" if colour == ACCENT else INK, weight="bold" if colour == ACCENT else "normal")
             x += value
-    ax.set_yticks([-k for k in range(7)], [s.replace("\n", " ") for s in STEPS], color=INK)
+    ax.set_yticks([-k for k in range(8)], [s.replace("\n", " ") for s in STEPS], color=INK)
     ax.set(xlim=(0, 100), xlabel="Percentage of games")
     no_frame(ax)
     names = ["Plan done, with cards left", "Plan done, with fewer cards"] + [WHY_TEXT[c] for c in WHY]
     fig.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in (ACCENT, SECOND, *WHY.values())], names, loc="upper center", ncols=5,
                handlelength=0.9, handleheight=0.9, columnspacing=1.0, handletextpad=0.4, fontsize=7.6)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
-    save(fig, name)
-
-
-@figure("results-13-one-by-one")
-def one_by_one(name):
-    rows = steps("order")                               # today's deck, the new hands and the 17 cards
-    fig, ax = plt.subplots(figsize=(7.6, 2.9))
-    two_lines(ax, rows, (0, 1, 5, 10, 14, 18), 6)
-    ax.axvspan(1.5, 10.5, color="#f1f4f7", zorder=0)
-    ax.text(6, 42.5, "the first nine cards", ha="center", va="center", color=SOFT, size=8)
-    ax.set(xlim=(-0.6, 21.4), ylim=(40, 86), ylabel="Percentage of games", xlabel="Cards changed, in the order of the table")
-    ax.xaxis.set_label_coords(0.45, -0.17)
-    ax.set_xticks(range(19), ["today", "new\nhands", *map(str, range(1, 18))], size=7.8)
-    fig.tight_layout()
     save(fig, name)

@@ -1,10 +1,10 @@
 # Test 3.2. How many lands?
 
-*Step 3, the lands. It supports the step. The whole study is in [Tests and results](../../manuals/test-results.md#32-would-more-lands-be-better), and all the tests are in [their index](../README.md).*
+*Step 3, the lands. It decides the number of lands, and step 8 brings them in. The whole study is in [Tests and results](../../manuals/test-results.md#32-how-many-lands), and all the tests are in [their index](../README.md).*
 
 **Question.** Since January 2025 the same author has started from 40, 36 and 38 lands (RL-LAND-2, RL-RAMP-4, RL-CUT-3), always saying not to cut any for ramp or draw. Frank Karsten, whom the videos cite, does subtract lands for cheap ramp and draw. Which number fits this deck?
 
-**Test.** Four parts: the exact chance of four lands by turn 4, Karsten's formula applied to this deck, the plan of the report with 36 to 43 lands, and lands exchanged for ramp or cheap draw. *Plan success* and *success with cards left* are the two rates of the [report](../../manuals/optimization-report.md).
+**Test.** Five parts: the exact chance of four lands by turn 4, Karsten's formula applied to this deck, the plan of the report with 36 to 43 lands, lands exchanged for ramp or cheap draw, and the deck of the study with 36 to 41 lands. The last part is in the program of [Test 8.1](../8.1_deck_changes/README.md), which has the deck of each step. *Plan success* and *success with cards left* are the two rates of the [report](../../manuals/optimization-report.md).
 
 **Result**
 
@@ -46,13 +46,27 @@
 
    - With 48 lands and ramp pieces in total, the best split is 37 and 11 (66.5 and 52.8, in the grid of the report). With 38 and 10 it is almost the same (66.3 and 52.5), with 36 and 12 it loses a point (65.5 and 52.2), and it is clearly worse at both ends: 61.0 with 33/15 and 62.3 with 41/7.
 
+5. The right number depends on the ramp and on the Bombs, and the study changes both. This is the deck that its step 7 leaves, with Forests in place of Others, in 2 million games for each row:
+
+   | Lands | Plan success | With cards left | Commander on turn 3 | Second Bomb | 3 or more spare lands |
+   | ---: | ---: | ---: | ---: | ---: | ---: |
+   | 36, as after step 7 | 79.7 | 63.6 | 84.5 | 82.9 | 3.1 |
+   | 37 | 80.9 | 63.6 | 85.5 | 83.9 | 3.6 |
+   | **38** | 82.1 | 63.4 | 86.4 | 84.8 | 4.2 |
+   | 39 | 83.2 | 63.0 | 87.3 | 85.6 | 4.9 |
+   | 40 | 84.2 | 62.4 | 88.0 | 86.3 | 5.6 |
+   | 41 | 85.1 | 61.7 | 88.7 | 87.0 | 6.5 |
+
+   The first two decks have different numbers of ramp pieces and Bombs, so the percentages of parts 3 and 5 cannot be compared with each other.
+
 **Conclusion**
 
-- **38 or 39 lands are a good number for this deck** if they replace Others. Success with cards left hardly changes between 39 and 41, and the 40 of RL-LAND-2 already reaches the report's limit of 5.3% of games with 3 or more spare lands.
+- **The upgrade should have 38 lands, two more than today,** if they replace Others. In the deck of the study, each land up to 38 adds more than a point of plan success, and success with cards left hardly changes. From 39 on, fewer games have cards left. The owner accepted this number on 30 December 2026. [Test 8.1](../8.1_deck_changes/README.md) looks at which lands they can be.
+- **In the recommended deck of the report, 38 or 39 lands are a good number too.** Success with cards left hardly changes between 39 and 41, and the 40 of RL-LAND-2 already reaches the report's limit of 5.3% of games with 3 or more spare lands.
 - **"Do not cut lands for draw" is right one for one.** It loses between 1.0 and 1.5 points of plan success: a land also brings the colours, and a draw spell needs them.
 - **Karsten's slower exchange depends on the spell.** With spells that only draw a card it loses between 0.5 and 0.8 points, and 1 point of success with cards left. With copies of Preordain, which stand for spells that also choose the card, it gains between 0.4 and 1.1. The gain comes from the Others that leave, not from the land.
 - **"Do not cut lands for ramp" is right one for one too.** From 37 lands down, each land that becomes a ramp piece loses about a point, and more below 35. Karsten's exchange does gain here, 2 or 3 points of plan success, because it brings two or three more ramp pieces in place of Others. Success with cards left stays the same.
 
 **Limits.** Each land added here takes the place of an Other, and the simulator does not know what an Other is worth. All the lands that come in or leave are basics, Forests and Islands in turns. Which land it is matters more than one land more or less (see [3.1_color_sources](../3.1_color_sources/README.md)).
 
-Run it with `python tests/3.2_land_count/run.py` (15 seconds).
+Run it with `python tests/3.2_land_count/run.py` (15 seconds), and the last part with `python tests/8.1_deck_changes/run.py lands` (three minutes).

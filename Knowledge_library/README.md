@@ -35,7 +35,7 @@ All the rules are by the same author, so most of these are changes of mind or di
 
 | Question | What they say | What to use |
 | --- | --- | --- |
-| How many lands | RL-LAND-2: 40. RL-RAMP-4: 36. RL-RATIO-1 and RL-CUT-3, the latest: 38 | From 36 to 38. In this deck, 38 or 39 are the best number if they take the place of Others ([test](../tests/3.2_land_count/README.md)). If they take the place of a Bomb of 4 mana, one more land gains 0.4 points of plan success and loses 0.6 with cards left, so the proposed deck stays at 36 ([test](../tests/8.1_deck_changes/README.md)) |
+| How many lands | RL-LAND-2: 40. RL-RAMP-4: 36. RL-RATIO-1 and RL-CUT-3, the latest: 38 | 38, and the proposed deck has them. Each land up to 38 adds more than a point of plan success if it takes the place of an Other, and from 39 on fewer games have cards left ([test](../tests/3.2_land_count/README.md)). In the place of a Bomb of 4 mana, one more land gains 0.3 points and loses 0.7 with cards left ([test](../tests/8.1_deck_changes/README.md)) |
 | May a land leave for ramp or draw? | RL-RAMP-5 and RL-CUT-3: never. Frank Karsten, their source: one for every three or four cheap spells | Not one for one: in the [test](../tests/3.2_land_count/README.md) it loses with both. Karsten's exchange loses between 0.5 and 0.8 points with spells that only draw a card. It gains between 0.4 and 1.1 with others like Preordain, that also choose it, and 2 or 3 with ramp, because most of the places come from Others |
 | How many lands may enter tapped | RL-LAND-5: up to a quarter. Our [test](../tests/3.1_color_sources/README.md): each one costs about 1.1 points of plan success | As few as possible. Each one has to earn its place with what else it does. The three that always enter tapped do not: their owner never uses their abilities |
 | How many answers | RL-REMOVAL-2: 12 to 18. RL-COUNTER-2: about 12. RL-CUT-5: 8 to 12, and the first thing to cut | 12, which is where cutting stops paying ([test](../tests/7.1_templates/README.md)). The deck has 15, 4 of them also Bombs, so two or three can leave. The first ones are the removal for a single creature |
@@ -61,9 +61,9 @@ The author's template for a commander of 4 mana, by date. The latest row is the 
 | December 2026 | | | | about 12 | | RL-COUNTER-2 |
 | *This deck today* | 36 | 15 | 15 | 15 | 17 Bombs | |
 | *Recommended in the [report](../manuals/optimization-report.md)* | 37 | 11 | 14 | 15 | 20 Bombs | |
-| *Proposed in [Tests and results](../manuals/test-results.md)* | 36 | 13 | 14 | 13 | 23 Bombs | |
+| *Proposed in [Tests and results](../manuals/test-results.md)* | 38 | 13 | 14 | 13 to 15 | 23 Bombs | |
 
-In the last three rows some cards count twice. [7.1_templates](../tests/7.1_templates/README.md) plays each version with this deck. From July 2025 on, each one works better than the one before.
+In the last three rows some cards count twice. The answers and the draw cards of the last one depend on which two Others leave for the lands. [7.1_templates](../tests/7.1_templates/README.md) plays each version with this deck. From July 2025 on, each one works better than the one before.
 
 ## Tests
 
@@ -73,7 +73,7 @@ What the videos say, tried on this deck, in the order of a game. Each folder has
 | --- | --- | --- |
 | What do the bad hands lack? | A ramp piece, in about half of them | [2.4_glue_cards](../tests/2.4_glue_cards/README.md) |
 | What do colours and tapped lands cost? Which dual lands are worth it? | 8 points of plan success. Of the eight dual lands that we tried, four are better than a basic, by 0.3 to 0.4 points each: Waterlogged Grove, Misty Rainforest, Willowrush Verge and Barkchannel Pathway | [3.1_color_sources](../tests/3.1_color_sources/README.md) |
-| How many lands? | 38 or 39, if they replace Others | [3.2_land_count](../tests/3.2_land_count/README.md) |
+| How many lands? | 38, two more than today, if they replace Others | [3.2_land_count](../tests/3.2_land_count/README.md) |
 | Which draw card is the best one on turn 1? | Ponder. Portent and Serum Visions instead of Brainstorm and Opt add 0.5 points | [4.1_draw_ranking](../tests/4.1_draw_ranking/README.md) |
 | What do the five cheap draw spells give? | 4.4 points of plan success. Five lands or five Bombs would give more | [4.3_one_mana_draw](../tests/4.3_one_mana_draw/README.md) |
 | Which ramp pieces are the best? | After Sol Ring, Wild Growth, Utopia Sprawl, Search for Tomorrow, Nature's Lore and Three Visits, if the ones that need another land in hand and the mana rocks are left out. Explore and Growth Spiral give half of what Rampant Growth gives, or less | [5.1_ramp_ranking](../tests/5.1_ramp_ranking/README.md) |
@@ -84,27 +84,32 @@ What the videos say, tried on this deck, in the order of a game. Each folder has
 | What does each template give? How many answers? | Each version is better than the one before, except the one of July 2025. 12 answers | [7.1_templates](../tests/7.1_templates/README.md) |
 | What if answers leave, or become counterspells? | Each one that leaves gives 0.6 or 0.7 points if it becomes a Bomb, and about 1.5 if it becomes a land or a ramp piece. Counterspells in place of Others cost nothing | [7.2_interaction_swaps](../tests/7.2_interaction_swaps/README.md) |
 | How much is a card with two jobs worth? | Almost two cards if there are few of them, and one and a half if there are many | [7.3_overlap_cards](../tests/7.3_overlap_cards/README.md) |
-| Which cards should change, with the owner's answers? | 17. With the new mulligan rule, plan success goes from 63.1 to 79.7 | [8.1_deck_changes](../tests/8.1_deck_changes/README.md) |
+| Which cards should change, with the owner's answers? | The study proposes 18, and the owner decides them one by one. With them and the new mulligan rule, plan success goes from 63.1 to 81.5 | [8.1_deck_changes](../tests/8.1_deck_changes/README.md) |
 
 ## The owner's answers
 
-The videos left six doubts that only the owner of the deck could settle. These are the answers, of 23, 24 and 27 December 2026. The points are of plan success, measured step by step in [8.1_deck_changes](../tests/8.1_deck_changes/README.md).
+The videos left six doubts that only the owner of the deck could settle. These are the answers, of 23, 24, 27 and 30 December 2026. The points are of plan success, measured step by step in [8.1_deck_changes](../tests/8.1_deck_changes/README.md).
 
 | Question | Answer | What it changes |
 | --- | --- | --- |
 | On which turn are the games decided? | On turn 6 or 7 | There is no time for nine cards of 6 or more mana: on turn 6, 44% of the games have one stuck in hand ([test](../tests/6.2_expensive_cards/README.md)). RL-COUNTER-3 asks for 8 counterspells, and the deck has 7 |
-| Which expensive cards are untouchable? | Avenger of Zendikar, Hornet Queen, Craterhoof Behemoth, Somberwald Beastmaster, Ezuri's Predation and Season of Weaving | Koma, Cosmos Serpent and Gruff Triplets can become Bombs of 4 mana: +2.7. Rampaging Baloths is not on the list either, but it is one of the three landfall cards |
+| Which expensive cards are untouchable? | Avenger of Zendikar, Hornet Queen, Craterhoof Behemoth, Somberwald Beastmaster, Ezuri's Predation, Season of Weaving and Koma, Cosmos Serpent | Gruff Triplets can become a Bomb of 4 mana: +1.4. Rampaging Baloths is not on the list either, but it is one of the three landfall cards |
 | How much removal do the tables demand? | The other players also stop threats | About 12 answers are enough. Kenrith's Transformation and Rapid Hybridization can become Bombs of 4 mana: +2.0 |
-| What is a spare ramp piece worth late in the game? | Ramp is there to bring lands, because of landfall. That is why there are no mana rocks. It never costs more than 2 mana, and the pieces that need another land in hand should leave. The ones of 1 mana have to bring something else, because creatures die in a board wipe | 12 or 13 pieces fit best ([test](../tests/5.2_landfall_ramp/README.md)). Explore, Growth Spiral, Planar Genesis, Lotus Cobra and three creatures leave, and five better pieces and two Bombs of 4 mana come in: +5.6 ([test](../tests/5.1_ramp_ranking/README.md)) |
+| What is a spare ramp piece worth late in the game? | Ramp is there to bring lands, because of landfall. That is why there are no mana rocks. It never costs more than 2 mana, and the pieces that need another land in hand should leave. The ones of 1 mana have to bring something else, because creatures die in a board wipe | 12 or 13 pieces fit best ([test](../tests/5.2_landfall_ramp/README.md)). Explore, Growth Spiral, Planar Genesis, Lotus Cobra and two creatures leave, and four better pieces and two Bombs of 4 mana come in: +5.5 ([test](../tests/5.1_ramp_ranking/README.md)) |
 | Are the abilities of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape used? | Never | The three can leave |
 | Would more untapped dual lands be welcome? | Yes: Willowrush Verge, Waterlogged Grove and Barkchannel Pathway in those three places, and Misty Rainforest instead of an Island | +4.5 with the four |
 
-Two more things to remember when choosing cards:
+Five more things to remember when choosing cards:
 
 - For the new Bombs, the owner prefers the best ones. Landfall is an extra.
 - Ezuri's Predation is a board wipe that leaves this deck ahead, because the commander doubles its tokens and only one of each two fights. Season of Weaving and Craterhoof Behemoth finish the game, and Somberwald Beastmaster makes blocking a bad idea.
+- Koma, Cosmos Serpent also finishes the game. With the commander in play there are eight of its 3/3 by the owner's next turn, and it protects itself.
+- Twitching Doll stays, because it is ramp that also makes tokens. The owner doubts that three landfall cards are enough to prefer ramp that brings a land late in the game.
+- The value of Brainstorm is to find an answer at instant speed, in the middle or at the end of the game. The simulator does not measure it: in the [ranking](../tests/4.1_draw_ranking/README.md), it is only 21st because of what it does on turn 1.
 
-**Still for the owner to decide:** the 17 changes themselves, the new mulligan rule, and which Bombs come in.
+**The mulligan and the lands.** On 30 December 2026 the owner decided to use the new mulligan rule, and accepted 38 lands as the suggestion for the upgrade.
+
+**Still for the owner to decide:** the changes, one by one. [Tests and results](../manuals/test-results.md#8-the-proposed-deck) has the number of cards of each type, and the rankings to choose them.
 
 ## Videos
 

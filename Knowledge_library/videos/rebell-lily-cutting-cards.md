@@ -7,7 +7,7 @@ published: 2026-10-15
 duration: 11:44
 read: 2026-12-23
 deck: f23f7eaf
-report: 25f20ee1
+report: 4441c422
 topics: cuts, template, mana curve, lands, interaction, draw, ramp
 cards:
 - Magma Opus
@@ -208,4 +208,4 @@ What interaction is worth, with the protection model that the report proposes (s
 
 ### What the owner answered
 
-The games are decided on turn 6 or 7, and the other players also stop threats. Of the nine cards of 6 or more mana, only Koma, Cosmos Serpent, Gruff Triplets and Rampaging Baloths may leave. All the answers are in the [README](../README.md), and [8.1_deck_changes](../../tests/8.1_deck_changes/README.md) measures the changes that follow from them.
+The games are decided on turn 6 or 7, and the other players also stop threats. Of the nine cards of 6 or more mana, only Gruff Triplets and Rampaging Baloths may leave. All the answers are in the [README](../README.md), and [8.1_deck_changes](../../tests/8.1_deck_changes/README.md) measures the changes that follow from them.

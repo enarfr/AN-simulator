@@ -56,6 +56,8 @@ thead:not(:has(th:not(:empty))) { display: none }
 p, li { orphans: 2; widows: 2 }
 tr, pre, figure, blockquote, table { break-inside: avoid }
 table:has(tr:nth-child(13)) { break-inside: auto }
+tbody tr:nth-child(-n+3) { break-after: avoid }
+td:last-child strong { white-space: nowrap }
 h2, h3, blockquote, p.intro, p:not(.free):has(+ table), p:has(+ pre), p:has(+ blockquote), p:has(+ ul), p:has(+ ol) { break-after: avoid }
 """
 

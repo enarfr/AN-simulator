@@ -31,23 +31,23 @@ NEVER, MILLION = 99, 1_000_000
 
 
 class Scene(NamedTuple):
-    """How long the game is, and what a threat counts if it is cast on each turn."""
+    """How long the game is, and what a threat counts if it is cast on each turn. Only a creature can be cast on turn 1."""
     turns: int
     wipe: int               # the opponents destroy all the creatures after this turn, or 0
     weights: np.ndarray
     bombs_first: bool = False         # from turn 5 on, the order of lib.optimization: Bombs, then ramp up to five mana, and then Others
 
 
-QUIET = Scene(6, 0, np.array((0.0, 0.0, 1.8, 1.4, 1.0, 0.6, 0.2, 0.0, 0.0)))
+QUIET = Scene(6, 0, np.array((0.0, 2.2, 1.8, 1.4, 1.0, 0.6, 0.2, 0.0, 0.0)))
 # After a board wipe the game lasts two turns more, and what was cast before only counts for the attacks that it made
-WIPE_5 = Scene(8, 5, np.array((0.0, 0.0, 1.2, 0.8, 0.4, 0.0, 1.0, 0.6, 0.2)))
-WIPE_4 = Scene(7, 4, np.array((0.0, 0.0, 0.8, 0.4, 0.0, 1.0, 0.6, 0.2, 0.0)))
+WIPE_5 = Scene(8, 5, np.array((0.0, 1.6, 1.2, 0.8, 0.4, 0.0, 1.0, 0.6, 0.2)))
+WIPE_4 = Scene(7, 4, np.array((0.0, 1.2, 0.8, 0.4, 0.0, 1.0, 0.6, 0.2, 0.0)))
 SIMULATOR = QUIET._replace(bombs_first=True)          # the same games as lib.optimization, up to turn 6
 TODAY = rule_policy({"L": 2, "R": 1}, 5)
 # From FIRST_CAST to DRAW1 they are only for one_mana.py: what is cast first on turn 1 (1 the piece, 2 a draw card, if both are in
 # hand and Sol Ring is not), the lands in hand on turn 1, the other ramp pieces, and the draw cards of 1 mana. MANA6 is the mana of
-# turn 6. The last ones are those of lib.optimization
-(DONE, COMMANDER, USEFUL4, PRESSURE, MINE, FIRST_CAST, LANDS1, RAMP1, DRAW1, MANA6, HAND, BOMBS6, LANDS4, BOMBS4, COLUMNS) = range(15)
+# turn 6. HAND to BOMBS4 are those of lib.optimization. BODIES are the creatures that the pieces leave in play, x the same weights
+(DONE, COMMANDER, USEFUL4, PRESSURE, MINE, FIRST_CAST, LANDS1, RAMP1, DRAW1, MANA6, HAND, BOMBS6, LANDS4, BOMBS4, BODIES, COLUMNS) = range(16)
 
 
 def search(cost, finds="basic", ready=False):
@@ -74,7 +74,7 @@ PIECES = {
     "Sol Ring": (1, source("", "", True)),
     # to compare: a land from the hand, and mana that is not a land
     "Explore": (2, {"cost": "G", "rule": "from hand", "ready": True}), "Growth Spiral": (2, {"cost": "GU", "rule": "from hand", "ready": True}),
-    "Utopia Sprawl": (1, source("G", "GU", True)), "Birds of Paradise": (1, source("G", "GU", False)),
+    "Utopia Sprawl": (1, source("G", "U", True)), "Birds of Paradise": (1, source("G", "GU", False)),
     "Llanowar Elves": (1, source("G", "G", False)), "Arcane Signet": (2, source("", "GU", True)),
     "Fertile Ground": (2, source("G", "GU", False)),
     # only for one_and_two.py
@@ -83,13 +83,34 @@ PIECES = {
     "Sylvan Caryatid": (2, source("G", "GU", False)), "Bloom Tender": (2, source("G", "G", False)),
     "Fanatic of Rhonas": (2, source("G", "G", False)), "Lotus Cobra": (2, {"cost": "G", "rule": "landfall", "makes": "GU", "ready": True}),
     "Shimmerwilds Growth": (2, source("G", "U", False)), "Wolfwillow Haven": (2, source("G", "G", False)),
+    # only for test 5.4: ramp that is, or makes, a creature or a token
+    "Nest Invader": (2, FIRST | {"cost": "G"}), "Prosperous Innkeeper": (2, FIRST | {"cost": "G"}), "Gala Greeters": (2, FIRST | {"cost": "G"}),
+    "Gilded Goose": (1, FIRST | {"cost": "G"}), "Badgermole Cub": (2, source("G", "G", False)), "Wall of Roots": (2, source("G", "G", True)),
+    "Tender Wildguide": (2, source("G", "GU", False)), "Twitching Doll": (2, source("G", "GU", False)),
+    "Paradise Druid": (2, source("G", "GU", False)), "Leafkin Druid": (2, source("G", "G", False)),
+    "Biomechan Engineer": (2, FIRST | {"cost": "GU"}, (2, search(""))), "Sami's Curiosity": (1, FIRST | {"cost": "G"}, (2, search(""))),
+    "Coiling Oracle": (2, FIRST | {"cost": "GU"}), "Sidequest: Raise a Chocobo": (2, FIRST | {"cost": "G"}),
+    "Springleaf Drum": (1, FIRST | {"cost": ""}), "Jaspera Sentinel": (1, FIRST | {"cost": "G"}), "Cryptolith Rite": (2, FIRST | {"cost": "G"}),
 }
 REFERENCE = list(PIECES)[21:28]
 WAITS = {"Embodiment of Spring", "Joraga Treespeaker"}                      # {T} of a creature
 BASIC_FOREST = {"Glimpse the Core", "Neverwinter Dryad"}                    # not Breeding Pool
 # What dies in a board wipe. The land of Emergent Sequence is a creature. Sakura-Tribe Elder has already been sacrificed
 CREATURES = {"Birds of Paradise", "Llanowar Elves", "Delighted Halfling", "Joraga Treespeaker", "Sylvan Caryatid", "Bloom Tender",
-             "Fanatic of Rhonas", "Lotus Cobra", "Emergent Sequence", "Ilysian Caryatid", "Twitching Doll", "Tangled Florahedron"}
+             "Fanatic of Rhonas", "Lotus Cobra", "Emergent Sequence", "Ilysian Caryatid", "Twitching Doll", "Tangled Florahedron", "Badgermole Cub",
+             "Wall of Roots", "Tender Wildguide", "Paradise Druid", "Leafkin Druid", "Jaspera Sentinel"}
+# What a piece does besides a land or a mana each turn, for the turns of `_play`. The tokens are twice as many with the commander in play
+(TREASURE, SPAWN, FOOD, GREETERS, CUB, LANDER, OFFSPRING, DOLL, TOP_CARD, HELPER, SICK_HELPER, RITE) = range(1, 13)
+ROLES = {"Prosperous Innkeeper": TREASURE, "Nest Invader": SPAWN, "Gilded Goose": FOOD, "Gala Greeters": GREETERS, "Badgermole Cub": CUB,
+         "Biomechan Engineer": LANDER, "Sami's Curiosity": LANDER, "Tender Wildguide": OFFSPRING, "Twitching Doll": DOLL,
+         "Coiling Oracle": TOP_CARD, "Springleaf Drum": HELPER, "Jaspera Sentinel": SICK_HELPER, "Cryptolith Rite": RITE}
+NO_MANA = {TREASURE, SPAWN, FOOD, GREETERS, TOP_CARD, HELPER, SICK_HELPER, RITE}        # they do not make a mana each turn by themselves
+# The creatures that each piece leaves in play, and the creature tokens. Sakura-Tribe Elder is sacrificed at once. The land of
+# Badgermole Cub and the one of Emergent Sequence are creatures too
+BODY = dict.fromkeys(CREATURES | {"Nest Invader", "Prosperous Innkeeper", "Gala Greeters", "Gilded Goose", "Biomechan Engineer",
+                                  "Coiling Oracle", "Studious First-Year"}, 1) | {"Badgermole Cub": 2}
+TOKEN = {"Nest Invader": 1, "Sidequest: Raise a Chocobo": 1}
+BOMB_BODIES = 3         # creatures that a Bomb gives to Cryptolith Rite, at least
 
 
 class Ramp(NamedTuple):
@@ -114,6 +135,9 @@ class Ramp(NamedTuple):
     face: np.ndarray        # the land on the other face of a spell, as another card, or -1
     spell: np.ndarray       # and the spell of each of those lands, or -1
     faces: bool             # whether there is any
+    role: np.ndarray        # one of ROLES, or 0
+    body: np.ndarray        # BODY
+    token: np.ndarray       # TOKEN
 
 
 def special(piece):
@@ -167,6 +191,7 @@ def make_deck(piece, cut="Explore", without=(), counts=True, more=(), swaps=((),
         deck[deck == k] = names.index(name)
     n = len(info.types)
     flags = {f: np.zeros(n, dtype=np.bool_) for f in ("waits", "basic", "few_lands", "creature", "forest")}
+    role, body, token = np.zeros(n, dtype=np.int64), np.zeros(n, dtype=np.int64), np.zeros(n, dtype=np.int64)
     ability, single = np.full(n, -1), dict.fromkeys(("quest", "suspended", "halfling", "tender", "animated"), -1)
     for k, name in enumerate(names):
         flags["creature"][k] = name in CREATURES
@@ -178,6 +203,9 @@ def make_deck(piece, cut="Explore", without=(), counts=True, more=(), swaps=((),
             continue
         info.gives[slot] = 0 if k in ability_of and len(PIECES[p]) > 2 else 2 if p == "Sol Ring" else 1
         info.digs[slot] = p in DIGS
+        role[slot], body[slot], token[slot] = ROLES.get(p, 0), BODY.get(p, 0), TOKEN.get(p, 0)
+        if role[slot] in NO_MANA or p == "Sidequest: Raise a Chocobo":
+            info.gives[slot] = 0
         end = ability_of[k] if len(PIECES[p]) > 2 else slot
         flags["basic"][end], flags["creature"][end] = p in BASIC_FOREST, p in CREATURES
         flags["few_lands"][slot], flags["forest"][slot] = p == "Edge of Autumn", p == "Utopia Sprawl"
@@ -198,7 +226,7 @@ def make_deck(piece, cut="Explore", without=(), counts=True, more=(), swaps=((),
     ramp = Ramp(first, single["quest"], single["suspended"], dead, ability, flags["waits"], flags["basic"], flags["few_lands"],
                 flags["creature"], flags["forest"], dead + 1, single["halfling"], single["tender"], single["animated"], False,
                 owner["quest"], owner["suspended"],
-                next((first + k for k, p in enumerate(pieces) if p == "Utopia Sprawl"), -1), np.full(n, -1), np.full(n, -1), bool(faces))
+                next((first + k for k, p in enumerate(pieces) if p == "Utopia Sprawl"), -1), np.full(n, -1), np.full(n, -1), bool(faces), role, body, token)
     types, table = info.types.copy(), info.mana.copy()
     if not counts:
         types[first] = O
@@ -278,6 +306,13 @@ def _spell_as_land(lands, hand, size, deck, pos, cards, board, pool, untouched, 
 
 
 @in_game
+def _with_shots(pool, shots, spawns, n):
+    """The mana with `n` of the tokens that are sacrificed for one: first the ones that make colourless mana."""
+    a = min(n, spawns)
+    return m.add(m.add(pool, 0, a), m.EITHER, min(n - a, shots))
+
+
+@in_game
 def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, notes, out):
     """The turns of `_play` in tests/5.2_landfall_ramp/late_game.py, with the ramp pieces of `Ramp`."""
     types = cards.types
@@ -287,6 +322,10 @@ def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, not
     out[DONE] = out[COMMANDER] = NEVER
     first, wiped, moving = NEVER, False, False              # the first time that the commander was cast; an Emergent Sequence
     lost, lost_lands, cobras, halflings, tenders = 0, 0, 0, 0, 0      # what a board wipe would take
+    shots, spawns, soon = 0, 0, 0              # tokens to sacrifice for a mana: of any colour, colourless, and those of the next turn
+    greeters, cubs, dorks, others = 0, 0, 0, 0                # in play: also the creatures that make mana, and the ones that do not
+    idle, helped, rites, doll = 0, 0, 0, 0     # Springleaf Drum without a creature, and with one; and the turn of Twitching Doll
+    ANY = unit(m.RAMP + m.EITHER)
     for turn in range(1, scene.turns + 1):
         late, place = turn > 4, LAST + 1
         now_, later_, rest_ = start_turn(board)
@@ -296,6 +335,12 @@ def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, not
             board = Board(board.now - lost, board.later, board.rest - unit(m.COBRAS) * cobras - unit(m.LANDS) * lost_lands)
             first, wiped, halflings, tenders = out[COMMANDER], True, 0, 0
             out[COMMANDER] = NEVER
+            greeters, cubs, dorks, others, spawns, doll, idle, helped = 0, 0, 0, 0, 0, 0, helped, 0
+        shots, soon, greeted = shots + soon, 0, False
+        if doll > 0 and turn == 5 and out[COMMANDER] < NEVER and turn - 1 - doll > 0:      # a Spider for each turn that it made mana
+            board, lost = Board(board.now - ANY, board.later, board.rest), lost - ANY
+            out[BODIES] += scene.weights[turn] * (2 * (turn - 1 - doll) - 1)
+            doll, dorks = 0, dorks - 1
         for k in range(size):
             if hand[k] == ramp.asleep:
                 hand[k] = ramp.forest_card
@@ -388,17 +433,40 @@ def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, not
                 tax = 2 if wiped and first < NEVER else 0
                 rest = pay(m.any_colour(pool) if halflings > 0 and pool.free > 0 else pool, m.COMMANDER_MANA + tax,
                            cards.commander[0], cards.commander[1])
+                used = 0
+                while rest.free < 0 and used < shots + spawns:
+                    used += 1
+                    rest = pay(_with_shots(pool, shots, spawns, used), m.COMMANDER_MANA + tax, cards.commander[0], cards.commander[1])
                 if rest.free >= 0:
                     out[COMMANDER] = turn
                     pool = rest
                     out[PRESSURE] += scene.weights[turn] * m.COMMANDER_MANA
                     board = Board(board.now, board.later + unit(m.RAMP + m.BLUE) * tenders, board.rest)
                     lost += unit(m.RAMP + m.BLUE) * tenders
+                    a = min(used, spawns)
+                    spawns, shots = spawns - a, shots - (used - a)
+                    out[BODIES] -= scene.weights[turn] * a
+                    others += 1
+                    if greeters > 0 and not greeted:
+                        soon, greeted = soon + 2 * greeters, True
+                    gain = idle + rites
+                    if gain > 0:
+                        board, lost = Board(board.now, board.later + ANY * gain, board.rest), lost + ANY * gain
+                        pool, idle, helped = m.add(pool, m.EITHER, idle), 0, helped + idle
             j, ready = -1, out[COMMANDER] <= turn or wiped       # after a board wipe, a Bomb does not wait for the commander
             if scene.bombs_first:
                 j = dearest(hand, size, cards, B, pool) if ready else -1
             elif ready and not (late and sources(board) < COST_BOMB):
                 j = _threat(hand, size, cards, extra, pool, turn, False)
+            if j < 0 and ready and shots + spawns > 0 and not (late and sources(board) < COST_BOMB):
+                for used in range(1, shots + spawns + 1):
+                    more = _with_shots(pool, shots, spawns, used)
+                    j = dearest(hand, size, cards, B, more) if scene.bombs_first else _threat(hand, size, cards, extra, more, turn, False)
+                    if j >= 0:
+                        a = min(used, spawns)
+                        pool, spawns, shots = more, spawns - a, shots - (used - a)
+                        out[BODIES] -= scene.weights[turn] * a
+                        break
             # with mana to look for a Bomb and cast it, draw spells go before ramp
             look = out[COMMANDER] < turn and total(pool) > COST_BOMB and _draw_spell(hand, size, cards, board, pool) >= 0
             if not count(board.rest, m.LAND_TYPES) & (m.GREEN | m.YAVIMAYA):
@@ -439,6 +507,18 @@ def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, not
                     played = lands > 0
                 continue
             size = leave(hand, size, j)
+            role, double = ramp.role[c], 2 if out[COMMANDER] < NEVER else 1
+            if ramp.body[c] + ramp.token[c] > 0:
+                out[BODIES] += scene.weights[turn] * (ramp.body[c] + double * ramp.token[c])
+            if (types[c] == B or ramp.body[c] + ramp.token[c] > 0) and greeters > 0 and not greeted:
+                soon, greeted = soon + double * greeters, True
+            if types[c] == B or (ramp.body[c] + ramp.token[c] > 0 and not ramp.creature[c]):       # creatures without mana of their own
+                new = BOMB_BODIES if types[c] == B else ramp.body[c] + double * ramp.token[c]
+                others += new
+                gain = idle + rites * new
+                if gain > 0:
+                    board, lost = Board(board.now, board.later + ANY * gain, board.rest), lost + ANY * gain
+                    pool, idle, helped = m.add(pool, m.EITHER, idle), 0, helped + idle
             if types[c] == B or types[c] == O:
                 if types[c] == B:
                     out[DONE] = min(out[DONE], turn)
@@ -452,8 +532,38 @@ def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, not
                 if ramp.waits[c]:
                     waiting = ramp.ability[c]
                 else:
-                    hand[size] = ramp.ability[c]
+                    for _ in range(double if role == LANDER else 1):
+                        hand[size] = ramp.ability[c]
+                        size += 1
+            elif role == TREASURE:
+                shots += double
+            elif role == SPAWN:
+                spawns += double
+            elif role == FOOD:
+                soon += double
+            elif role == GREETERS:
+                greeters += 1
+            elif role == TOP_CARD:
+                top, pos = deck[pos], pos + 1
+                if types[top] == L:
+                    lands = m._add_options(np.int64(0), np.int64(-1), top, np.False_, deck, pos, board, memory)
+                else:
+                    hand[size] = top
                     size += 1
+            elif role == HELPER or role == SICK_HELPER:
+                if others > 0:
+                    board, lost, helped = Board(board.now, board.later + ANY, board.rest), lost + ANY, helped + 1
+                    if role == HELPER:
+                        pool = m.add(pool, m.EITHER, 1)
+                else:
+                    idle += 1
+            elif role == RITE:
+                rites += 1
+                if others > 0:
+                    board, lost = Board(board.now + ANY * others, board.later, board.rest), lost + ANY * others
+                    pool = m.add(pool, m.EITHER, (others if out[COMMANDER] < turn else 0))
+            elif ramp.token[c] > 0:
+                pass
             elif ramp.basic[c]:
                 lands = _find(c, deck, pos, board, ramp, memory)
             else:
@@ -464,6 +574,19 @@ def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, not
                 elif ramp.creature[c]:
                     lost += board.now + board.later - had
                     cobras += count(board.rest, m.COBRAS) - snakes
+                    dorks += 1
+                    extra_mana = cubs + (dorks - 1 if role == CUB else 0)
+                    if role == CUB:            # its land makes one more, and so does each creature that makes mana
+                        cubs, dorks = cubs + 1, dorks - 1
+                    elif role == DOLL:
+                        doll = turn
+                    elif role == OFFSPRING and total(pool) >= 2:
+                        pool, dorks, extra_mana = pay(pool, 2, 0, 0), dorks + double, extra_mana + double * cubs
+                        out[BODIES] += scene.weights[turn] * double
+                        board, lost = Board(board.now, board.later + ANY * double, board.rest), lost + ANY * double
+                    if extra_mana > 0:
+                        board = Board(board.now, board.later + unit(m.RAMP + m.GREEN) * extra_mana, board.rest)
+                        lost += unit(m.RAMP + m.GREEN) * extra_mana
                     halflings += c == ramp.halfling
                     if c == ramp.tender:
                         tenders += 1
