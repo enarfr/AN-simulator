@@ -49,7 +49,7 @@ Ramp does two different things: it brings the key turn forward, and it gives mor
   - 6 if it is good sometimes
   - 3 if you would rather not see it early
 - **Why:** The chance is easy to calculate, and it is better than copying a number.
-- **Limits:** It counts only the first seven cards, without mulligans. The table in Checks has more turns. RL-RATIO-2 gives the number by the cost of the commander instead, 12 for one of 4 mana.
+- **Limits:** It counts only the first seven cards, without mulligans. The table in Checks has more turns. RL-RATIO-2 gives the number by the cost of the commander instead, 12 for one of 4 mana. MS-HAND-2 uses the same calculation, and asks for more than nine.
 - **Basis:** Calculation, checked: with 18 pieces there is one in 76.6% of the first hands. The meaning of each number is the author's judgement
 - **Source:** [5:57](https://www.youtube.com/watch?v=D2MRb3j4iYk&t=357s), [6:23](https://www.youtube.com/watch?v=D2MRb3j4iYk&t=383s), [6:41](https://www.youtube.com/watch?v=D2MRb3j4iYk&t=401s)
 

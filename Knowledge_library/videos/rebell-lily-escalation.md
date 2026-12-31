@@ -57,6 +57,7 @@ Each player's board grows along a curve, turn after turn, and the game is good w
 - **When:** Deciding how many answers to play, or hoping that somebody else has one.
 - **Do:** Assume that the others keep hands that develop their board, not hands that stop you.
 - **Why:** Everybody expects the game to grow, and they build and mulligan for that.
+- **Limits:** MS-REMOVAL-4 does count on them, for the types of card that are rare.
 - **Basis:** Judgement
 - **Source:** [6:33](https://www.youtube.com/watch?v=gzFKhwSer8o&t=393s), [6:47](https://www.youtube.com/watch?v=gzFKhwSer8o&t=407s)
 

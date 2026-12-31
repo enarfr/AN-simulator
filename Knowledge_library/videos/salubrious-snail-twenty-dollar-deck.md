@@ -70,6 +70,7 @@ A Temur deck of cheap instants, built for $20 and led by Xyris, the Writhing Sto
 - **When:** An opponent has drawn many cards and has little in play.
 - **Do:** Multiply the cards drawn by what the deck plays. This one is a fifth tricks that make creatures bigger, a tenth protection and a tenth removal, so 15 cards drawn have about three tricks, one or two of protection and one or two of removal. Then stop that player one or two turns before you feel that you have to.
 - **Why:** The information is public and almost nobody uses it. In the author's group, people start to worry one or two turns late.
+- **Limits:** MS-SEAT-4 prefers to wait until the end of the turn cycle.
 - **Basis:** Judgement
 - **Source:** [2:19](https://www.youtube.com/watch?v=8m-BcgDND_Q&t=139s), [2:26](https://www.youtube.com/watch?v=8m-BcgDND_Q&t=146s), [3:42](https://www.youtube.com/watch?v=8m-BcgDND_Q&t=222s)
 

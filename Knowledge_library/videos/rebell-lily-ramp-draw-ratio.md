@@ -34,6 +34,7 @@ Ramp and draw share 24 places, over at least 38 lands. What decides the split is
 - **When:** Sharing out the deck, before choosing any card.
 - **Do:** Reserve 24 places for both. Each piece that you add to one comes out of the other, never out of the lands.
 - **Why:** They need each other. With ramp alone you run out of cards, and with draw alone you cannot cast what you draw. The 38 lands keep late ramp from being useless (RL-RAMP-5).
+- **Limits:** MS-LAND-1 and 4 ask for 41 or 42 lands, with the double-faced ones included.
 - **Basis:** Judgement: the video gives the 24 without explaining it
 - **Source:** [11:14](https://www.youtube.com/watch?v=IQVw-XCrntQ&t=674s), [18:38](https://www.youtube.com/watch?v=IQVw-XCrntQ&t=1118s), [20:24](https://www.youtube.com/watch?v=IQVw-XCrntQ&t=1224s)
 
