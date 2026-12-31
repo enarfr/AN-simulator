@@ -16,6 +16,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | To know... | Read |
 | --- | --- |
 | Which cards change in revision 2 of the deck, which hands to keep and why, in the order of a game | [Tests and results](manuals/test-results.md) ([PDF](manuals/test-results.pdf)) |
+| What changes from revision 1 to revision 2 of the deck, card by card, and the next decisions | [From revision 1 to revision 2](manuals/revision-2-changes.md) ([PDF](manuals/revision-2-changes.pdf)) |
 | How the simulator works, how to use it and how to change a rule | [Simulation manual](manuals/simulation-manual.md) ([PDF](manuals/simulation-manual.pdf)) |
 | How the recommended numbers and mulligan were found, in full detail | [Optimization report](manuals/optimization-report.md) ([PDF](manuals/optimization-report.pdf)) |
 | What each test asks, how to run it and how to add another one | [Tests](tests/README.md) |
@@ -24,10 +25,11 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | What these documents said in the earlier revisions of the deck | [Revisions](revisions/README.md) |
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
 
-The first two are the main ones, and each can be read without the other. *Tests and results* starts
-with a summary of revision 2 of the deck, the list that the owner has decided. After a change
+*Tests and results* and the *Simulation manual* are the main ones, and each can be read without the other.
+The first one starts with a summary of revision 2 of the deck, the list that the owner has decided.
+*From revision 1 to revision 2* is short, and it is updated each time that revision 2 changes. After a change
 in them, `python manuals/figures/make_figures.py` draws their figures again, and `python manuals/make_pdf.py`
-makes the three PDFs.
+makes the four PDFs.
 
 ---
 
