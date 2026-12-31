@@ -43,7 +43,7 @@ Commander decks play too few lands. The ideal number would be 43, but hardly any
 - **When:** Starting a deck, or checking one that often lacks mana.
 - **Do:** Play 40. Treat 36 as the border that you do not cross, not as the normal number.
 - **Why:** 17 lands of 40 cards is a proven proportion in Limited, and the same proportion gives 43 in 100. The 36 of the average deck on EDHREC is the proportion of an aggressive deck, and Commander decks are slower than that.
-- **Limits:** It is the oldest of the author's numbers. Later ones are 36 (RL-RAMP-4) and 38 (RL-RATIO-1, RL-CUT-3).
+- **Limits:** It is the oldest of the author's numbers. Later ones are 36 (RL-RAMP-4) and 38 (RL-RATIO-1, RL-CUT-3). SS-LAND-1 also starts from about 38.
 - **Basis:** Judgement: 43 comes from the proportion, and 40 is a round number that the author prefers
 - **Source:** [2:31](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=151s), [3:27](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=207s), [7:49](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=469s)
 

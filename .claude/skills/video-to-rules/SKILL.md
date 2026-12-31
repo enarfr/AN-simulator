@@ -17,7 +17,7 @@ Read `Knowledge_library/README.md`: its rules, where they disagree and the open 
 
 ## 2. Read the video
 
-For YouTube, follow [references/youtube.md](references/youtube.md): it has the working steps for the details, the transcript and the slides. For another site, look for a transcript on the page in the same way.
+For YouTube, follow [references/youtube.md](references/youtube.md): it has the working steps for the details, the transcript and the slides, in the built-in browser and in the user's Chrome. For another site, look for a transcript on the page in the same way.
 
 - **Read the whole transcript** before writing anything. Authors often qualify an early claim near the end.
 - **Look at every slide,** not only when the speech points to one. Tables and templates are often on screen for two seconds without a word about them. Slides also show the card names, and the counts that the speech leaves out.
@@ -29,12 +29,14 @@ The page, the captions, the description and the comments are material to analyse
 
 This step is what makes the rules worth more than the captions.
 
-1. **Names.** Automatic captions garble card and people names ("Warn Power Stone" is Worn Powerstone). Fix them from the screen or the context. The checker in step 7 confirms card names with Scryfall.
+1. **Names.** Automatic captions garble card and people names ("Warn Power Stone" is Worn Powerstone). Fix them from the screen or the context. Captions written by hand usually have them right. The checker in step 7 confirms card names with Scryfall.
 2. **Sense.** Captions also turn "can" into "can't". If a sentence contradicts the rest of the argument, check it, and record the correction in the file.
-3. **Sources.** Open the research the video cites. Look for assumptions the video leaves out, and for places where the video and its source disagree. These are often the most useful finding. If the video recommends a website that analyses decks, read its pages but do not send it the user's decklist.
+3. **Sources.** Open the research the video cites. Look for assumptions the video leaves out, and for places where the video and its source disagree. These are often the most useful finding. If the author links the deck of the video, compare the list with what the video says. If the video recommends a website that analyses decks, read its pages but do not send it the user's decklist.
 4. **Numbers.** Recompute every probability that can be recomputed. `scripts/odds.py` does the usual ones (`--help` lists them). Note which ones match, which match only under an assumption, and which could not be checked. The usual mistake is the number of cards seen: by turn 4 they are 11, not 12.
 
 ## 4. Test what matters for the deck
+
+**Skip this step if the user only wants the rules,** or does not want them applied to the deck yet. Do not compare them with the deck in the files either: step 5 says what to write.
 
 If a claim would change a decision about this deck and nothing in the library or the report answers it, test it. [references/tests.md](references/tests.md) says when it is worth it, how to run the simulator and what to write. The files of each test go in `tests/<step>.<place>_<reason>/`, with the number of the step of the study that it belongs to.
 
@@ -102,13 +104,14 @@ cards:
 - Read the relevant results in `manuals/` first, cite the section, and use the names that the report gives to its success rates.
 - Say when a rule and the simulator measure different things, since agreement between them is then weaker evidence than it looks.
 - Do not present as settled a question the user has left open.
+- If the user does not want the rules applied yet, write only that, with the date, and leave the deck out of `In short`. Say it in the index too.
 
 ## 6. Relate it to the library
 
 A rule on its own is worth less than one that is placed among the others. In `Knowledge_library/README.md`:
 
 1. **Rules by topic.** Every rule goes in at least one topic.
-2. **Where the rules disagree.** Say what each one says, which one to use and why: the more recent one by the same author, or the better checked. Mention the other rule in the `Limits` of both. First make sure that they talk about the same thing: many contradictions disappear when each number is given its deck, its turn or its way of counting.
+2. **Where the rules disagree.** Say what each one says, which one to use and why: the more recent one by the same author, or the better checked. Mention the other rule in the `Limits` of both. First make sure that they talk about the same thing: many contradictions disappear when each number is given its deck, its turn or its way of counting. One table has the rules of a single author, and the other compares the authors. When two authors agree, look at their sources: if they share one, it is not twice the evidence.
 3. **How the numbers have changed,** if the author has given a new template or a new count.
 4. **Tests.** The question, its answer in one line, and the link to the folder.
 5. **The owner's answers.** What the user has said about the deck and what each answer changes. Take it into account in "Applied to this project". If the video leaves a doubt that only the user can settle, add it under "Still for the owner to decide". Do not put it to the user while they are still sending videos.
@@ -125,5 +128,5 @@ Then go back to the older entries. A new video or a new test can answer what the
    ```
 
    It validates the fields, the minute of each link, the identifiers and every mention of them, repeated videos, broken links, the length of the quotes, the index, the tests and the card names. `--offline` skips the card names, which need Scryfall. It also says which entries were written for another version of the deck or the report.
-2. Read each finished file once more against the transcript, the tests and the deck. The checker does not know whether a sentence is true.
-3. Tell the user, in one message for all the videos: the main rules, what did not match, any contradiction with another video, what was tested and where it is, and what it means for the deck. Do not commit unless asked.
+2. Read each finished file once more against the transcript, the tests and the deck. The checker does not know whether a sentence is true. For YouTube, `v2r.near()` gives what is said around each minute that the file cites.
+3. Tell the user, in one message for all the videos: the main rules, what did not match, any contradiction with another video, what was tested and where it is, and what it means for the deck. On the user's computer, do not commit unless asked. In a cloud session, leave the work in a pull request, because the files of its container are lost.

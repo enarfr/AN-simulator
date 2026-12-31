@@ -2,6 +2,8 @@
 
 Rules for building and playing the deck, taken from videos by other people. Each file in `videos/` covers one video: its rules, how far they were checked, and what they mean for this project. The author and a link to the exact minute are always given.
 
+There are two authors. The rules of Rebell Lily begin with `RL`, and those of Salubrious Snail with `SS`. The second ones have not been applied to the deck yet, because the owner asked for the rules only (31 December 2026).
+
 ## How to use it
 
 1. Find the topic in the first table and open the rules it points to.
@@ -15,23 +17,29 @@ These rules are general advice. When one disagrees with the simulator, find out 
 
 | Topic | Rules |
 | --- | --- |
-| How many cards of each function | [RL-CUT-2, 3 and 7](videos/rebell-lily-cutting-cards.md), [RL-RATIO-1 and 2](videos/rebell-lily-ramp-draw-ratio.md), [RL-REMOVAL-2](videos/rebell-lily-how-much-removal.md), [RL-DRAW-6](videos/rebell-lily-card-draw.md) |
-| How many lands, and which | [RL-LAND-1 to 5](videos/rebell-lily-how-many-lands.md), [RL-RAMP-4 and 5](videos/rebell-lily-how-much-ramp.md), [RL-CUT-3](videos/rebell-lily-cutting-cards.md) |
-| Colours and dual lands | [RL-COLOR-1 to 6](videos/rebell-lily-dual-lands.md) |
-| How much ramp, and how much draw | [RL-RATIO-1 to 3](videos/rebell-lily-ramp-draw-ratio.md), [RL-RAMP-4, 5 and 9](videos/rebell-lily-how-much-ramp.md), [RL-CUT-6](videos/rebell-lily-cutting-cards.md), [RL-DRAW-6](videos/rebell-lily-card-draw.md) |
-| Which ramp to play | [RL-RAMP-1 to 3, 6 to 8 and 10 to 12](videos/rebell-lily-how-much-ramp.md), [RL-RATIO-4 and 6](videos/rebell-lily-ramp-draw-ratio.md) |
-| Which draw to play | [RL-DRAW-1 to 5](videos/rebell-lily-card-draw.md), [RL-RATIO-4 and 6](videos/rebell-lily-ramp-draw-ratio.md), [RL-GLUE-1](videos/rebell-lily-glue-cards.md) |
-| Mana curve | [RL-CURVE-1 to 5](videos/rebell-lily-mana-curve.md), [RL-RATIO-5](videos/rebell-lily-ramp-draw-ratio.md), [RL-CUT-4 and 9](videos/rebell-lily-cutting-cards.md) |
-| How much interaction, and which | [RL-REMOVAL-1 to 5](videos/rebell-lily-how-much-removal.md), [RL-COUNTER-2, 3, 5 and 11](videos/rebell-lily-how-many-counterspells.md), [RL-CUT-5](videos/rebell-lily-cutting-cards.md) |
-| Which counterspells to play | [RL-COUNTER-6 to 10](videos/rebell-lily-how-many-counterspells.md) |
-| Themes, and cards with several jobs | [RL-OVERLAP-1 to 5](videos/rebell-lily-overlap-cards.md), [RL-SCALE-1](videos/rebell-lily-escalation.md), [RL-CUT-9](videos/rebell-lily-cutting-cards.md) |
-| What to cut, and in which order | [RL-CUT-1 and 4 to 10](videos/rebell-lily-cutting-cards.md) |
-| The deck does not run well: what to repair | [RL-RATIO-3](videos/rebell-lily-ramp-draw-ratio.md), [RL-GLUE-1 to 4](videos/rebell-lily-glue-cards.md), [RL-DRAW-1](videos/rebell-lily-card-draw.md) |
-| During the game: what to stop, and when | [RL-COUNTER-1 and 4](videos/rebell-lily-how-many-counterspells.md), [RL-SCALE-2 to 4](videos/rebell-lily-escalation.md) |
+| How many cards of each function | [RL-CUT-2, 3 and 7](videos/rebell-lily-cutting-cards.md), [RL-RATIO-1 and 2](videos/rebell-lily-ramp-draw-ratio.md), [RL-REMOVAL-2](videos/rebell-lily-how-much-removal.md), [RL-DRAW-6](videos/rebell-lily-card-draw.md), [SS-RAMP-8](videos/salubrious-snail-too-much-ramp.md) |
+| The commander, and what it gives to the deck | [SS-COMMAND-1 to 5](videos/salubrious-snail-counterweight-commander.md), [SS-GREED-2 and 8](videos/salubrious-snail-greedy-deck.md), [SS-POWER-3 and 6](videos/salubrious-snail-most-powerful-deck.md), [SS-AGGRO-2, 3 and 7](videos/salubrious-snail-aggro-deck.md), [RL-CURVE-1, 4 and 5](videos/rebell-lily-mana-curve.md) |
+| How many lands, and which | [RL-LAND-1 to 5](videos/rebell-lily-how-many-lands.md), [RL-RAMP-4 and 5](videos/rebell-lily-how-much-ramp.md), [RL-CUT-3](videos/rebell-lily-cutting-cards.md), [SS-LAND-1 to 8](videos/salubrious-snail-more-lands.md), [SS-RAMP-10 and 11](videos/salubrious-snail-too-much-ramp.md), [SS-GREED-7](videos/salubrious-snail-greedy-deck.md) |
+| Colours and dual lands | [RL-COLOR-1 to 6](videos/rebell-lily-dual-lands.md), [SS-RAMP-11](videos/salubrious-snail-too-much-ramp.md) |
+| How much ramp, and how much draw | [RL-RATIO-1 to 3](videos/rebell-lily-ramp-draw-ratio.md), [RL-RAMP-4, 5 and 9](videos/rebell-lily-how-much-ramp.md), [RL-CUT-6](videos/rebell-lily-cutting-cards.md), [RL-DRAW-6](videos/rebell-lily-card-draw.md), [SS-RAMP-5](videos/salubrious-snail-wrong-ramp.md), [SS-RAMP-6 and 8 to 10](videos/salubrious-snail-too-much-ramp.md), [SS-GREED-1, 2 and 5](videos/salubrious-snail-greedy-deck.md) |
+| Which ramp to play | [RL-RAMP-1 to 3, 6 to 8 and 10 to 12](videos/rebell-lily-how-much-ramp.md), [RL-RATIO-4 and 6](videos/rebell-lily-ramp-draw-ratio.md), [SS-RAMP-1 to 4](videos/salubrious-snail-wrong-ramp.md), [SS-RAMP-6, 7 and 9](videos/salubrious-snail-too-much-ramp.md), [SS-STAX-3](videos/salubrious-snail-stax.md) |
+| Which draw to play | [RL-DRAW-1 to 5](videos/rebell-lily-card-draw.md), [RL-RATIO-4 and 6](videos/rebell-lily-ramp-draw-ratio.md), [RL-GLUE-1](videos/rebell-lily-glue-cards.md), [SS-LAND-4](videos/salubrious-snail-more-lands.md), [SS-FUN-2 and 3](videos/salubrious-snail-fun-part.md) |
+| Mana curve | [RL-CURVE-1 to 5](videos/rebell-lily-mana-curve.md), [RL-RATIO-5](videos/rebell-lily-ramp-draw-ratio.md), [RL-CUT-4 and 9](videos/rebell-lily-cutting-cards.md), [SS-GREED-3 and 4](videos/salubrious-snail-greedy-deck.md), [SS-RAMP-7](videos/salubrious-snail-too-much-ramp.md), [SS-POWER-1](videos/salubrious-snail-most-powerful-deck.md) |
+| How much interaction, and which | [RL-REMOVAL-1 to 5](videos/rebell-lily-how-much-removal.md), [RL-COUNTER-2, 3, 5 and 11](videos/rebell-lily-how-many-counterspells.md), [RL-CUT-5](videos/rebell-lily-cutting-cards.md), [SS-REMOVAL-1 to 5](videos/salubrious-snail-more-removal.md), [SS-POWER-2 and 4](videos/salubrious-snail-most-powerful-deck.md), [SS-STAX-1 and 2](videos/salubrious-snail-stax.md) |
+| Which counterspells to play | [RL-COUNTER-6 to 10](videos/rebell-lily-how-many-counterspells.md), [SS-POWER-7](videos/salubrious-snail-most-powerful-deck.md) |
+| Slowing the others down: stax and board wipes | [SS-STAX-1 to 6](videos/salubrious-snail-stax.md), [SS-REMOVAL-2 and 4](videos/salubrious-snail-more-removal.md), [SS-COMMAND-5](videos/salubrious-snail-counterweight-commander.md), [SS-AGGRO-3 and 4](videos/salubrious-snail-aggro-deck.md) |
+| Coming back from a board wipe | [SS-STORE-1 to 3](videos/salubrious-snail-twenty-dollar-deck.md), [SS-GREED-6](videos/salubrious-snail-greedy-deck.md), [SS-STAX-3](videos/salubrious-snail-stax.md), [SS-COMMAND-3](videos/salubrious-snail-counterweight-commander.md), [RL-COUNTER-9](videos/rebell-lily-how-many-counterspells.md) |
+| Themes, and cards with several jobs | [RL-OVERLAP-1 to 5](videos/rebell-lily-overlap-cards.md), [RL-SCALE-1](videos/rebell-lily-escalation.md), [RL-CUT-9](videos/rebell-lily-cutting-cards.md), [SS-FOCUS-1 to 3](videos/salubrious-snail-winning-a-game.md), [SS-COMMAND-4](videos/salubrious-snail-counterweight-commander.md), [SS-AGGRO-5](videos/salubrious-snail-aggro-deck.md) |
+| How the deck wins: finishers and combos | [SS-WIN-1 to 4](videos/salubrious-snail-winning-a-game.md), [SS-POWER-1, 3 and 5](videos/salubrious-snail-most-powerful-deck.md), [SS-FUN-5](videos/salubrious-snail-fun-part.md) |
+| What to cut, and in which order | [RL-CUT-1 and 4 to 10](videos/rebell-lily-cutting-cards.md), [SS-WIN-1](videos/salubrious-snail-winning-a-game.md), [SS-AGGRO-3 and 6](videos/salubrious-snail-aggro-deck.md) |
+| The deck does not run well: what to repair | [RL-RATIO-3](videos/rebell-lily-ramp-draw-ratio.md), [RL-GLUE-1 to 4](videos/rebell-lily-glue-cards.md), [RL-DRAW-1](videos/rebell-lily-card-draw.md), [SS-LAND-2, 3 and 8](videos/salubrious-snail-more-lands.md), [SS-RAMP-5](videos/salubrious-snail-wrong-ramp.md), [SS-RAMP-10](videos/salubrious-snail-too-much-ramp.md), [SS-FOCUS-1 to 3](videos/salubrious-snail-winning-a-game.md), [SS-POWER-6](videos/salubrious-snail-most-powerful-deck.md), [SS-AGGRO-6 and 7](videos/salubrious-snail-aggro-deck.md) |
+| During the game: what to stop, and when | [RL-COUNTER-1 and 4](videos/rebell-lily-how-many-counterspells.md), [RL-SCALE-2 to 4](videos/rebell-lily-escalation.md), [SS-THREAT-2 and 4](videos/salubrious-snail-twenty-dollar-deck.md) |
+| During the game: what to play, and whom to attack | [SS-THREAT-1 and 3](videos/salubrious-snail-twenty-dollar-deck.md), [SS-GREED-6 and 9](videos/salubrious-snail-greedy-deck.md), [SS-AGGRO-1](videos/salubrious-snail-aggro-deck.md) |
+| What you enjoy of the deck | [SS-FUN-1 to 6](videos/salubrious-snail-fun-part.md), [SS-AGGRO-7](videos/salubrious-snail-aggro-deck.md) |
 
 ## Where the rules disagree
 
-All the rules are by the same author, so most of these are changes of mind or different ways of counting. "What to use" is for this deck.
+In the first table all the rules are by Rebell Lily, so most of the differences are changes of mind or different ways of counting. "What to use" is for this deck.
 
 | Question | What they say | What to use |
 | --- | --- | --- |
@@ -46,9 +54,25 @@ All the rules are by the same author, so most of these are changes of mind or di
 | Cards with two jobs | RL-CUT-9, RL-COUNTER-10 and RL-REMOVAL-4: prefer them. RL-OVERLAP-1: do not count them twice | Prefer them, and count each as one and a half ([test](../tests/7.3_overlap_cards/README.md)). The best ones do both jobs with the same play |
 | Which curve to follow | RL-CURVE-3 and RL-RATIO-5 give two different tables for the same commander | Each one for the cards that it counts. Neither is a reason to cut: this deck's curve does better than both ([test](../tests/6.3_mana_curve/README.md)) |
 
+The second table compares the two authors. It says how the rules fit together in any deck, not what to do in this one.
+
+| Question | Rebell Lily | Salubrious Snail | How they fit |
+| --- | --- | --- | --- |
+| How many lands | RL-RATIO-1 and RL-CUT-3: 38, never fewer | SS-LAND-1: about 38, and then more or fewer by a list of reasons | They agree. Both start from the work of Frank Karsten, so it is not twice the evidence |
+| May a land leave for ramp? | RL-RAMP-5: no | SS-RAMP-10: change ramp for lands if you miss land drops with ramp in your hand | They agree, and the second one says how to see it in your games |
+| How much ramp | RL-RATIO-2: by the cost of the commander, 12 for one of 4 mana | SS-RAMP-8: from 3 to 18, by how much you want one in the first hand | They count different things. RL shares 24 places between ramp and draw for the whole game, and SS looks at the first turns only. 12 is the same answer for a deck that wants one in most games |
+| What the ramp should cost | RL-RAMP-3: two less than the target | SS-RAMP-7: what leaves free the turn when you have least to do | Use the first to know which costs arrive in time, and the second to choose among them |
+| Expensive ramp | RL-RAMP-9: about three pieces | SS-GREED-2: all of it | The first is the normal case. The second needs a commander of 2 mana that makes mana |
+| Cards of 4 and 5 mana | RL-CURVE-2: most of the cards at 2, 3 and 4 | SS-GREED-3: skip the costs that the ramp jumps over | The second is only for a deck that has 6 mana on turn 4 in almost every game |
+| Draw with a commander of 2 mana | RL-RATIO-2: 16 cards | SS-GREED-5: 9 are enough, if a third of the deck is creatures of 5 mana or more | They agree if you count from the card that starts the plan, as the limits of RL-RATIO-2 say. In the second deck it costs 6 or 7, and the scale gives 8 or 10 |
+| Answers, when places are missing | RL-CUT-5: cut them first, starting with those that remove one card | SS-REMOVAL-1 to 3: change them for answers that remove more, or that do something else | Both begin with the same cards, the ones that remove one card and do nothing else |
+| Answers with one job or with several | RL-OVERLAP-2: with one. RL-REMOVAL-4: with one for those that keep you alive, and the others may do something else | SS-REMOVAL-3: three or four cheap ones, and then cards that do something else too | RL-REMOVAL-4 and SS-REMOVAL-3 agree, and the second one gives a number to the simple ones |
+| Answers in a fast deck | RL-REMOVAL-2: 12, fewer than in a slow one | SS-POWER-4: many, because each one decides more | It depends on the table. At a normal one, a fast deck meets fewer threats. Close to cEDH the others are fast too, and RL-COUNTER-3 also goes up to 12 counterspells |
+| Cards that you play because you like them | RL-CUT-9: few, and with a job | SS-FUN-6: optimise the deck for what you enjoy | One is about winning, and the other about what the deck is for |
+
 ## How the numbers have changed
 
-The author's template for a commander of 4 mana, by date. The latest row is the one to use.
+Rebell Lily's template for a commander of 4 mana, by date. Salubrious Snail does not give one. The latest row is the one to use.
 
 | Date | Lands | Ramp | Draw | Answers | Theme | From |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -116,13 +140,25 @@ Six more things to remember when choosing cards:
 
 | Video | Author | Published | Rules |
 | --- | --- | --- | --- |
+| [You're Probably Playing the Wrong Ramp (in EDH)](https://www.youtube.com/watch?v=2lHQairFpf8) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 2 November 2023 | [SS-RAMP-1 to 5](videos/salubrious-snail-wrong-ramp.md) |
+| [Snail's Guide to Winning an EDH Game](https://www.youtube.com/watch?v=LCfwcf32PtU) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 1 February 2024 | [SS-FOCUS-1 to 3](videos/salubrious-snail-winning-a-game.md), [SS-WIN-1 to 4](videos/salubrious-snail-winning-a-game.md) |
+| [My Playgroup's Best Deck is $20](https://www.youtube.com/watch?v=8m-BcgDND_Q) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 14 March 2024 | [SS-STORE-1 to 3](videos/salubrious-snail-twenty-dollar-deck.md), [SS-THREAT-1 to 4](videos/salubrious-snail-twenty-dollar-deck.md) |
+| [How to be a Greedy Bastard in EDH (and get away with it)](https://www.youtube.com/watch?v=ceILMLrNCGw) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 10 April 2024 | [SS-GREED-1 to 9](videos/salubrious-snail-greedy-deck.md) |
+| [How I Built My Most Powerful Deck (for $100)](https://www.youtube.com/watch?v=Din4kwnOyVI) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 11 May 2024 | [SS-POWER-1 to 7](videos/salubrious-snail-most-powerful-deck.md) |
+| [How to Play More Removal (and be happy about it)](https://www.youtube.com/watch?v=yviEDQp1WRw) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 2 July 2024 | [SS-REMOVAL-1 to 5](videos/salubrious-snail-more-removal.md) |
+| [You're Probably Wrong about Stax in EDH](https://www.youtube.com/watch?v=qB572KenoFE) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 9 October 2024 | [SS-STAX-1 to 6](videos/salubrious-snail-stax.md) |
+| [The Strange Method for Building EDH Decks that I Can't Stop Using](https://www.youtube.com/watch?v=R8LqEt7k1-c) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 19 November 2024 | [SS-COMMAND-1 to 5](videos/salubrious-snail-counterweight-commander.md) |
 | [How To Build Your Landbase with MATH](https://www.youtube.com/watch?v=FIZ8Kerv3eA) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 2 January 2025 | [RL-LAND-1 to 5](videos/rebell-lily-how-many-lands.md) |
+| [All of the Reasons You Should Put More Lands in your EDH Deck](https://www.youtube.com/watch?v=nb_jLL3WrB4) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 7 January 2025 | [SS-LAND-1 to 8](videos/salubrious-snail-more-lands.md) |
 | [How Many Dual Lands Should You Run?](https://www.youtube.com/watch?v=OZej1qGSfYk) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 9 January 2025 | [RL-COLOR-1 to 6](videos/rebell-lily-dual-lands.md) |
+| [Stop Shortcutting the Fun Part of your Deck](https://www.youtube.com/watch?v=owPWRYhY1VA) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 19 February 2025 | [SS-FUN-1 to 6](videos/salubrious-snail-fun-part.md) |
 | [Which Card Draw Spells Are Actually Good?](https://www.youtube.com/watch?v=TK35fgkHbEQ) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 10 April 2025 | [RL-DRAW-1 to 6](videos/rebell-lily-card-draw.md) |
 | [Why Commander Isn't About Value—It's About Escalation](https://www.youtube.com/watch?v=gzFKhwSer8o) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 24 April 2025 | [RL-SCALE-1 to 4](videos/rebell-lily-escalation.md) |
 | [How Much Removal Do You Need in Commander?](https://www.youtube.com/watch?v=e2KYdKjcXm0) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 8 May 2025 | [RL-REMOVAL-1 to 5](videos/rebell-lily-how-much-removal.md) |
 | [How Much Ramp Should You Play?](https://www.youtube.com/watch?v=N5MIB7TAwtw) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 31 July 2025 | [RL-RAMP-1 to 12](videos/rebell-lily-how-much-ramp.md) |
+| [You Might Have Too Much Ramp (but you also might not)](https://www.youtube.com/watch?v=D2MRb3j4iYk) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 31 December 2025 | [SS-RAMP-6 to 11](videos/salubrious-snail-too-much-ramp.md) |
 | [Why Your Commander is Breaking Your Mana Curve](https://www.youtube.com/watch?v=n-lkO7rysVE) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 12 March 2026 | [RL-CURVE-1 to 5](videos/rebell-lily-mana-curve.md) |
+| [How I Failed to Build an Aggro Deck for 3 Years](https://www.youtube.com/watch?v=kR3C_OC5BzU) | [Salubrious Snail](https://www.youtube.com/@salubrioussnail) | 24 March 2026 | [SS-AGGRO-1 to 7](videos/salubrious-snail-aggro-deck.md) |
 | [The Math Behind Your Ramp and Card Draw Ratio](https://www.youtube.com/watch?v=IQVw-XCrntQ) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 26 March 2026 | [RL-RATIO-1 to 6](videos/rebell-lily-ramp-draw-ratio.md) |
 | [Why Overlap Cards Are Killing Your Deck](https://www.youtube.com/watch?v=-AIaqN4N100) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 4 April 2026 | [RL-OVERLAP-1 to 5](videos/rebell-lily-overlap-cards.md) |
 | [Your Deck Keeps Breaking Without Glue Cards](https://www.youtube.com/watch?v=wU9uB1tXjCA) | [Rebell Lily](https://www.youtube.com/@RebellLily) | 16 July 2026 | [RL-GLUE-1 to 4](videos/rebell-lily-glue-cards.md) |
@@ -137,4 +173,4 @@ In Claude Code, use the project's skill with one or more addresses:
 /video-to-rules https://www.youtube.com/watch?v=... https://www.youtube.com/watch?v=...
 ```
 
-Each video gets its own file. The skill also relates the new rules to the ones above, and tests what matters for the deck.
+Each video gets its own file. The skill also relates the new rules to the ones above, and tests what matters for the deck. If you want the rules only, without applying them to the deck yet, say so in the same message.
