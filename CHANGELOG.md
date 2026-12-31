@@ -1,5 +1,17 @@
 # Changelog
 
+## Four videos by MTGSpencer (2026-12-31)
+
+The [knowledge library](Knowledge_library/README.md) has a third author. The four videos give 25 rules, and each one links to the
+minute where it is said.
+
+- **Only the rules.** They are not applied to the deck, as with those of Salubrious Snail, so there are no new tests.
+- **New topics** in the index: the first hand and the mulligan, and your place in the turn order.
+- **Compared with the other two authors** in a new table. The main difference is the number of lands: 41 or 42, not 38.
+- **What did not match** is in the `Checks` of each file: an example with 35 lands, what one more card is worth when you look for an
+  answer, and the turn that decides a game in bracket 3, which changed on 14 December 2026.
+- The simulator, the deck and the tests do not change.
+
 ## Twelve videos by Salubrious Snail (2026-12-31)
 
 The [knowledge library](Knowledge_library/README.md) has a second author. The twelve videos give 78 rules, and each one links to the

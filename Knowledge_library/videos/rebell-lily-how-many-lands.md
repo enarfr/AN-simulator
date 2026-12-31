@@ -35,7 +35,7 @@ Commander decks play too few lands. The ideal number would be 43, but hardly any
 - **When:** Deciding how many lands to play, if the commander or the plan needs about 4 mana.
 - **Do:** Take the number from the author's scale. It gives the chance of having four lands by turn 4: 70% with 36 lands, 75% with 38, 79% with 40 and 85% with 43.
 - **Why:** Every land that you take out is paid for with more mulligans. Commanders cost about 3.5 mana on average, so the fourth land is a good measure for most decks.
-- **Limits:** Without a mulligan the real chances are lower, and with the free one they are higher (see Checks).
+- **Limits:** Without a mulligan the real chances are lower, and with the free one they are higher (see Checks). MS-LAND-2 has a table for commanders of 2 to 6 mana, without mulligans.
 - **Basis:** Calculation, not checked: those figures are for 12 cards, and by turn 4 you have seen 11. With 11 they are 62%, 68%, 73% and 79%
 - **Source:** [7:01](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=421s), [7:26](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=446s), [7:41](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=461s)
 
@@ -58,7 +58,7 @@ Commander decks play too few lands. The ideal number would be 43, but hardly any
 - **When:** The number of lands is decided and you are choosing which ones.
 - **Do:** In the author's example, 18 of the 40 lands do more than make mana. At least 10 are double-faced cards with a spell on one side, 4 have cycling and 4 have an ability that uses spare mana, such as Fountainport. The other 22 are fetch lands, dual lands and basics.
 - **Why:** With this many lands you will draw some that you do not need. These turn them into cards or into something to do.
-- **Limits:** Most of them enter tapped (RL-LAND-5), and the colourless ones make colours harder (RL-COLOR-1).
+- **Limits:** Most of them enter tapped (RL-LAND-5), and the colourless ones make colours harder (RL-COLOR-1). MS-LAND-4 hides only three, on top of 39 lands.
 - **Basis:** Judgement
 - **Source:** [8:46](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=526s), [9:09](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=549s), [9:44](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=584s), [10:32](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=632s)
 

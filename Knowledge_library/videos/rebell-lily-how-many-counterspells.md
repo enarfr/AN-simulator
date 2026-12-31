@@ -87,6 +87,7 @@ The number of counterspells depends on the turn that decides your games: about 1
 - **When:** An opponent casts something and you can counter it.
 - **Do:** Counter it if that protects your winning turn, keeps your key engine in play, or stops something that would win or take over the game. Let normal setup pieces resolve.
 - **Why:** Trading one card for one leaves the other two opponents untouched, so you cannot police the whole table. Early on, the target is often not essential, and removal can deal with it later.
+- **Limits:** MS-SEAT-3 and 4 say when to hold the mana for an answer, by the place in the turn order.
 - **Basis:** Judgement
 - **Source:** [4:42](https://www.youtube.com/watch?v=xkF17re51kI&t=282s), [6:43](https://www.youtube.com/watch?v=xkF17re51kI&t=403s)
 

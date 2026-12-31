@@ -66,7 +66,7 @@ Never cut lands. Look first at the mana value where the deck has too many cards.
 - **When:** Looking for places anywhere in the deck.
 - **Do:** Leave the lands as they are. The author's template has 38, and never fewer.
 - **Why:** It is the number that keeps both missing lands and drawing too many of them low.
-- **Limits:** In 2025 the same author gave 40 (RL-LAND-2) and 36 (RL-RAMP-4). See Checks.
+- **Limits:** In 2025 the same author gave 40 (RL-LAND-2) and 36 (RL-RAMP-4). See Checks. MS-LAND-1 and 4 ask for 41 or 42, with the double-faced ones included.
 - **Basis:** Calculation, not checked: the video gives the number, not how it was obtained. Checks shows what changes between 36 and 38
 - **Source:** [2:29](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=149s), [6:50](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=410s)
 
