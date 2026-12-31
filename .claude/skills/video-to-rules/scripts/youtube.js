@@ -1,4 +1,4 @@
-// Helper to read a YouTube video in the built-in browser. How to use it: references/youtube.md
+// Helper to read a YouTube video, in the built-in browser or in Chrome. How to use it: references/youtube.md
 // It only reads the page that is open: nothing is downloaded or sent anywhere.
 (function install() {
 window.v2r = (() => {
@@ -16,23 +16,33 @@ window.v2r = (() => {
   let slides = [];
 
   // --- Text of the page ---------------------------------------------------------------
-  function details() {
+  // Claude in Chrome cuts each text at 1,000 characters, so the long ones are returned in pieces.
+  function pieces(lines, size = 900) {
+    const out = [];
+    for (const l of lines.flatMap(l => l.match(new RegExp(`[^]{1,${size}}`, 'g')) || [])) {
+      if (out.length && out.at(-1).length + l.length < size) out[out.length - 1] += '\n' + l;
+      else out.push(l);
+    }
+    return out;
+  }
+
+  function details() {                       // `by` is the author: Chrome hides any key with "auth" in it
     const p = info(), v = p.videoDetails, m = p.microformat?.playerMicroformatRenderer || {};
     const chapters = [...document.querySelectorAll('ytd-macro-markers-list-item-renderer')]
       .map(e => e.innerText.split('\n').map(x => x.trim()).filter(Boolean))
       .map(l => (l.find(x => /^\d+(:\d\d)+$/.test(x)) || '') + ' ' + l[0]);
     return {
-      status: p.playabilityStatus?.status, title: v.title, author: v.author, channel: m.ownerProfileUrl?.replace('http:', 'https:'),
+      status: p.playabilityStatus?.status, title: v.title, by: v.author, channel: m.ownerProfileUrl?.replace('http:', 'https:'),
       url: 'https://www.youtube.com/watch?v=' + v.videoId, published: m.publishDate?.slice(0, 10),
-      duration: clock(v.lengthSeconds), seconds: +v.lengthSeconds, description: v.shortDescription,
+      duration: clock(v.lengthSeconds), seconds: +v.lengthSeconds, description: pieces(v.shortDescription.split('\n')),
       captions: (p.captions?.playerCaptionsTracklistRenderer?.captionTracks || []).map(t => t.languageCode + ' ' + (t.kind || 'manual')),
       chapters: [...new Set(chapters)],
     };
   }
 
-  async function transcript() {
-    document.querySelectorAll('video').forEach(v => v.pause());
+  async function transcript(page = 0) {      // about 20 minutes of speech in each page
     const lines = () => [...document.querySelectorAll('ytd-transcript-segment-renderer, transcript-segment-view-model')];
+    if (!lines().length) document.querySelectorAll('video').forEach(v => v.pause());
     for (let i = 0; i < 8 && !lines().length; i++) {
       document.querySelector('#description-inline-expander #expand')?.click();
       await wait(1000);
@@ -41,10 +51,14 @@ window.v2r = (() => {
     }
     const text = lines().map(e => {
       const l = e.innerText.split('\n').map(x => x.trim()).filter(Boolean);
-      return l[0] + ' ' + l.at(-1);
+      return l[0] + ' ' + l.at(-1).replace(/\s+/g, ' ');
     });
-    if (!text.length) return 'NO TRANSCRIPT: bring this tab to the front with tabs_select and try again';
-    return text.join('\n') + `\n[${text.length} lines, the video lasts ${clock(length())}]`;
+    if (!text.length) return 'NO TRANSCRIPT: this tab has to be in front (now it is ' + document.visibilityState + ')';
+    const all = pieces(text);
+    return {
+      lines: text.length, last: text.at(-1).split(' ')[0], of: clock(length()), page, pages: Math.ceil(all.length / 20),
+      text: all.slice(page * 20, (page + 1) * 20),
+    };
   }
 
   // --- Moving through the video ---------------------------------------------------------
@@ -75,14 +89,20 @@ window.v2r = (() => {
     return false;
   }
 
+  // The player keeps the last quality as the user's choice for every other video, so it is put back.
+  // It stops with an error if it is asked for one that the video does not have: then, the next one up.
+  const LEVELS = ['tiny', 'small', 'medium', 'large', 'hd720', 'hd1080', 'hd1440', 'hd2160', 'highres'];
   async function quality(name, width) {      // 'large' is 480p, 'hd720' is 720p
-    const v = video();
+    const v = video(), key = 'yt-player-quality', chosen = localStorage.getItem(key);
     await noAd();
     v.muted = true;
-    try { player().setPlaybackQualityRange(name, name); } catch (e) { /* keeps the current one */ }
+    const has = player().getAvailableQualityLevels?.() || [];
+    const level = LEVELS.slice(LEVELS.indexOf(name)).find(l => has.includes(l));
+    try { if (level) player().setPlaybackQualityRange(level, level); } catch (e) { /* keeps the current one */ }
     player().playVideo();
     for (let i = 0; i < 20 && !(v.videoWidth >= width && v.readyState >= 2); i++) await wait(400);
     v.pause();
+    if (chosen === null) localStorage.removeItem(key); else localStorage.setItem(key, chosen);
   }
 
   // --- Slides: areas with detail that stay still, unlike a person who moves ---------------
@@ -110,16 +130,17 @@ window.v2r = (() => {
     eachPixel(k, i => { s += Math.abs(a.g[i] - b.g[i]); });
     return s / (B * B);
   }
-  function likeness(f, slide) {              // part of the still blocks that the slide already had
+  function part(a, b) {                      // part of the still blocks of a frame that are equal in another
     let equal = 0;
-    for (const k of f.still) equal += change(f, slide.frame, k) < 7;
-    return equal / f.still.length;
+    for (const k of a.still) equal += change(a, b, k) < 7;
+    return equal / a.still.length;
   }
 
   // Goes through the video once, one frame per `step` seconds. Takes about 0.1 s per frame.
   // `same` is how alike two frames must be to count as one slide: raise it if slides are missing
   // (a still background, with only a small part that changes), lower it if there are too many.
-  async function scan({ step = 1, same = 0.6, from = 0, to = length() } = {}) {
+  // `keep` is how much of a slide must still be there: when some of it goes away, a new slide starts.
+  async function scan({ step = 1, same = 0.6, keep = 0.85, from = 0, to = length() } = {}) {
     Object.assign(state, { t: 0, done: false, slow: 0, error: null });
     slides = [];
     try {
@@ -132,14 +153,15 @@ window.v2r = (() => {
           if (f.detail[k] && ((before && change(f, before, k) < 3) || (next && change(f, next, k) < 3))) f.still.push(k);
         }
         if (f.still.length < 6) { current = null; return; }
-        if (!(current && likeness(f, current) >= same)) {
-          const known = slides.find(s => likeness(f, s) >= Math.max(0.75, same));
+        const alike = (s, has) => part(f, s.frame) >= has && part(s.frame, f) >= keep;
+        if (!(current && alike(current, same))) {
+          const known = slides.find(s => alike(s, Math.max(0.75, same)));
           if (known) known.again = true;
           current = known || { start: f.t, end: f.t, frame: f };
           if (!known) slides.push(current);
         }
         current.end = f.t;
-        if (f.still.length >= current.frame.still.length * 0.8) current.frame = f;   // the most complete
+        if (f.still.length >= current.frame.still.length) current.frame = f;   // the most complete
       };
       for (let t = from + 0.5; t < Math.min(to, length() - 1); t += step) {
         if (!(await seekTo(t))) {
@@ -154,22 +176,64 @@ window.v2r = (() => {
       }
       if (frame) place(frame, null);
     } catch (e) { state.error = String(e); }
+    await seekTo(0);                         // from the last second, YouTube would go on to another video
     state.done = true;
   }
 
+  // For the parts that the transcript leaves out: goes through them with the automatic captions on, and keeps what they
+  // say. It does not play them, because some extensions skip the credits. The user's choice of captions is put back.
+  const heard = { t: 0, done: true, error: null, lines: [] };
+  async function listen(from, to = length() - 1, language = 'en') {
+    const keys = ['yt-player-caption-persistence', 'yt-player-caption-sticky-language'];
+    const chosen = keys.map(k => localStorage.getItem(k)), shown = () => [...document.querySelectorAll('.caption-visual-line')];
+    Object.assign(heard, { t: from, done: false, error: null, lines: [] });
+    try {
+      await seekTo(from);
+      player().loadModule('captions');
+      await wait(1000);
+      player().setOption('captions', 'track', { languageCode: language, kind: 'asr' });
+      for (let i = 0; i < 20 && !shown().length; i++) await wait(200);
+      await wait(7000);                      // at first a notice takes the place of the captions
+      for (let t = from; t < to; t++) {
+        if (await seekTo(t)) await wait(150);
+        const now = shown().map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean), last = heard.lines.at(-1);
+        const at = last ? now.findLastIndex(text => text.startsWith(last.text)) : -1;
+        if (at >= 0) last.text = now[at];      // the line was still being written
+        for (const text of now.slice(at + 1)) {                          // the ones before it have been said already
+          if (!heard.lines.slice(-30).some(l => l.text.startsWith(text))) heard.lines.push({ t, text });
+        }
+        heard.t = t;
+      }
+    } catch (e) { heard.error = String(e); }
+    player().unloadModule('captions');
+    keys.forEach((k, i) => { if (chosen[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, chosen[i]); });
+    await seekTo(0);
+    heard.done = true;
+  }
+
+  async function wait4captions(seconds = 25) {
+    for (let i = 0; i < seconds && !heard.done; i++) await wait(1000);
+    const { t, done, error, lines } = heard;
+    return { t: clock(t), done, error, text: done ? pieces(lines.map(l => clock(l.t) + ' ' + l.text)) : lines.length + ' lines' };
+  }
+
   // --- What is shown for the screenshot ---------------------------------------------------
-  function board(columns, items) {
+  // The images are as large as the window allows, with their label under them, so nothing is hidden.
+  const GAP = 4, LABEL = 16;
+  const cellWidth = (columns, rows) =>
+    Math.floor(Math.min((innerWidth - GAP) / columns - GAP, ((innerHeight - GAP) / rows - GAP - LABEL) * 16 / 9));
+
+  function board(columns, rows, items) {
     close();
-    const o = document.createElement('div');
+    const o = document.createElement('div'), width = cellWidth(columns, rows);
     o.id = 'v2r-board';
-    o.style.cssText = `position:fixed;inset:0;z-index:99999;background:#111;display:grid;gap:4px;padding:4px;align-content:start;grid-template-columns:repeat(${columns},1fr)`;
+    o.style.cssText = `position:fixed;inset:0;z-index:99999;background:#111;display:grid;gap:${GAP}px;padding:${GAP}px;align-content:start;grid-template-columns:repeat(${columns},${width}px)`;
     for (const [label, image, w, h] of items) {
       const cell = document.createElement('div'), c = document.createElement('canvas'), l = document.createElement('div');
-      cell.style.cssText = 'position:relative;line-height:0';
-      c.width = w; c.height = h; c.style.width = '100%';
+      c.width = w; c.height = h; c.style.cssText = 'display:block;width:100%';
       c.getContext('2d').drawImage(image, 0, 0, w, h);
       l.textContent = label;
-      l.style.cssText = 'position:absolute;left:0;top:0;background:#ff0;color:#000;font:bold 13px/16px sans-serif;padding:0 4px';
+      l.style.cssText = `background:#ff0;color:#000;font:bold 13px/${LABEL}px sans-serif;padding:0 4px`;
       cell.append(c, l);
       o.append(cell);
     }
@@ -177,12 +241,13 @@ window.v2r = (() => {
   }
   const close = () => document.getElementById('v2r-board')?.remove();
 
-  // Page `n` of the slides found by scan(), 20 per page. A "+" means that it appears again later.
-  function sheet(n = 0, columns = 4, rows = 5) {
+  // Page `n` of the slides found by scan(). A "+" means that it appears again later.
+  function sheet(n = 0, columns = 6) {
+    const rows = Math.max(1, Math.floor((innerHeight - GAP) / (cellWidth(columns, 1) * 9 / 16 + LABEL + GAP)));
     const size = columns * rows;
-    board(columns, slides.slice(n * size, (n + 1) * size)
+    board(columns, rows, slides.slice(n * size, (n + 1) * size)
       .map(s => [clock(s.start) + '-' + clock(s.end) + (s.again ? ' +' : ''), s.frame.image, 320, 180]));
-    return { slides: slides.length, pages: Math.ceil(slides.length / size), state };
+    return { slides: slides.length, page: n, pages: Math.ceil(slides.length / size), state };
   }
 
   // Up to 4 moments (in seconds) large enough to read a table; one moment fills the screen.
@@ -195,7 +260,8 @@ window.v2r = (() => {
       c.getContext('2d').drawImage(video(), 0, 0, 1280, 720);
       items.push([clock(t) + (ok ? '' : ' FAILED'), c, 1280, 720]);
     }
-    board(times.length > 1 ? 2 : 1, items);
+    const columns = times.length > 1 ? 2 : 1;
+    board(columns, Math.ceil(times.length / columns), items);
     return items.map(i => i[0]);
   }
 
@@ -204,7 +270,7 @@ window.v2r = (() => {
     return { ...state, of: length(), slides: slides.length, ad: !!ad() };
   }
 
-  return { details, transcript, scan, ready: wait4scan, sheet, show, close, state };
+  return { details, transcript, scan, ready: wait4scan, listen, captions: wait4captions, sheet, show, close, state };
 })();
   sessionStorage.setItem('v2r', `(${install})()`);   // to reload it in the next video of this tab
 })();
