@@ -64,7 +64,7 @@ Cards that belong to two groups at once make room for your theme, but they also 
 - **When:** Deciding how many cards a theme deserves.
 - **Do:** Use 4 if you are happy to draw one later, 12 if it is what the deck runs on and you want it in the first hand, and 8 for the rest. Take 8 as a start and adjust it with test hands.
 - **Why:** With 4 cards there is one in the first hand in 26% of games. With 8 it is 46%, and with 12 it is 61%, and 20% have two. By turn 4, with 12 cards, 78% have seen one and 40% two.
-- **Limits:** The video also gives a figure for turn 6 with 4 and with 8 cards, and neither is right (see Checks).
+- **Limits:** The video also gives a figure for turn 6 with 4 and with 8 cards, and neither is right (see Checks). EL-PLAN-2 counts the places that a single card asks for.
 - **Basis:** Calculation, checked: 25.8%, 45.6%, 60.7%, 20.0%, 77.8% and 39.7%
 - **Source:** [10:25](https://www.youtube.com/watch?v=-AIaqN4N100&t=625s), [10:39](https://www.youtube.com/watch?v=-AIaqN4N100&t=639s), [10:55](https://www.youtube.com/watch?v=-AIaqN4N100&t=655s), [11:20](https://www.youtube.com/watch?v=-AIaqN4N100&t=680s), [12:01](https://www.youtube.com/watch?v=-AIaqN4N100&t=721s), [12:52](https://www.youtube.com/watch?v=-AIaqN4N100&t=772s)
 

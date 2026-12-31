@@ -79,6 +79,7 @@ Removal exists to let your plan happen, so its number depends on the plan: 12 ca
 - **When:** Comparing two answers.
 - **Do:** For survival, ask for instant speed and a low cost, even if it hits few kinds of permanent. For unlocking, it can be slow and narrow, but it must hit what stops *your* deck: Rule of Law if you cast many spells, Propaganda if you attack with many creatures, Maze of Ith if you attack with one. For suppression, ask for several targets.
 - **Why:** No card has everything. The faster it is, or the more targets it has, the more it costs: Dismantling Wave hits three times, but at sorcery speed.
+- **Limits:** EL-REMOVAL-3 also looks at the mana that the curve leaves free.
 - **Basis:** Judgement
 - **Source:** [1:42](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=102s), [2:42](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=162s), [3:51](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=231s), [4:11](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=251s), [4:36](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=276s)
 

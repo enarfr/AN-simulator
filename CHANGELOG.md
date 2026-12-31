@@ -1,5 +1,17 @@
 # Changelog
 
+## Two videos by 3/3 Elk (2026-12-31)
+
+The [knowledge library](Knowledge_library/README.md) has a fourth author, with two videos and 16 rules: one on removal, and one
+on what a deck gives up with each card.
+
+- **What is new:** the cost of the answers by the mana that the curve leaves free, a few stax pieces for decks that cannot answer at
+  instant speed, and which protection fits each deck. Protection is a new topic in the index.
+- **On what to give up:** count all the places that a card asks for, fit the helpers into the turns that the plan leaves free, and
+  choose what the deck will lose to.
+- **Only the rules.** They are not applied to the deck, as with the last two authors. The simulator, the deck and the tests do not
+  change.
+
 ## Four videos by MTGSpencer (2026-12-31)
 
 The [knowledge library](Knowledge_library/README.md) has a third author. The four videos give 25 rules, and each one links to the
