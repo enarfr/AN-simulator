@@ -86,7 +86,7 @@ There are two ways of playing more removal without losing places: cards that rem
 - **When:** Deciding what kind of removal to play.
 - **Do:** A deck that wins on turn 5 or 6 only has to remove what stops it and what is faster than it, so all its removal can cost 2 or less, and an engine that arrives on turn 4 can often stay. A slow deck needs answers for everything, and answers that repeat. At powerful tables, above all without blue, instant speed and a low cost are necessary.
 - **Why:** The first deck knows when the game will end, and the second does not. An answer that waits in your hand also costs the mana that you keep for it.
-- **Limits:** RL-REMOVAL-3 decides the same by the job of each card, and not by the speed of the deck. The two can be used together.
+- **Limits:** RL-REMOVAL-3 decides the same by the job of each card, and not by the speed of the deck. The two can be used together. EL-REMOVAL-3 decides the cost by the mana that the curve leaves free.
 - **Basis:** Judgement
 - **Source:** [8:57](https://www.youtube.com/watch?v=yviEDQp1WRw&t=537s), [9:55](https://www.youtube.com/watch?v=yviEDQp1WRw&t=595s), [10:24](https://www.youtube.com/watch?v=yviEDQp1WRw&t=624s)
 

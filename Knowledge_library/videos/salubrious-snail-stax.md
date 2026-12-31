@@ -76,6 +76,7 @@ Stax takes resources from the whole table and plays in a way that suffers less f
 - **When:** Adding a card that restricts everybody, you included.
 - **Do:** Play it if your deck suffers less from it than the others: Winter Orb with mana rocks, Smokestack with Bitterblossom, or a tax on noncreature spells in a deck of creatures.
 - **Why:** The restriction is the same for all. What you win is the difference.
+- **Limits:** EL-STAX-1 and 2 say when a deck that is not stax wants a few of these cards.
 - **Basis:** Definition
 - **Source:** [3:38](https://www.youtube.com/watch?v=qB572KenoFE&t=218s), [3:50](https://www.youtube.com/watch?v=qB572KenoFE&t=230s)
 

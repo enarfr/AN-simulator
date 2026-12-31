@@ -56,6 +56,7 @@ A Temur deck of cheap instants, built for $20 and led by Xyris, the Writhing Sto
 - **When:** Counting the protection of a deck that depends on creatures.
 - **Do:** Separate three groups: the cards that never work against a board wipe, the ones that work against some of them, and the ones that always do. Of the 11 in this deck, 5 never work (Vines of Vastwood, Snakeskin Veil), 6 sometimes do (Tamiyo's Safekeeping, Decisive Denial) and none always does.
 - **Why:** Hexproof does not stop a board wipe, and the total hides it.
+- **Limits:** EL-PROTECT-2 shares the protection in another way, by when it acts.
 - **Basis:** Calculation, checked: the slide has the 11 cards in those two groups. The chance of having seen one of the 11 in ten cards is 71%; one of the 6, 48%
 - **Source:** [6:41](https://www.youtube.com/watch?v=8m-BcgDND_Q&t=401s), [7:04](https://www.youtube.com/watch?v=8m-BcgDND_Q&t=424s)
 
