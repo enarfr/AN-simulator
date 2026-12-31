@@ -1,5 +1,20 @@
 # Changelog
 
+## A ranking of counterspells (2026-12-31)
+
+[Test 7.4](tests/7.4_counterspell_ranking/README.md) looks for the 20 best counterspells for revision 2, as the owner asked. No card
+changes. Access Denied and Spell Swindle are not in it, because for the owner they are Bombs.
+
+- **How they are compared.** The score is how much of what matters a card stops in the rounds after turns 4, 5 and 6, with the mana that
+  the commander and the Bombs leave. 130 cards were scored, out of 440 that Scryfall gives. Board wipes weigh the most.
+- **The best ones** are Mana Drain, Force of Will, Fierce Guardianship, Flare of Denial and Artistic Refusal. The last two are much
+  better here than in other decks, because the commander and the tokens pay for them.
+- **The five of the deck:** An Offer You Can't Refuse is 10th, Counterspell 11th, Three Steps Ahead 13th, Negate 25th and Mana Leak 70th.
+- **The weights are assumptions,** so the ranking is repeated 4,000 times with others. The first three stay among the best eight, and
+  from the 14th to the 30th there is little between them.
+- **The programs** play the games of Test 5.1 and only look at the mana, and `check.py` repeats the numbers in two other ways. The
+  simulator, the deck and the manuals do not change.
+
 ## How Hydrax builds decks (2026-12-31)
 
 The [knowledge library](Knowledge_library/README.md) has a fifth author, and the first one who is studied by their decks and not by
