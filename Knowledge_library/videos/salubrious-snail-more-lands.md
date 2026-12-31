@@ -40,7 +40,7 @@ There is no number of lands that is good for a person: it depends on the deck. W
   - fewer if there is a lot of draw or filtering of 1 or 2 mana
   - fewer if the deck draws one card at a time and looks for one type of card
 - **Why:** Many people play the same number in all their decks. The author calls 35 to 37 a moderate number, 38 to 40 a high one and 41 or more a very high one, and thinks that the usual deck is better in the second group, because many lands are also something else today.
-- **Limits:** The author calls the list a rough summary. RL-RATIO-1 and RL-CUT-3 give the same 38. RL-LAND-2 gives 40. MS-LAND-1 and 4 ask for 41 or 42, with the double-faced ones included.
+- **Limits:** The author calls the list a rough summary. RL-RATIO-1 and RL-CUT-3 give the same 38. RL-LAND-2 gives 40. MS-LAND-1 and 4 ask for 41 or 42, with the double-faced ones included. HX-LAND-1 stays between 36 and 38 in every deck, and changes the ramp instead.
 - **Basis:** Judgement
 - **Source:** [1:23](https://www.youtube.com/watch?v=nb_jLL3WrB4&t=83s), [12:05](https://www.youtube.com/watch?v=nb_jLL3WrB4&t=725s), [12:19](https://www.youtube.com/watch?v=nb_jLL3WrB4&t=739s)
 
@@ -69,7 +69,7 @@ There is no number of lands that is good for a person: it depends on the deck. W
 - **When:** The deck needs one more thing in the first hand, such as ramp.
 - **Do:** Play more lands, so that most hands have enough, and use the mulligans for the other card. If any hand with lands is good for the deck, play fewer and use the mulligans for the lands.
 - **Why:** Mulligans can only look for so many things. Each condition more sends you to hands of 5 cards more often.
-- **Limits:** The author gives 42 as the number of lands with the most hands of three. It is true, but it is the best number for *exactly* three. For three or four it is 49, so it is not a number to copy. MS-SEAT-2 changes what they look for with the place in the turn order.
+- **Limits:** The author gives 42 as the number of lands with the most hands of three. It is true, but it is the best number for *exactly* three. For three or four it is 49, so it is not a number to copy. MS-SEAT-2 changes what they look for with the place in the turn order. HX-HAND-1 asks for up to three things, and it gives an example of what that costs.
 - **Basis:** Calculation, checked: with 42 lands, 30.5% of the hands have exactly three, and 52.5% have three or four. With 36 they are 28.6% and 44.3%
 - **Source:** [8:16](https://www.youtube.com/watch?v=nb_jLL3WrB4&t=496s), [8:46](https://www.youtube.com/watch?v=nb_jLL3WrB4&t=526s), [9:01](https://www.youtube.com/watch?v=nb_jLL3WrB4&t=541s)
 

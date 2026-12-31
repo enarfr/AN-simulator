@@ -53,6 +53,7 @@ The commander is one more card in your first hand, and the only one that is ther
 - **When:** The commander does a job that few other cards of the deck do.
 - **Do:** Ask two questions. Do other cards do the same job? Can the deck go on without it? If both answers are no, add other cards for it. In the author's deck with Torsten, Founder of Benalia, all the draw is the commander, which costs 7 mana, and after an early board wipe the deck does nothing for several turns. The one with Malfegor also plays removal. The one with Radha, Heir to Keld loses only one turn.
 - **Why:** The problem needs both things at once: no other cards for the job, and a job that the deck cannot do without.
+- **Limits:** HX-COMMAND-2 adds ramp and protection for the commander, and only two or three cards for its job.
 - **Basis:** Judgement
 - **Source:** [6:37](https://www.youtube.com/watch?v=R8LqEt7k1-c&t=397s), [7:33](https://www.youtube.com/watch?v=R8LqEt7k1-c&t=453s), [8:01](https://www.youtube.com/watch?v=R8LqEt7k1-c&t=481s)
 

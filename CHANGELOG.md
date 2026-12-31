@@ -1,5 +1,23 @@
 # Changelog
 
+## How Hydrax builds decks (2026-12-31)
+
+The [knowledge library](Knowledge_library/README.md) has a fifth author, and the first one who is studied by their decks and not by
+videos. Hydrax has 118 public decks in Moxfield, each with a primer. A guide and 37 of them gave 33 rules, in
+[one file](Knowledge_library/authors/hydrax.md).
+
+- **The patterns are counted:** lands, ramp, curve, protection, board wipes, tutors and Game Changers in 35 decks, and the 27 cards
+  that are in nine or more.
+- **What stays and what changes:** all of them have from 36 to 38 lands, and share a short list of cheap cards. The ramp grows with
+  the cost of the commander, and about 30 cards are for what the commander asks for.
+- **Compared with the other four authors** in a new table. The index has two new topics: tutors, and how strong the deck is and what
+  it costs.
+- **Why not all the decks:** the terms of Moxfield do not allow automatic tools, so they were read one page at a time. The lists are
+  not stored here.
+- **Only the rules.** They are not applied to the deck, as with the last three authors. The simulator, the deck and the tests do not
+  change.
+- **The skill `video-to-rules`** also says how to study an author by their decks, and its checker reads the new folder.
+
 ## Two videos by 3/3 Elk (2026-12-31)
 
 The [knowledge library](Knowledge_library/README.md) has a fourth author, with two videos and 16 rules: one on removal, and one

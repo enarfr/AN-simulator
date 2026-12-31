@@ -66,7 +66,7 @@ The first hand is a sample of the deck: it shows most what the deck has most of.
 - **When:** Setting the lands of a usual deck.
 - **Do:** Start from 41. With them, 77% of the first hands have two to four lands, and only one in about 660 has seven.
 - **Why:** Many players have fewer, or a higher curve. They remember the game with too many lands and forget the others.
-- **Limits:** The 77% is a weak reason, because it hardly depends on the lands: with 35 it is 73%. What changes is on which side the bad hands fall. With 35 lands, 22% have one or none and 5% have five or more; with 41, 13% and 10%. RL-RATIO-1, RL-CUT-3 and SS-LAND-1 say 38.
+- **Limits:** The 77% is a weak reason, because it hardly depends on the lands: with 35 it is 73%. What changes is on which side the bad hands fall. With 35 lands, 22% have one or none and 5% have five or more; with 41, 13% and 10%. RL-RATIO-1, RL-CUT-3 and SS-LAND-1 say 38. HX-LAND-1 plays from 36 to 38.
 - **Basis:** Calculation, checked for the percentages. The number 41 is the author's judgement
 - **Source:** [1:26](https://www.youtube.com/watch?v=cglTLKccOTE&t=86s), [2:25](https://www.youtube.com/watch?v=cglTLKccOTE&t=145s), [2:36](https://www.youtube.com/watch?v=cglTLKccOTE&t=156s), [3:33](https://www.youtube.com/watch?v=cglTLKccOTE&t=213s)
 

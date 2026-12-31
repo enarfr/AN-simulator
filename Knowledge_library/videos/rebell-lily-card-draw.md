@@ -89,7 +89,7 @@ Drawing cards does not repair a deck, it makes a good one better. In a game of f
 - **When:** Deciding how many cards draw more than once.
 - **Do:** Start from eight. You will have seen one by turn 4 in 62% of games, by turn 5 in 66% and by turn 6 in 69%.
 - **Why:** Those are the turns on which you want to cast them. Eight is also one package in the author's way of building.
-- **Limits:** Later templates by the same author keep 12 places for draw of every kind (RL-CUT-2), or share 24 between ramp and draw (RL-RATIO-2).
+- **Limits:** Later templates by the same author keep 12 places for draw of every kind (RL-CUT-2), or share 24 between ramp and draw (RL-RATIO-2). HX-COMMAND-3 plays no group of draw if the commander draws again and again.
 - **Basis:** Calculation, checked: 62.5%, 65.9% and 69.0%
 - **Source:** [7:15](https://www.youtube.com/watch?v=TK35fgkHbEQ&t=435s), [7:32](https://www.youtube.com/watch?v=TK35fgkHbEQ&t=452s), [7:56](https://www.youtube.com/watch?v=TK35fgkHbEQ&t=476s)
 

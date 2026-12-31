@@ -114,6 +114,7 @@ Ramp buys time, so choose first which card it has to bring forward, usually the 
 - **When:** Choosing the 12 pieces.
 - **Do:** Sol Ring first. Then the pieces with the cost given by RL-RAMP-3, and leave three flexible slots for 3-mana rocks that fit the deck: Pristine Talisman with life gain, Cursed Mirror or Misleading Signpost for their effects, Worn Powerstone for big spells or commander tax. A zero-mana rock deserves a slot ahead of almost anything. The final example has Sol Ring, 3 mana creatures of 1, 5 pieces of 2 and 3 rocks of 3.
 - **Why:** The slots must serve the strategy of the deck, so the example is a guide to adapt.
+- **Limits:** HX-RAMP-2 accepts pieces of 3 mana in green only if they do something more than one land.
 - **Basis:** Judgement
 - **Source:** [7:07](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=427s), [10:02](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=602s)
 
@@ -136,6 +137,7 @@ Ramp buys time, so choose first which card it has to bring forward, usually the 
 - **When:** Counting how much ramp a deck has.
 - **Do:** Count Mana Reflection, Boundless Realms and Mirari's Wake as part of the game plan. Play cost reducers only if the deck casts several spells per turn.
 - **Why:** Doublers win late games but do not put you ahead early. Reducers get better with each spell cast in the same turn.
+- **Limits:** HX-RAMP-1 does count the cost reducers, so its totals are higher.
 - **Basis:** Judgement
 - **Source:** [4:42](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=282s), [4:50](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=290s)
 

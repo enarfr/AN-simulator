@@ -50,6 +50,7 @@ Ramp is not a package that every green deck copies. First decide where it has to
 - **When:** Choosing between Cultivate, or its twin Kodama's Reach, and ramp of 2 mana.
 - **Do:** See it as Rampant Growth and Lay of the Land together, for one mana more. It is worth it if the second land matters: three colours with few dual lands and many cards of 7 to 9 mana, four or five colours, or a deck that aims at a turn of 5 or 6 mana. In the other decks, play the cheaper piece.
 - **Why:** The extra mana buys a land, not speed. The more colours, the more that land is worth: in five colours, if your lands make three of them, Cultivate on turn 3 finds the other two for turn 4.
+- **Limits:** HX-RAMP-2 leaves Cultivate out of every green deck, also of those with four or five colours.
 - **Basis:** Calculation, checked: one of the two missing basics enters the battlefield, and the other one is the land of turn 4
 - **Source:** [2:40](https://www.youtube.com/watch?v=2lHQairFpf8&t=160s), [3:11](https://www.youtube.com/watch?v=2lHQairFpf8&t=191s), [3:45](https://www.youtube.com/watch?v=2lHQairFpf8&t=225s)
 

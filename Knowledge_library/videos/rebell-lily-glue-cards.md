@@ -35,7 +35,7 @@ If one half of the deck wants to win early and the other half late, you will oft
 - **When:** The deck has two plans that are strong at different moments, and you often draw half of each.
 - **Do:** Add one of these: a card that exchanges what you do not need for what you do, such as Merfolk Looter; one that leaves something in play and replaces itself, such as Wall of Omens or Satyr Wayfinder; or one that helps both halves, such as Heraldic Banner. The further apart the two plans are, the more you need.
 - **Why:** They do not win games. They make your worst hands playable.
-- **Limits:** They do not develop your board (RL-SCALE-2), and later in the game they are worse than draw that repeats (RL-DRAW-3). Their job is the first turns.
+- **Limits:** They do not develop your board (RL-SCALE-2), and later in the game they are worse than draw that repeats (RL-DRAW-3). Their job is the first turns. HX-CORE-2 plays no cheap blue draw.
 - **Basis:** Judgement
 - **Source:** [2:39](https://www.youtube.com/watch?v=wU9uB1tXjCA&t=159s), [3:18](https://www.youtube.com/watch?v=wU9uB1tXjCA&t=198s), [5:08](https://www.youtube.com/watch?v=wU9uB1tXjCA&t=308s), [6:18](https://www.youtube.com/watch?v=wU9uB1tXjCA&t=378s), [7:40](https://www.youtube.com/watch?v=wU9uB1tXjCA&t=460s)
 

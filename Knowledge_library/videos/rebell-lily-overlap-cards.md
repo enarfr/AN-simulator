@@ -41,7 +41,7 @@ Cards that belong to two groups at once make room for your theme, but they also 
 - **When:** Checking whether the deck has enough ramp, draw or answers.
 - **Do:** Count how many cards do *only* that job, and look at the total with suspicion. Avoid cards that you have counted in three groups: using one leaves three gaps.
 - **Why:** You can use each card once. If Scavenger Regent is one of your three board wipes and you cast it as a creature, you have two left.
-- **Limits:** RL-CUT-9 and RL-COUNTER-10 prefer cards with more than one job, and they are right as well: such a card is still better than one with a single job in the same place. In our calculation, counting each one as one and a half is closer to the truth than one or two.
+- **Limits:** RL-CUT-9 and RL-COUNTER-10 prefer cards with more than one job, and they are right as well: such a card is still better than one with a single job in the same place. In our calculation, counting each one as one and a half is closer to the truth than one or two. HX-PACKAGE-1 counts a card in every job that it does, to describe the deck.
 - **Basis:** Judgement: the video gives an example. We calculated it in [7.3_overlap_cards](../../tests/7.3_overlap_cards/README.md)
 - **Source:** [13:20](https://www.youtube.com/watch?v=-AIaqN4N100&t=800s), [13:31](https://www.youtube.com/watch?v=-AIaqN4N100&t=811s), [13:57](https://www.youtube.com/watch?v=-AIaqN4N100&t=837s), [14:08](https://www.youtube.com/watch?v=-AIaqN4N100&t=848s)
 
@@ -64,7 +64,7 @@ Cards that belong to two groups at once make room for your theme, but they also 
 - **When:** Deciding how many cards a theme deserves.
 - **Do:** Use 4 if you are happy to draw one later, 12 if it is what the deck runs on and you want it in the first hand, and 8 for the rest. Take 8 as a start and adjust it with test hands.
 - **Why:** With 4 cards there is one in the first hand in 26% of games. With 8 it is 46%, and with 12 it is 61%, and 20% have two. By turn 4, with 12 cards, 78% have seen one and 40% two.
-- **Limits:** The video also gives a figure for turn 6 with 4 and with 8 cards, and neither is right (see Checks). EL-PLAN-2 counts the places that a single card asks for.
+- **Limits:** The video also gives a figure for turn 6 with 4 and with 8 cards, and neither is right (see Checks). EL-PLAN-2 counts the places that a single card asks for. HX-PACKAGE-2 gives about 30 cards to what the commander asks for all the time.
 - **Basis:** Calculation, checked: 25.8%, 45.6%, 60.7%, 20.0%, 77.8% and 39.7%
 - **Source:** [10:25](https://www.youtube.com/watch?v=-AIaqN4N100&t=625s), [10:39](https://www.youtube.com/watch?v=-AIaqN4N100&t=639s), [10:55](https://www.youtube.com/watch?v=-AIaqN4N100&t=655s), [11:20](https://www.youtube.com/watch?v=-AIaqN4N100&t=680s), [12:01](https://www.youtube.com/watch?v=-AIaqN4N100&t=721s), [12:52](https://www.youtube.com/watch?v=-AIaqN4N100&t=772s)
 
