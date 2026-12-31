@@ -271,6 +271,43 @@ In revision 2:
 | With the rule of Test 2.1, that also keeps 6 cards with three lands and a Bomb | 83.2 | 66.2 | 87.5 | 95.0 | 84.2 |
 | 7 cards also need a land that makes green | 85.4 | 66.1 | 90.1 | 95.0 | 83.8 |
 
+## From revision 1 to revision 2
+
+Revision 2 has another mulligan rule and five other cards. This plays them one after another. The reasons are in [their own document](../../manuals/revision-2-changes.md), which is updated each time that revision 2 changes:
+
+| The deck of the row above, with... | Plan success | With cards left | Commander on turn 3 | Plan by turn 5 | Second Bomb by turn 6 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| *Revision 1, with its own mulligan rule* | 81.5 | 65.9 | 85.9 | 94.5 | 84.4 |
+| The mulligan rule of the owner | 83.1 | 65.9 | 87.8 | 94.1 | 83.7 |
+| Fanatic of Rhonas, instead of Utopia Sprawl | 83.4 | 66.2 | 88.2 | 94.2 | 83.8 |
+| Ilysian Caryatid, instead of Search for Tomorrow | 83.8 | 66.5 | 88.7 | 94.3 | 83.9 |
+| Springleaf Parade, instead of Hornet Queen | 84.7 | 67.1 | 88.7 | 94.6 | 84.8 |
+| Garruk, Curse Breaker, instead of Deep Forest Hermit | 84.7 | 67.1 | 88.7 | 94.6 | 84.8 |
+| Island, instead of Tyranid Invasion | 84.8 | 66.1 | 89.4 | 94.5 | 83.4 |
+
+Garruk, Curse Breaker and Deep Forest Hermit both cost 5, so the simulator sees no difference. The three Others that revision 1 did not choose are here the ones that the owner has taken out.
+
+## The next decisions
+
+What the owner still has to decide, one by one and together. The questions are in [the same document](../../manuals/revision-2-changes.md#the-next-decisions):
+
+| Revision 2, with... | Plan success | With cards left | Commander on turn 3 | Plan by turn 5 | Second Bomb by turn 6 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| *Revision 2* | 84.8 | 66.1 | 89.4 | 94.5 | 83.4 |
+| Tyranid Invasion instead of an Island | 84.7 | 67.1 | 88.7 | 94.6 | 84.8 |
+| Disciple of Freyalise instead of an Island | 84.9 | 67.7 | 89.5 | 94.6 | 83.6 |
+| Disciple of Freyalise instead of a Forest | 84.7 | 67.5 | 89.3 | 94.5 | 83.4 |
+| Tyranid Invasion instead of Sicarian Infiltrator | 85.1 | 66.4 | 89.4 | 94.6 | 83.6 |
+| Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of Sicarian Infiltrator | 85.2 | 68.0 | 89.5 | 94.7 | 83.7 |
+| Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of a Forest | 84.6 | 68.4 | 88.7 | 94.6 | 84.7 |
+| Tyranid Invasion instead of an Island, and Inscription of Insight instead of Sicarian Infiltrator | 85.0 | 67.3 | 88.7 | 94.7 | 85.0 |
+| Disciple of Freyalise instead of an Island, Tyranid Invasion instead of a Forest, and Inscription of Insight instead of Sicarian Infiltrator | 84.9 | 68.6 | 88.7 | 94.7 | 84.9 |
+| Disciple of Freyalise instead of an Other | 85.8 | 67.3 | 90.2 | 95.0 | 84.1 |
+| Tyranid Invasion instead of an Other | 85.6 | 66.7 | 89.4 | 95.0 | 85.4 |
+| Forest instead of an Other | 85.9 | 65.8 | 90.2 | 95.0 | 84.2 |
+| Utopia Sprawl instead of an Other | 85.5 | 65.6 | 89.7 | 94.8 | 84.0 |
+| Abundant Harvest instead of an Other | 85.4 | 66.1 | 89.8 | 94.9 | 84.3 |
+
 **Conclusion**
 
 - **Plan success goes from 63.1 to 84.8, and success with cards left from 45.6 to 66.1.** The ramp and the Bombs are the steps that add most.
@@ -286,4 +323,4 @@ In revision 2:
 
 **Earlier versions.** The one of 24 December 2026 had ten changes, with Garruk Wildspeaker and Rite of Replication among the new Bombs, and reached 75.0 and 58.9. The rankings of [ramp](../5.1_ramp_ranking/README.md) and [Bombs](../6.1_bomb_ranking/README.md) came later. The one of 28 December had 17 changes and 36 lands. The one of 30 December, with 18 changes and 38 lands, is revision 1.
 
-Run it with `python tests/8.1_deck_changes/run.py` (about 20 minutes on 4 cores). Add `check`, `steps`, `options`, `lands`, `changes`, `order`, `final` or `types` to run only that part.
+Run it with `python tests/8.1_deck_changes/run.py` (about 25 minutes on 4 cores). Add `check`, `steps`, `options`, `lands`, `changes`, `order`, `final`, `types`, `revisions` or `decisions` to run only that part.

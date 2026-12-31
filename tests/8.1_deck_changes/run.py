@@ -16,6 +16,10 @@ on the other face, and more ramp pieces. The parts:
     order       the changes one after another, from the one that adds most to the one that adds least
     final       revision 2 with something different
     types       revision 2 with one card more or one fewer of each type
+    revisions   from revision 1 to revision 2, one change after another
+    decisions   the next decisions for revision 2, one by one and together
+
+The last two are the numbers of manuals/revision-2-changes.md.
 """
 import csv
 import sys
@@ -65,7 +69,8 @@ REVISION_1 = LANDS | {"Island": "Misty Rainforest"} | DRAW | OLD_RAMP | {
     zip(OTHERS, ("Applied Geometry", "Sink into Stupor", "Bridgeworks Battle")))
 # What is not in data/candidates.txt. All that the simulator needs of a Bomb is its cost, and of the two spells with a land on the other
 # face, the colour of the land and the cost of the spell
-GENERIC = {"Tyranid Invasion": ("B", 4, "G"), "Sink into Stupor": spell_land("U", 3), "Bridgeworks Battle": spell_land("G", 3)}
+GENERIC = {"Tyranid Invasion": ("B", 4, "G"), "Inscription of Insight": ("B", 4, "U"), "Sink into Stupor": spell_land("U", 3),
+           "Bridgeworks Battle": spell_land("G", 3), "Disciple of Freyalise": spell_land("G", 6)}
 MORE_BOMBS = [("B", 4, "U"), ("B", 4, "G")]              # any other Bombs of 4 mana
 AT_FIVE = {"Irenicus's Vile Duplication": ("B", 5, "U"), "The Earth King": ("B", 5, "G"), "Applied Geometry": ("B", 5, "GU"),
            "Biowaste Blob": ("B", 5, "GG"), "Multiversal Recruitment": ("B", 5, "U")}
@@ -304,13 +309,48 @@ def types():
     test(part, 8, "4 draw cards: Serum Visions does not come in", FINAL | {"Opt": "O"})
 
 
+def revisions():
+    """From the last deck of revision 1 to revision 2, one change after another."""
+    part = "revisions"
+    test(part, 0, "revision 1", REVISION_1, FOUND_RULE)
+    test(part, 1, "the owner's mulligan rule", REVISION_1)
+    # The same cards as revision 1, in the places of revision 2. The three Others that it left open are the ones that the owner has chosen
+    now = without(FINAL, "Hornet Queen", "Deep Forest Hermit") | {
+        "Fanatic of Rhonas": "Utopia Sprawl", "Ilysian Caryatid": "Search for Tomorrow", "Island": "Tyranid Invasion"}
+    for k, (old, new, place) in enumerate((
+            ("Utopia Sprawl", "Fanatic of Rhonas", "Fanatic of Rhonas"), ("Search for Tomorrow", "Ilysian Caryatid", "Ilysian Caryatid"),
+            ("Hornet Queen", "Springleaf Parade", "Hornet Queen"), ("Deep Forest Hermit", "Garruk, Curse Breaker", "Deep Forest Hermit"),
+            ("Tyranid Invasion", "Island", "Island")), 2):
+        now = without(now, place) | ({} if new == place else {place: new})             # the card of today's deck stays, or another comes in
+        test(part, k, f"{old} -> {new}", now)
+    assert now == FINAL, "the changes do not give revision 2"
+
+
+def decisions():
+    """What revision 2 gains or loses with each of the next decisions, and with several of them."""
+    part, bomb, face, lowest, other = "decisions", "Tyranid Invasion", "Disciple of Freyalise", "Sicarian Infiltrator", OTHERS[0]
+    test(part, 8, "revision 2", FINAL)
+    test(part, 8, f"{bomb} instead of an Island", FINAL | {"Island": bomb})
+    test(part, 8, f"{face} instead of an Island", FINAL | {"Island": face})
+    test(part, 8, f"{face} instead of a Forest", FINAL | {"Forest": face})
+    test(part, 8, f"{bomb} instead of {lowest}", FINAL | {lowest: bomb})
+    test(part, 8, f"{face} instead of an Island, and {bomb} instead of {lowest}", FINAL | {"Island": face, lowest: bomb})
+    test(part, 8, f"{face} instead of an Island, and {bomb} instead of a Forest", FINAL | {"Island": face, "Forest": bomb})
+    test(part, 8, f"{bomb} instead of an Island, and Inscription of Insight instead of {lowest}", FINAL | {
+        "Island": bomb, lowest: "Inscription of Insight"})
+    test(part, 8, f"{face} instead of an Island, {bomb} instead of a Forest, and Inscription of Insight instead of {lowest}", FINAL | {
+        "Island": face, "Forest": bomb, lowest: "Inscription of Insight"})
+    for new in (face, bomb, "Forest", "Utopia Sprawl", "Abundant Harvest"):
+        test(part, 8, f"{new} instead of an Other", FINAL | {other: new})
+
+
 def write(part):
     """The table with the new rows of this part. It is written after each one, so a run that is stopped keeps the parts that it has finished."""
     table, old = HERE / "results.csv", []
     if table.exists():
         with open(table, newline="") as f:
             old = [r for r in csv.DictReader(f) if r["part"] != part]
-    places = ["steps", "options", "lands", "changes", "order", "final", "types"]
+    places = ["steps", "options", "lands", "changes", "order", "final", "types", "revisions", "decisions"]
     with open(table, "w", newline="") as f:
         writer = csv.DictWriter(f, COLUMNS)
         writer.writeheader()
@@ -318,7 +358,7 @@ def write(part):
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["check", "steps", "options", "lands", "changes", "order", "final", "types"]:
+    for name in sys.argv[1:] or ["check", "steps", "options", "lands", "changes", "order", "final", "types", "revisions", "decisions"]:
         rows.clear()
         globals()[name]()
         if rows:

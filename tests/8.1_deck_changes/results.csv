@@ -165,3 +165,24 @@ types,8,"23 Bombs: Tyranid Invasion, or another one of 4 mana",85.6042,66.6741,8
 types,8,21 Bombs: The Earth King does not come in,83.8661,65.459,89.3395,93.9554,81.2738,10.6571,3.3648,2.112,3.2159,6.5254
 types,8,6 draw cards: Abundant Harvest too,85.3805,66.1341,89.7555,94.9134,84.3411,10.2408,2.6477,1.7309,3.2558,6.5341
 types,8,4 draw cards: Serum Visions does not come in,84.1432,65.8924,89.0075,94.0239,82.3695,10.9891,3.0257,1.842,3.1455,6.5341
+revisions,0,revision 1,81.5408,65.8897,85.8963,94.5336,84.4269,14.0991,2.1969,2.1631,2.9576,6.5897
+revisions,1,the owner's mulligan rule,83.1274,65.8837,87.7812,94.0599,83.6756,12.2141,2.3675,2.2911,2.8066,6.5226
+revisions,2,Utopia Sprawl -> Fanatic of Rhonas,83.4229,66.1534,88.2456,94.1527,83.7984,11.7488,2.4145,2.4138,2.7959,6.523
+revisions,3,Search for Tomorrow -> Ilysian Caryatid,83.766,66.4514,88.7352,94.2685,83.9171,11.2613,2.4335,2.5393,2.7658,6.523
+revisions,4,Hornet Queen -> Springleaf Parade,84.6853,67.0868,88.743,94.608,84.795,11.2533,2.415,1.6463,2.7543,6.523
+revisions,5,"Deep Forest Hermit -> Garruk, Curse Breaker",84.6853,67.0868,88.743,94.608,84.795,11.2533,2.415,1.6463,2.7543,6.523
+revisions,6,Tyranid Invasion -> Island,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+decisions,8,revision 2,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+decisions,8,Tyranid Invasion instead of an Island,84.6853,67.0868,88.743,94.608,84.795,11.2533,2.415,1.6463,2.7543,6.523
+decisions,8,Disciple of Freyalise instead of an Island,84.9281,67.701,89.5364,94.6349,83.5545,10.4595,2.8283,1.7841,2.6865,6.5341
+decisions,8,Disciple of Freyalise instead of a Forest,84.7308,67.497,89.3394,94.496,83.3865,10.657,2.8248,1.7875,2.7017,6.5341
+decisions,8,Tyranid Invasion instead of Sicarian Infiltrator,85.0839,66.374,89.3868,94.6025,83.6169,10.6095,2.8165,1.4901,3.2296,6.5341
+decisions,8,"Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of Sicarian Infiltrator",85.2205,67.9613,89.54,94.7199,83.7271,10.4558,2.8258,1.498,2.6896,6.5341
+decisions,8,"Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of a Forest",84.6025,68.3997,88.6765,94.5796,84.7399,11.3199,2.4221,1.6555,2.2866,6.5231
+decisions,8,"Tyranid Invasion instead of an Island, and Inscription of Insight instead of Sicarian Infiltrator",84.9561,67.3286,88.7451,94.6865,84.9646,11.2512,2.4146,1.3781,2.7574,6.523
+decisions,8,"Disciple of Freyalise instead of an Island, Tyranid Invasion instead of a Forest, and Inscription of Insight instead of Sicarian Infiltrator",84.8744,68.6438,88.6784,94.6586,84.9082,11.3179,2.4215,1.3861,2.2884,6.5231
+decisions,8,Disciple of Freyalise instead of an Other,85.8303,67.2783,90.1947,95.0093,84.1318,9.8011,2.7505,1.6181,3.1627,6.5518
+decisions,8,Tyranid Invasion instead of an Other,85.6042,66.6741,89.4348,94.9892,85.3749,10.5616,2.3449,1.4893,3.2377,6.5423
+decisions,8,Forest instead of an Other,85.8859,65.8014,90.2308,95.0264,84.1887,9.7652,2.7451,1.6038,3.7656,6.5518
+decisions,8,Utopia Sprawl instead of an Other,85.4661,65.6372,89.7489,94.8258,83.9826,10.2469,2.6412,1.6458,3.3262,6.5747
+decisions,8,Abundant Harvest instead of an Other,85.3805,66.1341,89.7555,94.9134,84.3411,10.2408,2.6477,1.7309,3.2558,6.5341
