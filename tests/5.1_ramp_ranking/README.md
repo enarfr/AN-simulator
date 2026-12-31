@@ -184,7 +184,7 @@ The proportion, with the 15 places of today or with 13. The pieces enter in this
 - **The best pieces of 1 mana are the ones that survive:** Wild Growth, Utopia Sprawl and Search for Tomorrow.
 - **Birds of Paradise is worth 222 without a wipe and 23 with it.** It is the best creature because it makes both colours. If only one game in four has a wipe, only Sol Ring, Wild Growth and Arcane Signet are better.
 - **Four or five of 1 mana besides Sol Ring, with 15 pieces, and three or four with 13.** Each creature after that adds plan success, but takes away more when there is a wipe.
-- **All this is for today's deck.** In the deck that [Test 8.1](../8.1_deck_changes/README.md) proposes, Search for Tomorrow and Utopia Sprawl give the plan less than a land searcher of 2 mana.
+- **All this is for today's deck.** In [revision 2](../8.1_deck_changes/README.md), Search for Tomorrow and Utopia Sprawl give the plan less than a land searcher of 2 mana ([Test 5.4](../5.4_ramp_second_function/README.md)). The owner takes only Wild Growth and Birds of Paradise. Search for Tomorrow is slow later in the game, and Utopia Sprawl stays in reserve.
 
 **Limits.** That half of the games have a wipe after turn 5 is an assumption. The owner says that the opponents usually feel threatened after the first Bomb, but the owner would try to counter the wipe, and the simulator does not play that. So the ramp creatures may be better than the mean says. Removal of one creature is not played. The mana that Fanatic of Rhonas and Ilysian Caryatid make with a big creature, the eternalize of the first one and the legendary Bombs of Delighted Halfling are not counted. Utopia Sprawl needs a Forest in play, and the first land is chosen for it. Arbor Elf counts like Llanowar Elves.
 

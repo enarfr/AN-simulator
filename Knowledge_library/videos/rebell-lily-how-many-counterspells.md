@@ -7,7 +7,7 @@ published: 2026-12-03
 duration: 15:48
 read: 2026-12-23
 deck: f23f7eaf
-report: 4441c422
+report: 9d4bd63a
 topics: counterspells, interaction, protection
 cards:
 - An Offer You Can't Refuse
@@ -183,7 +183,7 @@ The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* a
 | 3 Others → 3 counterspells of 2 mana | 66.4% | 52.8% | 54.0% |
 | Without the 3 new Bombs, with 3 more Others in their place | 63.6% | 50.8% | 37.9% |
 
-The Others taken out in the test were Ezuri's Predation, Avenger of Zendikar and Gruff Triplets, and taking out three cheap ones instead gave the same rates. The simulator does not know what is lost with them. Of those three, the owner only gives up Gruff Triplets, and its place goes to a Bomb. The changes proposed in [8.1_deck_changes](../../tests/8.1_deck_changes/README.md) leave the seven counterspells as they are and take the places from removal.
+The Others taken out in the test were Ezuri's Predation, Avenger of Zendikar and Gruff Triplets, and taking out three cheap ones instead gave the same rates. The simulator does not know what is lost with them. In revision 2 of the deck, the owner gives up Avenger of Zendikar and Gruff Triplets, and two Bombs take their places. The list keeps the seven counterspells ([8.1_deck_changes](../../tests/8.1_deck_changes/README.md)).
 
 ### When is there mana for one?
 

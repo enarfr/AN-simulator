@@ -211,13 +211,13 @@ Those of the deck, and those above the median of the main list, 9.9:
 
 - **Quantum Misalignment, Tendershoot Dryad and Octomancer are the best three in almost all the variants,** and the deck has them.
 - **Biowaste Blob is 10th, but it is the least certain of the top.** It goes from 3rd to 28th in the best variants, because everything depends on how long the Blob and the commander last. Without the change for its slow start it would be 4th.
-- **The deck has 12 of the best 25.** The best four that it does not have are The Theorist, Jace Beleren, Springleaf Parade, Garruk, Curse Breaker and Biowaste Blob.
+- **The deck has 12 of the best 25.** The best four that it does not have are The Theorist, Jace Beleren, Springleaf Parade, Garruk, Curse Breaker and Biowaste Blob. [Revision 2](../8.1_deck_changes/README.md) takes seven of the other 13, and then it has 19.
 - **With myriad, Chittering Dispatcher has the most pressure,** because it leaves tokens, but the owner has ruled it out. Cast on turn 4, it leaves 2 mana for a counterspell. After the attack of turn 5 there are 14 mana: 6 of that turn and 8 Spawns.
 - **Council of Reeds has more pressure than all of them, but the owner sees it as one of the Others.** It does not have myriad, but it does not need to attack, its copies stay, and in 87% of the games it makes tokens on turn 4.
 - **Blade of Selves and Auton Soldier win games, but they are not Bombs of turn 4.** The first one needs the right creature, and the second one attacks on turn 6.
 - **The best 25 are the same as before,** with small changes in the order. The two cards of the last comments stay where they were, 25th and 26th.
 
-**Where it still disagrees with the owner.** Vivien, Monsters' Advocate is 21st, and the owner finds her very good. Deep Forest Hermit is 30th and Pest Infestation 24th, both low for what the owner says. Among the cards ruled out, Garruk Wildspeaker, Path of Annihilation and Talrand's Invocation would be between the 26th and the 31st, higher than the owner would put them. In these cases the opinion of the owner weighs more.
+**Where it still disagrees with the owner.** Vivien, Monsters' Advocate is 21st, and the owner finds her very good. Deep Forest Hermit is 30th and Pest Infestation 24th, both low for what the owner said. On 30 December 2026 the owner took Deep Forest Hermit out of the deck, because of its low impact. Among the cards ruled out, Garruk Wildspeaker, Path of Annihilation and Talrand's Invocation would be between the 26th and the 31st, higher than the owner would put them. In these cases the opinion of the owner weighs more.
 
 **Limits**
 

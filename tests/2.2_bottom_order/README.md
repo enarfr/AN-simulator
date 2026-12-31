@@ -14,7 +14,7 @@
 | --- | ---: | ---: |
 | Others, ramp, draw, lands and Bombs: the best one for the plan | 63.3 | 45.8 |
 | Others, ramp, draw, Bombs and lands: today's | 63.1 | 45.6 |
-| Ramp, lands, Others, draw and Bombs, but a third land and a Bomb stay: the new rule | 62.6 | 46.8 |
+| Ramp, lands, Others, draw and Bombs, but a third land and a Bomb stay: the new rule | 62.7 | 46.8 |
 | Ramp, lands, Others, draw and Bombs: the best one with cards left | 61.7 | 46.9 |
 | Ramp, lands, draw, Bombs and Others | 60.1 | 46.4 |
 
@@ -51,7 +51,7 @@ And the three best ones with cards left, and the worst one:
 - **For the plan alone, the Others go first,** as today. The best order only changes the last two types of today's, and it adds 0.2 points.
 - **To have cards left, the second ramp piece and the spare lands go first.** It gives 1.3 points more with cards left than today's order, and takes 1.4 of plan success.
 - **The Bombs go last, or almost last.** The orders that start with them are the worst ones.
-- **Keeping a third land and a Bomb helps.** With the same order, plan success goes from 61.7% to 62.6%, and success with cards left hardly changes. It is what the new rule does.
+- **Keeping a third land and a Bomb helps.** With the same order, plan success goes from 61.7% to 62.7%, and success with cards left hardly changes. It is what the new rule does.
 - **The number of mulligans does not change the answer.** With two or with five, the best orders start in the same way.
 
 **Limits.** The hands that are kept are today's, two lands and a ramp piece. [Test 2.1](../2.1_deck_optimization/README.md) compares the 120 orders again with the new hands.

@@ -1,6 +1,6 @@
 # Which new categories of cards help the plan?
 
-*A pilot from 26 December 2026. [Test 8.2](../../8.2_new_categories/README.md) repeats the spell-lands with today's simulator and the deck that step 7 of the study leaves. The rest is only here, and the numbers cannot be compared with those of the other tests, because the simulator has changed.*
+*A pilot from 26 December 2026. [Test 8.2](../../8.2_new_categories/README.md) repeats the spell-lands with today's simulator and the deck that step 6 of the study leaves. The rest is only here, and the numbers cannot be compared with those of the other tests, because the simulator has changed.*
 
 **Question.** The simulator knows lands, ramp, Bombs and draw spells. Is there another category that makes the plan work more often?
 
@@ -11,7 +11,7 @@
 - **Tutor:** with spare mana, looks for a Bomb, or for ramp on turn 1 if there is none. Those of 1 mana are Worldly, Sylvan, Mystical and Personal Tutor, with what each one can find.
 - **Shield:** saves the commander if its mana is left when an opponent removes it.
 
-The *ten changes* were the proposal of those days. The four lands were already the ones of today's [proposed deck](../../8.1_deck_changes/README.md). The other six cards that left were Fertile Ground, Ilysian Caryatid, Koma, Cosmos Serpent, Gruff Triplets, Kenrith's Transformation and Rapid Hybridization, and a Forest and five Bombs of 4 mana came in.
+The *ten changes* were the proposal of those days. The four lands were already the ones of [revision 2](../../8.1_deck_changes/README.md) of the deck. The other six cards that left were Fertile Ground, Ilysian Caryatid, Koma, Cosmos Serpent, Gruff Triplets, Kenrith's Transformation and Rapid Hybridization, and a Forest and five Bombs of 4 mana came in.
 
 **Result**
 

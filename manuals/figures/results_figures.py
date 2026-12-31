@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 
+from lib.cards import read_decklist
 from drawing import (ACCENT, ACCENT_SOFT, BETTER, BLUES, FRAME, INK, LINE, NEUTRAL, SOFT, TYPE_COLOURS, WORSE, Sheet, figure, plt,
                      save)
 
@@ -20,7 +21,7 @@ WHY = {"fails: no commander on turn 3": "#8f9bab", "fails: no Bomb": TYPE_COLOUR
 WHY_TEXT = {"fails: no commander on turn 3": "No commander on turn 3", "fails: no Bomb": "No Bomb in hand",
             "fails: no mana for the Bomb": "No mana for the Bomb"}
 STEPS = ("1. Today", "2. The opening\nhand", "3. The lands", "4. Turn 1:\ndraw cards", "5. Turn 2:\nramp", "6. Turn 4:\nBombs",
-         "7. Turns 5 to 7:\nanswers", "8. Proposed\ndeck")
+         "7. Turns 5 to 7:\nanswers", "8. Revision 2")
 
 
 def table(path):
@@ -70,7 +71,7 @@ def two_lines(ax, rows, size=8):
 def the_steps(name):
     fig, ax = plt.subplots(figsize=(7.6, 3.1))
     two_lines(ax, steps())
-    ax.set(xlim=(-0.35, 8.4), ylim=(40, 88), ylabel="Percentage of games")
+    ax.set(xlim=(-0.35, 8.4), ylim=(40, 90), ylabel="Percentage of games")
     ax.set_xticks(range(8), STEPS, color=INK, size=7.2)
     fig.tight_layout()
     save(fig, name)
@@ -91,7 +92,7 @@ def the_tests(name):
              ("6.3  The curve",)),
             ("Turns 5 to 7: the answers", "How many does the deck need?", ("7.1  How many answers",),
              ("7.2  What takes their places", "7.3  Cards with two jobs")),
-            ("The proposed deck", "How many cards of each type?", ("8.1  One more card of each type", "8.2  Spells that are also lands"), ())]
+            ("Revision 2 of the deck", "How many cards of each type?", ("8.1  One more card of each type", "8.2  Spells that are also lands"), ())]
     s = Sheet(760, 566)
     for x, text in ((58, "THE MOMENT, AND ITS QUESTION"), (330, "TESTS THAT DECIDE"), (548, "TESTS THAT SUPPORT")):
         s.text(x, 14, text, size=8, color=SOFT, weight="bold")
@@ -330,16 +331,20 @@ def ramp_pieces(name):
 @figure("results-10-bombs")
 def bombs(name):
     rows = [r for r in table("6.1_bomb_ranking/results.csv") if r["group"] == "main"][:25]
+    comes_in = {c["name"] for c in read_decklist(ROOT / "data" / "revision-2.txt")}
+    ways = {"In today's deck": dict(color=TYPE_COLOURS["Bomb"]), "It comes in with revision 2": dict(facecolor="#fbd3b8", edgecolor=TYPE_COLOURS["Bomb"], linewidth=1.2),
+            "Not in the deck": dict(color="#c4c9cf")}
     fig, ax = plt.subplots(figsize=(7.6, 5.1))
     for k, r in enumerate(rows):
-        value, inside = float(r["pressure"]), r["in the deck"] == "yes"
-        ax.barh(-k, value, height=0.66, color=TYPE_COLOURS["Bomb"] if inside else "#c4c9cf")
+        value = float(r["pressure"])
+        way = "In today's deck" if r["in the deck"] == "yes" else "It comes in with revision 2" if r["card"] in comes_in else "Not in the deck"
+        ax.barh(-k, value, height=0.66, **ways[way])
         ax.annotate(f"{value:.1f}", (value, -k), (4, 0), textcoords="offset points", va="center", size=8)
     ax.set_yticks([-k for k in range(len(rows))], [f"{r['card']}  ({r['mana paid']})" for r in rows], color=INK)
     ax.set(xlim=(0, 44), ylim=(-len(rows) + 0.4, 0.7), xlabel="Pressure")
     ax.grid(axis="x")
     no_frame(ax)
-    fig.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in (TYPE_COLOURS["Bomb"], "#c4c9cf")], ["In today's deck", "Not in the deck"],
+    fig.legend([plt.Rectangle((0, 0), 1, 1, **way) for way in ways.values()], list(ways),
                loc="lower right", bbox_to_anchor=(0.97, 0.15), handlelength=0.9, handleheight=0.9, frameon=True, facecolor="white", framealpha=1,
                edgecolor="white")
     fig.text(0.965, 0.135, "In brackets, the mana paid", ha="right", va="center", size=8, color=SOFT,
@@ -378,8 +383,9 @@ def how_games_end(name):
         parts = [(cards, ACCENT), (plan - cards, SECOND)] + [(float(r[c]), colour) for c, colour in WHY.items()]
         for value, colour in parts:
             ax.barh(-k, value, left=x, height=0.68, color=colour, edgecolor="white", linewidth=1.4)
-            ax.text(x + value / 2, -k - 0.02, f"{value:.1f}", ha="center", va="center", size=8 if value > 4 else 7 if value > 3 else 6 if value > 2.4 else 5.4,
-                    color="white" if colour == ACCENT else INK, weight="bold" if colour == ACCENT else "normal")
+            inside = value > 2.5                                                    # the last piece can be too narrow for its number
+            ax.text(x + value / 2 if inside else 100.6, -k - 0.02, f"{value:.1f}", ha="center" if inside else "left", va="center",
+                    size=8 if value > 4 or not inside else 7 if value > 3 else 6, color="white" if colour == ACCENT else INK, weight="bold" if colour == ACCENT else "normal")
             x += value
     ax.set_yticks([-k for k in range(8)], [s.replace("\n", " ") for s in STEPS], color=INK)
     ax.set(xlim=(0, 100), xlabel="Percentage of games")

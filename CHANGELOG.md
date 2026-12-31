@@ -1,5 +1,40 @@
 # Changelog
 
+## Revision 2 of the deck (2026-12-31)
+
+The owner has decided the list, card by card: 17 cards leave today's deck and 17 come in. *Tests and results* is now about that
+list, with the reason for each card. What it said before is **revision 1**, in [revisions/](revisions/README.md).
+
+### Results
+
+| | Lands | Ramp | Bombs | Draw | Others | Plan success / with cards left |
+|---|---|---|---|---|---|---|
+| Today | 36 | 15 | 17 | 5 | 27 | 63.1 / 45.6 |
+| Leave / come in | 3 / 6 | 4 / 2 | 2 / 7 | 2 / 2 | 6 / 2 | |
+| **Revision 2** | **39** | **13** | **22** | **5** | **23** | **84.8 / 66.1** |
+| Revision 1, with the same mulligan rule | 38 | 13 | 23 | 5 | 23 | 83.1 / 65.9 |
+
+- **Ilysian Caryatid and Fanatic of Rhonas stay.** With Utopia Sprawl and Search for Tomorrow in their places, as in revision 1,
+  revision 2 loses 0.8 points of plan success, and 0.7 with cards left.
+- **Springleaf Parade** in the place of Hornet Queen gives 1.0 points of plan success, and 0.7 with cards left.
+- **Five of the nine expensive cards stay.** On turn 6, 29% of the games have one stuck in hand, instead of 44%.
+- **The deck has 39 lands,** and two of them are also answers. With a Bomb of four mana in the place of an Island, plan success
+  loses 0.1 points, and success with cards left gains 1.0. It is the first of the questions that are still open.
+
+### Tests
+
+- **8.1** plays the steps with the cards of revision 2 and with the owner's mulligan rule, which always asks for a ramp piece with
+  six cards. It saves its table after each part.
+- **8.2** adds the spells that are also lands to the deck of step 6, and one more to revision 2.
+- **5.4** measures each ramp piece in revision 2, in the place of Fanatic of Rhonas.
+- **6.2** compares today's nine expensive cards with the five of revision 2. Garruk, Curse Breaker counts as a finisher too.
+- The other tests do not change.
+
+### Data
+
+- **`data/revision-2.txt`** is the new list. `data/decklist.txt` still has today's deck, because the tests start from it.
+- **`data/candidates.txt`** has the cards that come in.
+
 ## Revisions of the deck (2026-12-30)
 
 Each revision of the deck now keeps its documents apart, in [revisions/](revisions/README.md). What the project has today, the
