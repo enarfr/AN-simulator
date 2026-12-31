@@ -1,4 +1,4 @@
-"""The games of tests/5.1_ramp_ranking/pieces.py with revision 2, looking at what is left for a counterspell on each turn.
+"""The games of tests/5.1_ramp_ranking/pieces.py with revision 2 and its mulligan rule, looking at what is left for a counterspell on each turn.
 
 `_play` is taken from pieces.py as text, and a few lines are added to it. They only read the hand, the mana and the board, so the games are
 the same ones: check.py compares them. The answers of the deck are never cast in our own turn, so they do not take the mana of anything else.
@@ -10,9 +10,12 @@ from pathlib import Path
 import numpy as np
 
 HERE, ROOT = Path(__file__).resolve().parent, Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(HERE.parent / "8.1_deck_changes"), str(HERE.parent / "5.1_ramp_ranking"), str(ROOT)]
+sys.path[:0] = [str(HERE.parent / "8.1_deck_changes"), str(HERE.parent / "5.1_ramp_ranking"), str(HERE.parent / "8.4_mulligan_rule"), str(ROOT)]
 import pieces
-from run import NEW_RULE, REVISION_2, deck_with
+from lib.mana import bits
+from lib.optimization import cheapest_stay
+from mulligan import NEED, RULE
+from run import REVISION_2, deck_with
 
 FIRST, LAST = 3, 7                                       # the turns that are written
 # What is written on each of them. After the first three, the bits are those of COSTS
@@ -157,9 +160,9 @@ BLUE_CARDS = {
 ANSWERS = ("An Offer You Can't Refuse", "Counterspell", "Mana Leak", "Negate", "Three Steps Ahead", "Beast Within", "Cyclonic Rift", "Heroic Intervention")
 
 
-def play(n, seed, rule=NEW_RULE, held=True):
-    """`n` games of revision 2: what pieces.py writes of each one, and [game, turn, LOOKS]. With `held` False, the answers are cast like any
-    other card, as in pieces.py."""
+def play(n, seed, held=True):
+    """`n` games of revision 2 with the owner's mulligan: what pieces.py writes of each one, and [game, turn, LOOKS]. With `held` False, the
+    answers are cast like any other card, as in pieces.py."""
     base, opening, cards, extra, ramp = deck_with(REVISION_2)
     names = names_of(cards)
     deck = {names[c] for c in set(base.tolist())}
@@ -171,4 +174,5 @@ def play(n, seed, rule=NEW_RULE, held=True):
     whether = lambda chosen: np.array([int(name in chosen) for name in names])
     game = engine()
     seen = game.Seen(np.array(list(COSTS.values())), whether(BLUE_CARDS), of_bomb(0), of_bomb(2), whether({"Island", "Breeding Pool"}), whether(BLUE_TOKENS))
-    return game._games(n, base, opening, cards._replace(cost=cost), extra, ramp, seen, *rule, seed, pieces.SIMULATOR._replace(turns=LAST))
+    return game._games(n, base, cheapest_stay(opening), cards._replace(cost=cost), extra, ramp, seen, *RULE, seed, pieces.SIMULATOR._replace(turns=LAST),
+                       bits(NEED))

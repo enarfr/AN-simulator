@@ -2,7 +2,7 @@
 
 All the tests of the deck, in the order of a game. The number of a test is its step and its place in it. Each step starts with the deck of the one before, changes it, and leaves it for the next one. [Tests and results](../manuals/test-results.md) tells the whole study with its figures, and each folder has the details of its test.
 
-*Plan* is how often the commander and a Bomb are in play by turn 4. *With cards left* also asks for three or more useful cards in hand. Both are the ones of the deck after the step. Step 8 is [revision 2](../manuals/test-results.md#8-revision-2), the list that the owner decided on 30 December 2026. The row after it is that list with the [changes made since then](../manuals/revision-2-changes.md), and the last one is the same list with the mulligan rule that the owner chose on 31 December. The other tests and the manuals use the rule before that one.
+*Plan* is how often the commander and a Bomb are in play by turn 4. *With cards left* also asks for three or more useful cards in hand. Both are the ones of the deck after the step. Step 8 is [revision 2](../manuals/test-results.md#8-revision-2), the list that the owner decided on 30 December 2026. The row after it is that list with the [changes made since then](../manuals/revision-2-changes.md), and the last one is the same list with the mulligan rule that the owner chose on 31 December. Test 7.4 uses that rule too. The other tests and the manuals use the one before it.
 
 | Step | Plan | With cards left | Tests that decide | Tests that support |
 | --- | ---: | ---: | --- | --- |
@@ -27,7 +27,7 @@ From the main folder of the repository, with the environment of the [README](../
 python tests/3.2_land_count/run.py
 ```
 
-Each program writes its results next to it. Test 2.1 is a notebook. Some tests share code: 5.1 plays the games of the steps (`pieces.py`), 8.1 has the changes of each step, which 8.3 and 8.4 also use, and 5.2 plays until turn 8 (`late_game.py`). The mulligan rule of the last row is in 8.4 (`mulligan.py`).
+Each program writes its results next to it. Test 2.1 is a notebook. Some tests share code: 5.1 plays the games of the steps (`pieces.py`), 8.1 has the changes of each step, which 8.3 and 8.4 also use, and 5.2 plays until turn 8 (`late_game.py`). The mulligan rule of the last row is in 8.4 (`mulligan.py`), and 7.4 plays with it.
 
 ## Add a test
 

@@ -25,7 +25,7 @@ SEED = 2027                              # the one of run.py
 
 def same(n=100_000):
     base, opening, cards, extra, ramp = g.deck_with(g.REVISION_2)
-    theirs = g.pieces._games(n, base, opening, cards, extra, ramp, *g.NEW_RULE, SEED, g.pieces.SIMULATOR._replace(turns=g.LAST))
+    theirs = g.pieces._games(n, base, g.cheapest_stay(opening), cards, extra, ramp, *g.RULE, SEED, g.pieces.SIMULATOR._replace(turns=g.LAST), g.bits(g.NEED))
     ours, _ = g.play(n, SEED, held=False)
     assert np.array_equal(theirs, ours)
     print(f"same: the {n:,} games are those of pieces.py")
