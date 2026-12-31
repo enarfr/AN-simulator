@@ -69,7 +69,7 @@ First decide how many answers you want, by the chance of having one on the turn 
 - **When:** Choosing the other answers.
 - **Do:** With a fixed group, look at how each one usually wins. With strangers, prefer cards that hit several types. Accept that you will sometimes lose to a type that you hardly see, such as planeswalkers.
 - **Why:** You cannot have an answer to everything, and the others at the table have answers too.
-- **Limits:** RL-SCALE-4 says not to count on the others.
+- **Limits:** RL-SCALE-4 says not to count on the others. EL-REMOVAL-7 also skips the types that another part of the deck already stops.
 - **Basis:** Judgement
 - **Source:** [4:06](https://www.youtube.com/watch?v=fK4Ig7sFVHA&t=246s), [4:31](https://www.youtube.com/watch?v=fK4Ig7sFVHA&t=271s)
 

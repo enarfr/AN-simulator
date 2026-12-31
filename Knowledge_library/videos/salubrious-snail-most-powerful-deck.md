@@ -34,6 +34,7 @@ A strong deck on a small budget needs two things: a plan that takes few cards, h
 - **When:** The deck wants to win, or to take over the game, on a fixed turn.
 - **Do:** Give each turn a normal play. Here they are a pirate of 1 mana, Francisco, Fowl Marauder on turn 2, Malcolm, Keen-Eyed Navigator on turn 3, preparation on turn 4 and the combo on turn 5. Leave a turn in which nothing is obligatory, and choose lands that can pay for the first play: here all of them can cast a pirate on turn 1.
 - **Why:** The two commanders are always there for turns 2 and 3. If one of them is late, the free turn makes up for it.
+- **Limits:** EL-PLAN-3 uses the same map to choose the cost of the helpers.
 - **Basis:** Judgement
 - **Source:** [1:10](https://www.youtube.com/watch?v=Din4kwnOyVI&t=70s), [4:07](https://www.youtube.com/watch?v=Din4kwnOyVI&t=247s), [4:46](https://www.youtube.com/watch?v=Din4kwnOyVI&t=286s), [9:55](https://www.youtube.com/watch?v=Din4kwnOyVI&t=595s)
 

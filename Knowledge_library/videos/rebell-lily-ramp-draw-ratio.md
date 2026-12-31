@@ -47,7 +47,7 @@ Ramp and draw share 24 places, over at least 38 lands. What decides the split is
   - 5 or 6 mana: 14 and 10
   - 7 or more: 16 and 8
 - **Why:** The more mana the plan needs before it starts, the longer each ramp piece is useful. A cheap commander soon has the mana it needs, and what runs out is the hand.
-- **Limits:** It depends on how long the games are: in short ones, more ramp is better (see Checks). If the card that starts your plan is not the commander, use the cost of that card. SS-RAMP-8 counts the ramp in another way, by how much you want one in the first hand.
+- **Limits:** It depends on how long the games are: in short ones, more ramp is better (see Checks). If the card that starts your plan is not the commander, use the cost of that card. SS-RAMP-8 counts the ramp in another way, by how much you want one in the first hand. EL-PLAN-5 leaves the ramp out of an aggressive deck whose first turns are full.
 - **Basis:** Judgement: the video does not calculate it. Our model gives nearly the same scale in games of 10 turns
 - **Source:** [19:09](https://www.youtube.com/watch?v=IQVw-XCrntQ&t=1149s), [19:41](https://www.youtube.com/watch?v=IQVw-XCrntQ&t=1181s), [20:03](https://www.youtube.com/watch?v=IQVw-XCrntQ&t=1203s), [20:40](https://www.youtube.com/watch?v=IQVw-XCrntQ&t=1240s)
 
