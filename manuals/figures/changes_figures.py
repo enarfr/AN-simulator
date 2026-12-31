@@ -1,33 +1,14 @@
 """
 The figures of revision-2-changes.md. They are drawn by make_figures.py.
 
-They read the parts `revisions` and `decisions` of the table of Test 8.1, so a new change of revision 2 appears in them when that test
-is repeated. The next decisions also need a place for their label, in OPTIONS.
+The first one reads the part `revisions` of the table of Test 8.1, so a new change of revision 2 appears in it when that test is repeated.
+The second one reads the part `splits` of Test 8.3.
 """
 from drawing import ACCENT, INK, SOFT, figure, plt, save
 from results_figures import SECOND, no_frame, table
 
-PLAN, LEFT = "plan success", "with cards left"
-AN_OTHER = "#8f9bab"                                     # an Other leaves, next to the accent colour when none does
-
-# The next decisions: the name of the row, what comes in, what leaves, the side where its label goes, and how far up
-OPTIONS = (("Tyranid Invasion instead of an Island", "Tyranid Invasion", "Island", "left", 0),
-           ("Disciple of Freyalise instead of an Island", "Disciple of Freyalise", "Island", "right", -1),
-           ("Tyranid Invasion instead of Sicarian Infiltrator", "Tyranid Invasion", "Sicarian Infiltrator", "right", 0),
-           ("Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of Sicarian Infiltrator",
-            "Disciple of Freyalise, Tyranid Invasion", "Island, Sicarian Infiltrator", "right", 5),
-           ("Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of a Forest",
-            "Disciple of Freyalise, Tyranid Invasion", "Island, Forest", "left", 0),
-           ("Tyranid Invasion instead of an Island, and Inscription of Insight instead of Sicarian Infiltrator",
-            "Tyranid Invasion, Inscription of Insight", "Island, Sicarian Infiltrator", "right", -1),
-           ("Disciple of Freyalise instead of an Island, Tyranid Invasion instead of a Forest, and Inscription of Insight instead of "
-            "Sicarian Infiltrator", "Disciple of Freyalise, Tyranid Invasion, Inscription of Insight",
-            "Island, Forest, Sicarian Infiltrator", "right", 0),
-           ("Forest instead of an Other", "Forest", "an Other", "right", 0),
-           ("Disciple of Freyalise instead of an Other", "Disciple of Freyalise", "an Other", "right", 0),
-           ("Tyranid Invasion instead of an Other", "Tyranid Invasion", "an Other", "right", 0),
-           ("Utopia Sprawl instead of an Other", "Utopia Sprawl", "an Other", "left", 0))
-BEST = 3                                                 # the one that the document recommends
+PLAN, LEFT, COUNTERSPELLS = "plan success", "with cards left", "counterspells that can be paid on turn 5"
+BEFORE, NOW, TIE = 11, 12, 0.2                           # Forests before and after Test 8.3, and the points of plan success that are a tie
 
 
 def part(name):
@@ -58,26 +39,27 @@ def what_each_one_adds(name):
     save(fig, name)
 
 
-@figure("changes-02-the-next-decisions")
-def the_next_decisions(name):
-    rows = {r["deck"]: r for r in part("decisions")}
-    now = [float(rows["revision 2"][c]) for c in (PLAN, LEFT)]
-    fig, ax = plt.subplots(figsize=(7.6, 3.45))
-    ax.axvline(now[0], color=SOFT, linewidth=0.8, linestyle=(0, (4, 3)), zorder=1)
-    ax.axhline(now[1], color=SOFT, linewidth=0.8, linestyle=(0, (4, 3)), zorder=1)
-    ax.scatter(*now, s=80, color=INK, edgecolor="white", linewidth=1, zorder=4)
-    ax.annotate("Revision 2", now, (-9, -11), textcoords="offset points", ha="right", weight="bold")
-    for k, (row, new, old, side, up) in enumerate(OPTIONS):
-        x, y = (float(rows[row][c]) for c in (PLAN, LEFT))
-        ax.scatter(x, y, s=80 if k == BEST else 55, color=AN_OTHER if old == "an Other" else ACCENT, edgecolor="white", linewidth=1, zorder=3)
-        label = {"textcoords": "offset points", "ha": "left" if side == "right" else "right", "size": 7.4,
-                 "bbox": {"facecolor": "white", "edgecolor": "none", "pad": 0.4}}
-        ax.annotate(f"+ {new}", (x, y), (9 if side == "right" else -9, up + 1), va="bottom", weight="bold" if k == BEST else "normal", **label)
-        ax.annotate(f"− {old}", (x, y), (9 if side == "right" else -9, up - 1), va="top", color=SOFT, **label)
-    ax.set(xlim=(83.8, 86.28), ylim=(65.4, 68.92), xlabel="Plan success (% of the games)", ylabel="With cards left (% of the games)")
-    ax.grid()
-    no_frame(ax)
-    ax.legend(handles=[plt.Line2D([], [], marker="o", linestyle="", markersize=7, markeredgecolor="white", color=c) for c in (ACCENT, AN_OTHER)],
-              labels=("No Other leaves", "An Other leaves"), loc="lower left", handletextpad=0.2)
-    fig.tight_layout()
+@figure("changes-02-the-basics")
+def the_basics(name):
+    rows = sorted((r for r in table("8.3_basic_lands/results.csv") if r["part"] == "splits"), key=lambda r: int(r["forests"]))
+    forests = [int(r["forests"]) for r in rows]
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.75))
+    for ax, column, title, below in zip(axes, (PLAN, COUNTERSPELLS), ("Plan success", "Counterspells that can be paid on turn 5"), (9, -15)):
+        line = [float(r[column]) for r in rows]
+        ax.plot(forests, line, color=ACCENT, marker="o", markersize=4.5, markeredgecolor="white", markeredgewidth=0.7, zorder=3)
+        for k, colour, text, place in ((BEFORE, "white", f"{BEFORE}, before", (-7, below)), (NOW, ACCENT, f"{NOW}, now", (6, 9))):
+            ax.scatter(k, line[k], s=62, color=colour, edgecolor=ACCENT, linewidth=1.6, zorder=4)
+            ax.annotate(text, (k, line[k]), place, textcoords="offset points", ha="right" if k == BEFORE else "left", size=7.8,
+                        weight="bold" if k == NOW else "normal")
+        ax.set(title=title, xlabel="Forests among the 20 basics. The others are Islands", xlim=(-0.6, 20.6))
+        ax.set_xticks(range(0, 21, 2))
+        ax.grid(axis="y")
+        no_frame(ax, "left")
+    plan = [float(r[PLAN]) for r in rows]
+    tied = [k for k in forests if plan[k] > max(plan) - TIE]
+    axes[0].axvspan(tied[0] - 0.5, tied[-1] + 0.5, color="#f1f4f7", zorder=0)
+    axes[0].text((tied[0] + tied[-1]) / 2, 77.4, f"within {TIE}\npoints of\nthe best", ha="center", va="center", size=7.8, color=SOFT)
+    axes[0].set(ylim=(71, 86.8), yticks=(75, 80, 85), ylabel="% of the games")
+    axes[1].set(ylim=(86.4, 101.2), yticks=(90, 95, 100), ylabel="% of the counterspells")
+    fig.tight_layout(w_pad=2.2)
     save(fig, name)

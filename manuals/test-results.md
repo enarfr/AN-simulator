@@ -80,10 +80,10 @@ The plan of the deck is to have its commander in play on turn 3, and to cast a *
 - **Springleaf Parade gives more than Hornet Queen.** With Hornet Queen in its place, revision 2 loses 1.0 points of plan success and 0.7 with cards left. The mana that its tokens make is not counted either ([section 6](#6-turn-4-the-bombs)).
 - **Fewer expensive cards get stuck.** On turn 6, 44% of the games of today's deck have in hand a card of six mana or more that could never be cast. In revision 2, 29% ([section 6.2](#62-do-the-expensive-cards-arrive-in-time)).
 - **The answers stay at 15.** Two of them leave, and the two that come in are also lands ([section 7](#7-turns-5-to-7-the-answers)).
-- **The 39th land is the one thing to look at again.** With a Bomb of four mana in the place of an Island, the plan loses only 0.1 points, and success with cards left gains 1.0 ([section 8](#the-lands)).
+- **The 39th land was the one thing to look at again.** With a Bomb of four mana in the place of an Island, the plan loses only 0.1 points, and success with cards left gains 1.0 ([section 8](#the-lands)). On 31 December the owner put Overlord of the Hauntwoods, a Bomb of five mana, in that place.
 - **What still stops the plan is the commander.** It is not in play on turn 3 in 10.6% of the games, which are 70% of the failures. In today's deck it is 15.9%.
 
-**What is decided, and what is not.** The owner has decided the mulligan rule and the 17 changes. `data/decklist.txt` still has today's deck, because all the tests start from it, and the list of revision 2 is in `data/revision-2.txt`. The next decisions are in [*From revision 1 to revision 2*](revision-2-changes.md#the-next-decisions), and the questions for new tests in [section 9](#9-what-is-still-open).
+**What is decided, and what is not.** The owner has decided the mulligan rule and the 17 changes. This document describes that list, the one of 30 December 2026. Two cards have changed since then: Overlord of the Hauntwoods and one more Forest are in the places of two Islands, and the plan works in 84.5% of the games. Those changes and the next decisions are in [*From revision 1 to revision 2*](revision-2-changes.md), and the questions for new tests in [section 9](#9-what-is-still-open). `data/revision-2.txt` has the list as it is now. `data/decklist.txt` still has today's deck, because all the tests start from it.
 
 **What the percentages mean.** They are goldfish percentages: there are no opponents. They measure how often the deck assembles its plan, not how often it wins.
 
@@ -1409,11 +1409,11 @@ Six leave and two come in. **Here there is no ranking.** To the simulator all th
 
 ## 9. What is still open
 
-The mulligan rule and the 17 changes are decided. The next decisions about the deck are in [*From revision 1 to revision 2*](revision-2-changes.md#the-next-decisions), with their numbers. The first one is whether the 39th land stays.
+The mulligan rule and the 17 changes are decided. The next decisions about the deck are in [*From revision 1 to revision 2*](revision-2-changes.md#the-next-decisions), with their numbers. The one about the 39th land is already answered: Overlord of the Hauntwoods has taken its place.
 
 These are the questions for new tests:
 
-- **Which lands, and how many basics.** The study has not searched for the best lands, or for the best numbers of Forests and Islands to go with the new ramp.
+- **Which lands.** The study has not searched for the best ones that are not basic. The basics are done: [Test 8.3](../tests/8.3_basic_lands/README.md) played the 21 ways of splitting them, and it chose 12 Forests and 8 Islands.
 - **The mulligan rule, for revision 2.** It was searched for a deck with other ramp and with Bombs of five mana.
 - **The mana that the simulator does not count.** Ilysian Caryatid makes two mana with a creature of power 4, Fanatic of Rhonas makes four, and with Springleaf Parade every creature token makes one. The three can matter from turn 5 on.
 - **Protection.** How many answers should there be, if somebody tries to remove the commander? Today, in 59% of the games that complete the plan, there is an answer in hand that costs three mana or less.
@@ -1458,6 +1458,7 @@ Until 28 December 2026, the tests had other names. The first ones were notebooks
 | 7.3 | `7.3_overlap_cards` | overlap_cards |
 | 8.1 | `8.1_deck_changes` | deck_changes, now with the 17 changes of revision 2 |
 | 8.2 | `8.2_new_categories` | new_categories, now with today's simulator |
+| 8.3 | `8.3_basic_lands` | It is new, from 31 December, for the changes that came after this document |
 
 The old notebooks and the pilot of new_categories are in [`tests/earlier_versions/`](../tests/earlier_versions/README.md). `tests/run_time` measures how fast the simulator is, and the [Simulation manual](simulation-manual.md#12-performance-and-cache) explains it.
 

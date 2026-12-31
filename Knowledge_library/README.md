@@ -61,7 +61,7 @@ The author's template for a commander of 4 mana, by date. The latest row is the 
 | December 2026 | | | | about 12 | | RL-COUNTER-2 |
 | *This deck today* | 36 | 15 | 15 | 15 | 17 Bombs | |
 | *Recommended in the [report](../manuals/optimization-report.md)* | 37 | 11 | 14 | 15 | 20 Bombs | |
-| *[Revision 2](../manuals/test-results.md#8-revision-2), the list of the owner* | 39 | 13 | 14 | 15 | 22 Bombs | |
+| *[Revision 2](../manuals/revision-2-changes.md), the list of the owner* | 38 | 13 | 14 | 15 | 23 Bombs | |
 
 In the last three rows some cards count twice. [7.1_templates](../tests/7.1_templates/README.md) plays each version with this deck. From July 2025 on, each one works better than the one before.
 
@@ -85,10 +85,11 @@ What the videos say, tried on this deck, in the order of a game. Each folder has
 | What if answers leave, or become counterspells? | Each one that leaves gives 0.6 or 0.7 points if it becomes a Bomb, and about 1.5 if it becomes a land or a ramp piece. Counterspells in place of Others cost nothing | [7.2_interaction_swaps](../tests/7.2_interaction_swaps/README.md) |
 | How much is a card with two jobs worth? | Almost two cards if there are few of them, and one and a half if there are many | [7.3_overlap_cards](../tests/7.3_overlap_cards/README.md) |
 | Which cards should change, with the owner's answers? | 17, in the list that the owner has decided: revision 2. With them and the new mulligan rule, plan success goes from 63.1 to 84.8 | [8.1_deck_changes](../tests/8.1_deck_changes/README.md) |
+| How many Forests, and how many Islands? | 12 and 8, of the 20 basics. Between 10 and 16 Forests the plan hardly moves. It gains more if a hand of seven cards also needs a land that makes green | [8.3_basic_lands](../tests/8.3_basic_lands/README.md) |
 
 ## The owner's answers
 
-The videos left six doubts that only the owner of the deck could settle. These are the answers, of 23, 24, 27 and 30 December 2026. The points are of plan success, measured step by step in [8.1_deck_changes](../tests/8.1_deck_changes/README.md).
+The videos left six doubts that only the owner of the deck could settle. These are the answers, of 23, 24, 27, 30 and 31 December 2026. The points are of plan success, measured step by step in [8.1_deck_changes](../tests/8.1_deck_changes/README.md).
 
 | Question | Answer | What it changes |
 | --- | --- | --- |
@@ -99,18 +100,21 @@ The videos left six doubts that only the owner of the deck could settle. These a
 | Are the abilities of Littjara Mirrorlake, Mosswort Bridge and Myriad Landscape used? | Rarely. Mosswort Bridge was used a lot in the past, but the owner now prefers a Forest | The three leave |
 | Would more untapped dual lands be welcome? | Yes: Willowrush Verge, Waterlogged Grove and Barkchannel Pathway in those three places, and Misty Rainforest as one land more, instead of Up the Beanstalk | +4.3 with the first three, and +1.3 with the last one |
 
-Six more things to remember when choosing cards:
+Nine more things to remember when choosing cards:
 
 - For the new Bombs, the owner prefers the best ones. Landfall is an extra.
 - Ezuri's Predation is a board wipe that leaves this deck ahead, because the commander doubles its tokens and only one of each two fights. Season of Weaving and Craterhoof Behemoth finish the game, and Somberwald Beastmaster makes blocking a bad idea.
 - Koma, Cosmos Serpent also finishes the game. With the commander in play there are eight of its 3/3 by the owner's next turn, and it protects itself.
 - Twitching Doll stays, because it is ramp that also makes tokens. The owner doubted that three landfall cards were enough to prefer ramp that brings a land late in the game, and in revision 2 there is only one.
 - Ilysian Caryatid and Fanatic of Rhonas stay. In many games there has been a creature with power 4, and their extra mana has made the difference. The simulator does not count it.
+- What is hard for this deck is to attack with haste, because it is not in its colours. Concordant Crossroads gives it, and the owner is considering Crashing Drawbridge.
+- Elder Gargaroth and the cards with myriad have no impact when they enter, only when they attack, so they put much less pressure than their numbers say.
+- Sicarian Infiltrator stays, although other Bombs cost less. It draws cards, and that matters later in the game.
 - The value of Brainstorm is to find an answer at instant speed, in the middle or at the end of the game. The simulator does not measure it: in the [ranking](../tests/4.1_draw_ranking/README.md), it is only 21st because of what it does on turn 1.
 
-**The list.** On 30 December 2026 the owner decided [revision 2](../manuals/test-results.md#8-revision-2) of the deck, card by card. It has 17 other cards and the new mulligan rule, and each card has its reason there.
+**The list.** On 30 December 2026 the owner decided [revision 2](../manuals/test-results.md#8-revision-2) of the deck, card by card. It has 17 other cards and the new mulligan rule, and each card has its reason there. On 31 December, Overlord of the Hauntwoods and one more Forest took the places of two Islands.
 
-**Still for the owner to decide:** whether the 39th land stays, and five more questions. They are in [From revision 1 to revision 2](../manuals/revision-2-changes.md#the-next-decisions), which is updated each time that revision 2 changes.
+**Still for the owner to decide:** whether a hand of seven cards also needs a land that makes green, and two more questions. They are in [From revision 1 to revision 2](../manuals/revision-2-changes.md#the-next-decisions), which is updated each time that revision 2 changes.
 
 ## Videos
 

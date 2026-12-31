@@ -27,7 +27,7 @@ By Rebell Lily, published on YouTube on 2 January 2025: <https://www.youtube.com
 
 Commander decks play too few lands. The ideal number would be 43, but hardly anybody wants that many, so play 40 and never fewer than 36. Cover the difference with cards that can find a land, and choose lands that do something else, so that drawing too many is not a problem.
 
-**For this deck:** 40 is too many. In the simulator, 38 or 39 lands are the most that it takes before it floods as much as the report allows, and [revision 2](../../manuals/test-results.md#8-revision-2) of the deck has 39, but two of them are also spells. The rule on tapped lands is too generous here: three lands that enter tapped already cost 3.4 points of plan success.
+**For this deck:** 40 is too many. In the simulator, 38 or 39 lands are the most that it takes before it floods as much as the report allows, and [revision 2](../../manuals/revision-2-changes.md) of the deck has 38, with three that are also spells. The rule on tapped lands is too generous here: three lands that enter tapped already cost 3.4 points of plan success.
 
 ## Rules
 
