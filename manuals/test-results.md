@@ -1036,10 +1036,10 @@ The deck of step 7 has 38 lands, counting the two spells that are also lands. Th
 | Willowrush Verge | Land | It makes blue on turn 1, and then both colours | 6.51 |
 | Bridgeworks Battle | Other, and land | It is removal, and also a land | 1.24 |
 | Sink into Stupor | Other, and land | It is removal, and also a land | 7.59 |
-| Birds of Paradise | Ramp | It costs only one mana | 7.44 |
-| Wild Growth | Ramp | It costs only one mana | 0.38 |
+| Birds of Paradise | Ramp | It lowers the mana costs of the deck, because it costs one | 7.44 |
+| Wild Growth | Ramp | The same | 0.38 |
 | Applied Geometry | Bomb | It can copy a land, or another threat | 0.15 |
-| Biowaste Blob | Bomb | It is a time bomb, because it grows on every turn | 0.52 |
+| Biowaste Blob | Bomb | It is a time bomb, because it copies itself in every upkeep | 0.52 |
 | Garruk, Curse Breaker | Bomb | It is versatile: it draws cards, and it can finish the game | 1.98 |
 | Irenicus's Vile Duplication | Bomb | The owner already has the card | 9.29 |
 | Multiversal Recruitment | Bomb | It makes more copies of the commander that are not legendary | 11.01 |
@@ -1063,7 +1063,7 @@ The deck of step 7 has 38 lands, counting the two spells that are also lands. Th
 | Hornet Queen | Bomb | It costs 7, and its impact is similar to the one of Deep Forest Hermit. Only flying is better |
 | Brainstorm | Draw | What this study says about the draw cards |
 | Opt | Draw | The same |
-| Avenger of Zendikar | Other | It costs 7. It is very strong, and it closes a game in two turns, but it arrives late. The owner is sorry to lose it |
+| Avenger of Zendikar | Other | It costs 7. It is very strong, and it closes a game in two turns, but it arrives late, and it is hard to get going. The owner is sorry to lose it |
 | Gruff Triplets | Other | It is expensive, and it does not finish the game |
 | Kenrith's Transformation | Other | It was there to stop other commanders, and the owner prefers to play another way |
 | Rampaging Baloths | Other | It can be explosive with landfall, but it is slow to win by turn 7 |
