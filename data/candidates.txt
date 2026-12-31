@@ -15,6 +15,7 @@
 1 The Earth King #Bomb
 1 Springleaf Parade #Bomb
 1 Garruk, Curse Breaker #Bomb #Draw #Finisher
+1 Overlord of the Hauntwoods #Bomb
 1 Birds of Paradise #Ramp
 1 Wild Growth #Ramp
 # Other dual lands of tests/3.1_color_sources

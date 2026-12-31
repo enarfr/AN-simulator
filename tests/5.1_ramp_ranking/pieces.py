@@ -4,7 +4,7 @@ lib/ only knows the ramp whose land or mana comes at once. Here there are also p
 need something in play (Utopia Sprawl, Edge of Autumn) or that leave an ability to be paid later. There are also spells with a
 land on the other face, like Sink into Stupor, for tests/8.2_new_categories. The turns are those of
 tests/5.2_landfall_ramp/late_game.py: the plan until turn 4, and then the most expensive threat first. run.py, one_mana.py
-and one_and_two.py, in this folder, use it, and so do tests/8.1_deck_changes and tests/8.2_new_categories.
+and one_and_two.py, in this folder, use it, and so do the three tests of step 8.
 """
 import sys
 from pathlib import Path
@@ -46,8 +46,9 @@ SIMULATOR = QUIET._replace(bombs_first=True)          # the same games as lib.op
 TODAY = rule_policy({"L": 2, "R": 1}, 5)
 # From FIRST_CAST to DRAW1 they are only for one_mana.py: what is cast first on turn 1 (1 the piece, 2 a draw card, if both are in
 # hand and Sol Ring is not), the lands in hand on turn 1, the other ramp pieces, and the draw cards of 1 mana. MANA6 is the mana of
-# turn 6. HAND to BOMBS4 are those of lib.optimization. BODIES are the creatures that the pieces leave in play, x the same weights
-(DONE, COMMANDER, USEFUL4, PRESSURE, MINE, FIRST_CAST, LANDS1, RAMP1, DRAW1, MANA6, HAND, BOMBS6, LANDS4, BOMBS4, BODIES, COLUMNS) = range(16)
+# turn 6. HAND to BOMBS4 are those of lib.optimization. BODIES are the creatures that the pieces leave in play, x the same weights.
+# BLUE5 is the blue mana of turn 5, if all of it is kept for a counterspell
+(DONE, COMMANDER, USEFUL4, PRESSURE, MINE, FIRST_CAST, LANDS1, RAMP1, DRAW1, MANA6, HAND, BOMBS6, LANDS4, BOMBS4, BODIES, BLUE5, COLUMNS) = range(17)
 
 
 def search(cost, finds="basic", ready=False):
@@ -426,6 +427,9 @@ def _play(scene, deck, hand, size, cards, extra, ramp, board, state, memory, not
                 _turn_over(hand, size, ramp.spell)
             if untouched and turn == 6:
                 out[MANA6] = total(pool)
+            if untouched and turn == 5:
+                _, _, blue, both = m.untapped(pool)
+                out[BLUE5] = blue + both
             if total(pool) == 0:
                 break
             untouched = False

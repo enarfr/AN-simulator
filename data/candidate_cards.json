@@ -407,6 +407,38 @@
  },
  {
   "quantity": 1,
+  "name": "Overlord of the Hauntwoods",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "4669e8c7-fc37-4b97-9cb7-8d29b43d9176",
+  "scryfall_uri": "https://scryfall.com/card/dsk/194/overlord-of-the-hauntwoods?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Enchantment Creature — Avatar Horror",
+  "oracle_text": "Impending 4—{1}{G}{G} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nWhenever this permanent enters or attacks, create a tapped colorless land token named Everywhere that is every basic land type.",
+  "keywords": [
+   "Impending"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "6",
+  "toughness": "5",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "GG"
+  }
+ },
+ {
+  "quantity": 1,
   "name": "Birds of Paradise",
   "tags": [
    "Ramp"
