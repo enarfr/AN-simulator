@@ -70,7 +70,7 @@ Removal exists to let your plan happen, so its number depends on the plan: 12 ca
 - **When:** Deciding how many answers to play, counterspells included.
 - **Do:** With an aggressive deck, 12: more unlocking and few board wipes. With a reactive deck that wants a long game, 18: more flexible cards, more that hit several targets, and more board wipes.
 - **Why:** A deck that pushes its plan spends its mana on its own turn and uses removal to win one more turn. The 12 is the average of the preconstructed decks. The 18 is the maximum: cEDH decks, which interact the most, play 4 to 8 removal spells and 8 to 10 counterspells.
-- **Limits:** The author's later numbers are lower: 12 in March 2026, and 8 to 12 since (RL-CUT-2, RL-CUT-5, RL-COUNTER-2).
+- **Limits:** The author's later numbers are lower: 12 in March 2026, and 8 to 12 since (RL-CUT-2, RL-CUT-5, RL-COUNTER-2). SS-POWER-4 asks for many answers in a fast deck too, at tables close to cEDH.
 - **Basis:** Judgement, from the averages of other decks
 - **Source:** [4:52](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=292s), [5:41](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=341s), [7:20](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=440s), [7:35](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=455s), [7:49](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=469s)
 
@@ -85,7 +85,7 @@ Removal exists to let your plan happen, so its number depends on the plan: 12 ca
 - **When:** The answers take too much space from the theme.
 - **Do:** Leave clean and fast cards for survival. For the other two jobs, look for removal that fits the theme (Ancient Animus with +1/+1 counters, Grasp of Fate with enchantments) or that is also something else (Bushwhack finds a land, Supreme Will finds a card, Final Showdown protects a creature or wipes the board).
 - **Why:** The usual reason for playing too little removal is that it is not what the deck is about. This way it is.
-- **Limits:** A card with two jobs only does one of them each time (RL-OVERLAP-1).
+- **Limits:** A card with two jobs only does one of them each time (RL-OVERLAP-1). SS-REMOVAL-3 gives the number of simple spells: three or four.
 - **Basis:** Judgement
 - **Source:** [8:13](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=493s), [8:33](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=513s), [8:50](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=530s), [9:10](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=550s)
 
@@ -93,6 +93,7 @@ Removal exists to let your plan happen, so its number depends on the plan: 12 ca
 - **When:** Choosing the cards for suppression.
 - **Do:** Consider board wipes, and permanents that remove something every turn, such as Aura Shards, Intrepid Hero or Argentum Armor.
 - **Why:** Removing one permanent costs you a card and mana, and the other two opponents lose nothing. Cards that remove several make up for it.
+- **Limits:** From the fourth board wipe on, SS-REMOVAL-4 prefers something else.
 - **Basis:** Judgement
 - **Source:** [2:21](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=141s), [9:29](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=569s), [9:43](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=583s)
 

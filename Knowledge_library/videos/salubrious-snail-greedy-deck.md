@@ -63,6 +63,7 @@ A deck can be full of cards of 6 and 7 mana if something cheap that never fails 
 - **When:** Counting the draw of a deck with a high curve.
 - **Do:** Take into account that one big creature per turn does not empty the hand. This deck has 7 cards that draw again and again and 2 that draw once, and it is enough, because a third of its cards are creatures of 5 mana or more.
 - **Why:** Each card uses the mana of a whole turn.
+- **Limits:** RL-RATIO-2 gives 16 cards of draw to a commander of 2 mana, but it counts from the card that starts the plan. In this deck that card costs 6 or 7, and the scale gives 8 or 10.
 - **Basis:** Judgement
 - **Source:** [8:24](https://www.youtube.com/watch?v=ceILMLrNCGw&t=504s)
 
@@ -102,7 +103,7 @@ A deck can be full of cards of 6 and 7 mana if something cheap that never fails 
 
 **Already in the library.** Lands as ramp, because creatures die with the threats in a board wipe, is SS-RAMP-4. RL-CUT-6 also takes out draw first if the commander is expensive, not if it is cheap: here the expensive part is in the 99.
 
-**What the author said later.** They explain why this deck has 41 lands in [SS-LAND-1 to 7](salubrious-snail-more-lands.md), and the commander as the part that the deck lacks in [SS-COMMAND-1 to 4](salubrious-snail-counterweight-commander.md).
+**What the author said later.** They explain why this deck has 41 lands in [SS-LAND-1 to 8](salubrious-snail-more-lands.md), and the commander as the part that the deck lacks in [SS-COMMAND-1 to 5](salubrious-snail-counterweight-commander.md).
 
 ## Applied to this project
 

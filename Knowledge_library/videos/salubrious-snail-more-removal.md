@@ -54,7 +54,7 @@ There are two ways of playing more removal without losing places: cards that rem
 - **When:** The deck needs more answers and has no places left for them.
 - **Do:** Change some of the removal for one target for spells that remove several cards at once: Hull Breach, Soul Shatter, Windgrace's Judgment, Decimate, Casualties of War.
 - **Why:** One or two of the targets are the problem of today. The others, such as a big mana rock, a utility land or a small enchantment, never deserve a removal spell for one target, and without them the opponent has less for the rest of the game.
-- **Limits:** They cost more mana. The decks that only want to win soon cannot pay for it; many others can.
+- **Limits:** They cost more mana. The decks that only want to win soon cannot pay for it; many others can. RL-CUT-5 cuts the removal for one target when places are missing. This rule changes it for something better.
 - **Basis:** Judgement
 - **Source:** [1:23](https://www.youtube.com/watch?v=yviEDQp1WRw&t=83s), [2:06](https://www.youtube.com/watch?v=yviEDQp1WRw&t=126s), [2:33](https://www.youtube.com/watch?v=yviEDQp1WRw&t=153s), [4:13](https://www.youtube.com/watch?v=yviEDQp1WRw&t=253s)
 
@@ -78,6 +78,7 @@ There are two ways of playing more removal without losing places: cards that rem
 - **When:** Adding board wipes.
 - **Do:** Keep them as one tool among others. From the fourth or the fifth on, prefer spells for several targets, or removal that repeats.
 - **Why:** They also destroy your cards, and they make you safe for one turn. Many decks come back very soon.
+- **Limits:** RL-REMOVAL-5 recommends board wipes, and RL-CUT-5 keeps one or two when places are missing.
 - **Basis:** Judgement
 - **Source:** [4:41](https://www.youtube.com/watch?v=yviEDQp1WRw&t=281s), [5:10](https://www.youtube.com/watch?v=yviEDQp1WRw&t=310s)
 

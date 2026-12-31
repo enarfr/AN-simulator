@@ -49,6 +49,7 @@ Cards that belong to two groups at once make room for your theme, but they also 
 - **When:** Deciding which cards should do several things.
 - **Do:** Fix the numbers of the utility cards by the cost of the commander: with 4 mana, 12 ramp, 12 draw and 10 removal. Choose them because they do that one job well. Look for cards with several jobs among those of the theme.
 - **Why:** The utility cards must work every time. The themes are your plan, and there is more freedom in them.
+- **Limits:** For removal, SS-REMOVAL-3 keeps three or four simple cards, and wants the others to do something else too.
 - **Basis:** Judgement
 - **Source:** [8:16](https://www.youtube.com/watch?v=-AIaqN4N100&t=496s), [9:19](https://www.youtube.com/watch?v=-AIaqN4N100&t=559s), [9:37](https://www.youtube.com/watch?v=-AIaqN4N100&t=577s), [14:55](https://www.youtube.com/watch?v=-AIaqN4N100&t=895s)
 

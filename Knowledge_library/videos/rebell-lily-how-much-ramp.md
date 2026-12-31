@@ -83,7 +83,7 @@ Ramp buys time, so choose first which card it has to bring forward, usually the 
 - **When:** Choosing the cost of the ramp pieces.
 - **Do:** Target of 3 mana: ramp of 1 (Llanowar Elves, Utopia Sprawl). Target of 4: ramp of 2. Target of 5 or more: a mix of 2 and 3 (Worn Powerstone, Relic of Legends). Target of 1 or 2: no ramp for it, only for the rest of the curve.
 - **Why:** It is cast two turns before the target's natural turn, and the target arrives one turn early.
-- **Limits:** It needs a land drop every turn.
+- **Limits:** It needs a land drop every turn. If several costs arrive in time, SS-RAMP-7 chooses by what the deck does on each turn.
 - **Basis:** Calculation, checked: ramp of cost n − 2 on turn n − 2 gives n mana on turn n − 1
 - **Source:** [2:30](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=150s), [3:38](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=218s)
 
@@ -128,6 +128,7 @@ Ramp buys time, so choose first which card it has to bring forward, usually the 
 - **When:** Adding ramp that costs 3 or more.
 - **Do:** Start with three pieces: a 27% chance of seeing one in the first 10 cards. With X spells or a high curve, go up to seven, for about 50%.
 - **Why:** There are a few turns to draw it, so it does not have to be in the opening hand. RL-RAMP-5 still applies: this is the ramp that fails most often.
+- **Limits:** If the commander itself is the cheap ramp, SS-GREED-2 makes all the rest expensive.
 - **Basis:** Calculation, checked: 27.6% and 53.7%
 - **Source:** [9:16](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=556s)
 

@@ -45,7 +45,7 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 - **When:** Shaping the curve of any deck that is not cEDH.
 - **Do:** Make those three costs the densest part of the deck. Do not fill it with cards of 5 and 6 at their expense.
 - **Why:** Early on, those cards use all the mana of a turn. Later you can cast two together, and a hand of expensive cards often leaves mana unused.
-- **Limits:** The calculation that the video cites does not say this. With a 4-mana commander, its best deck has 21 of 52 cards at 5 or 6 mana (see Checks).
+- **Limits:** The calculation that the video cites does not say this. With a 4-mana commander, its best deck has 21 of 52 cards at 5 or 6 mana (see Checks). SS-GREED-3 skips the cards of 4 and 5 on purpose, in a deck that has 6 mana on turn 4 in almost every game.
 - **Basis:** Judgement
 - **Source:** [9:48](https://www.youtube.com/watch?v=n-lkO7rysVE&t=588s), [10:42](https://www.youtube.com/watch?v=n-lkO7rysVE&t=642s), [11:16](https://www.youtube.com/watch?v=n-lkO7rysVE&t=676s), [11:49](https://www.youtube.com/watch?v=n-lkO7rysVE&t=709s)
 
