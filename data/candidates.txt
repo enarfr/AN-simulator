@@ -1,6 +1,6 @@
 # Cards that are not in the deck, to try them with real_deck() in lib/optimization.py. Same format as decklist.txt:
 # after adding one, run `python -m lib.cards`.
-# Lands and Bombs of the changes in tests/8.1_deck_changes, and two other Bombs of 4 mana: Garruk Wildspeaker and Rite of
+# Lands, Bombs and ramp of the changes in tests/8.1_deck_changes, and two other Bombs of 4 mana: Garruk Wildspeaker and Rite of
 # Replication, for tests/3.1_color_sources and tests/6.2_expensive_cards
 1 Willowrush Verge
 1 Waterlogged Grove
@@ -11,6 +11,12 @@
 1 Garruk Wildspeaker #Bomb
 1 Rite of Replication #Bomb
 1 Irenicus's Vile Duplication #Bomb
+1 Multiversal Recruitment #Bomb
+1 The Earth King #Bomb
+1 Springleaf Parade #Bomb
+1 Garruk, Curse Breaker #Bomb #Draw #Finisher
+1 Birds of Paradise #Ramp
+1 Wild Growth #Ramp
 # Other dual lands of tests/3.1_color_sources
 1 Botanical Sanctum
 1 Sodden Verdure

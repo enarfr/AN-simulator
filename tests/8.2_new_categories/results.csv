@@ -1,31 +1,37 @@
-part,deck,instead of Others,plan success,with cards left,commander on turn 3,plan by turn 5,second Bomb by turn 6,fails: no commander on turn 3,fails: no Bomb,fails: no mana for the Bomb,3 or more spare lands on turn 4,cards in the opening hand
-four,today,nothing,64.32,49.21,79.6,85.22,64.08,20.4,5.67,9.61,2.99,6.55
-four,today,4 spell-lands,70.25,55.5,83.47,88.8,68.46,16.53,5.35,7.88,2.7,6.63
-four,today,4 basics,70.93,50.21,84.11,88.89,68.98,15.88,5.34,7.86,5.42,6.63
-four,today,4 Bombs of 4 mana,71.12,54.54,79.72,89.76,76.41,20.28,2.81,5.79,3.02,6.59
-four,today,4 ramp pieces of 2 mana,67.93,47.53,82.58,88.29,68.0,17.41,4.95,9.71,3.21,6.63
-four,today,4 draw cards,66.94,49.74,81.19,88.26,69.17,18.8,4.69,9.57,3.23,6.55
-four,step 7,nothing,79.67,63.56,84.47,93.49,82.9,15.52,2.3,2.51,3.09,6.55
-four,step 7,4 spell-lands,83.15,67.82,87.07,95.39,85.71,12.92,2.07,1.86,2.84,6.63
-four,step 7,4 basics,83.65,61.94,87.52,95.48,86.02,12.47,2.06,1.81,5.66,6.63
-four,step 7,4 Bombs of 4 mana,82.34,65.47,84.69,95.04,89.24,15.3,1.09,1.26,3.14,6.57
-four,step 7,4 ramp pieces of 2 mana,84.06,62.47,88.43,95.36,85.8,11.56,1.9,2.47,3.32,6.66
-four,step 7,4 draw cards,81.92,63.4,85.89,95.19,86.6,14.1,1.74,2.24,3.35,6.55
-how many,step 7,1 spell-lands,80.75,64.86,85.33,94.11,83.78,14.66,2.25,2.33,3.03,6.57
-how many,step 7,2 spell-lands,81.54,65.88,85.89,94.55,84.43,14.11,2.19,2.16,2.96,6.59
-how many,step 7,3 spell-lands,82.49,67.0,86.63,95.05,85.17,13.36,2.13,2.01,2.9,6.61
-how many,step 7,4 spell-lands,83.15,67.82,87.07,95.39,85.71,12.92,2.07,1.86,2.84,6.63
-how many,step 7,5 spell-lands,83.99,68.79,87.71,95.82,86.37,12.29,2.0,1.72,2.79,6.64
-how many,step 7,6 spell-lands,84.56,69.49,88.08,96.1,86.85,11.92,1.93,1.59,2.74,6.66
-owner,today,Sink into Stupor,65.74,50.78,80.5,86.09,65.12,19.5,5.6,9.17,2.91,6.57
-owner,today,"Sink into Stupor, Bridgeworks Battle",67.44,52.57,81.69,87.18,66.42,18.3,5.53,8.73,2.83,6.59
-owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise",69.02,54.21,82.78,88.13,67.59,17.21,5.45,8.32,2.76,6.61
-owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration",70.27,55.52,83.48,88.81,68.49,16.51,5.35,7.87,2.7,6.63
-owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Turntimber Symbiosis",70.52,55.73,83.77,89.0,68.69,16.22,5.36,7.9,2.7,6.63
-owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration, Turntimber Symbiosis",71.74,56.98,84.44,89.65,69.6,15.55,5.25,7.47,2.64,6.64
-owner,step 7,Sink into Stupor,80.49,64.64,85.07,93.96,83.6,14.93,2.25,2.34,3.02,6.57
-owner,step 7,"Sink into Stupor, Bridgeworks Battle",81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise",82.5,67.01,86.63,95.05,85.17,13.36,2.13,2.01,2.9,6.61
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration",83.15,67.83,87.07,95.38,85.71,12.92,2.07,1.86,2.84,6.63
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Turntimber Symbiosis",83.37,68.02,87.3,95.5,85.84,12.7,2.07,1.86,2.84,6.63
-owner,step 7,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration, Turntimber Symbiosis",83.99,68.79,87.71,95.82,86.37,12.29,2.0,1.72,2.79,6.64
+part,deck,change,plan success,with cards left,commander on turn 3,plan by turn 5,second Bomb by turn 6,fails: no commander on turn 3,fails: no Bomb,fails: no mana for the Bomb,3 or more spare lands on turn 4,cards in the opening hand
+four,today,nothing,64.9178,48.8729,80.7638,84.5368,63.2297,19.2284,5.9839,9.8698,2.8616,6.4942
+four,today,4 spell-lands,71.1234,55.2315,84.9503,88.2225,67.6307,15.0407,5.699,8.1368,2.5976,6.575
+four,today,4 basics,71.7927,49.8552,85.5974,88.3223,68.1266,14.3935,5.6893,8.1244,5.2023,6.575
+four,today,4 Bombs of 4 mana,71.903,54.2782,80.8696,89.1881,75.6612,19.1216,2.9914,5.984,2.8832,6.5405
+four,today,4 ramp pieces of 2 mana,68.208,47.1215,83.27,87.8636,67.4085,16.715,5.1729,9.9041,3.1135,6.6011
+four,today,4 draw cards,67.4705,49.3261,82.2747,87.644,68.3278,17.7161,4.9744,9.839,3.0839,6.4942
+four,step 6,nothing,81.2815,63.5912,86.5991,92.766,81.0468,13.3978,2.9967,2.324,2.8889,6.47
+four,step 6,4 spell-lands,85.4028,68.3177,89.7842,94.7575,83.8145,10.2123,2.7549,1.63,2.6506,6.5517
+four,step 6,4 basics,85.6823,62.0697,89.9925,94.8276,84.0093,10.0041,2.7286,1.5851,5.2887,6.5517
+four,step 6,4 Bombs of 4 mana,84.1457,65.6416,86.7694,94.4148,87.8212,13.2273,1.4524,1.1745,2.9245,6.5006
+four,step 6,4 ramp pieces of 2 mana,84.4755,61.828,89.2136,94.727,83.9828,10.7797,2.4554,2.2894,3.1789,6.612
+four,step 6,4 draw cards,83.5492,63.548,88.0046,94.5449,84.8218,11.9916,2.2964,2.1628,3.0867,6.47
+how many,step 6,1 spell-lands,82.5473,65.0228,87.6159,93.4167,81.9084,12.3806,2.9431,2.129,2.8242,6.4933
+how many,step 6,2 spell-lands,83.4818,66.1407,88.3186,93.8513,82.5312,11.678,2.8853,1.9549,2.7639,6.5146
+how many,step 6,3 spell-lands,84.6084,67.38,89.2203,94.4103,83.2886,10.7759,2.8243,1.7914,2.7067,6.5341
+how many,step 6,4 spell-lands,85.4028,68.3177,89.7842,94.7575,83.8145,10.2123,2.7549,1.63,2.6506,6.5517
+how many,step 6,5 spell-lands,86.3993,69.3933,90.5584,95.2119,84.4627,9.4379,2.6827,1.48,2.6006,6.5675
+how many,step 6,6 spell-lands,87.0758,70.1614,91.017,95.4922,84.9044,8.9791,2.5985,1.3466,2.5527,6.5819
+owner,today,Sink into Stupor,66.4094,50.4748,81.7244,85.4031,64.2352,18.2678,5.9145,9.4083,2.783,6.5175
+owner,today,"Sink into Stupor, Bridgeworks Battle",68.1704,52.2478,83.0144,86.5079,65.5293,16.9773,5.8666,8.9857,2.7203,6.5386
+owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise",69.8099,53.8794,84.1815,87.5104,66.7255,15.8091,5.7923,8.5888,2.657,6.5576
+owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration",71.1014,55.2101,84.9289,88.2066,67.6344,15.0618,5.6994,8.1373,2.5966,6.575
+owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Turntimber Symbiosis",71.3659,55.4259,85.2276,88.4172,67.8585,14.7624,5.7084,8.1633,2.598,6.575
+owner,today,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration, Turntimber Symbiosis",72.6089,56.6693,85.924,89.0796,68.7188,14.0663,5.6025,7.7222,2.5404,6.5904
+owner,step 6,Sink into Stupor,82.2502,64.7769,87.3157,93.2186,81.6901,12.681,2.9386,2.1301,2.8197,6.4933
+owner,step 6,"Sink into Stupor, Bridgeworks Battle",83.4782,66.1343,88.3131,93.8514,82.5314,11.6833,2.8866,1.9519,2.7623,6.5146
+owner,step 6,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise",84.6044,67.373,89.2143,94.4115,83.2887,10.7814,2.8254,1.7887,2.705,6.5341
+owner,step 6,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration",85.3937,68.3042,89.7732,94.754,83.811,10.2229,2.7561,1.6272,2.6492,6.5517
+owner,step 6,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Turntimber Symbiosis",85.6416,68.5162,90.0231,94.9066,83.9746,9.9724,2.7581,1.6279,2.6521,6.5517
+owner,step 6,"Sink into Stupor, Bridgeworks Battle, Disciple of Freyalise, Sea Gate Restoration, Turntimber Symbiosis",86.3942,69.3867,90.5503,95.2117,84.4648,9.4454,2.6835,1.4768,2.5991,6.5675
+one more,revision 2,nothing,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+one more,revision 2,Disciple of Freyalise instead of an Other,85.8303,67.2783,90.1947,95.0093,84.1318,9.8011,2.7505,1.6181,3.1627,6.5518
+one more,revision 2,Disciple of Freyalise instead of an Island,84.9281,67.701,89.5364,94.6349,83.5545,10.4595,2.8283,1.7841,2.6865,6.5341
+one more,revision 2,Disciple of Freyalise instead of a Forest,84.7308,67.497,89.3394,94.496,83.3865,10.657,2.8248,1.7875,2.7017,6.5341
+one more,revision 2,Sea Gate Restoration instead of an Island,84.702,67.5091,89.3092,94.4989,83.3992,10.6872,2.8265,1.7842,2.6848,6.5341
+one more,revision 2,Disciple of Freyalise and Sea Gate Restoration instead of a Forest and an Island,84.6364,68.7643,89.2631,94.4785,83.3454,10.7332,2.833,1.7974,2.2315,6.5341

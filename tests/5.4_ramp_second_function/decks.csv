@@ -1,14 +1,12 @@
 deck,plan success,with cards left,commander on turn 3,creatures from the new ramp,"speed, no wipe","speed, wipe",impact
-the proposed deck,79.64,63.62,84.5,0.14,13.13,12.7,13.01
-Twitching Doll instead of Shared Roots,79.65,63.59,84.5,0.5,13.06,12.61,13.04
-Studious First-Year instead of Shared Roots,78.6,62.76,83.5,0.28,13.05,12.66,13.05
-Tender Wildguide instead of Shared Roots,79.66,63.59,84.5,0.3,13.13,12.58,13.04
-Llanowar Elves instead of Shared Roots,79.97,63.9,84.7,0.28,13.17,12.6,13.09
-Badgermole Cub instead of Shared Roots,79.53,63.46,84.37,0.38,13.12,12.58,13.09
-two: Twitching Doll and Studious First-Year,78.61,62.73,83.49,0.65,12.98,12.56,13.08
-two: Twitching Doll and Badgermole Cub,79.55,63.43,84.36,0.75,13.05,12.48,13.12
-three: the two and Tender Wildguide,78.61,62.7,83.48,0.81,12.99,12.43,13.1
-four: the three and Badgermole Cub,78.48,62.56,83.33,1.06,12.98,12.28,13.18
-14 pieces: Studious First-Year instead of a Bomb,79.14,62.36,84.81,0.27,13.09,12.68,13.07
-14 pieces: Twitching Doll instead of a Bomb,80.09,63.11,85.74,0.48,13.09,12.63,13.06
-15 pieces: the two instead of two Bombs,79.31,61.52,85.9,0.6,13.04,12.6,13.11
+revision 2,84.85,66.18,89.44,0.63,13.39,12.49,13.22
+Shared Roots instead of Twitching Doll,84.83,66.21,89.44,0.27,13.45,12.58,13.19
+Tender Wildguide instead of Twitching Doll,84.85,66.18,89.44,0.43,13.45,12.47,13.22
+Llanowar Elves instead of Twitching Doll,85.18,66.5,89.66,0.41,13.5,12.49,13.27
+Badgermole Cub instead of Twitching Doll,84.72,66.04,89.3,0.52,13.44,12.47,13.27
+Studious First-Year instead of Twitching Doll,83.94,65.5,88.58,0.41,13.38,12.54,13.24
+Shared Roots instead of Fanatic of Rhonas,84.95,66.32,89.56,0.5,13.4,12.61,13.21
+Tender Wildguide instead of Fanatic of Rhonas,84.97,66.29,89.56,0.67,13.4,12.49,13.24
+Llanowar Elves instead of Fanatic of Rhonas,85.33,66.64,89.8,0.66,13.45,12.52,13.3
+Badgermole Cub instead of Fanatic of Rhonas,84.85,66.16,89.44,0.75,13.4,12.5,13.3
+Utopia Sprawl instead of Fanatic of Rhonas,84.55,65.92,89.0,0.51,13.4,12.61,13.22
