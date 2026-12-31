@@ -82,7 +82,7 @@ Never cut lands. Look first at the mana value where the deck has too many cards.
 - **When:** You still need places after looking at the curve.
 - **Do:** Take out 2 to 4 interaction cards, starting with single-target removal. Keep one or two board wipes and the most flexible removal.
 - **Why:** Carrying out your own plan is worth more than stopping the others'. The deck is just as much fun, although it may lose a little more.
-- **Limits:** Going from 12 to 8 lowers the chance of having seen one by turn 5 from 81% to 66%. RL-COUNTER-2 and 3 ask for about 12, up to 8 of them counterspells, and RL-REMOVAL-2 for 12 to 18. In this deck, 12 is where cutting stops paying ([7.1_templates](../../tests/7.1_templates/README.md)).
+- **Limits:** Going from 12 to 8 lowers the chance of having seen one by turn 5 from 81% to 66%. RL-COUNTER-2 and 3 ask for about 12, up to 8 of them counterspells, and RL-REMOVAL-2 for 12 to 18. In this deck, 12 is where cutting stops paying ([7.1_templates](../../tests/7.1_templates/README.md)). SS-REMOVAL-1 to 3 look for answers that take fewer places, instead of cutting them.
 - **Basis:** Judgement
 - **Source:** [6:42](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=402s), [7:59](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=479s), [8:39](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=519s), [8:55](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=535s)
 
@@ -113,7 +113,7 @@ Never cut lands. Look first at the mana value where the deck has too many cards.
 - **When:** The deck has cards that you play because you love them.
 - **Do:** Limit the ones that cost 3 to 6. Give priority to those that also do the job of a utility card, such as Magma Opus: early on it can be discarded for a Treasure, and later it works as removal.
 - **Why:** Too many at those costs make the deck clunky, because they take the places of the lands, ramp and draw that it needs to work.
-- **Limits:** A card with two jobs only does one of them each time, so do not count it as two (RL-OVERLAP-1).
+- **Limits:** A card with two jobs only does one of them each time, so do not count it as two (RL-OVERLAP-1). SS-FUN-6 takes the opposite side: it optimises the deck for what you enjoy.
 - **Basis:** Judgement
 - **Source:** [1:39](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=99s), [3:02](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=182s)
 

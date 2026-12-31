@@ -25,6 +25,21 @@ Revision 2 has two new cards since 30 December, and both take the place of an Is
 - **Data**: `data/revision-2.txt` is the list as it is now, and `data/candidates.txt` has Overlord of the Hauntwoods.
 - *Tests and results* still describes the list of 30 December, and it says so.
 
+## Twelve videos by Salubrious Snail (2026-12-31)
+
+The [knowledge library](Knowledge_library/README.md) has a second author. The twelve videos give 78 rules, and each one links to the
+minute where it is said.
+
+- **Only the rules.** The owner asked not to apply them to the deck yet, so there are no new tests and nothing is compared with it.
+- **New topics** in the index: the commander and what it gives to the deck, how the deck wins, coming back from a board wipe, stax,
+  how to play against each opponent, and what you enjoy of the deck.
+- **The two authors, compared.** A new table takes eleven questions and says how their rules fit together. They agree on about
+  38 lands, but both start from the work of Frank Karsten, so it is not twice the evidence.
+- **The numbers of the videos** were calculated again where it was possible. What did not match is in the `Checks` of each file.
+- **The skill `video-to-rules`** also works in the user's Chrome. It can read the parts that a transcript leaves out, it puts back
+  the settings of the player, and it gives what is said around each minute, to check a finished file.
+- The simulator, the deck and the tests do not change.
+
 ## From revision 1 to revision 2 (2026-12-31)
 
 A new document, [From revision 1 to revision 2](manuals/revision-2-changes.md), has only what is different between the last deck of
