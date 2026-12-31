@@ -1,5 +1,19 @@
 # Changelog
 
+## From revision 1 to revision 2 (2026-12-31)
+
+A new document, [From revision 1 to revision 2](manuals/revision-2-changes.md), has only what is different between the last deck of
+revision 1 and revision 2, and the next decisions. It is the one that is updated each time that revision 2 changes.
+
+- **The changes, one after another.** The mulligan rule adds 1.6 points of plan success, and the five cards that are different 1.7.
+  Springleaf Parade is the card that adds most: 0.9, and 0.6 with cards left.
+- **The next decisions** come from section 9 of *Tests and results*, which keeps only the questions for new tests. They have new
+  numbers for several decisions together. With Disciple of Freyalise in the place of an Island, and Tyranid Invasion in the place of
+  Sicarian Infiltrator, revision 2 would go from 84.8 and 66.1 to 85.2 and 68.0.
+- **Test 8.1** has two more parts, `revisions` and `decisions`. The rows of the other parts do not change.
+- **Figures**: the two of the new document are in `manuals/figures/changes_figures.py`. `make_pdf.py` makes four PDFs.
+- The simulator, the deck and the other tests do not change.
+
 ## Revision 2 of the deck (2026-12-31)
 
 The owner has decided the list, card by card: 17 cards leave today's deck and 17 come in. *Tests and results* is now about that

@@ -32,7 +32,7 @@ Each program writes its results next to it. Test 2.1 is a notebook. Some tests s
 1. Look for the step where its answer could change something. That is the first number.
 2. Take the next free place in that step, and a short name for the question: `4.4_card_name`.
 3. Leave in the folder the program, its results and a `README.md` with the question, the test, the result, the conclusion and the limits.
-4. Add it to the table above, and to its step in [Tests and results](../manuals/test-results.md). If it changes the deck, the steps after it have to be played again with `tests/8.1_deck_changes/run.py`. When the whole list changes, the documents of the one before are kept in [revisions](../revisions/README.md) first.
+4. Add it to the table above, and to its step in [Tests and results](../manuals/test-results.md). If it changes the deck, the steps after it have to be played again with `tests/8.1_deck_changes/run.py`. If only some cards of revision 2 change, they go to [From revision 1 to revision 2](../manuals/revision-2-changes.md), and to the parts `revisions` and `decisions` of that program. When the whole list changes, the documents of the one before are kept in [revisions](../revisions/README.md) first.
 
 ## The names until 28 December 2026
 

@@ -4,7 +4,7 @@
 
 This document brings together all the tests in this repository. They follow a game. First, what stops the plan today. Then the opening hand, the lands, turns 1, 2 and 4, and turns 5 to 7. Each step starts with the deck that the one before has left, changes it, and leaves it for the next one. The last step is **revision 2**, the list that the owner has decided: today's deck with 17 other cards.
 
-Before it, this study had proposed 18 changes. They are [revision 1](../revisions/revision-1/README.md), which keeps its own copy of this document. Where the two lists are different, this one says why, and what the difference is worth.
+Before it, this study had proposed 18 changes. They are [revision 1](../revisions/revision-1/README.md), which keeps its own copy of this document. A shorter document, [*From revision 1 to revision 2*](revision-2-changes.md), has only what is different between the two lists, and the next decisions. It is the one that is updated each time that revision 2 changes.
 
 It is written for Commander players with a technical background. How the simulator works is explained in another document, the [Simulation manual](simulation-manual.md), and each of the two can be read without the other.
 
@@ -83,7 +83,7 @@ The plan of the deck is to have its commander in play on turn 3, and to cast a *
 - **The 39th land is the one thing to look at again.** With a Bomb of four mana in the place of an Island, the plan loses only 0.1 points, and success with cards left gains 1.0 ([section 8](#the-lands)).
 - **What still stops the plan is the commander.** It is not in play on turn 3 in 10.6% of the games, which are 70% of the failures. In today's deck it is 15.9%.
 
-**What is decided, and what is not.** The owner has decided the mulligan rule and the 17 changes. `data/decklist.txt` still has today's deck, because all the tests start from it, and the list of revision 2 is in `data/revision-2.txt`. [Section 9](#9-what-is-still-open) has what is still open.
+**What is decided, and what is not.** The owner has decided the mulligan rule and the 17 changes. `data/decklist.txt` still has today's deck, because all the tests start from it, and the list of revision 2 is in `data/revision-2.txt`. The next decisions are in [*From revision 1 to revision 2*](revision-2-changes.md#the-next-decisions), and the questions for new tests in [section 9](#9-what-is-still-open).
 
 **What the percentages mean.** They are goldfish percentages: there are no opponents. They measure how often the deck assembles its plan, not how often it wins.
 
@@ -1077,7 +1077,7 @@ The owner has also decided about cards that do not move:
 - **Search for Tomorrow does not come in.** It is useful on turn 1, but later it is slow, and a dead card.
 - **Utopia Sprawl is in reserve,** in case the deck wants more cheap ramp.
 
-**What is different from revision 1.** Three of its cards do not come in: Utopia Sprawl, Search for Tomorrow and Tyranid Invasion. Springleaf Parade and Garruk, Curse Breaker come in instead. An Island, Ilysian Caryatid and Fanatic of Rhonas stay, and Hornet Queen and Deep Forest Hermit leave. Revision 1 also left three Others for the owner to choose. In this list they are Avenger of Zendikar, Rampaging Baloths and Up the Beanstalk.
+**What is different from revision 1.** The mulligan rule and five cards. Utopia Sprawl, Search for Tomorrow and Tyranid Invasion do not come in, and Hornet Queen and Deep Forest Hermit leave. In their places, Fanatic of Rhonas, Ilysian Caryatid and an Island stay, and Springleaf Parade and Garruk, Curse Breaker come in. [*From revision 1 to revision 2*](revision-2-changes.md) has the reason for each one, and what it adds.
 
 ### How many cards of each type
 
@@ -1409,18 +1409,9 @@ Six leave and two come in. **Here there is no ranking.** To the simulator all th
 
 ## 9. What is still open
 
-### Decisions for the owner
+The mulligan rule and the 17 changes are decided. The next decisions about the deck are in [*From revision 1 to revision 2*](revision-2-changes.md#the-next-decisions), with their numbers. The first one is whether the 39th land stays.
 
-The mulligan rule and the 17 changes are decided. The tests of revision 2 leave these questions:
-
-1. **Whether the 39th land stays.** With a Bomb of four mana, such as Tyranid Invasion, in the place of an Island, the plan loses 0.1 points, and success with cards left gains 1.0 ([section 8](#the-lands)).
-2. **Whether a third spell-land comes in.** With Disciple of Freyalise in the place of an Island, the plan works practically as often, and success with cards left gains 1.6 points. It costs 3.22 €, and no Other has to leave ([section 8.2](#82-which-spells-can-also-be-lands)).
-3. **What to do with the two cards in reserve.** Utopia Sprawl only helps the plan if an Other leaves for it ([section 8](#the-ramp)). Up the Beanstalk draws a card for each spell with a mana value of 5 or more, and revision 2 has 21 of them, instead of 24.
-4. **Whether Sicarian Infiltrator stays.** It is the lowest Bomb of the deck. A Bomb of four mana would give 0.3 points more of plan success.
-5. **How often a board wipe comes before turn 6.** The ramp ranking assumes one in half of the games. Revision 2 has five pieces that die in a wipe, as many as today: Birds of Paradise, Fanatic of Rhonas, Ilysian Caryatid, Tangled Florahedron and Twitching Doll. If there are more wipes, a land searcher of two mana is better than any of them.
-6. **Which other cards count as Bombs.** The ranking keeps the cards with myriad or a similar ability apart, and also Elder Gargaroth, until the owner decides.
-
-### Questions for new tests
+These are the questions for new tests:
 
 - **Which lands, and how many basics.** The study has not searched for the best lands, or for the best numbers of Forests and Islands to go with the new ramp.
 - **The mulligan rule, for revision 2.** It was searched for a deck with other ramp and with Bombs of five mana.

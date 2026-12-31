@@ -110,7 +110,7 @@ Six more things to remember when choosing cards:
 
 **The list.** On 30 December 2026 the owner decided [revision 2](../manuals/test-results.md#8-revision-2) of the deck, card by card. It has 17 other cards and the new mulligan rule, and each card has its reason there.
 
-**Still for the owner to decide:** whether the 39th land stays, and a few smaller questions. They are in [section 9](../manuals/test-results.md#9-what-is-still-open) of *Tests and results*.
+**Still for the owner to decide:** whether the 39th land stays, and five more questions. They are in [From revision 1 to revision 2](../manuals/revision-2-changes.md#the-next-decisions), which is updated each time that revision 2 changes.
 
 ## Videos
 

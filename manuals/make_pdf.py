@@ -1,9 +1,9 @@
 """
-Makes the PDF of the three documents of this folder, next to each one.
+Makes the PDF of the four documents of this folder, next to each one.
 
 With the environment active, from the main folder of the repository:
 
-    python manuals/make_pdf.py                       # the three documents, in a few seconds
+    python manuals/make_pdf.py                       # the four documents, in a few seconds
     python manuals/make_pdf.py simulation-manual     # only one of them
 
 Mistune, which comes with JupyterLab, turns the Markdown into a web page, and Chrome or Chromium prints it. The environment
@@ -21,10 +21,10 @@ from pathlib import Path
 import mistune
 
 HERE = Path(__file__).resolve().parent
-DOCUMENTS = ("simulation-manual", "test-results", "optimization-report")
+DOCUMENTS = ("simulation-manual", "test-results", "revision-2-changes", "optimization-report")
 BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
 # Size and line height of the text. These are the ones that leave the fewest blank parts at the end of the pages
-TEXT = {"simulation-manual": "9.7pt/1.47", "test-results": "9.5pt/1.41", "optimization-report": "9.9pt/1.46"}
+TEXT = {"simulation-manual": "9.7pt/1.47", "test-results": "9.5pt/1.41", "revision-2-changes": "9.5pt/1.41", "optimization-report": "9.9pt/1.46"}
 # How much of the page a figure can take, for the ones that are not as wide as the text
 SIZES = {"manual-01-flow": "max-height:205mm"}
 
