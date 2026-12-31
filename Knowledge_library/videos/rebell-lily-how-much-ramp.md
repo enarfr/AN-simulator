@@ -75,7 +75,7 @@ Ramp buys time, so choose first which card it has to bring forward, usually the 
 - **When:** Deciding on which turn the target has to be in play.
 - **Do:** Estimate the turn on which the decks at your table win or take over, and set yours so that you do not fall behind. If the others play fast mana, you have to keep up.
 - **Why:** Each deck has a "fundamental turn", and in Commander there are four of them at the same table.
-- **Limits:** The original concept, by Zvi Mowshowitz, is for two players. Extending it to four is the author's idea.
+- **Limits:** The original concept, by Zvi Mowshowitz, is for two players. Extending it to four is the author's idea. MS-SEAT-1 also counts the place in the turn order.
 - **Basis:** Definition
 - **Source:** [1:01](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=61s), [1:26](https://www.youtube.com/watch?v=N5MIB7TAwtw&t=86s)
 

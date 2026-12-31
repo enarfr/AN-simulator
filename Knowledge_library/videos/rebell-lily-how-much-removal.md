@@ -63,6 +63,7 @@ Removal exists to let your plan happen, so its number depends on the plan: 12 ca
   - *Unlocking*: take away the permanent that blocks your plan.
   - *Suppression*: slow down the boards of everybody else.
 - **Why:** Each job needs a different kind of card (RL-REMOVAL-3), so a pile of similar ones leaves gaps.
+- **Limits:** MS-REMOVAL-5 shares the answers by type of card instead.
 - **Basis:** Definition
 - **Source:** [3:25](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=205s), [3:42](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=222s), [6:56](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=416s)
 
@@ -70,7 +71,7 @@ Removal exists to let your plan happen, so its number depends on the plan: 12 ca
 - **When:** Deciding how many answers to play, counterspells included.
 - **Do:** With an aggressive deck, 12: more unlocking and few board wipes. With a reactive deck that wants a long game, 18: more flexible cards, more that hit several targets, and more board wipes.
 - **Why:** A deck that pushes its plan spends its mana on its own turn and uses removal to win one more turn. The 12 is the average of the preconstructed decks. The 18 is the maximum: cEDH decks, which interact the most, play 4 to 8 removal spells and 8 to 10 counterspells.
-- **Limits:** The author's later numbers are lower: 12 in March 2026, and 8 to 12 since (RL-CUT-2, RL-CUT-5, RL-COUNTER-2). SS-POWER-4 asks for many answers in a fast deck too, at tables close to cEDH.
+- **Limits:** The author's later numbers are lower: 12 in March 2026, and 8 to 12 since (RL-CUT-2, RL-CUT-5, RL-COUNTER-2). SS-POWER-4 asks for many answers in a fast deck too, at tables close to cEDH. MS-REMOVAL-1 takes the number from the chance of having one by turn 6, and plays 10.
 - **Basis:** Judgement, from the averages of other decks
 - **Source:** [4:52](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=292s), [5:41](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=341s), [7:20](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=440s), [7:35](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=455s), [7:49](https://www.youtube.com/watch?v=e2KYdKjcXm0&t=469s)
 
