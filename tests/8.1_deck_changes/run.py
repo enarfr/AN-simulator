@@ -4,11 +4,11 @@
     python tests/8.1_deck_changes/run.py steps order      # only some of them: the rows of the others stay in the table
 
 It writes results.csv here, after each part. The deck starts as it is today, and each step of the study changes it for the next one.
-The last one is revision 2, with the cards that the owner has decided (data/revision-2.txt). All the versions play the same 2 million
-games, those of tests/5.1_ramp_ranking/pieces.py: they are the ones of lib/optimization.py, but they also know the spells with a land
-on the other face, and more ramp pieces. The parts:
+The last one is revision 2 as the owner decided it on 30 December 2026 (FINAL). What has changed in it since then is in SINCE, and only the
+last two parts play it. All the versions play the same 2 million games, those of tests/5.1_ramp_ranking/pieces.py: they are the ones of
+lib/optimization.py, but they also know the spells with a land on the other face, and more ramp pieces. The parts:
 
-    check       the changes give the list of revision 2, and the first steps play the same games as lib/optimization.py
+    check       the changes give the list of data/revision-2.txt, and the first steps play the same games as lib/optimization.py
     steps       the deck after each step
     options     what else could be done in each step
     lands       the deck after step 6 with more lands, and other ways to have them
@@ -16,8 +16,8 @@ on the other face, and more ramp pieces. The parts:
     order       the changes one after another, from the one that adds most to the one that adds least
     final       revision 2 with something different
     types       revision 2 with one card more or one fewer of each type
-    revisions   from revision 1 to revision 2, one change after another
-    decisions   the next decisions for revision 2, one by one and together
+    revisions   from revision 1 to revision 2 as it is now, one change after another
+    decisions   the next decisions for revision 2
 
 The last two are the numbers of manuals/revision-2-changes.md.
 """
@@ -60,6 +60,10 @@ BOMBS = {"Gruff Triplets": "Biowaste Blob", "Rampaging Baloths": "Multiversal Re
 ANSWERS = {"Rapid Hybridization": "Sink into Stupor", "Kenrith's Transformation": "Bridgeworks Battle"}
 LAST_LAND = {"Up the Beanstalk": "Misty Rainforest"}
 FINAL = LANDS | DRAW | RAMP | BOMBS | ANSWERS | LAST_LAND
+# What has changed in revision 2 since 30 December, in order. They are pairs, because the same card can leave more than once
+SINCE = [("Island", "Overlord of the Hauntwoods"),       # the owner, on 31 December
+         ("Island", "Forest")]                           # tests/8.3_basic_lands: 12 Forests and 8 Islands
+REVISION_2 = [*FINAL.items(), *SINCE]                    # the list of data/revision-2.txt
 # The proposal of this study before the owner decided, with 18 changes. Three of the Others that left were not chosen: here, the first three of OTHERS
 OTHERS = ["Combine Chrysalis", "Idol of Oblivion", "Rhystic Study", "Toski, Bearer of Secrets"]          # to the simulator, all of them are the same card
 OLD_RAMP = {"Explore": "Wild Growth", "Growth Spiral": "Utopia Sprawl", "Planar Genesis": "Search for Tomorrow", "Lotus Cobra": "Birds of Paradise",
@@ -81,17 +85,25 @@ COLUMNS = ("part", "step", "deck", "plan success", "with cards left", "commander
            "fails: no commander on turn 3", "fails: no Bomb", "fails: no mana for the Bomb", "3 or more spare lands on turn 4",
            "cards in the opening hand")
 rows, played = [], {}
+pairs = lambda changes: list(changes.items()) if isinstance(changes, dict) else list(changes)
+
+
+def deck_with(changes):
+    """Today's deck after some changes, for the games of pieces.py. They are a dictionary, or pairs of the card that leaves and the one that
+    comes in."""
+    ramp = [(old, new) for old, new in pairs(changes) if new in PIECES]
+    rest = [(old, GENERIC.get(new, new)) for old, new in pairs(changes) if new not in PIECES]
+    leave = [old for old, _ in rest]
+    if not ramp:                                         # make_deck needs a piece: this one stays as it is
+        stays = next(name for name in ("Rampant Growth", "Farseek") if name not in leave)
+        ramp = [(stays, stays)]
+    (old, new), *more = ramp
+    return make_deck(new, cut=old, more=more, swaps=(leave, [new for _, new in rest]))
 
 
 def play(changes, rule=NEW_RULE, need=""):
     """The games of today's deck after some changes. `need` is a colour that the lands of a hand of 7 must make."""
-    ramp = [(old, new) for old, new in changes.items() if new in PIECES]
-    rest = {old: GENERIC.get(new, new) for old, new in changes.items() if new not in PIECES}
-    if not ramp:                                         # make_deck needs a piece: this one stays as it is
-        stays = next(name for name in ("Rampant Growth", "Farseek") if name not in rest)
-        ramp = [(stays, stays)]
-    (old, new), *more = ramp
-    return pieces._games(N, *make_deck(new, cut=old, more=more, swaps=(list(rest), list(rest.values()))), *rule, SEED, SIMULATOR, bits(need))
+    return pieces._games(N, *deck_with(changes), *rule, SEED, SIMULATOR, bits(need))
 
 
 def rates(done, commander, useful, second, lands, bombs, hand):
@@ -109,7 +121,7 @@ def add(part, step, deck, values):
 
 
 def test(part, step, deck, changes, rule=NEW_RULE, need=""):
-    key = repr((sorted(changes.items(), key=repr), rule[0].tobytes(), rule[1].tobytes(), need))
+    key = repr((sorted(pairs(changes), key=repr), rule[0].tobytes(), rule[1].tobytes(), need))
     if key not in played:
         g = play(changes, rule, need)
         played[key] = rates(*(g[:, c] for c in (DONE, COMMANDER, USEFUL4, BOMBS6, LANDS4, BOMBS4, HAND)))
@@ -135,9 +147,9 @@ def until(step):
 
 def check():
     names = lambda *path: Counter({c["name"]: c["quantity"] for c in read_decklist(*path)})
-    changed = names() - Counter(list(FINAL)) + Counter(FINAL.values())
-    assert changed == names(ROOT / "data" / "revision-2.txt"), (changed - names(ROOT / "data" / "revision-2.txt"))
-    print(f"today's deck with the {len(FINAL)} changes is the list of revision 2", flush=True)
+    changed, listed = names() - Counter(old for old, _ in REVISION_2) + Counter(new for _, new in REVISION_2), names(ROOT / "data" / "revision-2.txt")
+    assert changed == listed, (changed - listed, listed - changed)
+    print(f"today's deck with the {len(FINAL)} changes of 30 December and the {len(SINCE)} since then is the list of revision 2", flush=True)
     s = simulator
     for step in range(1, 5):
         rule, changes = OLD_RULE if step == 1 else NEW_RULE, until(step)
@@ -310,7 +322,7 @@ def types():
 
 
 def revisions():
-    """From the last deck of revision 1 to revision 2, one change after another."""
+    """From the last deck of revision 1 to revision 2 as it is now, one change after another."""
     part = "revisions"
     test(part, 0, "revision 1", REVISION_1, FOUND_RULE)
     test(part, 1, "the owner's mulligan rule", REVISION_1)
@@ -323,25 +335,24 @@ def revisions():
             ("Tyranid Invasion", "Island", "Island")), 2):
         now = without(now, place) | ({} if new == place else {place: new})             # the card of today's deck stays, or another comes in
         test(part, k, f"{old} -> {new}", now)
-    assert now == FINAL, "the changes do not give revision 2"
+    assert now == FINAL, "the changes do not give revision 2 as it was on 30 December"
+    for k, (old, new) in enumerate(SINCE, 7):
+        test(part, k, f"{old} -> {new}", REVISION_2[:len(FINAL) + k - 6])
 
 
 def decisions():
-    """What revision 2 gains or loses with each of the next decisions, and with several of them."""
-    part, bomb, face, lowest, other = "decisions", "Tyranid Invasion", "Disciple of Freyalise", "Sicarian Infiltrator", OTHERS[0]
-    test(part, 8, "revision 2", FINAL)
-    test(part, 8, f"{bomb} instead of an Island", FINAL | {"Island": bomb})
-    test(part, 8, f"{face} instead of an Island", FINAL | {"Island": face})
-    test(part, 8, f"{face} instead of a Forest", FINAL | {"Forest": face})
-    test(part, 8, f"{bomb} instead of {lowest}", FINAL | {lowest: bomb})
-    test(part, 8, f"{face} instead of an Island, and {bomb} instead of {lowest}", FINAL | {"Island": face, lowest: bomb})
-    test(part, 8, f"{face} instead of an Island, and {bomb} instead of a Forest", FINAL | {"Island": face, "Forest": bomb})
-    test(part, 8, f"{bomb} instead of an Island, and Inscription of Insight instead of {lowest}", FINAL | {
-        "Island": bomb, lowest: "Inscription of Insight"})
-    test(part, 8, f"{face} instead of an Island, {bomb} instead of a Forest, and Inscription of Insight instead of {lowest}", FINAL | {
-        "Island": face, "Forest": bomb, lowest: "Inscription of Insight"})
-    for new in (face, bomb, "Forest", "Utopia Sprawl", "Abundant Harvest"):
-        test(part, 8, f"{new} instead of an Other", FINAL | {other: new})
+    """What revision 2, as it is now, gains or loses with each of the next decisions, and with two that the owner has answered with no change."""
+    part, other = "decisions", OTHERS[0]
+    test(part, 8, "revision 2", REVISION_2)
+    test(part, 8, "7 cards also need a land that makes green", REVISION_2, need="G")
+    for new in ("Tyranid Invasion", "Shared Roots", "Utopia Sprawl", "Abundant Harvest"):
+        test(part, 8, f"{new} instead of an Other", [*REVISION_2, (other, new)])
+    # Crashing Drawbridge, which the owner is considering, is an Other. In the place of another one, nothing changes
+    for new, what in (("The Earth King", "a Bomb"), ("Serum Visions", "a draw card")):
+        test(part, 8, f"an Other instead of {what}", [(old, "O" if comes == new else comes) for old, comes in REVISION_2])
+    test(part, 8, "an Other instead of a ramp piece", [*REVISION_2, ("Fanatic of Rhonas", "O")])
+    for old, new, what in (("Island", "Disciple of Freyalise", "an Island"), ("Sicarian Infiltrator", "Tyranid Invasion", "Sicarian Infiltrator")):
+        test(part, 8, f"{new} instead of {what}", [*REVISION_2, (old, new)])
 
 
 def write(part):

@@ -2,17 +2,17 @@
 
 *The changes between the two revisions of the Adrix and Nev, Twincasters deck, and the next decisions. Updated on 31 December 2026.*
 
-**Revision 1** was the proposal of this study: 18 changes to the owner's deck, and a new mulligan rule. **Revision 2** is the list that the owner decided on 30 December 2026, card by card. This document has only what is different between the last deck of revision 1 and revision 2, and the [next decisions](#the-next-decisions). It is updated each time that revision 2 changes.
+**Revision 1** was the proposal of this study: 18 changes to the owner's deck, and a new mulligan rule. **Revision 2** is the list that the owner decided on 30 December 2026, card by card, with the changes made to it since then. This document has only what is different between the last deck of revision 1 and revision 2, and the [next decisions](#the-next-decisions). It is updated each time that revision 2 changes.
 
 The numbers come from a simulator that plays the first eight turns of the deck, without opponents. The plan is to have the commander in play on turn 3, and to cast a **Bomb**, one of the main threats of the deck, by the end of turn 4. *Plan success* is the percentage of games that do it. *With cards left* is the percentage that do it and still have three or more useful cards in hand.
 
-All the decks play the same 2 million games, with the same shuffles. The margin of a percentage is ± 0.07 points, and less in the comparisons. The program and its tables are in [Test 8.1](../tests/8.1_deck_changes/README.md#from-revision-1-to-revision-2), and the reasons for the other cards of the deck are in [*Tests and results*](test-results.md).
+All the decks play the same 2 million games, with the same shuffles. The margin of a percentage is ± 0.07 points, and less in the comparisons. The program and its tables are in [Test 8.1](../tests/8.1_deck_changes/README.md#from-revision-1-to-revision-2), and the reasons for the other cards of the deck are in [*Tests and results*](test-results.md), which describes the list of 30 December.
 
 ## The changes
 
-**The mulligan rule and five cards are different,** and the other 94 cards are the same. The plan works in 84.8% of the games, instead of 81.5%. There are cards left in 66.1%, instead of 65.9%. The mulligan rule gives about half of what the plan gains, and Springleaf Parade is the card that adds most.
+**The mulligan rule and six cards are different,** and the other 93 cards are the same. The plan works in 84.5% of the games, instead of 81.5%. There are cards left in 67.0%, instead of 65.9%. The mulligan rule gives about half of what the plan gains, and Springleaf Parade is the card that adds most to it.
 
-This table makes the changes one after another. Each one starts from the deck of the row above:
+This table makes the changes one after another. Each one starts from the deck of the row above. The first six give the list of 30 December, and the last two are the changes of 31 December:
 
 |  | Leaves | Comes in | It adds | Plan success | It adds | With cards left |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -22,11 +22,13 @@ This table makes the changes one after another. Each one starts from the deck of
 | 3 | Search for Tomorrow | Ilysian Caryatid | +0.3 | 83.8 | +0.3 | 66.5 |
 | 4 | Hornet Queen | Springleaf Parade | +0.9 | 84.7 | +0.6 | 67.1 |
 | 5 | Deep Forest Hermit | Garruk, Curse Breaker | 0.0 | 84.7 | 0.0 | 67.1 |
-| 6 | Tyranid Invasion | Island | +0.1 | **84.8** | −1.0 | **66.1** |
+| 6 | Tyranid Invasion | Island | +0.1 | 84.8 | −1.0 | 66.1 |
+| 7 | Island | Overlord of the Hauntwoods | −0.4 | 84.4 | +0.7 | 66.8 |
+| 8 | Island | Forest | +0.2 | **84.5** | +0.2 | **67.0** |
 
-*The points that each change adds are calculated before rounding.*
+*The points that each change adds are calculated before rounding. An Island comes in with change 6 and leaves with change 7, so the two together put Overlord of the Hauntwoods in the place of Tyranid Invasion.*
 
-![What each change adds. The mulligan rule adds 1.6 points of plan success. Fanatic of Rhonas and Ilysian Caryatid add 0.3 each, to the two percentages. Springleaf Parade adds 0.9 and 0.6. Garruk, Curse Breaker adds nothing. The Island adds 0.1 to the plan, and takes away 1.0 with cards left](figures/changes-01-what-each-one-adds.png)
+![What each change adds. The mulligan rule adds 1.6 points of plan success. Fanatic of Rhonas and Ilysian Caryatid add 0.3 each, to the two percentages. Springleaf Parade adds 0.9 and 0.6. Garruk, Curse Breaker adds nothing. The Island adds 0.1 to the plan, and takes away 1.0 with cards left. Overlord of the Hauntwoods takes away 0.4 from the plan, and adds 0.7 with cards left. The Forest adds 0.2 to the two](figures/changes-01-what-each-one-adds.png)
 
 *Figure 1. What each change adds to the two percentages.*
 
@@ -51,7 +53,32 @@ The price is that the two creatures die in a board wipe. The ramp ranking ([Test
 
 **5. Garruk, Curse Breaker, instead of Deep Forest Hermit.** Both cost five mana, so to the simulator they are the same. The owner prefers Garruk because he is versatile: he draws cards, and he can finish the game. Deep Forest Hermit has a low impact. In the ranking he is 8th, with 21.5 points, and it is 30th, with 13.4. The other four finishers of the deck, Craterhoof Behemoth, Season of Weaving, Somberwald Beastmaster and Koma, Cosmos Serpent, cost six or more, and one of them is ready by turn 6 in 18.9% of the games. With Garruk there is a finisher in 29.4% ([Test 6.2](../tests/6.2_expensive_cards/README.md)). He costs 1.98 €.
 
-**6. An Island, instead of Tyranid Invasion.** Revision 1 took out an Island for Misty Rainforest, and brought in one more Bomb of four mana. In the owner's list, no basic leaves. The commander is not in play on turn 3 in 10.6% of the games, instead of 11.3%. But success with cards left loses 1.0 points, and a second Bomb by turn 6 comes in 83.4% of the games, instead of 84.8%. That is why this land is the first of the [next decisions](#the-next-decisions).
+**6. An Island, instead of Tyranid Invasion.** Revision 1 took out an Island for Misty Rainforest, and brought in one more Bomb of four mana. In the owner's list of 30 December, the basics stayed as they were. The commander is not in play on turn 3 in 10.6% of the games, instead of 11.3%. But success with cards left loses 1.0 points, and a second Bomb by turn 6 comes in 83.4% of the games, instead of 84.8%. That is why this land was the first of the next decisions, and change 7 is the answer.
+
+**7. Overlord of the Hauntwoods, instead of an Island.** The owner made this change on 31 December, so the deck has 38 lands again, and 23 Bombs. Success with cards left gains 0.7 points, and a second Bomb by turn 6 comes in 84.6% of the games, instead of 83.4%. The price is a land: the commander is not in play on turn 3 in 11.3% of the games, instead of 10.6%, and the plan loses 0.4 points. With Tyranid Invasion in that place, which costs four mana and not five, it would only lose 0.1. But Overlord puts more on the table: it is 11th in the ranking of Bombs, with 21.1 points, and Tyranid Invasion is 22nd, with 17.6. Among the cards that are not in the deck, only The Theorist, Jace Beleren is higher, and it costs 36.55 €. The simulator does not count two things that Overlord does. It brings a land of every basic type each time that it enters or attacks, or two with the commander in play. And with impending it can be cast for three mana, as an enchantment that becomes a creature after four turns. It costs 8.24 €.
+
+**8. A Forest, instead of an Island.** The 20 basics are now 12 Forests and 8 Islands. [Test 8.3](../tests/8.3_basic_lands/README.md) plays the deck with the 21 ways of splitting them, and pays every spell with its real cost, colours included. The owner's rule is that plan success decides. If several splits are less than 0.2 points apart, the best one is the one that can pay for a counterspell most often:
+
+| Forests | Islands | Plan success | With cards left | {U}{U} on turn 5 | Counterspells that can be paid |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 | 11 | 83.79 | 66.25 | 95.9 | 98.2 |
+| 10 | 10 | 84.13 | 66.57 | 95.0 | 97.8 |
+| 11 | 9 | 84.36 | 66.79 | 94.0 | 97.4 |
+| **12** | **8** | **84.52** | **66.95** | **92.8** | **96.8** |
+| 13 | 7 | 84.58 | 67.03 | 91.4 | 96.2 |
+| 14 | 6 | 84.56 | 67.04 | 89.8 | 95.5 |
+| 15 | 5 | 84.45 | 66.98 | 88.0 | 94.7 |
+| 16 | 4 | 84.28 | 66.88 | 86.0 | 93.8 |
+
+*Here the percentages have two decimals, because the splits are very close. The last column is the mean of the five counterspells of the deck, if all the blue mana of turn 5 is kept for them.*
+
+![Plan success and the counterspells that can be paid on turn 5, for 0 to 20 Forests. The plan hardly changes between 10 and 16 Forests, and it falls at both ends. The counterspells that can be paid go down with each Island that leaves](figures/changes-02-the-basics.png)
+
+*Figure 2. The 21 ways of splitting the 20 basics.*
+
+13 Forests and 7 Islands give the highest plan. 12 and 8 are only 0.06 points below, and they can pay for more counterspells, so they win. 11 and 9, the basics that there were, are 0.20 points below, on the very limit of the tie. So the change is small, and the deck was already almost at its best point. What it adds comes from the commander, which is not in play on turn 3 in 11.1% of the games, instead of 11.3%. What it costs is blue mana: there is {U}{U} on turn 5 in 92.8% of the games, instead of 94.0%.
+
+If any mana paid for any colour, the plan would work in 86.6% of the games. So no other change in the colours of the lands can add more than 2.1 points. The first of the [next decisions](#the-next-decisions) is another way to win a part of them, and the best split depends on it.
 
 **The three Others that revision 1 left open.** An *Other* is a card that is not a land, a ramp piece, a Bomb or a draw card. Three more of them had to leave, and the owner has chosen which:
 
@@ -63,55 +90,54 @@ To the simulator all the Others are the same card, so this choice does not chang
 
 ### The deck before and after
 
-|  | Revision 1 | Revision 1, new mulligan rule | **Revision 2** |
-| --- | ---: | ---: | ---: |
-| Lands | 38 | 38 | 39 |
-| Bombs | 23 | 23 | 22 |
-| **Plan success** | 81.5 | 83.1 | **84.8** |
-| **With cards left** | 65.9 | 65.9 | **66.1** |
-| No commander on turn 3 | 14.1 | 12.2 | 10.6 |
-| No Bomb on turn 4 | 2.2 | 2.4 | 2.8 |
-| No mana for the Bomb | 2.2 | 2.3 | 1.8 |
-| The plan by turn 5 | 94.5 | 94.1 | 94.5 |
-| A second Bomb by turn 6 | 84.4 | 83.7 | 83.4 |
-| Three or more lands to spare on turn 4 | 3.0 | 2.8 | 3.2 |
+|  | Revision 1 | Revision 1, new mulligan rule | Revision 2, 30 December | **Revision 2, now** |
+| --- | ---: | ---: | ---: | ---: |
+| Lands | 38 | 38 | 39 | 38 |
+| Bombs | 23 | 23 | 22 | 23 |
+| **Plan success** | 81.5 | 83.1 | 84.8 | **84.5** |
+| **With cards left** | 65.9 | 65.9 | 66.1 | **67.0** |
+| No commander on turn 3 | 14.1 | 12.2 | 10.6 | 11.1 |
+| No Bomb on turn 4 | 2.2 | 2.4 | 2.8 | 2.4 |
+| No mana for the Bomb | 2.2 | 2.3 | 1.8 | 2.0 |
+| The plan by turn 5 | 94.5 | 94.1 | 94.5 | 94.6 |
+| A second Bomb by turn 6 | 84.4 | 83.7 | 83.4 | 84.7 |
+| Three or more lands to spare on turn 4 | 3.0 | 2.8 | 3.2 | 2.7 |
 
-*The first two rows are numbers of cards, and the others are percentages of the games. Both decks have 13 ramp pieces, 5 draw cards and 23 Others. Three cards have two types, and count twice.*
+*The first two rows are numbers of cards, and the others are percentages of the games. All of them have 13 ramp pieces, 5 draw cards and 23 Others. Three cards have two types, and count twice.*
+
+## What the owner has answered
+
+The list of 30 December left six questions. On 31 December the owner answered five of them:
+
+- **The 39th land does not stay.** It is change 7.
+- **There are no more spell-lands for now.** They are spells with a land on the other face, and the deck has Sink into Stupor and Bridgeworks Battle. A third one, Disciple of Freyalise in the place of an Island, would leave the plan as it is, and add 1.4 points with cards left.
+- **Sicarian Infiltrator stays.** It draws cards, which matters later in the game. On turn 4 it is not bad either: it makes some blockers, and refills the hand. The simulator only sees its cost, and with Tyranid Invasion in its place the two percentages would gain 0.3 points.
+- **The owner evaluates the Others.** Each one does something that the simulator does not know, and what matters is what they do in the middle and at the end of the game.
+- **Elder Gargaroth and the cards with myriad put much less pressure than the ranking says.** They have no impact when they enter, only when they attack. Elder Gargaroth is versatile, though. The nine of them are apart from the main list of Bombs, as before. Scion of Calamity also has myriad, but it is 20th in that list, because the owner accepted it before. It is not in the deck.
+
+The sixth one, the board wipes, is still open.
 
 ## The next decisions
 
-Revision 2 leaves six questions for the owner. When one of them is decided, it moves to the list of changes, with the numbers of the deck after it.
+Revision 2 leaves three questions for the owner. When one of them is decided, it moves to the list of changes, with the numbers of the deck after it.
 
-**The numbers favour two changes together:** Disciple of Freyalise in the place of an Island, and Tyranid Invasion in the place of Sicarian Infiltrator. The plan would work in 85.2% of the games, and 68.0% would have cards left. The deck would still have 39 lands, no Other would leave, and the two cards cost 3.60 €. If the cards left matter more than the plan, the first three decisions together give 84.9% and 68.6%, with 38 lands.
-
-1. **Does the 39th land stay?** With Tyranid Invasion in the place of an Island, the plan loses 0.1 points, and success with cards left gains 1.0. Tyranid Invasion is the best Bomb of four mana that is not in the deck, 22nd in the ranking with 17.6 points, without counting The Theorist, Jace Beleren, which costs 36.55 €. The owner finds it only fine, and Inscription of Insight, which is 28th, good. To the simulator, the two are practically the same.
-2. **Does a third spell-land come in?** Sink into Stupor and Bridgeworks Battle are spells with a land on the other face, and there could be another one. Disciple of Freyalise in the place of an Island leaves the plan practically the same, and adds 1.6 points with cards left. As a land, it costs 3 life to enter untapped. Sea Gate Restoration gives almost as much, 84.7% and 67.5%, but it costs 27.38 €. The owner thinks that both can be useful.
-3. **Does Sicarian Infiltrator stay?** It is the lowest Bomb of the deck, 110th in the ranking with 6.7 points. Tyranid Invasion in its place costs one mana less, and adds 0.3 points to both percentages. If an Island leaves for a Bomb too, the deck needs two of them, and the other one could be Inscription of Insight.
-4. **Which Other could leave next?** Any land, ramp piece, Bomb or draw card in the place of an Other adds between 0.6 and 1.1 points of plan success. The simulator does not know what each Other does, so only the owner can say which of the 23 is worth the least at the table. [Section 8](test-results.md#the-others) of *Tests and results* has them all. The two cards in reserve are part of this question. Utopia Sprawl only helps the plan if an Other leaves for it, and it takes away 0.5 points with cards left. Up the Beanstalk is an Other itself. It draws a card for each spell with a mana value of 5 or more, and revision 2 has 21 of them.
-5. **How often does a board wipe come before turn 6?** The ramp ranking assumes one in half of the games. In revision 2, five ramp pieces die in a wipe: Birds of Paradise, Fanatic of Rhonas, Ilysian Caryatid, Tangled Florahedron and Twitching Doll. In that ranking, Shared Roots, which finds a land for two mana, beats Fanatic of Rhonas if there is a wipe in more than 56% of the games, Ilysian Caryatid in more than 63%, and Twitching Doll in more than 80%. Birds of Paradise is always better.
-6. **Which other cards count as Bombs?** The ranking keeps nine cards apart until the owner decides: eight with myriad or a similar ability, and Elder Gargaroth. The best three are Broodbirth Viper, with 16.3 points, Giant Space Amoeba, with 15.7, and Elder Gargaroth, with 15.3. They cost five mana, like Sicarian Infiltrator. In its place they would put more on the table, but they would not help the plan.
-
-**The basics are not in this list.** With a Forest in the place of an Island, the two percentages gain 0.2 points. But the best lands, and the best numbers of Forests and Islands, need a test of their own, which the owner has left for later. It is one of the questions for new tests in [section 9](test-results.md#9-what-is-still-open) of *Tests and results*.
+1. **Should a hand of seven cards also need a land that makes green?** The mulligan rule counts lands, ramp pieces and Bombs, but it does not look at colours. In 2.2% of the games, the hand that is kept has seven cards and no land that makes green, for example two Islands, a ramp piece and a Bomb. If those hands went back too, the plan would gain 0.4 points without changing a card, and success with cards left would be the same. The basics depend on this answer. With that rule the deck could do with fewer Forests, and the owner's rule for the basics would choose 10 Forests and 10 Islands: 84.8% and 66.6%, with {U}{U} on turn 5 in 94.9% of the games. The 11 and 9 that there were would give 84.9%, as much as 12 and 8.
+2. **Does Crashing Drawbridge come in, and which card leaves?** For the owner, the great difficulty of this deck is to attack with haste, because it is not in its colours. Concordant Crossroads and Crashing Drawbridge are the only two cards that the owner has found. With both, at least one is among the first twelve cards, the ones seen by turn 5, in 23% of the games. With only one of them, it is 12%. To the simulator, Crashing Drawbridge is one more Other. In the place of another Other, nothing changes. In the place of a draw card the plan loses 0.6 points, in the place of a Bomb 0.9, and in the place of a ramp piece 1.1. An Other that is worth little at the table could also leave for a Bomb of four mana, a ramp piece or a draw card, and then the plan would gain between 0.6 and 1.0 points. Utopia Sprawl and Up the Beanstalk are still in reserve.
+3. **How often does a board wipe come before turn 6?** The ramp ranking assumes one in half of the games. In revision 2, five ramp pieces die in a wipe: Birds of Paradise, Fanatic of Rhonas, Ilysian Caryatid, Tangled Florahedron and Twitching Doll. In that ranking, Shared Roots, which finds a land for two mana, beats Fanatic of Rhonas if there is a wipe in more than 56% of the games, Ilysian Caryatid in more than 63%, and Twitching Doll in more than 80%. Birds of Paradise is always better.
 
 ### What each decision would change
 
-Each row is revision 2 with one change, or with several. Decisions 5 and 6 are not here, because they do not move a card on their own:
+Each row is revision 2 with one change. Decision 3 is not here, because it does not move a card on its own:
 
-| Comes in | Leaves | Decision | Lands | Plan success | With cards left | Price (€) |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| *Revision 2* |  |  | 39 | *84.8* | *66.1* |  |
-| Tyranid Invasion | Island | 1 | 38 | 84.7 | 67.1 | 0.38 |
-| Disciple of Freyalise | Island | 2 | 39 | 84.9 | 67.7 | 3.22 |
-| Tyranid Invasion | Sicarian Infiltrator | 3 | 39 | 85.1 | 66.4 | 0.38 |
-| Tyranid Invasion, Inscription of Insight | Island, Sicarian Infiltrator | 1 and 3 | 38 | 85.0 | 67.3 | 0.56 |
-| Disciple of Freyalise, Tyranid Invasion | Island, Forest | 1 and 2 | 38 | 84.6 | 68.4 | 3.60 |
-| **Disciple of Freyalise, Tyranid Invasion** | **Island, Sicarian Infiltrator** | 2 and 3 | 39 | **85.2** | **68.0** | 3.60 |
-| Disciple of Freyalise, Tyranid Invasion, Inscription of Insight | Island, Forest, Sicarian Infiltrator | 1, 2 and 3 | 38 | 84.9 | 68.6 | 3.78 |
-| Forest | *An Other* | 4 | 40 | 85.9 | 65.8 |  |
-| Disciple of Freyalise | *An Other* | 2 and 4 | 40 | 85.8 | 67.3 | 3.22 |
-| Tyranid Invasion | *An Other* | 4 | 39 | 85.6 | 66.7 | 0.38 |
-| Utopia Sprawl | *An Other* | 4 | 39 | 85.5 | 65.6 | 1.44 |
-
-![The same changes, with plan success on one axis and success with cards left on the other. With Disciple of Freyalise and Tyranid Invasion in the places of an Island and Sicarian Infiltrator, both are better](figures/changes-02-the-next-decisions.png)
-
-*Figure 2. The same changes. The dashed lines are revision 2: above them and to their right, both percentages are better.*
+| Comes in | Leaves | Decision | Plan success | With cards left | Price (€) |
+| --- | --- | --- | ---: | ---: | ---: |
+| *Revision 2, now* |  |  | *84.5* | *67.0* |  |
+| *A mulligan* | *Seven cards with no green land* | 1 | 84.9 | 66.9 |  |
+| Tyranid Invasion | *An Other* | 2 | 85.3 | 67.5 | 0.38 |
+| Shared Roots | *An Other* | 2 | 85.5 | 66.9 | 0.31 |
+| Utopia Sprawl | *An Other* | 2 | 85.4 | 66.7 | 1.44 |
+| Abundant Harvest | *An Other* | 2 | 85.1 | 67.0 | 0.06 |
+| Crashing Drawbridge | *An Other* | 2 | 84.5 | 67.0 | 0.83 |
+| Crashing Drawbridge | *A Bomb of four mana* | 2 | 83.6 | 66.3 |  |
+| Crashing Drawbridge | *A draw card* | 2 | 83.9 | 66.7 |  |
+| Crashing Drawbridge | *A ramp piece of two mana* | 2 | 83.5 | 66.9 |  |

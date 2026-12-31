@@ -4,9 +4,9 @@
 
 **Question.** Each step of the study starts with the deck of the one before. How good is the deck after each step, what is one more card of each type worth, what does each of the 17 changes add, and what happens if something is done differently?
 
-**Test.** One program has all the steps. The deck starts as it is today, and each step changes the mulligan rule or some cards and leaves the deck for the next one. The last one is revision 2, the list that the owner decided on 30 December 2026 (`data/revision-2.txt`). All the versions play the same 2 million games.
+**Test.** One program has all the steps. The deck starts as it is today, and each step changes the mulligan rule or some cards and leaves the deck for the next one. The last one is revision 2, the list that the owner decided on 30 December 2026. Two cards have changed since then, and only [the last two parts](#from-revision-1-to-revision-2) play them. All the versions play the same 2 million games.
 
-The games are those of [Test 5.1](../5.1_ramp_ranking/README.md) (`pieces.py`), because the main simulator does not play some of the cards: the spells with a land on the other face, and in the comparisons, Search for Tomorrow and Utopia Sprawl. The part `check` tests two things. The 17 changes give the list of revision 2, and for the decks without those cards, both programs play the same games, one by one.
+The games are those of [Test 5.1](../5.1_ramp_ranking/README.md) (`pieces.py`), because the main simulator does not play some of the cards: the spells with a land on the other face, and in the comparisons, Search for Tomorrow and Utopia Sprawl. The part `check` tests two things. The 17 changes and the two that came later give the list of `data/revision-2.txt`, and for the decks without those cards, both programs play the same games, one by one.
 
 From step 2 on, the mulligan rule is the one that the owner uses. It is the rule of [Test 2.1](../2.1_deck_optimization/README.md), but a hand of six cards always needs two lands and a ramp piece.
 
@@ -139,7 +139,7 @@ The points that each one adds, as the first change and as the last one:
 
 ## Revision 2, card by card
 
-These are the 99 cards. The new ones are in bold:
+These are the 99 cards of 30 December. The new ones are in bold. Since then, Overlord of the Hauntwoods and one more Forest have come in for two Islands:
 
 | Type | Cards |
 | --- | --- |
@@ -273,7 +273,7 @@ In revision 2:
 
 ## From revision 1 to revision 2
 
-Revision 2 has another mulligan rule and five other cards. This plays them one after another. The reasons are in [their own document](../../manuals/revision-2-changes.md), which is updated each time that revision 2 changes:
+On 30 December, revision 2 had another mulligan rule and five other cards. This plays them one after another. The last two rows are the changes since then. The owner put Overlord of the Hauntwoods in the place of an Island, and [Test 8.3](../8.3_basic_lands/README.md) chose the numbers of Forests and Islands. The reasons are in [their own document](../../manuals/revision-2-changes.md), which is updated each time that revision 2 changes:
 
 | The deck of the row above, with... | Plan success | With cards left | Commander on turn 3 | Plan by turn 5 | Second Bomb by turn 6 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -284,29 +284,28 @@ Revision 2 has another mulligan rule and five other cards. This plays them one a
 | Springleaf Parade, instead of Hornet Queen | 84.7 | 67.1 | 88.7 | 94.6 | 84.8 |
 | Garruk, Curse Breaker, instead of Deep Forest Hermit | 84.7 | 67.1 | 88.7 | 94.6 | 84.8 |
 | Island, instead of Tyranid Invasion | 84.8 | 66.1 | 89.4 | 94.5 | 83.4 |
+| Overlord of the Hauntwoods, instead of Island | 84.4 | 66.8 | 88.7 | 94.5 | 84.6 |
+| Forest, instead of Island | 84.5 | 67.0 | 88.9 | 94.6 | 84.7 |
 
 Garruk, Curse Breaker and Deep Forest Hermit both cost 5, so the simulator sees no difference. The three Others that revision 1 did not choose are here the ones that the owner has taken out.
 
 ## The next decisions
 
-What the owner still has to decide, one by one and together. The questions are in [the same document](../../manuals/revision-2-changes.md#the-next-decisions):
+What the owner still has to decide, on revision 2 as it is now. The questions are in [the same document](../../manuals/revision-2-changes.md#the-next-decisions). An Other in the place of another card is Crashing Drawbridge, which the owner is considering. The last two rows are already answered: there are no more spell-lands for now, and Sicarian Infiltrator stays:
 
 | Revision 2, with... | Plan success | With cards left | Commander on turn 3 | Plan by turn 5 | Second Bomb by turn 6 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| *Revision 2* | 84.8 | 66.1 | 89.4 | 94.5 | 83.4 |
-| Tyranid Invasion instead of an Island | 84.7 | 67.1 | 88.7 | 94.6 | 84.8 |
-| Disciple of Freyalise instead of an Island | 84.9 | 67.7 | 89.5 | 94.6 | 83.6 |
-| Disciple of Freyalise instead of a Forest | 84.7 | 67.5 | 89.3 | 94.5 | 83.4 |
-| Tyranid Invasion instead of Sicarian Infiltrator | 85.1 | 66.4 | 89.4 | 94.6 | 83.6 |
-| Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of Sicarian Infiltrator | 85.2 | 68.0 | 89.5 | 94.7 | 83.7 |
-| Disciple of Freyalise instead of an Island, and Tyranid Invasion instead of a Forest | 84.6 | 68.4 | 88.7 | 94.6 | 84.7 |
-| Tyranid Invasion instead of an Island, and Inscription of Insight instead of Sicarian Infiltrator | 85.0 | 67.3 | 88.7 | 94.7 | 85.0 |
-| Disciple of Freyalise instead of an Island, Tyranid Invasion instead of a Forest, and Inscription of Insight instead of Sicarian Infiltrator | 84.9 | 68.6 | 88.7 | 94.7 | 84.9 |
-| Disciple of Freyalise instead of an Other | 85.8 | 67.3 | 90.2 | 95.0 | 84.1 |
-| Tyranid Invasion instead of an Other | 85.6 | 66.7 | 89.4 | 95.0 | 85.4 |
-| Forest instead of an Other | 85.9 | 65.8 | 90.2 | 95.0 | 84.2 |
-| Utopia Sprawl instead of an Other | 85.5 | 65.6 | 89.7 | 94.8 | 84.0 |
-| Abundant Harvest instead of an Other | 85.4 | 66.1 | 89.8 | 94.9 | 84.3 |
+| *Revision 2* | 84.5 | 67.0 | 88.9 | 94.6 | 84.7 |
+| 7 cards also need a land that makes green | 84.9 | 66.9 | 89.4 | 94.9 | 84.9 |
+| Tyranid Invasion instead of an Other | 85.3 | 67.5 | 88.9 | 95.1 | 86.5 |
+| Shared Roots instead of an Other | 85.5 | 66.9 | 89.8 | 95.1 | 85.5 |
+| Utopia Sprawl instead of an Other | 85.4 | 66.7 | 89.5 | 95.0 | 85.3 |
+| Abundant Harvest instead of an Other | 85.1 | 67.0 | 89.3 | 95.0 | 85.6 |
+| An Other instead of a Bomb | 83.6 | 66.3 | 88.9 | 94.1 | 82.8 |
+| An Other instead of a draw card | 83.9 | 66.7 | 88.5 | 94.2 | 83.7 |
+| An Other instead of a ramp piece | 83.5 | 66.9 | 88.0 | 94.2 | 84.0 |
+| Disciple of Freyalise instead of an Island | 84.5 | 68.4 | 88.9 | 94.7 | 84.8 |
+| Tyranid Invasion instead of Sicarian Infiltrator | 84.8 | 67.2 | 88.9 | 94.7 | 84.9 |
 
 **Conclusion**
 

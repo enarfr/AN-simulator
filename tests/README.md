@@ -2,7 +2,7 @@
 
 All the tests of the deck, in the order of a game. The number of a test is its step and its place in it. Each step starts with the deck of the one before, changes it, and leaves it for the next one. [Tests and results](../manuals/test-results.md) tells the whole study with its figures, and each folder has the details of its test.
 
-*Plan* is how often the commander and a Bomb are in play by turn 4. *With cards left* also asks for three or more useful cards in hand. Both are the ones of the deck after the step. The last one is [revision 2](../manuals/test-results.md#8-revision-2), the list that the owner has decided.
+*Plan* is how often the commander and a Bomb are in play by turn 4. *With cards left* also asks for three or more useful cards in hand. Both are the ones of the deck after the step. Step 8 is [revision 2](../manuals/test-results.md#8-revision-2), the list that the owner decided on 30 December 2026, and the last row is that list with the [changes made since then](../manuals/revision-2-changes.md).
 
 | Step | Plan | With cards left | Tests that decide | Tests that support |
 | --- | ---: | ---: | --- | --- |
@@ -14,6 +14,7 @@ All the tests of the deck, in the order of a game. The number of a test is its s
 | 6. Turn 4: the Bombs | 81.3 | 63.6 | [6.1 Ranking of Bombs](6.1_bomb_ranking/README.md) · [6.2 Expensive cards](6.2_expensive_cards/README.md) | [6.3 The curve](6.3_mana_curve/README.md) |
 | 7. Turns 5 to 7: the answers | 83.5 | 66.1 | [7.1 How many answers](7.1_templates/README.md) | [7.2 What takes their places](7.2_interaction_swaps/README.md) · [7.3 Cards with two jobs](7.3_overlap_cards/README.md) |
 | 8. Revision 2 of the deck | 84.8 | 66.1 | [8.1 One more card of each type](8.1_deck_changes/README.md) · [8.2 Spells that are also lands](8.2_new_categories/README.md) | |
+| 8. Revision 2, as it is now | 84.5 | 67.0 | [8.3 Forests and Islands](8.3_basic_lands/README.md) | |
 
 There are two more folders. [run_time](run_time/README.md) measures how fast the simulator is, and checks that its games do not change. [earlier_versions](earlier_versions/README.md) has the first tests, which used a simpler simulator.
 
@@ -25,14 +26,14 @@ From the main folder of the repository, with the environment of the [README](../
 python tests/3.2_land_count/run.py
 ```
 
-Each program writes its results next to it. Test 2.1 is a notebook. Some tests share code: 5.1 plays the games of the steps (`pieces.py`), 8.1 has the changes of each step, and 5.2 plays until turn 8 (`late_game.py`).
+Each program writes its results next to it. Test 2.1 is a notebook. Some tests share code: 5.1 plays the games of the steps (`pieces.py`), 8.1 has the changes of each step, which 8.3 also uses, and 5.2 plays until turn 8 (`late_game.py`).
 
 ## Add a test
 
 1. Look for the step where its answer could change something. That is the first number.
 2. Take the next free place in that step, and a short name for the question: `4.4_card_name`.
 3. Leave in the folder the program, its results and a `README.md` with the question, the test, the result, the conclusion and the limits.
-4. Add it to the table above, and to its step in [Tests and results](../manuals/test-results.md). If it changes the deck, the steps after it have to be played again with `tests/8.1_deck_changes/run.py`. If only some cards of revision 2 change, they go to [From revision 1 to revision 2](../manuals/revision-2-changes.md), and to the parts `revisions` and `decisions` of that program. When the whole list changes, the documents of the one before are kept in [revisions](../revisions/README.md) first.
+4. Add it to the table above, and to its step in [Tests and results](../manuals/test-results.md). If it changes the deck, the steps after it have to be played again with `tests/8.1_deck_changes/run.py`. If only some cards of revision 2 change, they go to [From revision 1 to revision 2](../manuals/revision-2-changes.md), to `data/revision-2.txt`, and to `SINCE` and the parts `revisions` and `decisions` of that program. When the whole list changes, the documents of the one before are kept in [revisions](../revisions/README.md) first.
 
 ## The names until 28 December 2026
 

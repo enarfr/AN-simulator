@@ -57,6 +57,31 @@ minute where it is said.
   the settings of the player, and it gives what is said around each minute, to check a finished file.
 - The simulator, the deck and the tests do not change.
 
+## Two changes in revision 2: Overlord of the Hauntwoods, and the basics (2026-12-31)
+
+Revision 2 has two new cards since 30 December, and both take the place of an Island. They are changes 7 and 8 of
+[From revision 1 to revision 2](manuals/revision-2-changes.md).
+
+| | Lands | Forests / Islands | Bombs | Plan success / with cards left |
+|---|---|---|---|---|
+| Revision 2, 30 December | 39 | 11 / 10 | 22 | 84.8 / 66.1 |
+| With Overlord of the Hauntwoods | 38 | 11 / 9 | 23 | 84.4 / 66.8 |
+| **With one more Forest** | **38** | **12 / 8** | **23** | **84.5 / 67.0** |
+
+- **Overlord of the Hauntwoods** is a decision of the owner. The plan loses 0.4 points, and success with cards left gains 0.7.
+- **Test 8.3**, new, plays the deck with the 21 ways of splitting its 20 basics, and pays every spell with its real cost, colours included.
+  13 Forests give the highest plan, and 12 are 0.06 points below and can pay for more counterspells. The 11 that there were are 0.20 below, on the
+  very limit of what the owner takes as a tie.
+- **The mulligan can give more than the basics.** If a hand of seven cards also needs a land that makes green, the plan gains 0.4 points. Then
+  10 Forests and 10 Islands would be the best split. It is the first of the three questions that are open.
+- **The owner's answers** to five of the six questions of 30 December are in the same document: no more spell-lands for now, Sicarian
+  Infiltrator stays, and the Others are for the owner to evaluate.
+- **Test 8.1** plays the two changes in its part `revisions`, and the open questions in `decisions`. The rows of the other parts do not change.
+  Its decks can now lose the same card more than once.
+- **`pieces.py`** counts the blue mana of turn 5. The games do not change.
+- **Data**: `data/revision-2.txt` is the list as it is now, and `data/candidates.txt` has Overlord of the Hauntwoods.
+- *Tests and results* still describes the list of 30 December, and it says so.
+
 ## From revision 1 to revision 2 (2026-12-31)
 
 A new document, [From revision 1 to revision 2](manuals/revision-2-changes.md), has only what is different between the last deck of

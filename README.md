@@ -26,7 +26,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
 
 *Tests and results* and the *Simulation manual* are the main ones, and each can be read without the other.
-The first one starts with a summary of revision 2 of the deck, the list that the owner has decided.
+The first one starts with a summary of revision 2 of the deck, the list that the owner decided on 30 December 2026.
 *From revision 1 to revision 2* is short, and it is updated each time that revision 2 changes. After a change
 in them, `python manuals/figures/make_figures.py` draws their figures again, and `python manuals/make_pdf.py`
 makes the four PDFs.
@@ -65,8 +65,8 @@ makes the four PDFs.
 
 - `data/decklist.txt`: mainboard with its Moxfield tags (`1 Sol Ring #Ramp`)
 - `data/deck_cards.json`: the same cards with their Scryfall data and category
-- `data/revision-2.txt`: revision 2 of the deck, the list that the owner has decided. The tests start from
-  `data/decklist.txt`, the deck before its 17 changes
+- `data/revision-2.txt`: revision 2 of the deck as it is now, the list of the owner with the changes made since
+  30 December 2026. The tests start from `data/decklist.txt`, the deck before all of them
 - After editing the decklist, run `python -m lib.cards` to rebuild the JSON (add
   `--refresh` to download the card data again). It queries the Scryfall API, which needs no account or key
 
