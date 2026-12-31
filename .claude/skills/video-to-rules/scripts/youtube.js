@@ -40,7 +40,7 @@ window.v2r = (() => {
     };
   }
 
-  async function transcript(page = 0) {      // about 20 minutes of speech in each page
+  async function spoken() {                  // the whole transcript, as lines like '1:49 text'
     const lines = () => [...document.querySelectorAll('ytd-transcript-segment-renderer, transcript-segment-view-model')];
     if (!lines().length) document.querySelectorAll('video').forEach(v => v.pause());
     for (let i = 0; i < 8 && !lines().length; i++) {
@@ -49,16 +49,28 @@ window.v2r = (() => {
       document.querySelector('ytd-video-description-transcript-section-renderer button')?.click();
       await wait(1500);
     }
-    const text = lines().map(e => {
+    return lines().map(e => {
       const l = e.innerText.split('\n').map(x => x.trim()).filter(Boolean);
       return l[0] + ' ' + l.at(-1).replace(/\s+/g, ' ');
     });
-    if (!text.length) return 'NO TRANSCRIPT: this tab has to be in front (now it is ' + document.visibilityState + ')';
-    const all = pieces(text);
+  }
+
+  const none = () => 'NO TRANSCRIPT: this tab has to be in front (now it is ' + document.visibilityState + ')';
+
+  async function transcript(page = 0) {      // about 20 minutes of speech in each page
+    const text = await spoken(), all = pieces(text);
+    if (!text.length) return none();
     return {
       lines: text.length, last: text.at(-1).split(' ')[0], of: clock(length()), page, pages: Math.ceil(all.length / 20),
       text: all.slice(page * 20, (page + 1) * 20),
     };
+  }
+
+  // What is said around some moments, in seconds, to check a finished file against the video.
+  async function near(...times) {
+    const text = await spoken(), at = l => l.split(' ')[0].split(':').reduce((s, x) => 60 * s + +x, 0);
+    if (!text.length) return none();
+    return pieces(times.flatMap(t => ['--- ' + clock(t), ...text.filter(l => at(l) > t - 8 && at(l) < t + 22)]));
   }
 
   // --- Moving through the video ---------------------------------------------------------
@@ -270,7 +282,7 @@ window.v2r = (() => {
     return { ...state, of: length(), slides: slides.length, ad: !!ad() };
   }
 
-  return { details, transcript, scan, ready: wait4scan, listen, captions: wait4captions, sheet, show, close, state };
+  return { details, transcript, near, scan, ready: wait4scan, listen, captions: wait4captions, sheet, show, close, state };
 })();
   sessionStorage.setItem('v2r', `(${install})()`);   // to reload it in the next video of this tab
 })();
