@@ -7,7 +7,7 @@ published: 2026-03-26
 duration: 22:38
 read: 2026-12-23
 deck: f23f7eaf
-report: 4441c422
+report: 9d4bd63a
 topics: ramp, draw, lands, mana curve, template
 cards:
 - Divination

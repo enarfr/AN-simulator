@@ -7,7 +7,7 @@ published: 2026-03-12
 duration: 24:32
 read: 2026-12-23
 deck: f23f7eaf
-report: 4441c422
+report: 9d4bd63a
 topics: mana curve, commander cost
 cards:
 - Meren of Clan Nel Toth
@@ -15,6 +15,10 @@ cards:
 - Rhystic Study
 - Adrix and Nev, Twincasters
 - Gruff Triplets
+- Ezuri's Predation
+- Rampaging Baloths
+- Avenger of Zendikar
+- Hornet Queen
 ---
 
 # Why Your Commander is Breaking Your Mana Curve
@@ -97,4 +101,4 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 | RL-CURVE-2 and 3 | It has 25 cards of 5 mana or more where the table has 7. In Karsten's model this is better than the table, both in games of 7 turns and in games of 10. In short games, four of the most expensive cards could cost less, for a gain of 0.9%. In long games the change makes it worse |
 | RL-CURVE-4 | Adrix and Nev, Twincasters needs nothing before it, except mana. It needs token makers *after* it. That is why the deck can do with few cards of 3 mana: turn 2 is for ramp and turn 3 for the commander |
 
-**So the curve does not say which cards to cut.** What the expensive cards do, and whether they arrive in time, matters more. The games are decided on turn 6 or 7. By turn 7 there has been mana for a card of 6 in 81% of games, for one of 7 in 57% and for one of 8 in 34% ([6.2_expensive_cards](../../tests/6.2_expensive_cards/README.md)). The owner keeps those that finish the game or fill the board. Of the other two, the study takes out Gruff Triplets.
+**So the curve does not say which cards to cut.** What the expensive cards do, and whether they arrive in time, matters more. The games are decided on turn 6 or 7. By turn 7 there has been mana for a card of 6 in 81% of games, for one of 7 in 57% and for one of 8 in 34% ([6.2_expensive_cards](../../tests/6.2_expensive_cards/README.md)). In revision 2 of the deck, the owner keeps the four that finish the game and Ezuri's Predation. Gruff Triplets, Rampaging Baloths, Avenger of Zendikar and Hornet Queen leave.

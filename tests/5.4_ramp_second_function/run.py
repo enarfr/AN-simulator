@@ -2,9 +2,9 @@
 
     python tests/5.4_ramp_second_function/run.py [ranking] [decks]
 
-It writes ranking.csv and decks.csv here. The games are those of tests/5.1_ramp_ranking/pieces.py, now in the deck that the
-study proposes (tests/8.1_deck_changes). Every piece takes the place of Shared Roots, and is compared with a card that does
-nothing in the same games. The impact has two parts, in the same unit:
+It writes ranking.csv and decks.csv here. The games are those of tests/5.1_ramp_ranking/pieces.py, now with revision 2 of the deck
+(tests/8.1_deck_changes). Every piece takes the place of Fanatic of Rhonas, and is compared with a card that does nothing in the
+same games. The impact has two parts, in the same unit:
 
     speed      the pressure of tests/5.1_ramp_ranking: mana of each threat that is cast x the attacks that it still has
     creatures  each creature that the piece leaves in play counts as half a mana of threat, x the same attacks: a Bomb gives
@@ -27,22 +27,16 @@ from pieces import BODIES, BODY, NO_MANA, PIECES, QUIET, ROLES, TOKEN, WIPE_5, _
 spec = importlib.util.spec_from_file_location("deck_changes", TESTS / "8.1_deck_changes" / "run.py")
 changes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(changes)
-# The deck that the study proposed on 28 December, with 36 lands. This test then left Twitching Doll in it, instead of Shared Roots
-FINAL = changes.until(7) | {"Fanatic of Rhonas": "Shared Roots", "Twitching Doll": "The Earth King"}
-GENERIC, RULE = changes.GENERIC, changes.NEW_RULE
+FINAL, GENERIC, RULE = changes.FINAL, changes.GENERIC, changes.NEW_RULE              # revision 2, with the mulligan rule that the owner uses
 
-N, SEED, WORTH, SLOT = 600_000, 2026, 0.5, "Fanatic of Rhonas"       # the place of Shared Roots in the proposed deck
+N, SEED, WORTH, SLOT = 600_000, 2026, 0.5, "Fanatic of Rhonas"       # the place where each piece is measured
 OUT = {"Sol Ring", "Khalni Heart Expedition", "Embodiment of Spring", "Neverwinter Dryad", "Dawntreader Elk", "Arcane Signet",
        "Joraga Treespeaker", "Font of Fertility", "Diligent Farmhand", "Bloom Tender", "Delighted Halfling", "Sidequest: Raise a Chocobo"}
 ALL = [p for p in PIECES if p not in OUT]
 
 
-# pieces.py only knows one copy of these two, and the proposed deck already has it: they are measured in their own place
-OWN = {"Search for Tomorrow": "Planar Genesis", "Utopia Sprawl": "Growth Spiral"}
-
-
 def deck(new, counts=True):
-    """The proposed deck with other changes: the card of today's deck that leaves, and the one that takes its place."""
+    """Revision 2 with other changes: the card of today's deck that leaves, and the one that takes its place."""
     now = FINAL | new
     ramp = {old: p for old, p in now.items() if p in PIECES or p is None}
     rest = {old: GENERIC.get(p, p) for old, p in now.items() if old not in ramp}
@@ -63,9 +57,7 @@ def ranking():
         for p in ALL:
             same = repr((PIECES[p], special(p), ROLES.get(p), BODY.get(p), TOKEN.get(p)))
             if same not in done:
-                old = OWN.get(p, SLOT)
-                blank = nothing if old == SLOT else games({old: None}, scene)
-                ways = [games({old: p}, scene, c) - blank for c in ((True, False) if len(PIECES[p]) > 2 or ROLES.get(p) in NO_MANA else (True,))]
+                ways = [games({SLOT: p}, scene, c) - nothing for c in ((True, False) if len(PIECES[p]) > 2 or ROLES.get(p) in NO_MANA else (True,))]
                 best = max(ways, key=lambda x: x[:, 0].mean() + WORTH * x[:, 4].mean())
                 done[same] = best.mean(axis=0), (best[:, 0] + WORTH * best[:, 4]).std() / N ** 0.5
             found[name, p] = done[same]
@@ -84,25 +76,13 @@ def ranking():
     write("ranking.csv", sorted(rows, key=lambda r: -r["impact"]))
 
 
-# What enters in the proposed deck, by the card of today's deck that is in its place
-SHARED, RAMPANT, ELDER, FERTILE, FAR = SLOT, "Rampant Growth", "Sakura-Tribe Elder", "Fertile Ground", "Farseek"
-FIRST_YEAR, DOLL, CUB, WILDGUIDE = "Studious First-Year", "Twitching Doll", "Badgermole Cub", "Tender Wildguide"
-THREE = {SHARED: DOLL, RAMPANT: FIRST_YEAR, FAR: WILDGUIDE}
-DECKS = {
-    "the proposed deck": {},
-    "Twitching Doll instead of Shared Roots": {SHARED: DOLL},
-    "Studious First-Year instead of Shared Roots": {SHARED: FIRST_YEAR},
-    "Tender Wildguide instead of Shared Roots": {SHARED: WILDGUIDE},
-    "Llanowar Elves instead of Shared Roots": {SHARED: "Llanowar Elves"},
-    "Badgermole Cub instead of Shared Roots": {SHARED: CUB},
-    "two: Twitching Doll and Studious First-Year": {SHARED: DOLL, RAMPANT: FIRST_YEAR},
-    "two: Twitching Doll and Badgermole Cub": {SHARED: DOLL, RAMPANT: CUB},
-    "three: the two and Tender Wildguide": THREE,
-    "four: the three and Badgermole Cub": THREE | {FERTILE: CUB},
-    "14 pieces: Studious First-Year instead of a Bomb": {DOLL: FIRST_YEAR},
-    "14 pieces: Twitching Doll instead of a Bomb": {"Ilysian Caryatid": DOLL},
-    "15 pieces: the two instead of two Bombs": {"Ilysian Caryatid": DOLL, DOLL: FIRST_YEAR},
-}
+# Whole decks, with another piece in the place of Twitching Doll or of Fanatic of Rhonas. The two are here as pieces, to count their creatures
+DOLL = "Twitching Doll"
+STAY = {DOLL: DOLL, SLOT: SLOT}
+DECKS = {"revision 2": STAY} | {
+    f"{new} instead of {old}": STAY | {old: new} for old, pieces_ in (
+        (DOLL, ("Shared Roots", "Tender Wildguide", "Llanowar Elves", "Badgermole Cub", "Studious First-Year")),
+        (SLOT, ("Shared Roots", "Tender Wildguide", "Llanowar Elves", "Badgermole Cub", "Utopia Sprawl"))) for new in pieces_}
 
 
 def decks():

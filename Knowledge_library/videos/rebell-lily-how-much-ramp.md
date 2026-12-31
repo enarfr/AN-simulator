@@ -7,7 +7,7 @@ published: 2025-07-31
 duration: 11:38
 read: 2026-12-22
 deck: f23f7eaf
-report: 4441c422
+report: 9d4bd63a
 topics: ramp, lands, mulligan
 cards:
 - Ad Nauseam
@@ -196,7 +196,7 @@ The deck is the one in `data/decklist.txt` on 22 December 2026: 36 lands and 15 
 | RL-RAMP-4 | The deck has 3 pieces more than the starting point and the same lands. See below |
 | RL-RAMP-5 | Met: 36 lands. The recommended deck (37 lands, 11 ramp) also respects it |
 | RL-RAMP-6 | Does not apply: the commander costs 4 |
-| RL-RAMP-8 | It already has the three green spells. Arcane Signet and Fellwar Stone are out on purpose: the owner wants ramp that brings a land, because of the landfall of Scute Swarm, Rampaging Baloths, Avenger of Zendikar and Lotus Cobra. The report cuts Planar Genesis, Growth Spiral, Lotus Cobra and Explore first (step 1 of section 2), and the ranking of the pieces agrees: they are among the worst, with Fanatic of Rhonas ([5.1_ramp_ranking](../../tests/5.1_ramp_ranking/README.md)). Explore and Growth Spiral need another land in hand. Ilysian Caryatid and Twitching Doll can leave too, because they die in a board wipe. Fertile Ground stays: it brings no land, but it gives as much as Farseek |
+| RL-RAMP-8 | It already has the three green spells. Arcane Signet and Fellwar Stone are out on purpose: the owner wants ramp that brings a land, because of the landfall of Scute Swarm, Rampaging Baloths, Avenger of Zendikar and Lotus Cobra. The report cuts Planar Genesis, Growth Spiral, Lotus Cobra and Explore first (step 1 of section 2), and the ranking of the pieces agrees: they are among the worst, with Fanatic of Rhonas ([5.1_ramp_ranking](../../tests/5.1_ramp_ranking/README.md)). Explore and Growth Spiral need another land in hand. In revision 2 of the deck those four leave. Ilysian Caryatid, Twitching Doll and Fanatic of Rhonas stay, although they die in a board wipe. Fertile Ground stays: it brings no land, but it gives as much as Farseek |
 
 **Does it support playing less ramp?** Not by itself. The number is still the owner's decision (section 6, "What to optimize next"), and there are arguments in both directions:
 

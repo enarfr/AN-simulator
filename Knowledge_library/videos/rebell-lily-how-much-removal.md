@@ -7,7 +7,7 @@ published: 2025-05-08
 duration: 13:05
 read: 2026-12-23
 deck: f23f7eaf
-report: 4441c422
+report: 9d4bd63a
 topics: removal, interaction, board wipes, template
 cards:
 - Ancient Animus

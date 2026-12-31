@@ -7,7 +7,7 @@ published: 2026-07-16
 duration: 8:51
 read: 2026-12-23
 deck: f23f7eaf
-report: 4441c422
+report: 9d4bd63a
 topics: mulligan, consistency, card selection
 cards:
 - Heraldic Banner

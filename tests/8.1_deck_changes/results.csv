@@ -1,157 +1,167 @@
 part,step,deck,plan success,with cards left,commander on turn 3,plan by turn 5,second Bomb by turn 6,fails: no commander on turn 3,fails: no Bomb,fails: no mana for the Bomb,3 or more spare lands on turn 4,cards in the opening hand
-steps,1,today's deck,63.09,45.57,84.09,82.31,58.73,15.9,10.67,10.34,4.18,6.6
-steps,2,the new mulligan,64.32,49.21,79.6,85.22,64.08,20.4,5.67,9.61,2.99,6.55
-steps,3,four lands that enter untapped,68.8,52.97,83.14,87.07,66.03,16.86,5.76,8.58,2.98,6.55
-steps,4,two draw cards,69.38,53.47,83.51,87.52,66.43,16.49,5.72,8.42,2.93,6.55
-steps,5,six ramp pieces become four better ones and two Bombs,74.92,59.82,84.23,90.31,72.82,15.77,4.59,4.73,3.07,6.51
-steps,6,Gruff Triplets and another Other become Bombs of 4,77.62,61.99,84.36,92.17,78.39,15.63,3.27,3.47,3.08,6.53
-steps,7,two answers become Bombs of 4,79.67,63.56,84.47,93.49,82.9,15.52,2.3,2.51,3.09,6.55
-steps,8,two Others become lands,81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
-options,2,"today's hands, with the new order to put cards back",62.65,46.78,82.7,82.11,58.73,17.29,9.7,10.37,3.8,6.59
-options,2,and the new hands of 7 cards,64.91,48.17,81.37,83.79,61.97,18.62,6.36,10.1,2.8,6.38
-options,2,and the new small hands: the whole rule,64.32,49.21,79.6,85.22,64.08,20.4,5.67,9.61,2.99,6.55
-options,2,"the whole rule, but 6 cards are only kept with a ramp piece",64.92,48.87,80.76,84.54,63.23,19.23,5.98,9.87,2.86,6.49
-options,2,"the whole rule, and 7 cards also need a land that makes green",65.06,49.36,80.74,86.03,64.59,19.26,5.93,9.76,3.05,6.5
-options,3,only Littjara Mirrorlake -> Willowrush Verge,65.84,50.46,80.79,85.8,64.68,19.2,5.7,9.25,2.99,6.55
-options,3,only Mosswort Bridge -> Waterlogged Grove,65.61,50.25,80.52,85.59,64.46,19.47,5.69,9.23,2.99,6.55
-options,3,only Myriad Landscape -> Barkchannel Pathway,66.09,50.69,81.07,85.99,64.85,18.93,5.71,9.27,2.99,6.55
-options,3,only Island -> Misty Rainforest,64.73,49.57,80.05,85.63,64.52,19.94,5.68,9.65,2.97,6.55
-options,3,only the three that always enter tapped -> two Forests and an Island,67.77,52.1,82.09,86.17,65.04,17.91,5.73,8.6,2.99,6.55
-options,3,"the four, and a Forest instead of one of the Others",70.46,53.36,84.3,88.07,67.35,15.7,5.7,8.15,3.48,6.57
-options,3,"the four, and two Forests instead of two Others",72.03,53.55,85.34,88.96,68.54,14.66,5.61,7.71,4.05,6.59
-options,3,"before the change, if any land paid for anything",68.2,52.33,83.31,88.23,67.43,16.69,5.78,9.33,2.98,6.55
-options,3,"before the change, if any land paid for anything and none entered tapped",72.73,55.86,86.51,89.64,68.83,13.49,6.0,7.78,3.08,6.55
-options,3,"after it, if any land paid for anything",70.99,54.66,85.09,88.64,67.9,14.91,5.8,8.3,2.97,6.55
-options,3,"after it, if any land paid for anything and none entered tapped",72.73,55.86,86.51,89.64,68.83,13.49,6.0,7.78,3.08,6.55
-options,4,only Brainstorm -> Portent,69.19,53.14,83.4,87.37,66.3,16.59,5.73,8.49,2.96,6.55
-options,4,only Opt -> Serum Visions,69.0,53.31,83.25,87.22,66.18,16.74,5.74,8.51,2.94,6.55
-options,4,"the two, and Gitaxian Probe -> Abundant Harvest",69.43,53.91,83.62,87.72,66.6,16.38,5.64,8.55,2.73,6.55
-options,4,"the two, and Abundant Harvest instead of one of the Others",70.35,53.79,84.13,88.35,67.75,15.87,5.49,8.29,2.97,6.55
-options,4,the five draw cards -> cards that do nothing,63.94,51.01,80.52,82.5,58.87,19.47,7.19,9.4,2.39,6.55
-options,5,15 pieces: Into the North and Edge of Autumn instead of the two Bombs,73.93,57.25,86.5,89.23,68.07,13.5,6.06,6.51,3.17,6.55
-options,5,14 pieces: Into the North instead of one Bomb,74.64,58.76,85.48,89.87,70.58,14.52,5.28,5.56,3.12,6.53
-options,5,12 pieces: another Bomb instead of Twitching Doll,74.7,60.42,82.71,90.57,74.72,17.29,3.98,4.03,3.0,6.48
-options,5,11 pieces: and another one instead of Fertile Ground,73.99,60.52,80.85,90.67,76.32,19.15,3.44,3.42,2.93,6.44
-options,5,"13 pieces, none of 1 mana except Sol Ring",73.48,58.48,83.97,90.51,72.78,16.02,4.68,5.81,3.01,6.51
-options,5,Birds of Paradise is Into the North,74.27,59.25,83.84,90.26,72.7,16.16,4.6,4.97,3.06,6.51
-options,5,Fertile Ground is Into the North,74.89,59.84,84.23,90.3,72.78,15.77,4.58,4.76,3.06,6.51
-options,5,"Tangled Florahedron leaves: a Forest, and Into the North instead of a Bomb",74.45,58.15,84.99,89.92,70.67,15.01,5.24,5.31,3.28,6.49
-options,5,a Forest instead of one Bomb,74.66,58.74,85.21,89.96,70.74,14.79,5.36,5.19,3.59,6.52
-options,5,only the four ramp pieces: the other two stay,73.87,57.13,86.38,89.18,68.08,13.61,6.07,6.45,3.2,6.55
-options,5,the two Bombs cost 5,73.42,58.34,84.22,89.52,71.94,15.78,4.59,6.2,3.07,6.51
-options,6,only an Other -> Applied Geometry,76.37,61.0,84.29,91.33,75.77,15.71,3.88,4.04,3.08,6.52
-options,6,only Gruff Triplets -> Biowaste Blob,76.35,60.97,84.3,91.31,75.73,15.7,3.88,4.07,3.07,6.52
-options,6,the two new Bombs cost 5,76.53,60.91,84.35,91.64,77.66,15.64,3.28,4.55,3.07,6.53
-options,6,Rampaging Baloths becomes a Bomb of 4 too,78.73,62.85,84.42,92.89,80.78,15.57,2.75,2.95,3.09,6.54
-options,7,only one answer -> a Bomb of 4,78.71,62.84,84.42,92.88,80.77,15.58,2.75,2.96,3.09,6.54
-options,7,the two new Bombs cost 5,78.84,62.77,84.46,93.11,82.28,15.53,2.31,3.32,3.09,6.55
-options,7,a Forest and a ramp piece (Into the North) instead of the two Bombs,80.39,62.26,86.7,93.5,80.36,13.29,3.09,3.22,3.67,6.58
-options,7,two answers more -> two Bombs of 4,81.2,64.68,84.58,94.4,86.49,15.41,1.6,1.79,3.12,6.56
-lands,8,36 lands: the deck after step 7,79.67,63.56,84.47,93.49,82.9,15.52,2.3,2.51,3.09,6.55
-lands,8,37 lands: a Forest instead of an Other,80.95,63.57,85.51,94.16,83.9,14.49,2.25,2.32,3.63,6.57
-lands,8,38 lands: two Forests instead of two Others,82.12,63.39,86.44,94.75,84.79,13.55,2.19,2.14,4.24,6.59
-lands,8,39 lands: three,83.19,63.0,87.29,95.25,85.58,12.71,2.13,1.97,4.91,6.61
-lands,8,40 lands: four,84.17,62.43,88.04,95.69,86.3,11.95,2.07,1.81,5.65,6.63
-lands,8,41 lands: five,85.07,61.7,88.71,96.08,86.97,11.28,2.0,1.66,6.46,6.64
-lands,8,38 lands: a Forest and an Island instead of two Others,81.81,63.1,86.13,94.61,84.61,13.86,2.19,2.14,4.24,6.59
-lands,8,37 lands: a Forest instead of a Bomb,80.01,62.9,85.46,93.59,81.8,14.54,2.7,2.75,3.62,6.56
-lands,8,38 lands: two Forests instead of two Bombs,80.19,62.04,86.33,93.56,80.44,13.66,3.15,3.0,4.2,6.57
-lands,8,37 lands: Sink into Stupor instead of an Other,80.49,64.64,85.07,93.96,83.6,14.93,2.25,2.34,3.02,6.57
-lands,8,38 lands: Sink into Stupor and Bridgeworks Battle instead of two Others,81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
-lands,8,"39 lands: the two, and a Forest instead of another Other",82.68,65.78,86.81,95.09,85.28,13.19,2.13,2.0,3.47,6.61
-lands,8,"40 lands: the two, and two Forests instead of two Others more",83.73,65.48,87.63,95.57,86.04,12.37,2.07,1.83,4.05,6.63
-lands,8,"38 lands: the two instead of the two answers, that do not become Bombs",79.62,64.43,85.79,93.33,80.05,14.2,3.15,3.03,2.94,6.57
-lands,8,"38 lands: two Forests instead of the two answers, that do not become Bombs",80.21,62.03,86.34,93.55,80.44,13.65,3.15,2.99,4.19,6.57
-changes,0,today,63.09,45.57,84.09,82.31,58.73,15.9,10.67,10.34,4.18,6.6
-changes,0,final,81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
-changes,0,only the new mulligan,64.32,49.21,79.6,85.22,64.08,20.4,5.67,9.61,2.99,6.55
-changes,0,without the new mulligan,83.54,62.74,91.49,92.63,79.68,8.51,5.43,2.52,4.13,6.54
-changes,0,only Littjara Mirrorlake -> Willowrush Verge,64.58,46.75,85.32,82.88,59.29,14.67,10.75,9.99,4.18,6.6
-changes,0,without Littjara Mirrorlake -> Willowrush Verge,80.7,65.15,85.19,94.25,84.07,14.8,2.19,2.3,2.96,6.59
-changes,0,only Mosswort Bridge -> Waterlogged Grove,64.34,46.55,85.02,82.64,59.06,14.97,10.72,9.96,4.19,6.6
-changes,0,without Mosswort Bridge -> Waterlogged Grove,80.87,65.31,85.34,94.38,84.24,14.65,2.2,2.29,2.96,6.59
-changes,0,only Myriad Landscape -> Barkchannel Pathway,64.81,46.95,85.59,83.05,59.42,14.41,10.77,10.02,4.18,6.6
-changes,0,without Myriad Landscape -> Barkchannel Pathway,80.49,64.95,84.98,94.14,83.97,15.02,2.19,2.3,2.96,6.59
-changes,0,only Island -> Misty Rainforest,63.49,45.92,84.57,82.73,59.17,15.42,10.7,10.39,4.16,6.6
-changes,0,without Island -> Misty Rainforest,81.03,65.41,85.38,94.28,84.1,14.62,2.19,2.17,2.98,6.59
-changes,0,only Brainstorm -> Portent,63.42,45.7,84.29,82.65,58.98,15.7,10.68,10.21,4.19,6.6
-changes,0,without Brainstorm -> Portent,81.28,65.84,85.69,94.4,84.26,14.31,2.21,2.2,2.98,6.59
-changes,0,only Opt -> Serum Visions,63.24,45.84,84.17,82.48,58.87,15.83,10.66,10.27,4.15,6.6
-changes,0,without Opt -> Serum Visions,81.42,65.63,85.81,94.47,84.35,14.18,2.2,2.19,2.99,6.59
-changes,0,only Explore -> Wild Growth,64.81,46.87,85.41,82.67,59.04,14.58,11.05,9.56,4.39,6.6
-changes,0,without Explore -> Wild Growth,80.38,65.16,84.84,94.23,84.23,15.15,2.1,2.36,2.82,6.59
-changes,0,only Growth Spiral -> Utopia Sprawl,64.16,46.35,84.73,82.61,58.9,15.26,10.96,9.63,4.39,6.6
-changes,0,without Growth Spiral -> Utopia Sprawl,81.15,65.87,85.6,94.31,84.37,14.4,2.13,2.33,2.82,6.59
-changes,0,only Planar Genesis -> Search for Tomorrow,64.37,46.61,85.12,82.4,58.72,14.86,10.87,9.9,4.17,6.6
-changes,0,without Planar Genesis -> Search for Tomorrow,80.88,65.44,85.3,94.44,84.47,14.69,2.16,2.26,2.94,6.59
-changes,0,only Lotus Cobra -> Birds of Paradise,64.82,47.12,84.96,83.37,60.03,15.04,10.69,9.46,4.18,6.6
-changes,0,without Lotus Cobra -> Birds of Paradise,80.25,64.64,85.43,93.94,83.61,14.56,2.2,2.99,2.96,6.59
-changes,0,only Ilysian Caryatid -> Irenicus's Vile Duplication,64.66,47.33,83.43,83.08,61.24,16.56,9.44,9.34,4.05,6.55
-changes,0,without Ilysian Caryatid -> Irenicus's Vile Duplication,82.04,65.37,87.1,94.52,83.2,12.9,2.52,2.55,3.01,6.61
-changes,0,only Fanatic of Rhonas -> The Earth King,64.89,47.52,83.65,83.28,61.42,16.34,9.45,9.32,4.04,6.55
-changes,0,without Fanatic of Rhonas -> The Earth King,81.92,65.25,86.98,94.42,83.07,13.01,2.52,2.55,3.01,6.61
-changes,0,only an Other -> Applied Geometry,65.51,47.27,84.09,84.07,62.4,15.9,9.33,9.26,4.18,6.6
-changes,0,without an Other -> Applied Geometry,80.64,65.21,85.84,94.0,82.38,14.16,2.63,2.57,2.95,6.58
-changes,0,only Gruff Triplets -> Biowaste Blob,65.45,47.23,84.09,84.04,62.36,15.9,9.33,9.32,4.18,6.6
-changes,0,without Gruff Triplets -> Biowaste Blob,80.65,65.23,85.82,94.0,82.4,14.17,2.64,2.55,2.95,6.58
-changes,0,only Kenrith's Transformation -> Multiversal Recruitment,65.5,47.27,84.09,84.07,62.45,15.9,9.33,9.27,4.18,6.6
-changes,0,without Kenrith's Transformation -> Multiversal Recruitment,80.64,65.21,85.83,94.0,82.38,14.17,2.63,2.56,2.95,6.58
-changes,0,only Rapid Hybridization -> Tyranid Invasion,65.51,47.27,84.09,84.08,62.45,15.9,9.33,9.26,4.18,6.6
-changes,0,without Rapid Hybridization -> Tyranid Invasion,80.64,65.23,85.84,93.99,82.37,14.16,2.64,2.57,2.95,6.58
-changes,0,only an Other -> Sink into Stupor,64.45,47.07,84.94,83.06,59.64,15.05,10.62,9.88,4.11,6.63
-changes,0,without an Other -> Sink into Stupor,80.76,64.89,85.34,94.12,83.78,14.66,2.25,2.33,3.03,6.57
-changes,0,only an Other -> Bridgeworks Battle,64.74,47.31,85.31,83.34,59.9,14.69,10.66,9.91,4.12,6.63
-changes,0,without an Other -> Bridgeworks Battle,80.49,64.64,85.07,93.96,83.6,14.93,2.25,2.34,3.02,6.57
-order,0,today,63.09,45.57,84.09,82.31,58.73,15.9,10.67,10.34,4.18,6.6
-order,0,the new mulligan,64.32,49.21,79.6,85.22,64.08,20.4,5.67,9.61,2.99,6.55
-order,1,Lotus Cobra -> Birds of Paradise,65.84,50.63,80.31,86.23,65.39,19.69,5.67,8.81,2.99,6.55
-order,2,an Other -> Applied Geometry,67.94,52.34,80.34,87.64,68.87,19.66,4.78,7.62,3.0,6.56
-order,3,Kenrith's Transformation -> Multiversal Recruitment,69.76,53.81,80.38,88.83,72.07,19.61,4.03,6.59,3.01,6.57
-order,4,an Other -> Bridgeworks Battle,71.39,55.55,81.6,89.77,73.26,18.4,3.97,6.25,2.93,6.59
-order,5,Rapid Hybridization -> Tyranid Invasion,72.94,56.76,81.63,90.72,76.12,18.36,3.32,5.38,2.94,6.6
-order,6,Gruff Triplets -> Biowaste Blob,74.28,57.79,81.69,91.5,78.64,18.31,2.76,4.65,2.95,6.61
-order,7,Myriad Landscape -> Barkchannel Pathway,75.85,59.13,83.04,92.15,79.35,16.95,2.77,4.42,2.95,6.61
-order,8,Explore -> Wild Growth,77.24,60.18,84.22,92.46,79.61,15.78,2.87,4.11,3.07,6.61
-order,9,an Other -> Sink into Stupor,78.28,61.38,84.93,92.96,80.35,15.06,2.8,3.86,3.0,6.63
-order,10,Littjara Mirrorlake -> Willowrush Verge,79.39,62.33,85.84,93.35,80.8,14.16,2.81,3.65,3.0,6.63
-order,11,Fanatic of Rhonas -> The Earth King,79.42,63.43,84.97,93.54,82.37,15.02,2.44,3.11,2.94,6.61
-order,12,Mosswort Bridge -> Waterlogged Grove,80.14,64.04,85.53,93.74,82.61,14.47,2.44,2.95,2.95,6.61
-order,13,Planar Genesis -> Search for Tomorrow,80.86,64.61,86.15,93.84,82.58,13.85,2.48,2.82,2.95,6.61
-order,14,Ilysian Caryatid -> Irenicus's Vile Duplication,80.37,65.18,84.91,93.83,83.8,15.08,2.15,2.4,2.89,6.59
-order,15,Growth Spiral -> Utopia Sprawl,80.64,65.08,85.08,94.05,83.83,14.91,2.22,2.23,3.03,6.59
-order,16,Island -> Misty Rainforest,81.16,65.57,85.6,94.32,84.17,14.39,2.22,2.23,3.01,6.59
-order,17,Opt -> Serum Visions,81.28,65.84,85.69,94.4,84.26,14.31,2.21,2.2,2.98,6.59
-order,18,Brainstorm -> Portent,81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
-final,8,the proposed deck,81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
-final,8,the six new Bombs cost 5,78.67,63.06,85.87,93.23,82.66,14.13,2.2,5.0,2.95,6.59
-final,8,without Misty Rainforest: the Island stays,81.03,65.41,85.38,94.28,84.1,14.62,2.19,2.17,2.98,6.59
-final,8,"22 Bombs: Applied Geometry does not come in, and its Other stays",80.64,65.21,85.84,94.0,82.38,14.16,2.63,2.57,2.95,6.58
-final,8,"Brainstorm stays, instead of Portent",81.28,65.84,85.69,94.4,84.26,14.31,2.21,2.2,2.98,6.59
-final,8,"the three instants that look for a card stay: Brainstorm, Opt and Planar Genesis",80.53,65.12,85.04,94.22,84.22,14.95,2.19,2.33,3.0,6.59
-final,8,Fertile Ground is Into the North,81.53,65.92,85.89,94.54,84.42,14.1,2.19,2.18,2.95,6.59
-final,8,Search for Tomorrow is Into the North,81.99,66.36,86.48,94.65,84.55,13.51,2.21,2.29,2.92,6.59
-final,8,Utopia Sprawl is Into the North,81.94,66.31,86.45,94.74,84.63,13.54,2.22,2.29,2.94,6.59
-final,8,Search for Tomorrow and Utopia Sprawl are Into the North and Shared Roots,82.32,66.69,86.97,94.84,84.74,13.03,2.23,2.42,2.9,6.59
-final,8,Shared Roots instead of Twitching Doll,81.53,65.92,85.89,94.54,84.42,14.1,2.19,2.18,2.94,6.59
-final,8,15 ramp pieces: Into the North and Edge of Autumn instead of two Bombs,82.19,64.53,88.1,94.38,81.66,11.89,2.88,3.03,3.04,6.63
-final,8,14 ramp pieces: Into the North instead of a Bomb,82.03,65.4,87.11,94.51,83.16,12.88,2.52,2.57,3.0,6.61
-final,8,12 ramp pieces: another Bomb instead of Twitching Doll,80.66,66.0,84.4,94.48,85.48,15.6,1.91,1.83,2.9,6.56
-final,8,11 ramp pieces: and another one instead of Fertile Ground,79.38,65.65,82.57,94.32,86.31,17.43,1.65,1.54,2.84,6.52
-final,8,36 lands: the two Others stay,79.67,63.56,84.47,93.49,82.9,15.52,2.3,2.51,3.09,6.55
-final,8,two Forests instead of the two spells with a land,82.12,63.39,86.44,94.75,84.79,13.55,2.19,2.14,4.24,6.59
-final,8,39 lands: a Forest instead of a Bomb,81.81,65.16,86.75,94.58,83.27,13.24,2.57,2.38,3.46,6.6
-final,8,39 lands: a Forest instead of one of the Others,82.68,65.78,86.81,95.09,85.28,13.19,2.13,2.0,3.47,6.61
-final,8,Rampaging Baloths becomes a Bomb of 4 too,82.32,66.45,85.95,95.01,86.25,14.04,1.82,1.82,2.97,6.6
-final,8,two answers more become Bombs of 4,82.97,66.9,86.0,95.37,87.88,13.99,1.51,1.53,2.99,6.6
-final,8,with today's mulligan,83.54,62.74,91.49,92.63,79.68,8.51,5.43,2.52,4.13,6.54
-final,8,6 cards are only kept with a ramp piece,83.13,65.89,87.79,94.07,83.67,12.21,2.37,2.3,2.81,6.52
-final,8,7 cards also need a land that makes green,81.98,65.95,86.42,94.98,84.77,13.57,2.26,2.19,3.01,6.56
-types,8,the proposed deck,81.54,65.89,85.89,94.54,84.43,14.1,2.19,2.17,2.96,6.59
-types,8,39 lands: one Forest more,82.68,65.78,86.81,95.09,85.28,13.19,2.13,2.0,3.47,6.61
-types,8,37 lands: one Forest fewer,80.29,65.81,84.88,93.91,83.51,15.12,2.25,2.34,2.51,6.57
-types,8,14 ramp pieces: Into the North too,82.92,66.02,87.18,95.02,85.17,12.82,2.09,2.17,3.01,6.62
-types,8,12 ramp pieces: Twitching Doll leaves,79.88,65.41,84.34,94.0,83.6,15.66,2.29,2.18,2.89,6.55
-types,8,24 Bombs: another one of 4 mana,82.32,66.44,85.96,95.0,86.26,14.04,1.82,1.83,2.97,6.6
-types,8,22 Bombs: Applied Geometry does not come in,80.64,65.21,85.84,94.0,82.38,14.16,2.63,2.57,2.95,6.58
-types,8,6 draw cards: Abundant Harvest too,82.14,65.96,86.29,94.95,85.35,13.71,2.05,2.09,2.99,6.59
-types,8,4 draw cards: Serum Visions does not come in,80.85,65.62,85.47,94.03,83.36,14.52,2.36,2.26,2.87,6.59
+steps,1,today's deck,63.0866,45.5692,84.0922,82.3133,58.7295,15.8994,10.6701,10.3439,4.1812,6.5995
+steps,2,the new mulligan,64.9178,48.8729,80.7638,84.5368,63.2297,19.2284,5.9839,9.8698,2.8616,6.4942
+steps,3,three lands that enter untapped,69.2047,52.377,84.0936,86.1438,64.8736,15.9027,6.0777,8.8148,2.8715,6.4942
+steps,4,two draw cards,69.7475,52.8617,84.4287,86.599,65.2836,15.5679,6.0332,8.6513,2.8243,6.4942
+steps,5,four ramp pieces become two of one mana and two Bombs,76.04,59.5899,86.4247,89.6591,71.9035,13.5724,4.9993,5.3883,2.8971,6.4404
+steps,6,five expensive or weak cards become Bombs,81.2815,63.5912,86.5991,92.766,81.0468,13.3978,2.9967,2.324,2.8889,6.47
+steps,7,two answers become spells with a land,83.4782,66.1343,88.3131,93.8514,82.5314,11.6833,2.8866,1.9519,2.7623,6.5146
+steps,8,the last land: revision 2,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+options,2,"today's hands, with the new order to put cards back",62.6519,46.7803,82.7046,82.1052,58.7268,17.2873,9.6951,10.3657,3.8037,6.591
+options,2,and the new hands of 7 cards,64.914,48.1666,81.374,83.7861,61.9719,18.6181,6.3642,10.1037,2.7982,6.3828
+options,2,and the new hands of 5 cards or fewer: the whole rule,64.9178,48.8729,80.7638,84.5368,63.2297,19.2284,5.9839,9.8698,2.8616,6.4942
+options,2,"the rule of Test 2.1, that also keeps 6 cards with three lands and a Bomb",64.3238,49.2058,79.5952,85.2241,64.0764,20.3969,5.6688,9.6105,2.9868,6.5452
+options,2,"the whole rule, and 7 cards also need a land that makes green",65.7147,48.9909,82.0286,85.2692,63.6613,17.9638,6.2751,10.0464,2.915,6.4423
+options,3,only Littjara Mirrorlake -> Willowrush Verge,66.4637,50.1317,81.9899,85.1285,63.8393,18.0036,6.0221,9.5107,2.8628,6.4942
+options,3,only Mosswort Bridge -> Waterlogged Grove,66.2259,49.9212,81.7111,84.9053,63.6135,18.2826,6.007,9.4844,2.8662,6.4942
+options,3,only Myriad Landscape -> Barkchannel Pathway,66.717,50.3626,82.2751,85.3139,64.0038,17.7186,6.0331,9.5313,2.8627,6.4942
+options,3,the three -> two Forests and an Island,68.4355,51.7824,83.3286,85.5027,64.207,16.6668,6.0502,8.8476,2.8691,6.4942
+options,3,"the three, and Misty Rainforest instead of an Island",69.4854,52.6447,84.4002,86.4188,65.1949,15.5956,6.0827,8.8362,2.8518,6.4942
+options,3,"the three, and Misty Rainforest instead of an Other",71.0776,52.9071,85.4955,87.3274,66.3543,14.5007,6.0086,8.4131,3.3377,6.5175
+options,3,"the three, and a Forest instead of an Other",70.9467,52.7724,85.3496,87.211,66.2381,14.6463,6.01,8.3969,3.3591,6.5174
+options,3,"the three, and two Forests instead of two Others",72.59,52.9899,86.4817,88.1719,67.5152,13.5137,5.9368,7.9595,3.9129,6.5386
+options,3,"before the change, if any land paid for anything",68.8939,52.0144,84.5841,87.6259,66.6273,15.4111,6.1066,9.5884,2.8517,6.4942
+options,3,"before the change, if any land paid for anything and none entered tapped",73.5245,55.5804,87.8855,89.0764,68.0647,12.1136,6.3417,8.0203,2.9569,6.4942
+options,3,"after it, if any land paid for anything",71.8168,54.3832,86.478,88.0663,67.1017,13.5198,6.1387,8.5247,2.864,6.4942
+options,3,"after it, if any land paid for anything and none entered tapped",73.5245,55.5804,87.8855,89.0764,68.0647,12.1136,6.3417,8.0203,2.9569,6.4942
+options,4,only Brainstorm -> Portent,69.5667,52.5371,84.3324,86.4483,65.1415,15.6645,6.0449,8.7239,2.8579,6.4942
+options,4,only Opt -> Serum Visions,69.396,52.7122,84.1959,86.3024,65.0283,15.8002,6.0591,8.7447,2.8365,6.4942
+options,4,"the two, and Gitaxian Probe -> Abundant Harvest",69.7785,53.293,84.5253,86.8007,65.4528,15.4714,5.9583,8.7918,2.6268,6.4942
+options,4,"the two, and Abundant Harvest instead of an Other",70.6881,53.1465,85.0175,87.446,66.596,14.9788,5.7965,8.5366,2.8663,6.4942
+options,4,the five draw cards -> cards that do nothing,64.3865,50.5559,81.5716,81.4132,57.6683,18.4259,7.561,9.6266,2.3169,6.4942
+options,5,only the two pieces of 1 mana: Growth Spiral and Planar Genesis stay,72.7035,55.4376,86.2224,87.9742,66.9183,13.7747,6.1888,7.333,2.9522,6.4942
+options,5,15 pieces: Into the North and Edge of Autumn instead of the two Bombs,74.2344,56.4706,88.0147,88.6076,67.1368,11.9827,6.4852,7.2977,3.0466,6.4942
+options,5,14 pieces: Into the North instead of one Bomb,75.3218,58.2365,87.3112,89.2227,69.6667,12.6862,5.705,6.287,2.9749,6.4705
+options,5,12 pieces: another Bomb instead of Fanatic of Rhonas,76.4787,60.6522,85.4901,90.0233,73.8875,14.5075,4.3673,4.6466,2.8109,6.4028
+options,5,11 pieces: and another one instead of Ilysian Caryatid,76.3417,61.1368,84.1322,90.0776,75.4247,15.8656,3.8047,3.9879,2.7184,6.357
+options,5,"revision 1: Utopia Sprawl and Search for Tomorrow, instead of Fanatic of Rhonas and Ilysian Caryatid",75.6288,59.2398,85.435,89.3358,71.5337,14.5613,4.879,4.9309,2.9356,6.4402
+options,5,"13 pieces, none of 1 mana except Sol Ring",74.3537,58.046,85.3688,89.6082,71.6553,14.6292,5.0231,5.9939,2.8649,6.4404
+options,5,Birds of Paradise is Into the North,75.2502,58.8719,85.9187,89.5864,71.7455,14.0783,5.0099,5.6615,2.8835,6.4404
+options,5,Wild Growth is Into the North,75.2252,58.8484,85.9421,89.7075,71.8474,14.0561,5.0134,5.7053,2.8786,6.4404
+options,5,Fertile Ground is Into the North,76.0177,59.605,86.424,89.6441,71.8466,13.5732,4.9933,5.4158,2.8822,6.4404
+options,5,"Tangled Florahedron leaves: a Forest, and Into the North instead of a Bomb",74.9834,57.3214,86.6933,89.1351,69.5716,13.3047,5.6762,6.0357,3.0897,6.4224
+options,5,a Forest instead of one Bomb,75.7535,58.4397,87.4542,89.294,69.7808,12.5428,5.8159,5.8878,3.3927,6.453
+options,5,the two Bombs cost 5,74.3581,57.9449,86.4108,88.9252,71.0829,13.5864,5.007,7.0485,2.8928,6.4404
+options,6,only Gruff Triplets -> Biowaste Blob,77.6056,60.8229,86.4827,90.6894,74.8252,13.5142,4.2337,4.6464,2.8962,6.451
+options,6,only Rampaging Baloths -> Multiversal Recruitment,77.6181,60.8393,86.4817,90.7021,74.8518,13.5154,4.2351,4.6313,2.8971,6.4509
+options,6,only Avenger of Zendikar -> Applied Geometry,77.6148,60.8247,86.4818,90.6971,74.8524,13.5153,4.2389,4.6311,2.8998,6.451
+options,6,only Hornet Queen -> Springleaf Parade,77.7352,60.8684,86.4372,90.4858,73.5642,13.5598,4.9632,3.7419,2.8803,6.4404
+options,6,"only Deep Forest Hermit -> Garruk, Curse Breaker",76.04,59.5899,86.4247,89.6591,71.9035,13.5724,4.9993,5.3883,2.8971,6.4404
+options,6,the three new Bombs of 4 mana cost 5,79.7564,62.1133,86.5854,92.1883,80.116,13.4116,3.0048,3.8272,2.8805,6.47
+options,6,"the five, and Sicarian Infiltrator becomes a Bomb of 4",81.658,63.94,86.6041,92.8979,81.2974,13.3926,2.9945,1.9548,2.8917,6.47
+options,6,"the five, and another Other becomes a Bomb of 4",82.176,64.2509,86.6539,93.2973,83.0669,13.343,2.513,1.9681,2.8958,6.4788
+options,7,only Rapid Hybridization -> Sink into Stupor,82.2502,64.7769,87.3157,93.2186,81.6901,12.681,2.9386,2.1301,2.8197,6.4933
+options,7,only Kenrith's Transformation -> Bridgeworks Battle,82.5488,65.0228,87.6339,93.4253,81.9177,12.3625,2.9518,2.1369,2.8266,6.4934
+options,7,two Bombs of 4 instead of the two spells with a land,82.9233,64.7957,86.6864,93.7414,84.8581,13.3105,2.1016,1.6646,2.9033,6.4864
+options,7,two Bombs of 5 instead of the two spells with a land,82.2128,64.1264,86.6779,93.4974,84.3805,13.319,2.1054,2.3628,2.8958,6.4864
+options,7,two Forests instead of the two spells with a land,83.8548,63.3729,88.6549,94.0476,82.8129,11.3414,2.8782,1.9255,3.952,6.5146
+options,7,a Forest and a ramp piece (Into the North) instead of the two spells with a land,83.6579,63.4453,88.5768,94.0092,82.7804,11.4199,2.8044,2.1178,3.4781,6.535
+lands,8,36 lands: the deck after step 6,81.2815,63.5912,86.5991,92.766,81.0468,13.3978,2.9967,2.324,2.8889,6.47
+lands,8,37 lands: a Forest instead of an Other,82.6158,63.565,87.6669,93.4409,81.9655,12.3296,2.9371,2.1174,3.3868,6.4933
+lands,8,38 lands: two Forests instead of two Others,83.8548,63.3729,88.6549,94.0476,82.8129,11.3414,2.8782,1.9255,3.952,6.5146
+lands,8,39 lands: three,84.9883,62.9879,89.5438,94.5789,83.568,10.4523,2.8085,1.751,4.5852,6.5341
+lands,8,40 lands: four,86.0178,62.4078,90.3344,95.0421,84.2604,9.6609,2.7353,1.5859,5.2782,6.5518
+lands,8,41 lands: five,86.9657,61.6439,91.0433,95.4541,84.8908,8.9517,2.6587,1.4239,6.0663,6.5676
+lands,8,42 lands: six,87.8343,60.7164,91.6833,95.806,85.4533,8.3113,2.5768,1.2776,6.9196,6.5819
+lands,8,38 lands: two Forests instead of two Bombs,81.8017,61.957,88.5683,92.7831,78.1771,11.4283,4.0708,2.6993,3.9364,6.4962
+lands,8,"38 lands: Sink into Stupor and Bridgeworks Battle, the deck after step 7",83.4782,66.1343,88.3131,93.8514,82.5314,11.6833,2.8866,1.9519,2.7623,6.5146
+lands,8,"39 lands: the two, and a Forest instead of an Other",84.6704,66.0043,89.2622,94.4254,83.3364,10.734,2.818,1.7775,3.2405,6.5341
+lands,8,"39 lands: the two, and Misty Rainforest: revision 2",84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+lands,8,"40 lands: revision 2, and a Forest instead of an Other",85.8859,65.8014,90.2308,95.0264,84.1887,9.7652,2.7451,1.6038,3.7656,6.5518
+lands,8,"41 lands: revision 2, and two Forests instead of two Others",86.8879,65.279,90.9907,95.4774,84.8567,9.0047,2.6657,1.4417,4.3826,6.5676
+changes,0,today,63.0866,45.5692,84.0922,82.3133,58.7295,15.8994,10.6701,10.3439,4.1812,6.5995
+changes,0,revision 2,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+changes,0,only the new mulligan,64.9178,48.8729,80.7638,84.5368,63.2297,19.2284,5.9839,9.8698,2.8616,6.4942
+changes,0,without the new mulligan,84.6347,62.5417,92.7943,92.7878,78.9785,7.2023,6.2184,1.9446,4.7886,6.5653
+changes,0,only Littjara Mirrorlake -> Willowrush Verge,64.5817,46.752,85.322,82.8782,59.2875,14.6708,10.7527,9.9947,4.1822,6.5995
+changes,0,without Littjara Mirrorlake -> Willowrush Verge,83.8728,65.3282,88.6202,94.1963,83.0725,11.3752,2.8205,1.9315,3.2269,6.5341
+changes,0,only Mosswort Bridge -> Waterlogged Grove,64.3435,46.5541,85.0203,82.6376,59.0606,14.9728,10.7207,9.9629,4.1871,6.5995
+changes,0,without Mosswort Bridge -> Waterlogged Grove,84.1295,65.567,88.8706,94.3504,83.255,11.1249,2.8249,1.9207,3.2238,6.5341
+changes,0,only Myriad Landscape -> Barkchannel Pathway,64.8072,46.9478,85.5881,83.049,59.4183,14.4053,10.7723,10.0152,4.182,6.5995
+changes,0,without Myriad Landscape -> Barkchannel Pathway,83.6787,65.1393,88.4223,94.0787,82.955,11.5731,2.8171,1.9311,3.2292,6.5341
+changes,0,only Brainstorm -> Portent,63.4161,45.695,84.2943,82.654,58.977,15.6976,10.6811,10.2052,4.1903,6.5995
+changes,0,without Brainstorm -> Portent,84.5615,66.073,89.2079,94.3805,83.2801,10.7879,2.8322,1.8183,3.2555,6.5341
+changes,0,only Opt -> Serum Visions,63.2431,45.8379,84.1663,82.4821,58.8688,15.8251,10.6616,10.2702,4.1518,6.5995
+changes,0,without Opt -> Serum Visions,84.6801,65.849,89.312,94.4474,83.3387,10.6842,2.8299,1.8057,3.263,6.5341
+changes,0,only Explore -> Wild Growth,64.8102,46.8684,85.4121,82.6732,59.04,14.5783,11.0474,9.564,4.3879,6.5995
+changes,0,without Explore -> Wild Growth,83.6111,65.3431,88.3297,94.2574,83.3387,11.6681,2.7175,2.0032,3.0828,6.5341
+changes,0,only Lotus Cobra -> Birds of Paradise,64.8157,47.1187,84.9563,83.373,60.0278,15.0369,10.6906,9.4568,4.1822,6.5995
+changes,0,without Lotus Cobra -> Birds of Paradise,83.4809,64.8532,88.893,93.9414,82.6639,11.102,2.8285,2.5886,3.2219,6.5341
+changes,0,only Growth Spiral -> The Earth King,65.3556,47.7408,84.2917,83.614,61.6414,15.7001,9.8211,9.1231,4.2516,6.5465
+changes,0,without Growth Spiral -> The Earth King,84.2462,65.0216,89.4951,94.1264,81.9137,10.5015,3.0933,2.159,3.1785,6.5657
+changes,0,only Planar Genesis -> Irenicus's Vile Duplication,65.7041,48.1085,84.7249,83.3353,61.3362,15.2671,9.7065,9.3222,4.0494,6.5459
+changes,0,without Planar Genesis -> Irenicus's Vile Duplication,83.8761,64.5061,89.1035,94.2901,82.0496,10.8931,3.1412,2.0896,3.3241,6.5659
+changes,0,only Gruff Triplets -> Biowaste Blob,65.4506,47.228,84.0945,84.0399,62.356,15.8967,9.3295,9.3232,4.1769,6.5995
+changes,0,without Gruff Triplets -> Biowaste Blob,83.8653,65.4609,89.3365,93.9617,81.3084,10.6601,3.3721,2.1026,3.217,6.5255
+changes,0,only Rampaging Baloths -> Multiversal Recruitment,65.5023,47.2701,84.091,84.0634,62.4004,15.9002,9.3372,9.2602,4.1789,6.5995
+changes,0,without Rampaging Baloths -> Multiversal Recruitment,83.8591,65.4498,89.3344,93.9525,81.2908,10.6621,3.3706,2.1081,3.2183,6.5255
+changes,0,only Avenger of Zendikar -> Applied Geometry,65.5003,47.2603,84.0928,84.0592,62.3861,15.8986,9.3389,9.2622,4.1761,6.5995
+changes,0,without Avenger of Zendikar -> Applied Geometry,83.8566,65.4575,89.3336,93.9511,81.2891,10.6628,3.3669,2.1137,3.2171,6.5256
+changes,0,only Hornet Queen -> Springleaf Parade,65.3948,47.1882,84.1044,83.436,60.6252,15.8871,10.6309,8.0873,4.17,6.5995
+changes,0,without Hornet Queen -> Springleaf Parade,83.7596,65.4085,89.3765,94.1309,82.5096,10.6201,2.839,2.7814,3.2419,6.5341
+changes,0,"only Deep Forest Hermit -> Garruk, Curse Breaker",63.0866,45.5692,84.0922,82.3133,58.7295,15.8994,10.6701,10.3439,4.1812,6.5995
+changes,0,"without Deep Forest Hermit -> Garruk, Curse Breaker",84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+changes,0,only Rapid Hybridization -> Sink into Stupor,64.4472,47.0867,84.9279,83.0465,59.5915,15.0638,10.6212,9.8678,4.1136,6.6261
+changes,0,without Rapid Hybridization -> Sink into Stupor,83.925,65.0643,88.7597,94.1357,82.8809,11.2369,2.8866,1.9515,3.2989,6.5148
+changes,0,only Kenrith's Transformation -> Bridgeworks Battle,64.771,47.333,85.3298,83.3611,59.92,14.6615,10.6593,9.9082,4.1173,6.6261
+changes,0,without Kenrith's Transformation -> Bridgeworks Battle,83.6611,64.8455,88.4752,93.9572,82.6853,11.5215,2.8754,1.9419,3.2919,6.5148
+changes,0,only Up the Beanstalk -> Misty Rainforest,65.0459,46.1985,85.6144,83.5207,60.1897,14.3766,10.6478,9.9298,4.8523,6.626
+changes,0,without Up the Beanstalk -> Misty Rainforest,83.4782,66.1343,88.3131,93.8514,82.5314,11.6833,2.8866,1.9519,2.7623,6.5146
+order,0,today,63.0866,45.5692,84.0922,82.3133,58.7295,15.8994,10.6701,10.3439,4.1812,6.5995
+order,0,the new mulligan,64.9178,48.8729,80.7638,84.5368,63.2297,19.2284,5.9839,9.8698,2.8616,6.4942
+order,1,Planar Genesis -> Irenicus's Vile Duplication,66.9305,51.3214,81.0529,85.3362,65.6739,18.9398,5.3431,8.7866,2.778,6.4705
+order,2,Growth Spiral -> The Earth King,68.445,53.1549,80.9652,86.3721,68.2661,19.0277,4.8242,7.7032,2.8117,6.4404
+order,3,Lotus Cobra -> Birds of Paradise,70.1071,54.718,81.7112,87.4165,69.6197,18.2828,4.8252,6.7849,2.8157,6.4404
+order,4,Kenrith's Transformation -> Bridgeworks Battle,71.8367,56.5407,83.0825,88.4391,70.8675,16.9108,4.7936,6.4589,2.7537,6.4645
+order,5,Rampaging Baloths -> Multiversal Recruitment,73.505,57.8708,83.1289,89.5078,73.8248,16.8643,4.0451,5.5856,2.759,6.4749
+order,6,Avenger of Zendikar -> Applied Geometry,74.9412,58.9931,83.1766,90.3984,76.4863,16.8168,3.4145,4.8274,2.7639,6.4845
+order,7,Hornet Queen -> Springleaf Parade,76.3002,59.9879,83.1805,90.9764,77.8463,16.8128,3.3989,3.4882,2.7528,6.4845
+order,8,Gruff Triplets -> Biowaste Blob,77.3661,60.7986,83.2242,91.6127,80.05,16.7687,2.8508,3.0143,2.7572,6.4934
+order,9,Myriad Landscape -> Barkchannel Pathway,78.8448,62.0664,84.5156,92.2174,80.7126,15.4788,2.8627,2.8136,2.7554,6.4934
+order,10,Explore -> Wild Growth,80.2734,63.0709,85.7891,92.5866,80.9464,14.204,2.9758,2.5467,2.889,6.4934
+order,11,Rapid Hybridization -> Sink into Stupor,81.3011,64.2674,86.549,93.0379,81.5849,13.4444,2.9118,2.3428,2.8222,6.5146
+order,12,Littjara Mirrorlake -> Willowrush Verge,82.3956,65.2078,87.4782,93.4308,82.0255,12.516,2.9186,2.1698,2.8221,6.5146
+order,13,Up the Beanstalk -> Misty Rainforest,83.7892,65.2595,88.6209,94.1423,82.989,11.3735,2.8479,1.9895,3.2878,6.5341
+order,14,Mosswort Bridge -> Waterlogged Grove,84.4401,65.7963,89.1302,94.3064,83.1672,10.8655,2.8479,1.8465,3.2926,6.5341
+order,15,Opt -> Serum Visions,84.5615,66.073,89.2079,94.3805,83.2801,10.7879,2.8322,1.8183,3.2555,6.5341
+order,16,Brainstorm -> Portent,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+order,17,"Deep Forest Hermit -> Garruk, Curse Breaker",84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+final,8,revision 2,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+final,8,"revision 1, with its 18 changes",83.1274,65.8837,87.7812,94.0599,83.6756,12.2141,2.3675,2.2911,2.8066,6.5226
+final,8,the five new Bombs of 4 mana cost 5,82.4201,63.8113,89.364,93.6994,82.224,10.6327,2.8308,4.1164,3.2152,6.5341
+final,8,"38 lands: Misty Rainforest does not come in, and Up the Beanstalk stays",83.4782,66.1343,88.3131,93.8514,82.5314,11.6833,2.8866,1.9519,2.7623,6.5146
+final,8,38 lands: an Other instead of an Island,83.8596,66.4947,88.6946,94.1281,82.853,11.3019,2.8884,1.9501,2.7433,6.5149
+final,8,"38 lands: Tyranid Invasion, or another Bomb of 4, instead of an Island",84.6853,67.0868,88.743,94.608,84.795,11.2533,2.415,1.6463,2.7543,6.523
+final,8,37 lands: two Bombs of 4 instead of an Island and a Forest,84.1999,67.6746,87.7916,94.4424,85.7365,12.2053,2.0674,1.5273,2.3449,6.5099
+final,8,40 lands: a Forest instead of a Bomb,84.9956,65.1988,90.1886,94.4811,82.0426,9.8078,3.2833,1.9134,3.7557,6.5433
+final,8,a Forest instead of an Island,84.9862,66.3107,89.5759,94.6529,83.6098,10.42,2.8213,1.7725,3.2232,6.5341
+final,8,two Forests instead of the two spells with a land,85.1354,63.114,89.6868,94.6887,83.6985,10.3095,2.8085,1.7465,4.568,6.5341
+final,8,"37 lands: the two answers stay, and the two spells with a land do not come in",82.7514,63.7169,87.8136,93.5487,82.0904,12.1831,2.9386,2.1269,3.3698,6.4935
+final,8,15 ramp pieces: Into the North and Edge of Autumn instead of two Bombs,84.6847,64.1598,90.7917,94.2846,80.4001,9.2053,3.6336,2.4764,3.3619,6.5912
+final,8,14 ramp pieces: Into the North instead of a Bomb,84.8698,65.3139,90.1717,94.4485,82.0311,9.8251,3.2028,2.1023,3.2966,6.5657
+final,8,12 ramp pieces: another Bomb instead of Fanatic of Rhonas,84.5521,66.7267,88.527,94.5821,84.6997,11.4704,2.4653,1.5121,3.1364,6.4953
+final,8,11 ramp pieces: and another one instead of Ilysian Caryatid,83.8414,66.8422,87.2762,94.4401,85.6084,12.7215,2.1551,1.2819,3.0487,6.4486
+final,8,"Utopia Sprawl and Search for Tomorrow, instead of Fanatic of Rhonas and Ilysian Caryatid",84.0334,65.446,88.3689,94.3359,83.1981,11.6264,2.7618,1.5784,3.2685,6.5341
+final,8,Utopia Sprawl instead of an Other,85.4661,65.6372,89.7489,94.8258,83.9826,10.2469,2.6412,1.6458,3.3262,6.5747
+final,8,Utopia Sprawl instead of Fertile Ground,84.3753,65.7498,88.8234,94.3263,83.2062,11.1726,2.7819,1.6702,3.2336,6.5341
+final,8,Utopia Sprawl instead of an Island,84.607,66.141,89.1393,94.4692,83.4383,10.856,2.7214,1.8156,2.8375,6.556
+final,8,Utopia Sprawl instead of a Bomb,84.5688,65.0053,89.6959,94.2833,81.8448,10.2997,3.1692,1.9623,3.3216,6.5657
+final,8,Shared Roots instead of Twitching Doll,84.7796,66.1415,89.3849,94.5105,83.4146,10.6116,2.8115,1.7974,3.2104,6.5341
+final,8,"Brainstorm stays, instead of Portent",84.5615,66.073,89.2079,94.3805,83.2801,10.7879,2.8322,1.8183,3.2555,6.5341
+final,8,"Opt stays, instead of Serum Visions",84.6801,65.849,89.312,94.4474,83.3387,10.6842,2.8299,1.8057,3.263,6.5341
+final,8,Brainstorm and Opt stay,84.4401,65.7963,89.1302,94.3064,83.1672,10.8655,2.8479,1.8465,3.2926,6.5341
+final,8,Sicarian Infiltrator becomes a Bomb of 4,85.0836,66.3768,89.3868,94.6025,83.6165,10.6095,2.8165,1.4904,3.2294,6.5341
+final,8,"Garruk, Curse Breaker becomes a Bomb of 4",85.0904,66.379,89.3867,94.6081,83.6298,10.6098,2.8156,1.4842,3.2308,6.5341
+final,8,two answers more become Bombs of 4,86.2773,67.1187,89.4633,95.3672,87.0641,10.533,1.9497,1.24,3.2465,6.5493
+final,8,with today's mulligan,84.6347,62.5417,92.7943,92.7878,78.9785,7.2023,6.2184,1.9446,4.7886,6.5653
+final,8,"with the rule of Test 2.1, that also keeps 6 cards with three lands and a Bomb",83.1949,66.2137,87.4659,94.9742,84.2184,12.5306,2.6093,1.6653,3.402,6.6012
+final,8,7 cards also need a land that makes green,85.3959,66.1436,90.1048,94.984,83.7683,9.8921,2.9172,1.7948,3.2759,6.4994
+types,8,revision 2,84.7948,66.1176,89.385,94.5179,83.4448,10.6114,2.8178,1.7759,3.2265,6.5341
+types,8,40 lands: one Forest more,85.8859,65.8014,90.2308,95.0264,84.1887,9.7652,2.7451,1.6038,3.7656,6.5518
+types,8,38 lands: one Forest fewer,83.5982,66.2676,88.438,93.9412,82.6414,11.5591,2.8876,1.9551,2.7568,6.5148
+types,8,14 ramp pieces: Into the North too,85.7817,65.9491,90.2112,94.9874,84.1704,9.7852,2.6687,1.7643,3.3026,6.5747
+types,8,12 ramp pieces: Fanatic of Rhonas leaves,83.7193,66.1375,88.4774,94.0782,82.7425,11.52,2.9556,1.8051,3.1262,6.4875
+types,8,"23 Bombs: Tyranid Invasion, or another one of 4 mana",85.6042,66.6741,89.4348,94.9892,85.3749,10.5616,2.3449,1.4893,3.2377,6.5423
+types,8,21 Bombs: The Earth King does not come in,83.8661,65.459,89.3395,93.9554,81.2738,10.6571,3.3648,2.112,3.2159,6.5254
+types,8,6 draw cards: Abundant Harvest too,85.3805,66.1341,89.7555,94.9134,84.3411,10.2408,2.6477,1.7309,3.2558,6.5341
+types,8,4 draw cards: Serum Visions does not come in,84.1432,65.8924,89.0075,94.0239,82.3695,10.9891,3.0257,1.842,3.1455,6.5341

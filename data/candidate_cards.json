@@ -281,6 +281,210 @@
  },
  {
   "quantity": 1,
+  "name": "Multiversal Recruitment",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "8c65d5bd-5d90-4e84-8251-cfef21dd6332",
+  "scryfall_uri": "https://scryfall.com/card/msc/629/multiversal-recruitment?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Create a token that's a copy of target creature you control, except it isn't legendary.\nFlashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "keywords": [
+   "Flashback"
+  ],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "The Earth King",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "d5770b0f-4493-42e9-a2d7-0e74a28da4ba",
+  "scryfall_uri": "https://scryfall.com/card/tla/172/the-earth-king?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Human Noble Ally",
+  "oracle_text": "When The Earth King enters, create a 4/4 green Bear creature token.\nWhenever one or more creatures you control with power 4 or greater attack, search your library for up to that many basic land cards, put them onto the battlefield tapped, then shuffle.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "2",
+  "toughness": "2",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "G"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Springleaf Parade",
+  "tags": [
+   "Bomb"
+  ],
+  "oracle_id": "b1305916-53cc-4021-897e-bbefc65dce78",
+  "scryfall_uri": "https://scryfall.com/card/ecc/19/springleaf-parade?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{X}{G}{G}",
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "oracle_text": "When this enchantment enters, create X 1/1 colorless Shapeshifter creature tokens with changeling. (They're every creature type.)\nCreature tokens you control have \"{T}: Add one mana of any color.\"",
+  "keywords": [],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "GG"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Garruk, Curse Breaker",
+  "tags": [
+   "Bomb",
+   "Draw",
+   "Finisher"
+  ],
+  "oracle_id": "184d4672-05a9-4182-8b3f-3561fb33ed62",
+  "scryfall_uri": "https://scryfall.com/card/fra/259/garruk-curse-breaker?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}",
+  "cmc": 5.0,
+  "type_line": "Legendary Planeswalker — Garruk",
+  "oracle_text": "Whenever a creature you control with power 4 or greater enters, draw a card.\n+2: Untap up to two target lands.\n−3: Create a 4/4 green Beast creature token with trample.\n−4: Until your next turn, whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn.",
+  "keywords": [],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "loyalty": "5",
+  "category": "Bomb",
+  "simulation_category": "Bomb",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "GG"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Birds of Paradise",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+  "scryfall_uri": "https://scryfall.com/card/msc/170/birds-of-paradise?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Creature — Bird",
+  "oracle_text": "Flying\n{T}: Add one mana of any color.",
+  "keywords": [
+   "Flying"
+  ],
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "power": "0",
+  "toughness": "1",
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "G",
+   "rule": "source",
+   "makes": "GU",
+   "ready": false
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Wild Growth",
+  "tags": [
+   "Ramp"
+  ],
+  "oracle_id": "706ae742-1807-44b7-a4fa-f2e26f61519a",
+  "scryfall_uri": "https://scryfall.com/card/mkc/195/wild-growth?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "cmc": 1.0,
+  "type_line": "Enchantment — Aura",
+  "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional {G}.",
+  "keywords": [
+   "Enchant"
+  ],
+  "produced_mana": [
+   "G"
+  ],
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "category": "Ramp",
+  "simulation_category": "Ramp",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "G",
+   "rule": "source",
+   "makes": "G",
+   "ready": false
+  }
+ },
+ {
+  "quantity": 1,
   "name": "Botanical Sanctum",
   "tags": [],
   "oracle_id": "88f8f683-738e-48f3-afff-c8f73f1033a2",

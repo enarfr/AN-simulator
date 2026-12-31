@@ -7,7 +7,7 @@ published: 2025-04-10
 duration: 8:46
 read: 2026-12-23
 deck: f23f7eaf
-report: 4441c422
+report: 9d4bd63a
 topics: draw, engines
 cards:
 - Archmage Emeritus

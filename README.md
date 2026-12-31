@@ -15,7 +15,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 
 | To know... | Read |
 | --- | --- |
-| Which cards could change, which hands to keep and why, in the order of a game | [Tests and results](manuals/test-results.md) ([PDF](manuals/test-results.pdf)) |
+| Which cards change in revision 2 of the deck, which hands to keep and why, in the order of a game | [Tests and results](manuals/test-results.md) ([PDF](manuals/test-results.pdf)) |
 | How the simulator works, how to use it and how to change a rule | [Simulation manual](manuals/simulation-manual.md) ([PDF](manuals/simulation-manual.pdf)) |
 | How the recommended numbers and mulligan were found, in full detail | [Optimization report](manuals/optimization-report.md) ([PDF](manuals/optimization-report.pdf)) |
 | What each test asks, how to run it and how to add another one | [Tests](tests/README.md) |
@@ -25,8 +25,9 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
 
 The first two are the main ones, and each can be read without the other. *Tests and results* starts
-with a summary of the proposed deck. After a change in them, `python manuals/figures/make_figures.py` draws their
-figures again, and `python manuals/make_pdf.py` makes the three PDFs.
+with a summary of revision 2 of the deck, the list that the owner has decided. After a change
+in them, `python manuals/figures/make_figures.py` draws their figures again, and `python manuals/make_pdf.py`
+makes the three PDFs.
 
 ---
 
@@ -62,6 +63,8 @@ figures again, and `python manuals/make_pdf.py` makes the three PDFs.
 
 - `data/decklist.txt`: mainboard with its Moxfield tags (`1 Sol Ring #Ramp`)
 - `data/deck_cards.json`: the same cards with their Scryfall data and category
+- `data/revision-2.txt`: revision 2 of the deck, the list that the owner has decided. The tests start from
+  `data/decklist.txt`, the deck before its 17 changes
 - After editing the decklist, run `python -m lib.cards` to rebuild the JSON (add
   `--refresh` to download the card data again). It queries the Scryfall API, which needs no account or key
 
