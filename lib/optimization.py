@@ -44,6 +44,7 @@ MAX_MULLIGANS = 6                 # the sixth leaves 2 cards
 HORIZON = 8                       # last simulated turn
 COST_RAMP, COST_BOMB = 2, 5
 PRIORITY = (O, R, D, B, L)        # bottoming order of today's mulligan (tests/2.2_bottom_order)
+IF_CHEAP = 2                      # in a `keep` table, a hand that is only kept with a ramp piece of one mana
 
 
 def _vectors(total):
@@ -96,7 +97,8 @@ def hand_weights(deck):
 def meets(kept, rule):
     """Which hands (rows of counts) meet a requirement: a dict with the minimum of each type
     (L, R, B, D), the maximum of lands or ramp (Lmax, Rmax) and the minimum of useful cards
-    (U). A list of dicts is met if any of them is."""
+    (U). A list of dicts is met if any of them is. The counts do not say whether a ramp piece is
+    `cheap`: see `rule_policy`."""
     if not isinstance(rule, dict):
         return np.any([meets(kept, r) for r in rule], axis=0)
     need = np.array([0, rule.get("L", 0), rule.get("R", 0), rule.get("B", 0), rule.get("D", 0)])
@@ -107,8 +109,10 @@ def meets(kept, rule):
 def bottom_table(n_bottom, hold, priority=PRIORITY):
     """Cards bottomed from each hand: the first ones of each type up to `hold` (a dict of
     counts) are set aside, and the rest go in the order of `priority`. If that is not
-    enough, the cards set aside go in the same order."""
+    enough, the cards set aside go in the same order. `hold` can also have the number of mana
+    cards, lands and ramp together (M): with fewer lands, more ramp pieces are set aside."""
     held = np.minimum(HANDS, [hold.get(t, 0) for t in "OLRBD"])
+    held[:, R] = np.minimum(HANDS[:, R], np.maximum(hold.get("R", 0), hold.get("M", 0) - held[:, L]))
     left = np.full(len(HANDS), n_bottom)
     bottom = np.zeros_like(HANDS)
     for pool in (HANDS - held, held):
@@ -123,27 +127,38 @@ def rule_policy(rules, n_mulligans=5, priority=PRIORITY, hold=None):
     """Tables of a mulligan rule. `rules` is one requirement (see `meets`), or a tuple with
     one per number of mulligans taken (the last one is repeated). `hold` are the cards that
     are not bottomed while there are others: by default the required ones, as in
-    lib.simulation.
+    lib.simulation. It can also be a tuple like that of `rules`.
 
     The requirement applies to the hand that is left after bottoming. The last hand is kept
-    whatever it has, and there is no mulligan to a hand with fewer cards than required."""
-    def rule_at(a):
-        return rules[min(a, len(rules) - 1)] if isinstance(rules, tuple) else rules
+    whatever it has, and there is no mulligan to a hand with fewer cards than required.
+
+    With "cheap": True, a requirement also asks for a ramp piece of one mana. The table has
+    IF_CHEAP for the hands that only meet a requirement like that, and `_open` looks for the piece
+    among the seven cards."""
+    def at(a, each):
+        return each[min(a, len(each) - 1)] if isinstance(each, tuple) else each
+
+    def asked(a):
+        rule = at(a, rules)
+        return [rule] if isinstance(rule, dict) else rule
 
     def required(a):
-        rule = rule_at(a)
-        return rule if isinstance(rule, dict) else rule[0]
+        return asked(a)[0]
 
     for a in range(1, n_mulligans + 1):
         if 7 - cards_to_bottom(a) < sum(required(a).get(t, 0) for t in "LRBD"):
             n_mulligans = a - 1
             break
-    keep = np.ones((n_mulligans + 1, len(HANDS)), dtype=np.bool_)
+    cheap = any(r.get("cheap") for a in range(n_mulligans) for r in asked(a))
+    keep = np.ones((n_mulligans + 1, len(HANDS)), dtype=np.int8 if cheap else np.bool_)
     bottom = np.zeros((n_mulligans + 1, len(HANDS), 5), dtype=np.int64)
     for a in range(n_mulligans + 1):
-        bottom[a] = bottom_table(cards_to_bottom(a), hold or required(a), priority)
+        bottom[a] = bottom_table(cards_to_bottom(a), at(a, hold) or required(a), priority)
         if a < n_mulligans:
-            keep[a] = meets(HANDS - bottom[a], rule_at(a))
+            stay = HANDS - bottom[a]
+            keep[a] = meets(stay, asked(a))
+            if cheap:
+                keep[a, (keep[a] > 0) & ~meets(stay, [r for r in asked(a) if not r.get("cheap")])] = IF_CHEAP
     return keep, bottom
 
 
@@ -395,6 +410,7 @@ class Cards(NamedTuple):
     answer: np.ndarray    # cheap protection or removal
     mana: np.ndarray      # table of lib.mana: colours, how a land enters, what ramp brings
     commander: np.ndarray # green and blue mana of the commander
+    stay: np.ndarray      # of several ramp pieces or Bombs in a hand, the one with the lowest number goes to the bottom first
 
 
 # What lib.cards would say of a card that is only a type: a Forest, a Bomb with one green mana, a
@@ -427,7 +443,15 @@ def _cards(types, scry=None, answer=None):
                  scry, np.zeros(n, dtype=np.uint8), np.zeros(n, dtype=np.int64), np.zeros(n, dtype=np.int64),
                  _order(types, scry),
                  np.zeros(n, dtype=np.int64) if answer is None else np.asarray(answer, dtype=np.int64),
-                 mana_table(plain, types, colours=False, tapped=False), np.zeros(2, dtype=np.int64))
+                 mana_table(plain, types, colours=False, tapped=False), np.zeros(2, dtype=np.int64), np.zeros(n, dtype=np.int64))
+
+
+def cheapest_stay(cards):
+    """The same cards, for a mulligan that puts back the most expensive ramp pieces and Bombs of a hand. If not, the first ones
+    of the hand go. Sol Ring is the cheapest piece, because it gives more mana than it costs. And an X spell that can be cast
+    for 4 mana is cheaper than a Bomb of 5."""
+    plan = np.isin(cards.types, (R, RAMP_LAND, B))
+    return cards._replace(stay=np.where(plan, 2 * (cards.gives - cards.cost) + cards.short, 0))
 
 
 def _order(types, sees):
@@ -599,22 +623,24 @@ def _open(deck, base_deck, cards, keep, bottom, hand_index, need, stream, hand):
         state = shuffle(deck, 0, 7, state)
         # Tangled Florahedron counts as a land if there is another ramp piece and as ramp if
         # there is none; if that hand is not a keep, the other way round
-        other_ramp = False
+        other_ramp = cheap = False
         for k in range(7):
             other_ramp |= types[deck[k]] == R
+            cheap |= types[deck[k]] == R and cards.cost[deck[k]] <= 1
         for as_type in ((L, R) if other_ramp else (R, L)):
             n = flexible = 0                   # `n` has how many there are of each type, three bits each
             for k in range(7):
                 n += 1 << 3 * _counts_as(types[deck[k]], as_type)
                 flexible += types[deck[k]] == RAMP_LAND
             i = hand_index[n & 7, n >> 3 * L & 7, n >> 3 * R & 7, n >> 3 * B & 7]
-            if keep[a, i] or flexible == 0:
+            kept = cheap if keep[a, i] == IF_CHEAP else keep[a, i] > 0
+            if kept or flexible == 0:
                 break
         offers = 0
         for k in range(7):
             if _counts_as(types[deck[k]], as_type) == L:
                 offers |= cards.mana[deck[k], OFFERS]
-        if keep[a, i] and (a > 1 or offers & need == need):
+        if kept and (a > 1 or offers & need == need):
             break
     left = away = np.int64(0)                  # what is still to be bottomed, like `n`, and the cards that already are, as bits
     for t in range(5):
@@ -625,13 +651,17 @@ def _open(deck, base_deck, cards, keep, bottom, hand_index, need, stream, hand):
             break
         away |= 1 << k
         left -= 1 << 3 * L
-    for special in (False, True):              # plain cards go before the special ones
-        for k in range(7):
-            c = types[deck[k]]
-            t = _counts_as(c, as_type)
-            if (c == RAMP_LAND or c == FREE_DRAW) == special and not away >> k & 1 and left >> 3 * t & 7:
-                away |= 1 << k
-                left -= 1 << 3 * t
+    for t in range(5):                         # the rest, in the order of `stay`: then plain cards go before the special ones
+        while left >> 3 * t & 7:
+            first = lowest = -1
+            for k in range(7):
+                c = types[deck[k]]
+                if _counts_as(c, as_type) == t and not away >> k & 1:
+                    place = 2 * cards.stay[deck[k]] + (c == RAMP_LAND or c == FREE_DRAW)
+                    if first < 0 or place < lowest:
+                        first, lowest = k, place
+            away |= 1 << first
+            left -= 1 << 3 * t
     size = 0
     for k in range(7):
         if not away >> k & 1:
