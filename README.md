@@ -19,6 +19,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | What changes from revision 1 to revision 2 of the deck, card by card, and the next decisions | [From revision 1 to revision 2](manuals/revision-2-changes.md) ([PDF](manuals/revision-2-changes.pdf)) |
 | How the simulator works, how to use it and how to change a rule | [Simulation manual](manuals/simulation-manual.md) ([PDF](manuals/simulation-manual.pdf)) |
 | How the recommended numbers and mulligan were found, in full detail | [Optimization report](manuals/optimization-report.md) ([PDF](manuals/optimization-report.pdf)) |
+| Which hands to keep with the final list. The owner chose this rule on 31 December 2026, and the manuals still have the one before it | [Test 8.4](tests/8.4_mulligan_rule/README.md) |
 | What each test asks, how to run it and how to add another one | [Tests](tests/README.md) |
 | What other players advise for building and playing Commander decks, in their videos or with their own decks, turned into rules | [Knowledge library](Knowledge_library/README.md) |
 | How to take a change to `main` with `/git-agent`, and what it can decide on its own | [Git agent](.claude/skills/git-agent/SKILL.md) |
@@ -132,6 +133,9 @@ deck = real_deck(real_costs=True, colours=False, tapped=False)
 # Ponder and Brainstorm only draw a card, as in lib/simulation.py
 deck = real_deck(real_costs=True, texts=False)
 ```
+
+A rule can also ask for a ramp piece of one mana, and keep the cheapest ramp piece and the
+cheapest Bomb. The one that the owner uses is an example: `tests/8.4_mulligan_rule/mulligan.py`.
 
 `T4` is the success rate of the gameplan. `summary` without a second argument gives all
 the metrics, and the [optimization report](manuals/optimization-report.md) uses them to

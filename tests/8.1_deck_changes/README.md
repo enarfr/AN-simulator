@@ -8,7 +8,7 @@
 
 The games are those of [Test 5.1](../5.1_ramp_ranking/README.md) (`pieces.py`), because the main simulator does not play some of the cards: the spells with a land on the other face, and in the comparisons, Search for Tomorrow and Utopia Sprawl. The part `check` tests two things. The 17 changes and the two that came later give the list of `data/revision-2.txt`, and for the decks without those cards, both programs play the same games, one by one.
 
-From step 2 on, the mulligan rule is the one that the owner uses. It is the rule of [Test 2.1](../2.1_deck_optimization/README.md), but a hand of six cards always needs two lands and a ramp piece.
+From step 2 on, the mulligan rule is the one that the owner decided with revision 2. It is the rule of [Test 2.1](../2.1_deck_optimization/README.md), but a hand of six cards always needs two lands and a ramp piece. On 31 December the owner chose another one for the final list, in [Test 8.4](../8.4_mulligan_rule/README.md).
 
 *Plan success* is the commander and a Bomb in play by turn 4. *With cards left* also asks for three or more useful cards in hand. The games are decided on turn 6 or 7, so there are two more columns, the plan by turn 5 and a second Bomb by turn 6. The margin is ± 0.07 points, and less in the comparisons.
 
