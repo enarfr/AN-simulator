@@ -15,6 +15,29 @@ changes. Access Denied and Spell Swindle are not in it, because for the owner th
 - **The programs** play the games of Test 5.1 and only look at the mana, and `check.py` repeats the numbers in two other ways. The
   simulator, the deck and the manuals do not change.
 
+## A new mulligan rule for the final list (2026-12-31)
+
+The owner has chosen another mulligan rule for revision 2 as it is now. No card changes, and the plan works in 2.4 more games of
+every 100.
+
+| | Plan success | With cards left | Commander on turn 3 | Plan by turn 5 | Cards in the opening hand |
+|---|---|---|---|---|---|
+| The rule before | 84.5 | 67.0 | 88.9 | 94.6 | 6.52 |
+| **The new rule** | **87.0** | **67.1** | **90.8** | **95.5** | **6.49** |
+
+- **Which hands stay.** The rule asks for three mana cards, lands and ramp pieces together, with at least one of each. With a single
+  land, one of the ramp pieces has to cost one mana. A hand of seven also needs a land that makes green, and a Bomb or a draw card.
+  Five cards can do with two mana cards, if there are a Bomb and a draw card. Four cards always stay.
+- **What goes to the bottom.** Draw cards are now the last ones to go. The cheapest ramp piece and the cheapest Bomb stay, a second
+  ramp piece stays if there is only one land, and with four cards, two lands are enough.
+- **Test 8.4**, new, plays the two rules with four shuffles, and the new one without each of its changes, with other basics and with
+  two earlier lists. The change that adds most is to send back the hands of five cards without ramp.
+- **The basics stay as they are,** 12 Forests and 8 Islands. With the new rule, the plan is almost the same from 10 to 13 Forests.
+- **`rule_policy`** can ask for a ramp piece of one mana, set aside lands and ramp pieces together, and set aside different cards
+  after each mulligan. With `cheapest_stay`, the most expensive ramp pieces and Bombs of a hand go to the bottom first. The rules
+  that there were play the same games as before, one by one.
+- **Still with the rule before:** the manuals, their PDFs and the other tests.
+
 ## How Hydrax builds decks (2026-12-31)
 
 The [knowledge library](Knowledge_library/README.md) has a fifth author, and the first one who is studied by their decks and not by

@@ -1,0 +1,11 @@
+cards,hand,how often,plan if it stays,with cards left if it stays,plan with another mulligan,with cards left with another mulligan,before,now
+7,"3 lands, 1 ramp piece and a Bomb",11.4134,98.0006,90.693,83.6272,59.2001,stays,stays
+7,"2 lands, 1 ramp piece of 2 mana and a Bomb, without a draw card",5.6951,76.451,76.3667,83.6272,59.2001,stays,stays
+7,"3 or 4 lands, 1 ramp piece and a draw card, without a Bomb",1.6431,85.8225,71.7577,83.6272,59.2001,stays,stays
+7,"1 land, 2 ramp pieces, one of them of 1 mana, and a Bomb",1.113,79.8374,77.4608,83.6272,59.2001,goes back,stays
+7,"3 or 4 lands and 1 ramp piece, without a Bomb or a draw card",2.294,69.7929,63.871,83.6272,59.2001,stays,goes back
+7,"2 lands that do not make green, a ramp piece and a Bomb",1.148,61.5854,57.0906,83.6272,59.2001,stays,goes back
+7,"3 lands and a Bomb, without ramp",10.2823,35.8077,35.0773,83.6272,59.2001,goes back,goes back
+5,"3 lands, 1 ramp piece and a Bomb",22.2748,96.9394,31.3594,50.0025,9.0345,stays,stays
+5,"3 lands, a Bomb and a draw card, without ramp",5.5511,50.5602,20.9049,50.0025,9.0345,stays,stays
+5,"3 lands and a Bomb, without ramp or a draw card",14.2044,27.8107,14.7894,50.0025,9.0345,stays,goes back
