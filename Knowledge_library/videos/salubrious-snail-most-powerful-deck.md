@@ -65,6 +65,7 @@ A strong deck on a small budget needs two things: a plan that takes few cards, h
 - **When:** Two cards of the deck are close to repeating without end.
 - **Do:** Compare what one gives with what the other asks for. Malcolm, Keen-Eyed Navigator makes about 3 Treasures per turn, and Time Sieve asks for 5 artifacts. So the author looked for two more artifacts per turn, and found Academy Manufactor, Storm Fleet Negotiator and Worldwalker Helm. Cards that give only one artifact are also useful, because they buy one more turn to find the rest.
 - **Why:** The difference tells you which cards to look for, and which tutors find all the pieces.
+- **Limits:** HX-TUTOR-2 leaves the combo for the end, in decks that are not so fast: first the engine, and then the draw.
 - **Basis:** Calculation, checked: with Academy Manufactor, 3 Treasures become 9 artifacts
 - **Source:** [2:07](https://www.youtube.com/watch?v=Din4kwnOyVI&t=127s), [2:35](https://www.youtube.com/watch?v=Din4kwnOyVI&t=155s), [3:06](https://www.youtube.com/watch?v=Din4kwnOyVI&t=186s), [3:22](https://www.youtube.com/watch?v=Din4kwnOyVI&t=202s)
 

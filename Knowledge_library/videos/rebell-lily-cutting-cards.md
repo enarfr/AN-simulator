@@ -58,7 +58,7 @@ Never cut lands. Look first at the mana value where the deck has too many cards.
 - **When:** Starting the cuts, or deciding how many cards of your theme fit.
 - **Do:** Reserve 38 places for lands, 12 for ramp, 12 for draw and 8 to 12 for interaction. About 24 are left for the theme: three packages of eight.
 - **Why:** With few lands the deck cannot cast its spells, with little ramp it is too slow, and with little draw it runs out of cards.
-- **Limits:** There are 24 with 12 interaction cards and two partner commanders. With one commander there are 25 to 29.
+- **Limits:** There are 24 with 12 interaction cards and two partner commanders. With one commander there are 25 to 29. HX-PACKAGE-2 gives the theme about 30, but many of them also count as ramp, draw or answers.
 - **Basis:** Judgement: a rough average of the author's earlier videos
 - **Source:** [1:54](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=114s), [2:25](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=145s), [2:41](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=161s)
 
@@ -121,6 +121,7 @@ Never cut lands. Look first at the mana value where the deck has too many cards.
 - **When:** Adding a new card to a finished deck.
 - **Do:** Choose what leaves with the other rules, and then play test hands with the change.
 - **Why:** Swapping one for one keeps the deck at 100, but it does not tell you which card is the weakest, or whether the swap breaks the flow of the deck.
+- **Limits:** HX-TUNE-1 also changes one card at a time, but to know what each change does.
 - **Basis:** Judgement
 - **Source:** [4:47](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=287s), [5:10](https://www.youtube.com/watch?v=IBdPiZOu9LI&t=310s)
 

@@ -66,7 +66,7 @@ Commander decks play too few lands. The ideal number would be 43, but hardly any
 - **When:** Choosing dual lands, lands with cycling and double-faced cards.
 - **Do:** Play no more than 10 of them in 40 lands.
 - **Why:** In Commander, spending all your mana on each of the first turns matters less than having enough lands later.
-- **Limits:** It is a maximum, not a free allowance. A deck with a plan for turns 2, 3 and 4 pays for each one (see the last section).
+- **Limits:** It is a maximum, not a free allowance. A deck with a plan for turns 2, 3 and 4 pays for each one (see the last section). HX-LAND-2 plays two at most.
 - **Basis:** Judgement
 - **Source:** [9:26](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=566s), [9:35](https://www.youtube.com/watch?v=FIZ8Kerv3eA&t=575s)
 

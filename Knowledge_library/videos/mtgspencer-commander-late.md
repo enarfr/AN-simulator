@@ -35,7 +35,7 @@ The number of lands depends on two things: the turn on which you want the comman
   | 6 mana | 42 | 46 | 50 |
 
 - **Why:** A missed land drop leaves you a turn behind the table.
-- **Limits:** It is a minimum for the commander only, and the author says that the low numbers are not a real deck (MS-LAND-3). It does not count ramp or mulligans. RL-LAND-1 gives higher chances for the same lands, because it counts one card more by turn 4 (12, not 11).
+- **Limits:** It is a minimum for the commander only, and the author says that the low numbers are not a real deck (MS-LAND-3). It does not count ramp or mulligans. RL-LAND-1 gives higher chances for the same lands, because it counts one card more by turn 4 (12, not 11). HX-COMMAND-1 says when it is better to wait, although you have the mana.
 - **Basis:** Calculation, checked: the real chances go from 49.9% to 77.2%
 - **Source:** [0:42](https://www.youtube.com/watch?v=Lz5GFujZQFY&t=42s), [1:05](https://www.youtube.com/watch?v=Lz5GFujZQFY&t=65s), [1:36](https://www.youtube.com/watch?v=Lz5GFujZQFY&t=96s), [1:57](https://www.youtube.com/watch?v=Lz5GFujZQFY&t=117s), [2:16](https://www.youtube.com/watch?v=Lz5GFujZQFY&t=136s)
 

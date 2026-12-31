@@ -45,7 +45,7 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 - **When:** Shaping the curve of any deck that is not cEDH.
 - **Do:** Make those three costs the densest part of the deck. Do not fill it with cards of 5 and 6 at their expense.
 - **Why:** Early on, those cards use all the mana of a turn. Later you can cast two together, and a hand of expensive cards often leaves mana unused.
-- **Limits:** The calculation that the video cites does not say this. With a 4-mana commander, its best deck has 21 of 52 cards at 5 or 6 mana (see Checks). SS-GREED-3 skips the cards of 4 and 5 on purpose, in a deck that has 6 mana on turn 4 in almost every game.
+- **Limits:** The calculation that the video cites does not say this. With a 4-mana commander, its best deck has 21 of 52 cards at 5 or 6 mana (see Checks). SS-GREED-3 skips the cards of 4 and 5 on purpose, in a deck that has 6 mana on turn 4 in almost every game. HX-CURVE-1 makes 2 mana the most common cost, with three quarters of the cards at 3 or less.
 - **Basis:** Judgement
 - **Source:** [9:48](https://www.youtube.com/watch?v=n-lkO7rysVE&t=588s), [10:42](https://www.youtube.com/watch?v=n-lkO7rysVE&t=642s), [11:16](https://www.youtube.com/watch?v=n-lkO7rysVE&t=676s), [11:49](https://www.youtube.com/watch?v=n-lkO7rysVE&t=709s)
 
@@ -69,6 +69,7 @@ The commander is a spell that you always have at the same cost, so play fewer ca
 - **When:** Before looking at any number of the curve.
 - **Do:** Write down what must be in play, or in the graveyard, on the turn you cast it. Those cards have to cost less than the commander. Meren of Clan Nel Toth wants creatures in the graveyard, and Rafiq of the Many wants one that can attack.
 - **Why:** A commander on time with nothing to work with spends your mana without using it.
+- **Limits:** HX-COMMAND-1 continues it in the game: hold the commander until it gives something.
 - **Basis:** Judgement
 - **Source:** [18:53](https://www.youtube.com/watch?v=n-lkO7rysVE&t=1133s), [19:22](https://www.youtube.com/watch?v=n-lkO7rysVE&t=1162s), [20:03](https://www.youtube.com/watch?v=n-lkO7rysVE&t=1203s)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the rule files of Knowledge_library/videos, its index and the tests.
+"""Check the rule files of Knowledge_library (videos and authors), its index and the tests.
 
 Usage: python3 check_rules.py [--offline] [file.md ...]
 Without files, checks everything. --offline skips the card names.
@@ -14,9 +14,11 @@ from deck_facts import DECK, REPORT, ROOT, version
 LIBRARY, TESTS = ROOT / "Knowledge_library", ROOT / "tests"
 OTHER_FOLDERS = ("run_time", "earlier_versions")          # in tests/, but they are not tests of the deck
 
-FIELDS = ("title", "author", "channel", "url", "published", "duration", "read", "deck", "report", "topics")
+FIELDS = {"videos": ("title", "author", "channel", "url", "published", "duration", "read", "deck", "report", "topics"),
+          "authors": ("title", "author", "url", "read", "sample", "deck", "report", "topics")}
 PARTS = ("When", "Do", "Why", "Basis", "Source")
 BASES = ("Calculation, checked", "Calculation, not checked", "Definition", "Judgement")
+COUNTED = ("Pattern, counted",)           # only for authors: what their decks repeat, counted here
 SECTIONS = ("In short", "Rules", "Checks", "Applied to this project")
 MAX_QUOTE_WORDS = 14
 
@@ -24,6 +26,7 @@ RULE = re.compile(r"^### ([A-Z]+-[A-Z]+-\d+): .+$", re.M)
 TIME_LINK = re.compile(r"\[(\d+(?::\d\d){1,2})\]\((\S+?)[?&]t=(\d+)s?\)")
 QUOTE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+SITE = re.compile(r"https://[^/]+/")
 MENTION = re.compile(r"\b([A-Z]{2,}-[A-Z]{3,})-(\d+)((?:(?:, | and | or | to )\d+\b)*)")   # RL-CUT-1 and 4 to 10
 YOUTUBE = re.compile(r"https://www\.youtube\.com/watch\?v=[\w-]{11}")
 
@@ -73,13 +76,14 @@ def check_file(path, seen_ids):
     """Return the problems of a file and its header."""
     text = path.read_text(encoding="utf-8")
     header, body = split_header(text)
-    problems = [f"header: missing {f}" for f in FIELDS if not header.get(f)]
+    is_author = path.parent.name == "authors"
+    problems = [f"header: missing {f}" for f in FIELDS["authors" if is_author else "videos"] if not header.get(f)]
     problems += [f"missing section: {s}" for s in SECTIONS
                  if not re.search(rf"^## {re.escape(s)}$", body, re.M)]
     if "\n## Rules\n" not in body:
         return problems, header
 
-    for field in ("published", "read"):
+    for field in ("read",) if is_author else ("published", "read"):
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", header.get(field, "")):
             problems.append(f"header: {field} is not YYYY-MM-DD")
     this_url = header.get("url", "")
@@ -104,12 +108,22 @@ def check_file(path, seen_ids):
         end = blocks[i + 1].start() if i + 1 < len(blocks) else len(rules)
         parts = dict(re.findall(r"^- \*\*(\w+):\*\* (.+)$", rules[match.end():end], re.M))
         problems += [f"{rule}: missing {p}" for p in PARTS if p not in parts]
-        if "Basis" in parts and not parts["Basis"].startswith(BASES):
-            problems.append(f"{rule}: Basis must start with one of {BASES}")
-        links = TIME_LINK.findall(parts.get("Source", ""))
-        if "Source" in parts and not links:
-            problems.append(f"{rule}: Source has no link to a minute")
-        problems += [f"{rule}: Source links to another video ({url})" for _, url, _ in links if url != this_url]
+        bases = BASES + COUNTED if is_author else BASES
+        if "Basis" in parts and not parts["Basis"].startswith(bases):
+            problems.append(f"{rule}: Basis must start with one of {bases}")
+        source = parts.get("Source", "")
+        if is_author:            # links to what the author wrote, in the same site as their page
+            site = SITE.match(this_url)
+            links = LINK.findall(source)
+            if source and not links:
+                problems.append(f"{rule}: Source has no link")
+            problems += [f"{rule}: Source links to another site ({url})" for url in links
+                         if not site or not url.startswith(site[0])]
+        else:
+            links = TIME_LINK.findall(source)
+            if source and not links:
+                problems.append(f"{rule}: Source has no link to a minute")
+            problems += [f"{rule}: Source links to another video ({url})" for _, url, _ in links if url != this_url]
         if rule in seen_ids:
             problems.append(f"{rule}: also used in {seen_ids[rule]}")
         seen_ids[rule] = path.name
@@ -123,15 +137,15 @@ def check_file(path, seen_ids):
 
 
 def check_index(index, headers, rules):
-    """Problems of Knowledge_library/README.md: videos and rules that it leaves out."""
+    """Problems of Knowledge_library/README.md: videos, authors and rules that it leaves out."""
     problems = broken_links(LIBRARY / "README.md", index)
     urls = {}
     for name, header in headers.items():
         url = header.get("url", "")
-        if f"videos/{name}" not in index or url not in index:
-            problems.append(f"{name}: the video or its address is missing")
+        if f"/{name}" not in index or url not in index:
+            problems.append(f"{name}: the file or its address is missing")
         if url in urls:
-            problems.append(f"{name}: same video as {urls[url]}")
+            problems.append(f"{name}: same address as {urls[url]}")
         urls[url] = name
     match = re.search(r"^## Rules by topic$(.*?)^## ", index, re.M | re.S)
     listed = {rule for rule, _ in mentioned(match[1] if match else "")}
@@ -167,7 +181,7 @@ def check_cards(names):
 
 def main(args):
     offline = "--offline" in args
-    library = sorted((LIBRARY / "videos").glob("*.md"))
+    library = [path for folder in FIELDS for path in sorted((LIBRARY / folder).glob("*.md"))]
     chosen = [Path(a).resolve() for a in args if a != "--offline"] or library
     if not chosen:
         print("No rule files found")

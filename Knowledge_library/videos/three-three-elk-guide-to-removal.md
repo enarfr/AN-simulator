@@ -130,7 +130,7 @@ An answer does two things: it gives you turns, and it stops the cards that the o
 - **When:** Deciding how much protection to play.
 - **Do:** Play it if the deck has few threats and looks for them, if it needs its commander, or if it depends on something hard to repeat, such as returning a creature from the graveyard. Leave it out if the deck has more than 20 large threats and the ramp to cast them.
 - **Why:** In the second deck, the next threat is the protection. In the others there may not be a next one.
-- **Limits:** SS-STORE-1 and 2 look at the same question for a board wipe.
+- **Limits:** SS-STORE-1 and 2 look at the same question for a board wipe. HX-PROTECT-1 plays three cards or more in every deck.
 - **Basis:** Judgement
 - **Source:** [10:05](https://www.youtube.com/watch?v=XyPKox1fTSw&t=605s), [10:25](https://www.youtube.com/watch?v=XyPKox1fTSw&t=625s), [10:42](https://www.youtube.com/watch?v=XyPKox1fTSw&t=642s)
 

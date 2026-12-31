@@ -20,7 +20,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | How the simulator works, how to use it and how to change a rule | [Simulation manual](manuals/simulation-manual.md) ([PDF](manuals/simulation-manual.pdf)) |
 | How the recommended numbers and mulligan were found, in full detail | [Optimization report](manuals/optimization-report.md) ([PDF](manuals/optimization-report.pdf)) |
 | What each test asks, how to run it and how to add another one | [Tests](tests/README.md) |
-| What some videos advise for building and playing Commander decks, turned into rules | [Knowledge library](Knowledge_library/README.md) |
+| What other players advise for building and playing Commander decks, in their videos or with their own decks, turned into rules | [Knowledge library](Knowledge_library/README.md) |
 | How to take a change to `main` with `/git-agent`, and what it can decide on its own | [Git agent](.claude/skills/git-agent/SKILL.md) |
 | What these documents said in the earlier revisions of the deck | [Revisions](revisions/README.md) |
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |

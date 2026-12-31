@@ -1,12 +1,14 @@
 ---
 name: video-to-rules
-description: Reads one or several videos from their URLs (transcript plus every slide on screen), extracts what is relevant and turns it into numbered, checkable rules in Knowledge_library/, credited to the author with links to the exact minute. It also tests in tests/ the numbers that matter for the deck, and relates the new rules to the ones already in the library. Use it whenever the user gives YouTube or other video links and wants to learn from them, summarise them, take notes, transcribe them or extract rules ("lee este vídeo", "saca las reglas de estos vídeos", "añade este vídeo a la biblioteca"), even if they do not mention the library. Also use it to update an entry already in the library.
-argument-hint: <video URL> [more URLs]
+description: Reads one or several videos from their URLs (transcript plus every slide on screen), extracts what is relevant and turns it into numbered, checkable rules in Knowledge_library/, credited to the author with links to the exact minute. It also tests in tests/ the numbers that matter for the deck, and relates the new rules to the ones already in the library. Use it whenever the user gives YouTube or other video links and wants to learn from them, summarise them, take notes, transcribe them or extract rules ("lee este vídeo", "saca las reglas de estos vídeos", "añade este vídeo a la biblioteca"), even if they do not mention the library. Also use it to study an author by their public decks and primers, for example in Moxfield ("analiza los decks de este autor"), and to update an entry already in the library.
+argument-hint: <video or author URL> [more URLs]
 ---
 
 # Video to rules
 
 Turn each video into one file of rules that can be applied later without watching it again. The reader of that file is a future session, or the user, about to make a decision about the deck. They need to know what to do, when it applies, how solid it is and where it was said.
+
+**An author's decks instead of a video.** If the user gives the page of a deck builder, for example in Moxfield, follow [references/authors.md](references/authors.md) in the place of steps 2 and 3. The result is one file about the author, in `Knowledge_library/authors/`.
 
 ## 1. Check the library
 
@@ -115,7 +117,7 @@ A rule on its own is worth less than one that is placed among the others. In `Kn
 3. **How the numbers have changed,** if the author has given a new template or a new count.
 4. **Tests.** The question, its answer in one line, and the link to the folder.
 5. **The owner's answers.** What the user has said about the deck and what each answer changes. Take it into account in "Applied to this project". If the video leaves a doubt that only the user can settle, add it under "Still for the owner to decide". Do not put it to the user while they are still sending videos.
-6. **Videos,** in order of date.
+6. **Videos,** in order of date, or **Authors, by their decks.**
 
 Then go back to the older entries. A new video or a new test can answer what they left open, or make a figure of theirs out of date.
 
