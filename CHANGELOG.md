@@ -1,5 +1,22 @@
 # Changelog
 
+## A skill to write the primer of the deck (2027-01-01)
+
+The owner asked for a skill that writes the primer of the deck in the style of [Hydrax](https://moxfield.com/users/Hydrax). It comes from their
+guide for writing primers and from the 118 decks of their profile, all of them read.
+
+- **[`/deck-primer`](.claude/skills/deck-primer/SKILL.md)** writes the whole primer, one panel or an update, and checks it before it goes to
+  Moxfield.
+- **The style** is in two pages. [One](.claude/skills/deck-primer/references/structure.md) has the panels: what each one is for, how it goes and how
+  long it is, counted in 112 finished primers. [The other](.claude/skills/deck-primer/references/voice.md) has the way of arguing a card or a
+  play, the voice and the jokes. Every example is new, and nothing of Hydrax's is copied.
+- **A program,** `primer.py`, prints the real text of the cards of a list, with the rulings of the commander, the Game Changers, the known combos
+  and the expensive cards. It also checks a primer: the marks of Moxfield, the names, the count of each package, and what is still open.
+- **For this deck,** [a page](.claude/skills/deck-primer/references/this-deck.md) says where each fact is, what the owner has already answered, and
+  what to do with the primer that they started in April 2026.
+- **[An example](.claude/skills/deck-primer/assets/example/primer.md):** the primer of a deck of Krenko, Mob Boss that nobody plays.
+- **The primer of the deck is not written yet.** The skill waits for the owner's order.
+
 ## Two more counterspells in revision 2 (2027-01-01)
 
 The owner has made two more changes in revision 2. Arcane Denial comes in for Fertile Ground, and Fierce Guardianship for Idol of
