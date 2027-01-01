@@ -22,6 +22,7 @@ Check the primer of the deck for more information: https://moxfield.com/decks/YO
 | Which hands to keep with the final list. The owner chose this rule on 31 December 2026, and the manuals still have the one before it | [Test 8.4](tests/8.4_mulligan_rule/README.md) |
 | What each test asks, how to run it and how to add another one | [Tests](tests/README.md) |
 | What other players advise for building and playing Commander decks, in their videos or with their own decks, turned into rules | [Knowledge library](Knowledge_library/README.md) |
+| How to write the primer of the deck with `/deck-primer`, in the style of Hydrax | [Deck primer](.claude/skills/deck-primer/SKILL.md) |
 | How to take a change to `main` with `/git-agent`, and what it can decide on its own | [Git agent](.claude/skills/git-agent/SKILL.md) |
 | What these documents said in the earlier revisions of the deck | [Revisions](revisions/README.md) |
 | What has changed in the project, and when | [Changelog](CHANGELOG.md) |
