@@ -1,6 +1,6 @@
 # How to argue, and how it sounds
 
-This is what makes a primer read like one of Hydrax's: each choice is argued from the words of the card, by somebody who is fun to listen to. The moves come from their primers. The examples do not. They were written for this skill, about a deck of [[Krenko, Mob Boss]] that is called *Collective Bargaining* and whose Goblins have a union. [Its primer](../assets/example/primer.md) shows the same moves at work in whole panels. Copy the move, and not the sentence.
+This is what makes a primer read like one of Hydrax's: each choice is argued from the words of the card, by somebody who is fun to listen to. The moves come from their primers. The examples do not. They were written for this page, about a deck of [[Krenko, Mob Boss]] that nobody plays. It is called *Collective Bargaining*, and its Goblins have a union. Copy the move, and not the sentence.
 
 - [The paragraph](#the-paragraph)
 - [Moves to explain](#moves-to-explain), [to defend a choice](#moves-to-defend-a-choice) and [to give advice](#moves-to-give-advice)
@@ -28,7 +28,17 @@ The reader can hover over the card, so the text never recites it. And each argum
 
 ## Moves to explain
 
-**Read the card aloud.** For the commander, or a card with several parts. Quote a clause and react to it as you would the first time, from the plain reading to what it means for the list. The introduction of the example does it with the two halves of Krenko's text.
+**Read the card aloud.** For the commander, or a card with several parts. Quote a clause and react to it as you would the first time, from the plain reading to what it means for the list.
+
+> **_"{T}: Create X 1/1 red Goblin creature tokens..."_**
+>
+> * There's a tap symbol and he has no haste, so the turn he lands he only looks at people. We'll want haste.
+>
+> **_"...where X is the number of Goblins you control."_**
+>
+> * He counts himself, so the worst case is one Goblin.
+> * He also counts the ones he made last time. One, two, four, eight. This is when somebody puts their phone down.
+> * X is counted when the ability *resolves*. If they kill two Goblins in response, we get two fewer.
 
 **One word decides.** When a card works, or does not, because of a single word. Put it in bold, and compare it with a card that says something else.
 
@@ -90,7 +100,14 @@ The reader can hover over the card, so the text never recites it. And each argum
 
 > By now somebody has counted our Goblins and is digging for a board wipe. That's fine. It's why the second haste enabler stays in hand: Krenko comes back and taps on the same turn.
 
-**The short version.** After a long explanation, the plan in three to five bullets that can be learnt by heart. The introduction of the example ends with one: *make mana, land Krenko, tap Krenko, run out of dice*.
+**The short version.** After a long explanation, the plan in three to five bullets that can be learnt by heart.
+
+> In short:
+>
+> * Make mana
+> * Land Krenko
+> * Tap Krenko
+> * Run out of dice
 
 ## Who is talking
 
@@ -100,7 +117,7 @@ The reader can hover over the card, so the text never recites it. And each argum
 | **you** | Advice, and what depends on the reader's table | *If your group hates combos, take it out* |
 | **I** | Opinions, habits and games of the owner | *I've never won a game with it* |
 
-The *I* is a real person, the owner of the deck. Everything that it says has to be true for them: a favourite card, a lost game, "in my experience". If you do not have it, write the argument without the *I*, or leave an `[ASK: ...]`. Nobody plays the deck of the example, so its primer has no *I* and no stories. The one of a real deck needs them.
+The *I* is a real person, the owner of the deck. Everything that it says has to be true for them: a favourite card, a lost game, "in my experience". If you do not have it, write the argument without the *I*, or leave an `[ASK: ...]`. These examples have no stories, because nobody plays their deck. The primer of a real one needs them.
 
 ## How it sounds
 
@@ -119,7 +136,7 @@ They come from this deck. A joke that fits any other primer goes out, and so doe
 - **Where:** in the name of the deck, the titles of the themed packages, of the interactions and of the combos, in the captions, in the first and the last line of a panel, and in the cards that explain themselves. *Collective Bargaining* has the packages "New Hires (24)" and "Unpaid Overtime (14)", a combo called "Fired and Rehired", and an interaction called "Read the Contract".
 - **Where not:** in the steps of a combo, in a ruling, or in the sentence with the instruction. There the reader needs to be sure.
 - **What kind:** saying something terrible with calm, cards treated as people with a job, the villain's point of view, an idiom taken literally, an absurd comparison, an aside in parentheses, and the owner laughing at their own mistakes, if they have told you one.
-- **One that comes back** is worth more than ten different ones. In the example, the first caption is *"The union has some concerns about the working hours."*, and the last one, *"Management has accepted all our demands."*
+- **One that comes back** is worth more than ten different ones. *Collective Bargaining* opens with the caption *"The union has some concerns about the working hours."*, and closes with *"Management has accepted all our demands."*
 
 If the owner has jokes already, those go first.
 
@@ -144,10 +161,23 @@ An early game that is correct and says nothing:
 
 > In the early game you should focus on ramping so that you can cast Krenko as soon as possible. Play lands and mana rocks during the first turns. Goblin Warchief is also a great card because it reduces costs and gives haste. Keep hands with lands and ramp.
 
-It could be the early game of any deck with a commander of four mana. The Early Game of [the example](../assets/example/primer.md) says the same things, and this is what it adds:
+It could be the early game of any deck with a commander of four mana. The same, in this style:
+
+> We want Krenko on the table by turn 3, so that he goes to work on turn 4:
+>
+> * **Turn 1:** Land, and [[Sol Ring]] or a one-mana Goblin
+> * **Turn 2:** Land, and a two-mana rock such as [[Arcane Signet]] or [[Fire Diamond]]
+> * **Turn 3:** Land, and Krenko
+> * **Turn 4:** Land, another Goblin, and *then* tap him. In that order, because he'll count the new one too
+>
+> We have 11 rocks of two mana or less, so we'll see one by turn 2 in two games out of three. Three lands and a rock is a keep, whatever the other three cards are.
+>
+> The exception is [[Goblin Warchief]]. If we have it and no rock, it goes down on turn 3. On turn 4 Krenko costs three, has haste and taps right away. The first Goblins arrive on the same turn as before, and he never had to survive a trip around the table.
+
+This is what it adds:
 
 - **A goal that can be checked:** Krenko on the table by turn 3.
-- **Turns that can be followed,** with a card in each. And an order, with its reason: another Goblin first and then the tap, because he will count it too.
-- **A number with its odds.** 11 rocks of two mana or less are one by turn 2 in two games out of three: 11 cards, 9 seen, 67%.
+- **Turns that can be followed,** with a card in each, and an order with its reason.
+- **A number with its odds.** 11 cards, 9 seen by turn 2: 67%.
 - **A hand that can be remembered:** three lands and a rock.
-- **An exception with its own because:** Goblin Warchief on turn 3, when there is no rock.
+- **An exception with its own because.**

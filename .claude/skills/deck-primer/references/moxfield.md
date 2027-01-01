@@ -44,7 +44,7 @@ HTML does not work. Tables do, but they are hard to read on a phone.
 ## Images
 
 - `primer.py facts` gives the art of the commander. The one of another card is in its page of Scryfall, as `art_crop`.
-- [Scryfall asks](https://scryfall.com/docs/api) for the name of the artist wherever a piece of art is used alone. The text of the image is a good place: `![Krenko, Mob Boss. Art by Lie Setiawan](https://...)`.
+- [Scryfall asks](https://scryfall.com/docs/api) for the name of the artist wherever a piece of art is used alone. The text of the image is a good place: `![Adrix and Nev, Twincasters. Art by Andrew Mar](https://...)`.
 - The caption goes below, in italics, with both inside the centred part.
 
 ## Putting it in the deck
