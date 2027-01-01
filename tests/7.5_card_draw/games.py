@@ -26,7 +26,7 @@ spec.loader.exec_module(changes)
 REVISION_2, deck_with = changes.REVISION_2, changes.deck_with
 
 FIRST, LAST = 4, 7                                       # the turns that are written
-NEVER_CAST = 31                                          # the mana that an answer costs here
+NOTHING = ("O", 31, "")                                  # a card that does nothing, for deck_with
 
 # What each card leaves: creature tokens without the commander, their power, the power of the card if it is a creature, and what else it does
 BOARD = {
@@ -50,16 +50,18 @@ ANSWERS = (*COUNTERS, "Beast Within", "Cyclonic Rift", "Heroic Intervention", "S
 FINISHERS = ("Garruk, Curse Breaker", "Nissa, Ascended Animist", "Garruk, Primal Hunter", "Season of Weaving", "Somberwald Beastmaster",
              "Concordant Crossroads", "Craterhoof Behemoth", "Cyclonic Rift", "Koma, Cosmos Serpent")          # the tag that the owner gave them
 
-def came(margin):
-    """The lines that go after a draw: Gitaxian Probe is cast at once, and a land is the one of the turn, if there was none."""
-    return "".join(" " * margin + line + "\n" for line in (
-        "top = pos",
+# Gitaxian Probe is cast at once, and so are the Baubles, whose card comes on the next turn
+FREE = ("top, coming = pos, count(board.rest, m.OWED)",
         "size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)",
         "drawn[e.CHEAP] += pos - top",
-        "s[e.SPENT] += pos - top",
-        "if not played:",
+        "s[e.SPENT] += pos - top + count(board.rest, m.OWED) - coming")
+LAND = ("if not played:",                                # a land that has been drawn is the one of the turn, if there was none
         "    lands = lands_of_hand(hand, size, deck, pos, board, memory)",
-        "    played = lands > 0"))
+        "    played = lands > 0")
+
+
+def lines(margin, *text):
+    return "".join(" " * margin + line + "\n" for line in text)
 
 
 # Each pair is a piece of pieces.py that is there only once, and what takes its place
@@ -82,11 +84,7 @@ PATCHES = [
     ("""        size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)
 
         played = False
-""", """        top = pos
-        size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)
-        drawn[e.CHEAP] += pos - top
-        s[e.SPENT] += pos - top
-
+""", lines(8, *FREE) + """
         played = False
 """),
     # the lands that draw
@@ -111,7 +109,7 @@ PATCHES = [
                 top, landed = pos, played
                 size, pos, pool = e.begin(turn, hand, size, deck, pos, cards, text, pool, s, drawn, luck, table)
                 if pos > top:
-""" + came(20) + """                    if played and not landed:
+""" + lines(20, *FREE, *LAND) + """                    if played and not landed:
                         untouched = False
                         continue
             if untouched and turn == 6:
@@ -130,12 +128,13 @@ PATCHES = [
      """                no_spell = _draw_spell(hand, size, cards, board, pool) < 0
                 other = e.other_play(turn, hand, size, cards, text, pool, table, no_spell) if scene.bombs_first and ready else -1
 """),
+    # the mana that is left. No card is cast to draw when the library is almost empty
     ("""                j = _draw_spell(hand, size, cards, board, pool)
                 if j < 0:
                     break
             c = hand[j]
-""", """                j = _draw_spell(hand, size, cards, board, pool)
-                if j < 0:                      # the mana that is left
+""", """                j = _draw_spell(hand, size, cards, board, pool) if pos < e.LAST_CARD else -1
+                if j < 0:
                     j = e.dearest_engine(hand, size, cards, text, pool)
                     draws = j < 0
                 if j < 0:
@@ -143,7 +142,7 @@ PATCHES = [
                     size, pos, pool, board = e.last_play(turn, hand, size, deck, pos, cards, text, pool, board, s, drawn, luck, table)
                     if pos == top:
                         break
-""" + came(20) + """                    continue
+""" + lines(20, *FREE, *LAND) + """                    continue
             c = hand[j]
 """),
     ("            role, double = ramp.role[c], 2 if out[COMMANDER] < NEVER else 1\n",
@@ -151,20 +150,24 @@ PATCHES = [
             s[e.NEW_FEROCIOUS] += text.ferocious[c]
 """),
     # the cheap draw cards. After Ponder and Portent, the three cards may go back to the library
-    ("            if draws:\n                size, pos, known, board, state = cast_spell(", """            if draws:
+    ("""            if draws:
+                size, pos, known, board, state = cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn,
+                                                            out[COMMANDER] < NEVER or wiped, state, notes)
+""", """            if draws:
                 top, had, far, rule = pos, size, max(pos, known), cards.draw[c]
-                size, pos, known, board, state = cast_spell("""),
+                if e.digs(turn, rule, hand, size, text, table):
+                    size, pos, known, board, state = e.look_for_counter(j, hand, size, deck, pos, known, cards, board, state, text)
+                else:
+                    size, pos, known, board, state = cast_spell(j, hand, size, deck, pos, known, cards, board, pool, played, turn,
+                                                                out[COMMANDER] < NEVER or wiped, state, notes)
+"""),
     ("""                size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)
                 if not played:                 # it may have found the land drop
 """, """                drawn[e.CHEAP] += size - had + 1
                 s[e.SPENT] += 1
                 if (rule == ANY_ORDER or rule == ORDER_LATER) and known < top + 3:
                     s[e.LOST] += max(far, top + 3) - top
-                top = pos
-                size, pos, known, board = cast_free(hand, size, deck, pos, known, cards, board, place)
-                drawn[e.CHEAP] += pos - top
-                s[e.SPENT] += pos - top
-                if not played:                 # it may have found the land drop
+""" + lines(16, *FREE) + """                if not played:                 # it may have found the land drop
 """),
     # a Bomb or one of the Others is cast. Its X uses the mana that no other card can use
     ("                    out[DONE] = min(out[DONE], turn)\n", """                    out[DONE] = min(out[DONE], turn)
@@ -183,7 +186,7 @@ PATCHES = [
                     got[1] |= text.finisher[c]
                     size, pos = e.enter(c, cost, steps, out[COMMANDER] < NEVER, hand, size, deck, pos, cards, text, s, drawn, luck, table)
                     if pos > top:
-""" + came(24) + """            elif c == ramp.quest_card:
+""" + lines(24, *FREE, *LAND) + """            elif c == ramp.quest_card:
 """),
     ("""        if turn == 4:
             for j in range(size):
@@ -240,11 +243,26 @@ def engine():
     return module
 
 
+def with_cards(*changes):
+    """The changes that make revision 2, and more: each one is a card that leaves and the one that comes in, or None for a card that does nothing."""
+    deck = list(REVISION_2)
+    for old, new in changes:
+        new = new or NOTHING
+        came_in, left = [i for i, pair in enumerate(deck) if pair[1] == old], [i for i, pair in enumerate(deck) if pair[0] == new]
+        if came_in:                                      # it came in with revision 2
+            deck[came_in[0]] = deck[came_in[0]][0], new
+        elif left:                                       # it left with revision 2: now it stays, and what took its place goes to the new one
+            deck[left[0]] = old, deck[left[0]][1]
+        else:
+            deck.append((old, new))
+    return deck
+
+
 def names_of(cards, deck=REVISION_2):
-    """The name of each card of `deck_with(REVISION_2)`, in the order of make_deck in pieces.py."""
+    """The name of each card of `deck_with(deck)`, in the order of make_deck in pieces.py."""
     names = [c["name"] for c in load_deck()[0]]
     ramp = [new for _, new in deck if new in pieces.PIECES]
-    rest = [new for _, new in deck if new not in pieces.PIECES]
+    rest = ["" if new == NOTHING else new for _, new in deck if new not in pieces.PIECES]
     inside = len(cards.types) - len(names) - len(ramp) - len(rest)
     return names + ramp + [""] * inside + rest
 
@@ -260,7 +278,7 @@ def text_of(names):
         does=board[:, 3], tokens=board[:, 0], power=board[:, 1], body=board[:, 2],
         step=np.array([STEP.get(name, 0) for name in names]),
         engine=2 * whether(STAYS) + whether(AT_ONCE),
-        answer=np.array([price(name) if name in ANSWERS else 0 for name in names]),
+        answer=np.array([99 if not name else price(name) if name in ANSWERS else 0 for name in names]),       # what does nothing is never cast
         counter=whether(COUNTERS), finisher=whether(FINISHERS),
         creature=np.array(["Creature" in known.get(name, {"type_line": ""})["type_line"] for name in names]),
         ferocious=np.array([{"Fanatic of Rhonas": 3, "Ilysian Caryatid": 1}.get(name, 0) for name in names]),
@@ -270,15 +288,16 @@ def text_of(names):
 GAME = None
 
 
-def play(n, seed, table=e.Table(), mute=(), swap=None):
-    """`n` games of revision 2 with the owner's mulligan. The cards of `mute` do not draw, but they do all the rest, and `swap` is a dictionary
-    with cards and the ones that take their places. Returns, for each game, what pieces.py writes, [turn, ROW], and for each card of SOURCES
-    how many cards it has drawn until turn 7, and the turn when it was cast."""
+def play(n, seed, table=e.Table(), mute=(), swap=None, deck=REVISION_2):
+    """`n` games of revision 2, or of another `deck` of `with_cards`, with the owner's mulligan. The cards of `mute` do not draw, but they do all
+    the rest, and `swap` is a dictionary with cards and the ones of the deck that take their places. Returns, for each game, what pieces.py
+    writes, [turn, ROW], and for each card of SOURCES how many cards it has drawn until turn 7, and the turn when it was cast."""
     global GAME
     GAME = GAME or engine()
-    base, opening, cards, extra, ramp = deck_with(REVISION_2)
-    names = names_of(cards)
-    assert set(BOARD) | set(ANSWERS) | set(e.SOURCES[1:]) | set(FINISHERS) <= {names[c] for c in set(base.tolist())}
+    base, opening, cards, extra, ramp = deck_with(deck)
+    names = names_of(cards, deck)
+    missing = (set(BOARD) | set(ANSWERS) | set(e.SOURCES[1:]) | set(FINISHERS)) - {names[c] for c in set(base.tolist())}
+    assert missing <= {old for old, _ in deck}, missing
     cost, mana = cards.cost.copy(), cards.mana.copy()
     for old, new in (swap or {}).items():
         a, b = names.index(old), names.index(new)
@@ -287,7 +306,5 @@ def play(n, seed, table=e.Table(), mute=(), swap=None):
     text.engine[[k for k, name in enumerate(names) if name in mute]] = 0
     if table.plain:
         text = text._replace(engine=0 * text.engine)
-    else:
-        cost[text.answer > 0] = NEVER_CAST
     return GAME._games(n, base, cheapest_stay(opening), cards._replace(cost=cost, mana=mana), extra, ramp, *RULE, seed,
                        pieces.SIMULATOR._replace(turns=LAST), bits(NEED), text, table)

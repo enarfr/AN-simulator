@@ -1,6 +1,6 @@
 """How much does the deck draw, and which cards do it?
 
-    python tests/7.5_card_draw/run.py                 # all the versions, with 1,000,000 games each (about 8 minutes on 4 cores)
+    python tests/7.5_card_draw/run.py                 # all the versions, with 1,000,000 games each (about 11 minutes on 4 cores)
     python tests/7.5_card_draw/run.py 100000          # fewer games
 
 It writes results.csv, with a line for each version of the deck or of the assumptions, cards.csv, with what each card draws, and groups.csv, with the
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 import games as g
-from games import e
+from games import e, with_cards
 
 HERE = Path(__file__).resolve().parent
 N, SEED = 1_000_000, 2027                                # the seed is the one of tests/8.1_deck_changes
@@ -24,18 +24,31 @@ ANOTHER_BOMB = 4                                         # mana that is enough f
 LATER = e.SOURCES[1:]                                    # all but the five cheap draw cards
 SPELLS = range(e.RHYSTIC, e.PORT)                        # the same without the two lands
 ONLY_DRAW = e.SOURCES[e.RHYSTIC:e.CURSE]                 # and without the Bombs
-TOSKI, FROSTFANG, COUNTER = "Toski, Bearer of Secrets", "Ohran Frostfang", "Counterspell"
+IDOL, TOSKI, FROSTFANG, COUNTER = "Idol of Oblivion", "Toski, Bearer of Secrets", "Ohran Frostfang", "Counterspell"
 # Cards that do not draw, and that leave their place to another one
 PREDATION, CHRYSALIS, BEASTMASTER = "Ezuri's Predation", "Combine Chrysalis", "Somberwald Beastmaster"
+# The deck without the five cheap draw cards, and the other cheap ones of tests/4.1_draw_ranking
+NO_CHEAP = with_cards(*((name, None) for name in ("Gitaxian Probe", "Ponder", "Portent", "Preordain", "Serum Visions")))
+OTHER_CHEAP = ("Abundant Harvest", "Elven Farsight", "Mishra's Bauble", "Urza's Bauble", "Sleight of Hand", "Opt", "Consider", "Commune with Beavers",
+               "Careful Study", "Oath of Nissa", "Arcum's Astrolabe", "Adventurous Impulse", "Ancient Stirrings", "Commune with Dinosaurs",
+               "Chromatic Star", "Brainstorm", "Seed of Hope", "Commune with Spirits", "Conjurer's Bauble", "Abundant Growth", "Insist",
+               "Reach Through Mists", "Commune with Nature")
+HARVEST = with_cards((IDOL, "Abundant Harvest"))
+AS_84 = "the plan in the games of Test 8.4"              # there, only the five cheap cards draw
 
 # (part, version, what changes)
 VERSIONS = [
     ("deck", "revision 2", {}),
-    ("deck", "without the draw of the other cards, only the five cheap ones", dict(mute=LATER)),
+    ("deck", "only the five cheap cards draw", dict(mute=LATER)),
+    ("deck", "only the other cards draw, and five that do nothing take the places of the cheap ones", dict(deck=NO_CHEAP)),
+    ("deck", "no card draws", dict(deck=NO_CHEAP, mute=LATER)),
     *(("without the draw of a card", name, dict(mute=(name,))) for name in LATER),
     *(("one more draw card", f"like {name}", dict(swap={PREDATION: name})) for name in ONLY_DRAW),
     ("one more draw card", "two more, like Toski and Ohran Frostfang", dict(swap={PREDATION: TOSKI, CHRYSALIS: FROSTFANG})),
     *(("a counterspell for a draw card", name, dict(swap={name: COUNTER})) for name in ONLY_DRAW),
+    *(("a cheap draw card for Idol of Oblivion", name, dict(deck=with_cards((IDOL, name)))) for name in OTHER_CHEAP),
+    (AS_84, "revision 2", dict(table=e.Table(plain=True))),
+    (AS_84, "Abundant Harvest for Idol of Oblivion", dict(table=e.Table(plain=True), deck=HARVEST)),
     ("counterspells", "6, one more", dict(swap={PREDATION: COUNTER})),
     ("counterspells", "7, two more", dict(swap={PREDATION: COUNTER, CHRYSALIS: COUNTER})),
     ("counterspells", "8, three more", dict(swap={PREDATION: COUNTER, CHRYSALIS: COUNTER, BEASTMASTER: COUNTER})),
@@ -50,6 +63,8 @@ VERSIONS = [
     ("assumptions", "from turn 5 on, the Bombs go before the draw cards", dict(table=e.Table(stays=-100.0, at_once=-100.0))),
     ("assumptions", "from turn 5 on, the draw cards go before the Bombs", dict(table=e.Table(stays=100.0, at_once=100.0))),
     ("assumptions", "from turn 5 on, the mana of a counterspell in hand is not spent", dict(table=e.Table(hold=True))),
+    ("assumptions", "from turn 5 on, the cheap draw cards only look for a counterspell, if there is none in hand", dict(table=e.Table(dig=True))),
+    ("assumptions", "the same, with Abundant Harvest for Idol of Oblivion", dict(table=e.Table(dig=True), deck=HARVEST)),
     ("assumptions", "the Bombs give no mana", dict(table=e.Table(mana=False))),
 ]
 
@@ -118,12 +133,15 @@ def main(n=N):
     for part, name, change in VERSIONS:
         out, rows, drawn, cast = g.play(n, SEED, **change)
         results[part, name] = r = measure(out, rows)
+        if part == AS_84:                                # without the new rules, there is nothing else to count
+            results[part, name] = {k: r[k] for k in ("plan success", "with cards left")}
         if not change:
             deck = drawn, cast
             write("groups.csv", groups(out, rows, cast))
             print(f"error of the extra cards: {rows[:, -1, e.EXTRA].std() / n ** 0.5:.3f}; of the percentages, up to {50 / n ** 0.5:.2f} points")
-        print(f"{part:30} {name[:68]:68} extra {r['extra cards by turn 7']:5.2f}   out of gas {r['out of gas on turn 5, 6 or 7']:5.1f}   "
-              f"counterspell {r['a counterspell by turn 6']:4.1f} {r['a counterspell by turn 7']:4.1f}   {time.time() - start:4.0f} s", flush=True)
+        print(f"{part[:30]:30} {name[:68]:68} extra {r['extra cards by turn 7']:5.2f}   out of gas {r['out of gas on turn 5, 6 or 7']:5.1f}   "
+              f"counterspell {r['a counterspell by turn 6']:4.1f} {r['a counterspell by turn 7']:4.1f}   plan {r['plan success']:5.2f}   "
+              f"{time.time() - start:4.0f} s", flush=True)
     write("results.csv", [{"part": part, "version": name, **{k: f"{x:.3f}" for k, x in r.items()}} for (part, name), r in results.items()])
     write("cards.csv", each_card(*deck, results))
     print(f"done in {time.time() - start:.0f} s")

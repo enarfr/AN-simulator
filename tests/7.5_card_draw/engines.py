@@ -12,7 +12,8 @@ from typing import NamedTuple
 import numpy as np
 
 from lib.compiled import in_game
-from lib.mana import EITHER, GOLDEN, GREEN, LANDS, NEEDS_BLUE, NEEDS_GREEN, Board, _mix, add, dearest, pay, pay_card, price, total, unit
+from lib.draw import ANY_ORDER, LAND_OR_NOT, ORDER_LATER, SCRY, THEN_SCRY, shuffle_library
+from lib.mana import EITHER, GOLDEN, GREEN, LANDS, NEEDS_BLUE, NEEDS_GREEN, OWED, Board, _mix, add, dearest, pay, pay_card, price, total, unit
 from lib.optimization import B, L, O, R, RAMP_LAND, leave
 
 # The cards that draw, in the order of the tables of results. The first one is the five of 0 and 1 mana, all together
@@ -80,7 +81,7 @@ class Text(NamedTuple):
     body: np.ndarray        # the power of the card itself if it is a creature, or -1
     step: np.ndarray        # mana of one more for its X, or of one more squad, if nothing else can use it
     engine: np.ndarray      # 2 if it stays in play and draws on each turn, 1 if it draws at once, and 0 if it is not cast to draw
-    answer: np.ndarray      # mana of a card that waits for a play of a rival, or 0. For the games its cost is 31, so that it is never cast
+    answer: np.ndarray      # mana of a card that waits for a play of a rival, or 0. It is never cast in our turn
     counter: np.ndarray
     finisher: np.ndarray
     creature: np.ndarray    # Vivien can cast it from the top of the library
@@ -98,6 +99,7 @@ class Table(NamedTuple):
     stays: float = 1.0          # mana that a card that draws on each turn is worth, besides its cost, when it is compared with a Bomb
     at_once: float = -2.5       # the same for the ones that draw all at once
     hold: bool = False          # from turn 5 on, the mana of a counterspell in hand is not spent
+    dig: bool = False           # from turn 5 on, the cheap draw cards only look for a counterspell, if there is none in hand
     mana: bool = True           # the Bombs give the mana that their text says
     mute: int = 0               # the cards that do not draw, as bits
     plain: bool = False         # the plays of pieces.py, for check.py
@@ -447,7 +449,7 @@ def dearest_engine(hand, size, cards, text, pool):
 def worth(c, pool, cards, text, table, only_bombs):
     """What a card adds to the play of the turn: its mana, and a little more or less if it is cast to draw."""
     code = cards.types[c]
-    if (code != B and (code != O or only_bombs)) or pay_card(pool, cards, c).free < 0:
+    if (code != B and (code != O or only_bombs)) or text.answer[c] > 0 or pay_card(pool, cards, c).free < 0:
         return CANNOT
     engine = text.engine[c]
     return price(pool, cards, c) + (table.stays if engine == 2 else table.at_once if engine == 1 else 0.0)
@@ -517,7 +519,7 @@ def last_play(turn, hand, size, deck, pos, cards, text, pool, board, s, drawn, l
     before = pos
     if s[HASTE] > 0:
         size, pos = attack(hand, size, deck, pos, s, drawn, luck, table)
-    if pos > before or table.plain:
+    if pos > before or pos >= LAST_CARD or table.plain:
         return size, pos, pool, board
     port, grove = s[PORT] > 0 and not s[MUTE] >> PORT & 1, s[GROVE] > 0 and not s[MUTE] >> GROVE & 1
     if s[VIVIEN] > 0 and text.creature[deck[pos]] and pay_card(pool, cards, deck[pos]).free >= 0:
@@ -539,6 +541,54 @@ def in_hand(hand, size, card):
         if hand[j] == card:
             return True
     return False
+
+
+@in_game
+def has_counter(hand, size, text):
+    for j in range(size):
+        if text.counter[hand[j]]:
+            return True
+    return False
+
+
+@in_game
+def digs(turn, rule, hand, size, text, table):
+    """Whether a cheap draw card only looks for a counterspell. The ones that do not know how are played as always."""
+    return (table.dig and turn > 4 and (rule == ANY_ORDER or rule == ORDER_LATER or rule == SCRY or rule == THEN_SCRY or rule == LAND_OR_NOT)
+            and not has_counter(hand, size, text))
+
+
+@in_game
+def look_for_counter(j, hand, size, deck, pos, known, cards, board, state, text):
+    """Resolve the cheap draw card hand[j] when it only looks for a counterspell. If there is one among the cards that it sees, it goes on top. If
+    not, they go to the bottom, or the library is shuffled. Returns the same as `cast_spell` of lib/draw.py."""
+    rule, n = cards.draw[hand[j]], np.int64(cards.scry[hand[j]])
+    size = leave(hand, size, j)
+    if rule == THEN_SCRY:                               # Serum Visions draws before it looks
+        hand[size] = deck[pos]
+        size, pos = size + 1, pos + 1
+    if rule == LAND_OR_NOT:                             # Abundant Harvest: the next card that is not a land
+        while cards.types[deck[pos]] == L and pos < len(deck) - 1:
+            pos += 1
+    else:
+        first = pos
+        while first < pos + n and not text.counter[deck[first]]:
+            first += 1
+        found = first < pos + n
+        if not found and (rule == ANY_ORDER or rule == ORDER_LATER):
+            known, state = pos, shuffle_library(deck, pos, state)
+        else:
+            known = max(known, pos + n)
+            if rule == SCRY or rule == THEN_SCRY and (found or not text.counter[hand[size - 1]]):
+                pos += n - found                        # the others go to the bottom. Ponder and Portent leave them below it
+            if found:
+                deck[pos], deck[first] = deck[first], deck[pos]
+    if rule == ORDER_LATER:
+        return size, pos, known, Board(board.now, board.later, board.rest + unit(OWED)), state
+    if rule != THEN_SCRY:
+        hand[size] = deck[pos]
+        size, pos = size + 1, pos + 1
+    return size, pos, max(known, pos), board, state
 
 
 @in_game

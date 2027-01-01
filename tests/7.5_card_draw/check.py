@@ -30,7 +30,7 @@ SEED, PARTS = 2027, 4
 MOST, MOST_DOUBLERS = 60, 5                              # with more creatures, or cards that double them, the simulator stops counting
 TOSKI, FROSTFANG, CURSE, PRIMAL, VIVIEN = ("Toski, Bearer of Secrets", "Ohran Frostfang", "Garruk, Curse Breaker", "Garruk, Primal Hunter",
                                            "Vivien, Monsters' Advocate")
-CHEAP = {"Gitaxian Probe", "Ponder", "Portent", "Preordain", "Serum Visions"}
+CHEAP = {"Gitaxian Probe", "Ponder", "Portent", "Preordain", "Serum Visions", "Abundant Harvest"}
 ONLY_DRAW = {"Rhystic Study", "Idol of Oblivion", TOSKI, FROSTFANG, PRIMAL, "Season of Weaving"}      # the card is spent to draw
 
 
@@ -215,7 +215,7 @@ class Watch:
 
     def __init__(self, names):
         self.names, self.referee, self.left, self.games, self.stopped, self.checks = names, None, 0, 0, 0, 0
-        for name in ("draw", "rivals_turns", "begin", "landfall", "enter", "attack", "last_play", "finish", "write"):
+        for name in ("draw", "rivals_turns", "begin", "landfall", "enter", "attack", "last_play", "finish", "write", "look_for_counter"):
             setattr(e, name, getattr(self, name)(getattr(e, name)))
         g.GAME = g.engine()
         for module in (g.GAME, e, draws, mana):
@@ -327,6 +327,26 @@ class Watch:
             return real(j, hand, *rest)
         return watched
 
+    def look_for_counter(self, real):
+        """A cheap draw card from turn 5 on: a counterspell that it can see is drawn now, or is the next card."""
+        def watched(j, hand, size, deck, pos, known, cards, board, state, text):
+            name, library = self.names[hand[j]], list(deck[pos:])
+            no_land = lambda c: "Land" not in TYPES.get(self.names[c], "").split("//")[0]              # the face that counts in the library
+            assert self.referee.turn > 4 and not any(self.names[c] in g.COUNTERS for c in hand[:size])
+            self.referee.spent, self.referee.looked = self.referee.spent + 1, True
+            result = real(j, hand, size, deck, pos, known, cards, board, state, text)
+            drawn = [] if name == "Portent" else [hand[result[0] - 1]]          # its card comes at the start of the next turn
+            assert result[0] == size - 1 + len(drawn) and sorted(library) == sorted(deck[pos:])
+            if name == "Abundant Harvest":
+                assert drawn == [next(c for c in library if no_land(c))]
+            else:                            # Preordain looks at two cards, and the other ones at three. Serum Visions has drawn the first one
+                seen = library[:2 if name == "Preordain" else 3]
+                there = [c for c in seen if self.names[c] in g.COUNTERS]
+                assert not there or set(there) & {*drawn, deck[result[1]]}
+                assert name != "Serum Visions" or drawn == library[:1]
+            return result
+        return watched
+
     def cast_free(self, real):
         def watched(hand, size, deck, pos, *rest):
             result = real(hand, size, deck, pos, *rest)
@@ -347,16 +367,19 @@ class Watch:
 TYPES = {name: c["type_line"] for name, c in ({c["name"]: c for c in g.load_deck()[0]} | g.load_candidates()).items()}
 
 
-def follow(n, seed):
-    watch = Watch(g.names_of(g.deck_with(g.REVISION_2)[2]))
-    *_, drawn, _ = g.play(n, seed, e.Table(rhystic=3.0, connects=1.0))
+def follow(n, seed, digs):
+    """Games of the deck, or with `digs`, the ones where Abundant Harvest takes the place of Idol of Oblivion and the cheap draw cards look for a
+    counterspell."""
+    deck = g.with_cards(("Idol of Oblivion", "Abundant Harvest")) if digs else g.REVISION_2
+    watch = Watch(g.names_of(g.deck_with(deck)[2], deck))
+    *_, drawn, _ = g.play(n, seed, e.Table(rhystic=3.0, connects=1.0, dig=digs), deck=deck)
     return watch.games, watch.stopped, watch.checks, drawn.sum(axis=0)
 
 
 def main(n=2_000, seed=SEED):
     compiled = subprocess.Popen([sys.executable, __file__, "compiled"], env={**os.environ, "NUMBA_DISABLE_JIT": "0"})
     with Pool(PARTS, maxtasksperchild=1) as pool:        # a process for each part, because the referee changes the functions of engines.py
-        found = pool.starmap(follow, [(n // PARTS, seed + k) for k in range(PARTS)], chunksize=1)
+        found = pool.starmap(follow, [(n // PARTS, seed + k, k == PARTS - 1) for k in range(PARTS)], chunksize=1)
     assert compiled.wait() == 0
     games, stopped, checks = (sum(f[k] for f in found) for k in range(3))
     print(f"referee: {games:,} games and {checks:,} moments in them. Each card draws what its text says")
