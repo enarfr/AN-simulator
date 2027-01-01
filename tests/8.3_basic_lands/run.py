@@ -4,12 +4,13 @@
     python tests/8.3_basic_lands/run.py check splits     # only some of them: the rows of the others stay in the table
 
 It writes results.csv here, after each part, and hands.csv. The deck is revision 2 with the change that the owner made on 31 December 2026, Overlord of the
-Hauntwoods in the place of an Island: 38 lands, and 20 of them are basics, 11 Forests and 9 Islands. Only the basics change. Each version has
+Hauntwoods in the place of an Island: 38 lands, and 20 of them are basics, 11 Forests and 9 Islands. What has changed in the list after this test is
+not in it. Only the basics change. Each version has
 one Forest more, and one Island fewer, than the one before, in the same place of the deck, and all of them play the same games, those of
 tests/8.1_deck_changes. The parts:
 
-    check       the version that is chosen is the list of data/revision-2.txt, each one has the lands that it says, and the spells cost what
-                is printed on them
+    check       the version that is chosen is the list of data/revision-2.txt without what has changed after this test, each one has the lands
+                that it says, and the spells cost what is printed on them
     splits      every way of splitting the 20 basics
     again       the ones near the best, with other shuffles
     limit       the best one and the basics that there were, with many more shuffles: are they closer than TIE points?
@@ -95,12 +96,16 @@ def test(part, forests, today, seed=SEED, **how):
 def check():
     """The list, the lands of each version and what each spell costs. No game is played."""
     listed = Counter({c["name"]: c["quantity"] for c in read_decklist(ROOT / "data" / "revision-2.txt")})
+    for old, new in SINCE[2:]:                           # what has changed after this test
+        listed[old] += 1
+        listed[new] -= 1
+    listed = +listed
     deck = Counter({c["name"]: c["quantity"] for c in read_decklist()})
     for old, new in changes(CHOSEN):
         deck[old] -= 1
         deck[new] += 1
     assert +deck == listed, (deck - listed, listed - deck)
-    print(f"revision 2 with {CHOSEN} Forests is the list of data/revision-2.txt")
+    print(f"revision 2 with {CHOSEN} Forests is the list of data/revision-2.txt without its last {len(SINCE) - 2} changes")
     known = load_candidates() | {c["name"]: c for c in load_deck()[0]}
     kinds = {"Bomb": B, "Ramp": R, "RampLand": RAMP_LAND, "Draw": D, "FreeDraw": FREE_DRAW}
     printed = Counter()                                  # type, mana, green mana, blue mana

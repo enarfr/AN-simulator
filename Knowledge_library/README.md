@@ -54,7 +54,7 @@ In the first table all the rules are by Rebell Lily, so most of the differences 
 | How many lands | RL-LAND-2: 40. RL-RAMP-4: 36. RL-RATIO-1 and RL-CUT-3, the latest: 38 | 38 or 39, and [revision 2](../manuals/test-results.md#8-revision-2) of the deck has 39. Each land adds about a point of plan success if it takes the place of an Other, but from 39 on fewer games have cards left. Two of the 39 are also spells, so they do not empty the hand ([test](../tests/3.2_land_count/README.md)). In the place of a Bomb of 4 mana, the last land gives the plan 0.1 points more, and 1.0 fewer with cards left ([test](../tests/8.1_deck_changes/README.md)) |
 | May a land leave for ramp or draw? | RL-RAMP-5 and RL-CUT-3: never. Frank Karsten, their source: one for every three or four cheap spells | Not one for one: in the [test](../tests/3.2_land_count/README.md) it loses with both. Karsten's exchange loses between 0.5 and 0.8 points with spells that only draw a card. It gains between 0.4 and 1.1 with others like Preordain, that also choose it, and 2 or 3 with ramp, because most of the places come from Others |
 | How many lands may enter tapped | RL-LAND-5: up to a quarter. Our [test](../tests/3.1_color_sources/README.md): each one costs about 1.1 points of plan success | As few as possible. Each one has to earn its place with what else it does. The three that always enter tapped do not: their owner never uses their abilities |
-| How many answers | RL-REMOVAL-2: 12 to 18. RL-COUNTER-2: about 12. RL-CUT-5: 8 to 12, and the first thing to cut | 12, which is where cutting stops paying ([test](../tests/7.1_templates/README.md)). The deck has 15, 4 of them also Bombs. In revision 2 two of them leave, the removal for a single creature, and the two that come in are also lands. So it still has 15, and the two new ones help the plan as lands |
+| How many answers | RL-REMOVAL-2: 12 to 18. RL-COUNTER-2: about 12. RL-CUT-5: 8 to 12, and the first thing to cut | 12, which is where cutting stops paying ([test](../tests/7.1_templates/README.md)). The deck has 15, 4 of them also Bombs. In revision 2 two of them leave, the removal for a single creature, and the two that come in are also lands. So it still had 15, and the two new ones help the plan as lands. On 1 January 2027 two counterspells came in, and now it has 17 |
 | Will somebody else stop the threats? | RL-SCALE-4: at a casual table, do not count on it. The owner of this deck: the others do | At these tables, count on it. It is the reason why about 12 answers are enough |
 | More counterspells or fewer answers | RL-COUNTER-3: up to 8 counterspells. RL-CUT-5: cut answers first | Both fit: add counterspells in place of removal or of other Others, not of Bombs ([test](../tests/7.2_interaction_swaps/README.md)) |
 | How much draw | RL-DRAW-6: at least 8. RL-CUT-2: 12. RL-RATIO-2: from 8 to 16 | They count different things. 12 in all with a 4-mana commander, and 8 of them should draw more than once |
@@ -130,7 +130,7 @@ Rebell Lily's template for a commander of 4 mana, by date. The other authors do 
 | December 2026 | | | | about 12 | | RL-COUNTER-2 |
 | *This deck today* | 36 | 15 | 15 | 15 | 17 Bombs | |
 | *Recommended in the [report](../manuals/optimization-report.md)* | 37 | 11 | 14 | 15 | 20 Bombs | |
-| *[Revision 2](../manuals/revision-2-changes.md), the list of the owner* | 38 | 13 | 14 | 15 | 23 Bombs | |
+| *[Revision 2](../manuals/revision-2-changes.md), the list of the owner* | 38 | 12 | 13 | 17 | 23 Bombs | |
 
 In the last three rows some cards count twice. [7.1_templates](../tests/7.1_templates/README.md) plays each version with this deck. From July 2025 on, each one works better than the one before.
 
@@ -162,7 +162,7 @@ The videos left six doubts that only the owner of the deck could settle. These a
 
 | Question | Answer | What it changes |
 | --- | --- | --- |
-| On which turn are the games decided? | On turn 6 or 7 | There is no time for nine cards of 6 or more mana: on turn 6, 44% of the games have one stuck in hand ([test](../tests/6.2_expensive_cards/README.md)). RL-COUNTER-3 asks for 8 counterspells, and the deck has 7 |
+| On which turn are the games decided? | On turn 6 or 7 | There is no time for nine cards of 6 or more mana: on turn 6, 44% of the games have one stuck in hand ([test](../tests/6.2_expensive_cards/README.md)). RL-COUNTER-3 asks for 8 counterspells. Since 1 January 2027 revision 2 has 7, without the two that are Bombs |
 | Which expensive cards are untouchable? | First, seven of the nine. With revision 2, five: Craterhoof Behemoth, Somberwald Beastmaster, Season of Weaving, Koma, Cosmos Serpent and Ezuri's Predation | Gruff Triplets, Rampaging Baloths and Avenger of Zendikar become Bombs of 4 mana, and Hornet Queen becomes one of 5, Springleaf Parade: +5.2 |
 | How much removal do the tables demand? | The other players also stop threats | About 12 answers are enough. Kenrith's Transformation and Rapid Hybridization become two answers that are also lands, Bridgeworks Battle and Sink into Stupor: +2.2 |
 | What is a spare ramp piece worth late in the game? | Ramp is there to bring lands, because of landfall. That is why there are no mana rocks. It never costs more than 2 mana, and the pieces that need another land in hand should leave. The ones of 1 mana have to bring something else, because creatures die in a board wipe | 12 or 13 pieces fit best ([test](../tests/5.2_landfall_ramp/README.md)). Explore, Growth Spiral, Planar Genesis and Lotus Cobra leave, and Wild Growth, Birds of Paradise and two Bombs of 4 mana come in: +6.3 ([test](../tests/5.1_ramp_ranking/README.md)) |
@@ -181,9 +181,9 @@ Nine more things to remember when choosing cards:
 - Sicarian Infiltrator stays, although other Bombs cost less. It draws cards, and that matters later in the game.
 - The value of Brainstorm is to find an answer at instant speed, in the middle or at the end of the game. The simulator does not measure it: in the [ranking](../tests/4.1_draw_ranking/README.md), it is only 21st because of what it does on turn 1.
 
-**The list.** On 30 December 2026 the owner decided [revision 2](../manuals/test-results.md#8-revision-2) of the deck, card by card. It has 17 other cards and the new mulligan rule, and each card has its reason there. On 31 December, Overlord of the Hauntwoods and one more Forest took the places of two Islands.
+**The list.** On 30 December 2026 the owner decided [revision 2](../manuals/test-results.md#8-revision-2) of the deck, card by card. It has 17 other cards and the new mulligan rule, and each card has its reason there. On 31 December, Overlord of the Hauntwoods and one more Forest took the places of two Islands. On 1 January 2027, Arcane Denial and Fierce Guardianship took the ones of Fertile Ground and Idol of Oblivion.
 
-**Still for the owner to decide:** whether a hand of seven cards also needs a land that makes green, and two more questions. They are in [From revision 1 to revision 2](../manuals/revision-2-changes.md#the-next-decisions), which is updated each time that revision 2 changes.
+**Still for the owner to decide:** whether the numbers of Forests and Islands change again, and two more questions. They are in [From revision 1 to revision 2](../manuals/revision-2-changes.md#the-next-decisions), which is updated each time that revision 2 changes.
 
 ## Videos
 

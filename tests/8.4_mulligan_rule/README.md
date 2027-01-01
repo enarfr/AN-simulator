@@ -2,7 +2,7 @@
 
 *Step 8, revision 2 of the deck. It decides the mulligan rule, which the owner chose on 31 December 2026. The manuals still describe the rule before it, and all the tests are in [their index](../README.md).*
 
-**Question.** The mulligan rule was found for the deck before the revisions, in [Test 2.1](../2.1_deck_optimization/README.md). Only its hands of six cards have changed since then. That deck had 36 lands, 15 ramp pieces and 17 Bombs. Revision 2 has 38, 13 and 23. Which hands should it keep, and which cards should go to the bottom?
+**Question.** The mulligan rule was found for the deck before the revisions, in [Test 2.1](../2.1_deck_optimization/README.md). Only its hands of six cards have changed since then. That deck had 36 lands, 15 ramp pieces and 17 Bombs. Revision 2 had 38, 13 and 23 on 31 December, and this is the list of the test. Which hands should it keep, and which cards should go to the bottom?
 
 **The new rule.** It counts *mana cards*, which are lands and ramp pieces. *Three mana cards* means three or more, with at least one of each. If there is only one land, one of the ramp pieces has to cost one mana: Sol Ring, Birds of Paradise or Wild Growth.
 
@@ -88,11 +88,23 @@ In all of them, the new rule does what gives the higher mean of the two numbers.
 | **12** | **8** | **86.97** | **67.14** | **92.4** |
 | 13 | 7 | 86.89 | 67.23 | 91.1 |
 
-**Other lists.** The rule was searched for the final list. Two earlier ones play the same games, with plan success and with cards left:
+On 1 January 2027 two counterspells came in, Arcane Denial for Fertile Ground and Fierce Guardianship for Idol of Oblivion. These are the splits with that list:
+
+| Forests | Islands | Plan success | With cards left | {U}{U} on turn 5 |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 12 | 85.62 | 66.03 | 95.9 |
+| 9 | 11 | 85.80 | 66.35 | 95.1 |
+| 10 | 10 | 85.93 | 66.61 | 94.1 |
+| 11 | 9 | 85.97 | 66.80 | 93.0 |
+| **12** | **8** | **85.95** | **66.93** | **91.7** |
+| 13 | 7 | 85.87 | 67.00 | 90.2 |
+
+**Other lists.** The rule was searched for the list of 31 December. A later one and two earlier ones play the same games, with plan success and with cards left:
 
 | | The rule before | The new rule |
 | --- | ---: | ---: |
-| Revision 2, as it is now | 84.5 / 67.0 | 87.0 / 67.1 |
+| Revision 2 on 1 January 2027, with 12 ramp pieces and two more counterspells | 83.3 / 66.7 | 86.0 / 66.9 |
+| Revision 2 on 31 December, the list of this test | 84.5 / 67.0 | 87.0 / 67.1 |
 | Revision 2 on 30 December, with 39 lands | 84.8 / 66.1 | 87.6 / 66.3 |
 | The deck before the revisions | 64.9 / 48.9 | 67.2 / 48.7 |
 
@@ -104,10 +116,10 @@ In all of them, the new rule does what gives the higher mean of the two numbers.
 - **A hand of seven needs green.** It adds 0.7 points, and it was the first of the [open questions](../../manuals/revision-2-changes.md#the-next-decisions) of revision 2.
 - **One land can be enough.** With two ramp pieces, one of them of one mana, the plan is the same, and there are cards left in 0.9 more games of every 100.
 - **The opening hand has almost the same cards,** 6.49 on average instead of 6.52. There are more hands of four, but also hands of seven with one land that went back before.
-- **The basics matter even less than before.** Between 10 and 13 Forests, the plan moves less than 0.1 points. Each Forest less gives about a point of {U}{U} on turn 5, and takes away between 0.1 and 0.3 with cards left. The owner's rule of Test 8.3, where less than 0.2 points is a tie and blue mana breaks it, would now choose 9 and 11. The list was already decided, so it keeps 12 and 8.
-- **It is not a rule only for this list.** It gives 2.8 points of plan success to the list of 30 December, and 2.3 to the deck before the revisions. Their success with cards left moves 0.2 points.
+- **The basics matter even less than before.** Between 10 and 13 Forests, the plan moves less than 0.1 points. Each Forest less gives about a point of {U}{U} on turn 5, and takes away between 0.1 and 0.3 with cards left. The owner's rule of Test 8.3, where less than 0.2 points is a tie and blue mana breaks it, would now choose 9 and 11. The list was already decided, so it keeps 12 and 8. With the list of 1 January it would choose the same, and there are seven counterspells to pay for, so the basics are one of the [open questions](../../manuals/revision-2-changes.md#the-next-decisions) again.
+- **It is not a rule only for this list.** It gives 2.7 points of plan success to the list of 1 January, 2.8 to the one of 30 December, and 2.3 to the deck before the revisions. Their success with cards left moves 0.2 points.
 - **There is not much left to gain.** In the search, the best rule that looks at the same things gave 87.3% and 67.5%, and a mulligan that weighs every single card, 88.4% and 68.1%.
 
 **Limits.** There are no opponents, and the games of the plan end on turn 6. All the Others are the same for the simulator, so it puts a counterspell on the bottom before a Bomb. The rule does not look at blue mana. The other tests, and the manuals, use the rule before, so their figures are not the ones of this rule.
 
-Run it with `python tests/8.4_mulligan_rule/run.py` (about 7 minutes on 4 cores). Add `check`, `rules`, `changes`, `variants`, `basics`, `lists` or `hands` to run only that part. `check` decides 50,000 hands again with the rule written from its words, card by card, and `hands` writes `hands.csv`. The rule is in [mulligan.py](mulligan.py), to use it in other tests.
+Run it with `python tests/8.4_mulligan_rule/run.py` (about 9 minutes on 4 cores). Add `check`, `rules`, `changes`, `variants`, `basics`, `lists` or `hands` to run only that part. `check` decides 50,000 hands again with the rule written from its words, card by card, and `hands` writes `hands.csv`. The rule is in [mulligan.py](mulligan.py), to use it in other tests.

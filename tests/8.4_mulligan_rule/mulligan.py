@@ -15,7 +15,7 @@ most expensive ramp pieces and Bombs go first. An X spell that can be cast for 4
 The tables of the rule are not enough, because they only count cards. The land that makes green is an argument of the games, and the cheapest cards
 stay only if the mulligan sees the deck through `cheapest_stay`:
 
-    base, opening, *rest = deck_with(REVISION_2)                       # tests/8.1_deck_changes/run.py
+    base, opening, *rest = deck_with(DECEMBER_31)                      # tests/8.1_deck_changes/run.py
     games = pieces._games(n, base, cheapest_stay(opening), *rest, *RULE, seed, SIMULATOR, bits(NEED))
 """
 from lib.optimization import B, D, L, O, R, rule_policy

@@ -1,9 +1,29 @@
 # Changelog
 
+## Two more counterspells in revision 2 (2027-01-01)
+
+The owner has made two more changes in revision 2. Arcane Denial comes in for Fertile Ground, and Fierce Guardianship for Idol of
+Oblivion. The deck has seven counterspells now, and 12 ramp pieces.
+
+| | Plan success | With cards left | A counterspell by turn 6 | By turn 7 |
+|---|---|---|---|---|
+| Revision 2, 31 December | 87.0 | 67.1 | 54 | 65 |
+| **Revision 2, now** | **86.0** | **66.9** | **65** | **75** |
+
+- **What they cost** is a point of the plan, and all of it comes from the ramp piece. This is with the mulligan rule that the owner chose
+  on 31 December. With the one of the manuals, the plan goes from 84.5 to 83.3, and with cards left from 67.0 to 66.7.
+- **[From revision 1 to revision 2](manuals/revision-2-changes.md)** has the two changes and their reasons, and its PDF too. The question
+  of the hands of seven without green is answered there, because the new mulligan rule sends them back.
+- **The basics are an open question again.** Test 8.4 has played them with the new list. The owner's rule would choose 9 Forests and 11
+  Islands, and there are 12 and 8.
+- **Fierce Guardianship is the third Game Changer,** with Rhystic Study and Cyclonic Rift, and bracket 3 allows three.
+- **Tests 7.4, 8.3 and 8.4** keep the list of 31 December, the one that they were made with. Test 8.1 always has the last one.
+- **Still with the rule before:** the manuals and their PDFs.
+
 ## How much the deck draws (2027-01-01)
 
 [Test 7.5](tests/7.5_card_draw/README.md) measures what the deck draws until turn 7, as the owner asked. Until now the cards that draw after
-turn 1, such as Rhystic Study or Toski, did nothing in the simulator. No card changes.
+turn 1, such as Rhystic Study or Toski, did nothing in the simulator.
 
 - **Three measures.** Extra cards are the ones drawn besides the one of each turn, less the card that is spent to draw. The games out of
   gas have mana left on turn 5, 6 or 7 and no card to cast. The cards seen say how often a counterspell or a finisher comes.
@@ -14,7 +34,24 @@ turn 1, such as Rhystic Study or Toski, did nothing in the simulator. No card ch
 - **Other lists.** One more card like Toski adds 0.3 cards. In the place of Idol of Oblivion, a counterspell costs 0.1 extra cards, and one
   comes in 6 more games of every 100 by turn 6. A sixth draw card of 0 or 1 mana there does not bring more counterspells, but the best
   one, Abundant Harvest, adds 0.56 points to the plan.
-- **The rivals are assumptions,** and the test repeats the numbers with others. The simulator, the deck and the manuals do not change.
+- **The owner has changed two cards after it:** Fierce Guardianship for Idol of Oblivion, and Arcane Denial for Fertile Ground. With them,
+  a counterspell comes by turn 6 in 65% of the games, and before in 54%. The plan goes from 87.0% to 86.0%.
+- **The rivals are assumptions,** and the test repeats the numbers with others. The simulator and the manuals do not change.
+
+## A ranking of counterspells (2026-12-31)
+
+[Test 7.4](tests/7.4_counterspell_ranking/README.md) looks for the 20 best counterspells for revision 2, as the owner asked. No card
+changes. Access Denied and Spell Swindle are not in it, because for the owner they are Bombs.
+
+- **How they are compared.** The score is how much of what matters a card stops in the rounds after turns 4, 5 and 6, with the mana that
+  the commander and the Bombs leave. 130 cards were scored, out of 440 that Scryfall gives. Board wipes weigh the most.
+- **The best ones** are Mana Drain, Force of Will, Fierce Guardianship, Flare of Denial and Artistic Refusal. The last two are much
+  better here than in other decks, because the commander and the tokens pay for them.
+- **The five of the deck:** An Offer You Can't Refuse is 10th, Counterspell 11th, Three Steps Ahead 13th, Negate 25th and Mana Leak 70th.
+- **The weights are assumptions,** so the ranking is repeated 4,000 times with others. The first three stay among the best eight, and
+  from the 14th to the 30th there is little between them.
+- **The programs** play the games of Test 5.1 and only look at the mana, and `check.py` repeats the numbers in two other ways. The
+  simulator, the deck and the manuals do not change.
 
 ## A new mulligan rule for the final list (2026-12-31)
 

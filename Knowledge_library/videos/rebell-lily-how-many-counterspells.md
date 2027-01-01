@@ -56,7 +56,7 @@ By Rebell Lily, published on YouTube on 3 December 2026: <https://www.youtube.co
 
 The number of counterspells depends on the turn that decides your games: about 12 for the fastest tables, 8 if it is turn 5 to 7, and 6 if it is later. They are part of an interaction package of about 12 cards, not an addition to it. In a game of four players a counterspell only pays off when it protects your win or stops someone else's, so play cheap ones and spend them late.
 
-**For this deck:** it has 5 cheap counterspells, and the row that fits it asks for 8. In the simulator, putting them in place of other Others costs nothing (see the last section).
+**For this deck:** it had 5 cheap counterspells, and the row that fits it asks for 8. Since 1 January 2027 it has 7. In the simulator, putting them in place of other Others costs nothing (see the last section).
 
 ## Rules
 
@@ -184,7 +184,7 @@ The deck is the one in `data/decklist.txt` on 23 December 2026. *Plan success* a
 | 3 Others → 3 counterspells of 2 mana | 66.4% | 52.8% | 54.0% |
 | Without the 3 new Bombs, with 3 more Others in their place | 63.6% | 50.8% | 37.9% |
 
-The Others taken out in the test were Ezuri's Predation, Avenger of Zendikar and Gruff Triplets, and taking out three cheap ones instead gave the same rates. The simulator does not know what is lost with them. In revision 2 of the deck, the owner gives up Avenger of Zendikar and Gruff Triplets, and two Bombs take their places. The list keeps the seven counterspells ([8.1_deck_changes](../../tests/8.1_deck_changes/README.md)).
+The Others taken out in the test were Ezuri's Predation, Avenger of Zendikar and Gruff Triplets, and taking out three cheap ones instead gave the same rates. The simulator does not know what is lost with them. In revision 2 of the deck, the owner gives up Avenger of Zendikar and Gruff Triplets, and two Bombs take their places. The list keeps the seven counterspells ([8.1_deck_changes](../../tests/8.1_deck_changes/README.md)). On 1 January 2027, Arcane Denial and Fierce Guardianship come in, so it has seven cheap ones, and nine with Access Denied and Spell Swindle ([the ranking](../../tests/7.4_counterspell_ranking/README.md)).
 
 ### When is there mana for one?
 
@@ -203,7 +203,7 @@ So the first 5-mana Bomb has no protection on turn 4. It also means that the two
 | Rule | In this deck |
 | --- | --- |
 | RL-COUNTER-1 | The recommended mulligan agrees: it asks for lands, ramp and a Bomb, never for an answer |
-| RL-COUNTER-6 and 8 | Swan Song (1 mana) and Arcane Denial (2 mana) are the efficient ones that are missing |
+| RL-COUNTER-6 and 8 | Swan Song (1 mana) and Arcane Denial (2 mana) are the efficient ones that are missing. The second one is in the deck since 1 January 2027 |
 | RL-COUNTER-7 | Mana Leak is the weakest of the five: the deck will want to protect turn 5 and later, when opponents can pay for it. It is the first to replace |
 | RL-COUNTER-9 | The weak points are board wipes, because of the tokens, and losing Adrix and Nev, Twincasters. Heroic Intervention and Negate already make the pair that the video suggests. Disdainful Stroke would add to it |
 | RL-COUNTER-10 | Three Steps Ahead is better here than in most decks: Adrix and Nev double the token copy |

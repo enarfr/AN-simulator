@@ -47,3 +47,6 @@
 1 Ancient Stirrings #Draw
 1 Seed of Hope #Draw
 1 Insist #Draw
+# The counterspells that came into revision 2 on 1 January 2027: SINCE in tests/8.1_deck_changes/run.py
+1 Arcane Denial #Protection
+1 Fierce Guardianship #Protection

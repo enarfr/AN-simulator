@@ -1408,5 +1408,61 @@
   "mana": {
    "cost": "G"
   }
+ },
+ {
+  "quantity": 1,
+  "name": "Arcane Denial",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "ab1cc360-b9de-48d9-9983-4dfe4a7d2a37",
+  "scryfall_uri": "https://scryfall.com/card/msc/147/arcane-denial?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\nYou draw a card at the beginning of the next turn's upkeep.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "U"
+  }
+ },
+ {
+  "quantity": 1,
+  "name": "Fierce Guardianship",
+  "tags": [
+   "Protection"
+  ],
+  "oracle_id": "d09c9cba-fdd2-479b-ad5d-d05181c3e3f9",
+  "scryfall_uri": "https://scryfall.com/card/cmm/94/fierce-guardianship?utm_source=api",
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nCounter target noncreature spell.",
+  "keywords": [],
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "category": "Other",
+  "simulation_category": "Other",
+  "scry": 0,
+  "surveil": 0,
+  "mana": {
+   "cost": "U"
+  }
  }
 ]

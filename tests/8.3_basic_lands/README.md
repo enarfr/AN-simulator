@@ -8,8 +8,8 @@
 
 - **Costs.** The commander, the Bombs, the ramp and the draw cards of one mana need the coloured mana that is printed on them. The X of a cost can be paid with any mana. Overlord of the Hauntwoods is a Bomb of {3}{G}{G}, and it is never cast with impending.
 - **Lands.** The other 18 follow their own rules ([Test 3.1](../3.1_color_sources/README.md)). The ramp that searches brings the colour that is missing.
-- **Mulligan.** It is the rule that revision 2 had then, which does not look at colours. The owner has chosen another one since, and [Test 8.4](../8.4_mulligan_rule/README.md) plays some of these splits with it.
-- **Counterspells.** The plan does not need them, so it does not see that they need blue. The program measures that apart: how often each of the five counterspells of the deck could be paid on turn 5, if all the blue mana of the turn were kept for it. An Offer You Can't Refuse, Mana Leak and Negate need one blue mana, and Counterspell and Three Steps Ahead need two. The last column of the tables is the mean of the five.
+- **Mulligan.** It is the rule that revision 2 had then, which does not look at colours. The owner has chosen another one since, and [Test 8.4](../8.4_mulligan_rule/README.md) plays some of these splits with it, also with the two counterspells that came in on 1 January 2027.
+- **Counterspells.** The plan does not need them, so it does not see that they need blue. The program measures that apart: how often each of the five counterspells that the deck had then could be paid on turn 5, if all the blue mana of the turn were kept for it. An Offer You Can't Refuse, Mana Leak and Negate need one blue mana, and Counterspell and Three Steps Ahead need two. The last column of the tables is the mean of the five.
 
 **The owner's rule.** Plan success decides. If several splits are less than 0.2 points apart, the best one is the one that can pay for a counterspell most often.
 

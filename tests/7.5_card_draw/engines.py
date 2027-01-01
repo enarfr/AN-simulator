@@ -81,7 +81,7 @@ class Text(NamedTuple):
     body: np.ndarray        # the power of the card itself if it is a creature, or -1
     step: np.ndarray        # mana of one more for its X, or of one more squad, if nothing else can use it
     engine: np.ndarray      # 2 if it stays in play and draws on each turn, 1 if it draws at once, and 0 if it is not cast to draw
-    answer: np.ndarray      # mana of a card that waits for a play of a rival, or 0. It is never cast in our turn
+    answer: np.ndarray      # mana of a card that waits for a play of a rival, or -1 if it is free. It is never cast in our turn. For the others, 0
     counter: np.ndarray
     finisher: np.ndarray
     creature: np.ndarray    # Vivien can cast it from the top of the library
@@ -419,7 +419,7 @@ def finish(turn, hand, size, deck, pos, cards, text, left, s, drawn, got, luck, 
             elif code == R or code == RAMP_LAND:
                 value = 400 if turn < 5 else 1
             else:
-                value = 300 if text.answer[hand[j]] > 0 else 200 - cards.cost[hand[j]]
+                value = 300 if text.answer[hand[j]] != 0 else 200 - cards.cost[hand[j]]
             if value < least:
                 worst, least = j, value
         size = leave(hand, size, worst)
@@ -449,7 +449,7 @@ def dearest_engine(hand, size, cards, text, pool):
 def worth(c, pool, cards, text, table, only_bombs):
     """What a card adds to the play of the turn: its mana, and a little more or less if it is cast to draw."""
     code = cards.types[c]
-    if (code != B and (code != O or only_bombs)) or text.answer[c] > 0 or pay_card(pool, cards, c).free < 0:
+    if (code != B and (code != O or only_bombs)) or text.answer[c] != 0 or pay_card(pool, cards, c).free < 0:
         return CANNOT
     engine = text.engine[c]
     return price(pool, cards, c) + (table.stays if engine == 2 else table.at_once if engine == 1 else 0.0)
@@ -597,6 +597,8 @@ def saved(hand, size, cards, text, pool):
     best, rest = 99, pool
     for j in range(size):
         c = hand[j]
+        if text.counter[c] and text.answer[c] < 0:
+            return pool
         if text.counter[c] and text.answer[c] < best:
             after = pay(pool, text.answer[c], cards.mana[c, NEEDS_GREEN], cards.mana[c, NEEDS_BLUE])
             if after.free >= 0:

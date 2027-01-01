@@ -1,0 +1,603 @@
+class,card,edhrec_rank,part,mana value,mana paid,x,in our turn,instant,sorcery,creature,artifact,enchantment,planeswalker,legendary,cannot be countered
+wipe,Blasphemous Act,21,1,9,2,0,0,0,1,0,0,0,0,0,0
+wipe,Cyclonic Rift,60,1,2,7,0,0.3,1,0,0,0,0,0,0,0
+wipe,Toxic Deluge,64,1,3,3,0,0,0,1,0,0,0,0,0,0
+wipe,Austere Command,171,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Farewell,186,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Aetherize,283,1,4,4,0,1,1,0,0,0,0,0,0,0
+wipe,Damn,351,1,2,4,0,0,0,1,0,0,0,0,0,0
+wipe,Damnation,392,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Living Death,438,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Supreme Verdict,466,1,4,4,0,0,0,1,0,0,0,0,0,1
+wipe,Chandra's Ignition,471,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Massacre Wurm,514,1,6,6,0,0,0,0,1,0,0,0,0,0
+wipe,The Meathook Massacre,522,1,5,5,0,0,0,0,0,0,1,0,1,0
+wipe,Blasphemous Edict,541,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Culling Ritual,602,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Ruinous Ultimatum,659,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Kindred Dominance,682,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Chain Reaction,692,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Wrath of God,702,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Vanquish the Horde,757,1,8,3,0,0,0,1,0,0,0,0,0,0
+wipe,Raise the Palisade,832,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,"Elesh Norn, Grand Cenobite",880,1,7,7,0,0,0,0,1,0,0,0,1,0
+wipe,Promise of Loyalty,905,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,All Is Dust,959,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Fumigate,1012,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Dusk,1016,0.5,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Damning Verdict,1090,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Ezuri's Predation,1220,1,8,8,0,0,0,1,0,0,0,0,0,0
+wipe,Organic Extinction,1258,1,10,6,0,0,0,1,0,0,0,0,0,0
+wipe,Cleansing Nova,1278,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Martial Coup,1308,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Avatar's Wrath,1387,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Wave Goodbye,1410,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Delayed Blast Fireball,1453,0.5,3,3,0,0,1,0,0,0,0,0,0,0
+wipe,Time Wipe,1539,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Decree of Pain,1548,1,8,8,0,0,0,1,0,0,0,0,0,0
+wipe,In Garruk's Wake,1552,1,9,9,0,0,0,1,0,0,0,0,0,0
+wipe,Fell the Mighty,1554,0.5,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Archfiend of Depravity,1556,1,5,5,0,0,0,0,1,0,0,0,0,0
+wipe,"Ugin, the Spirit Dragon",1576,1,8,8,0,0,0,0,0,0,0,1,1,0
+wipe,Crux of Fate,1601,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Fiery Confluence,1618,0.5,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Desynchronization,1641,1,4,4,0,0.3,1,0,0,0,0,0,0,0
+wipe,Urza's Ruinous Blast,1652,1,5,5,0,0,0,1,0,0,0,0,1,0
+wipe,Blood Money,1733,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Winds of Rath,1751,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Call Forth the Tempest,1768,1,8,8,0,0,0,1,0,0,0,0,0,0
+wipe,White Sun's Twilight,1801,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,The Eternal Wanderer,1834,1,6,6,0,0,0,0,0,0,0,1,1,0
+wipe,Massacre Girl,1849,1,5,5,0,0,0,0,1,0,0,0,1,0
+wipe,Contagion Engine,1885,0.5,6,6,0,0,0,0,0,1,0,0,0,0
+wipe,Winds of Abandon,1886,1,2,6,0,0,0,1,0,0,0,0,0,0
+wipe,Day of Judgment,1909,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Black Sun's Zenith,1922,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,The Battle of Bywater,1924,0.5,3,3,0,0,0,1,0,0,0,0,0,0
+wipe,Split Up,1935,1,3,3,0,0,0,1,0,0,0,0,0,0
+wipe,Evacuation,1936,1,5,5,0,0.5,1,0,0,0,0,0,0,0
+wipe,Doomwake Giant,1977,0.5,5,5,0,0,0,0,1,0,1,0,0,0
+wipe,Singularity Rupture,2017,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Nevinyrral's Disk,2073,1,4,4,0,0,0,0,0,1,0,0,0,0
+wipe,Perplexing Test,2130,1,5,5,0,0.5,1,0,0,0,0,0,0,0
+wipe,Crippling Fear,2139,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Single Combat,2156,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,"Toxrill, the Corrosive",2251,1,7,7,0,0,0,0,1,0,0,0,1,0
+wipe,Scourge of Fleets,2270,1,7,7,0,0,0,0,1,0,0,0,0,0
+wipe,Final Showdown,2271,1,1,6,0,0,1,0,0,0,0,0,0,0
+wipe,Ondu Inversion,2290,1,8,8,0,0,0,1,0,0,0,0,0,0
+wipe,Swarmyard Massacre,2295,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Spiteful Banditry,2316,0.5,4,4,0,0,0,0,0,0,1,0,0,0
+wipe,Slaughter the Strong,2347,1,3,3,0,0,0,1,0,0,0,0,0,0
+wipe,Starfall Invocation,2358,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Mutilate,2378,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Pyrohemia,2404,0.5,4,4,0,0,0,0,0,0,1,0,0,0
+wipe,Whelming Wave,2477,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Settle the Wreckage,2610,1,4,4,0,1,1,0,0,0,0,0,0,0
+wipe,Tragic Arrogance,2795,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Expel the Interlopers,2847,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Aetherspouts,2880,1,5,5,0,1,1,0,0,0,0,0,0,0
+wipe,Olivia's Wrath,2979,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Earthquake,3039,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Sunfall,3145,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Mizzium Mortars,3188,1,2,6,0,0,0,1,0,0,0,0,0,0
+wipe,Nuclear Fallout,3221,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,River's Rebuke,3233,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Starstorm,3254,1,5,5,0,0.5,1,0,0,0,0,0,0,0
+wipe,One Ring to Rule Them All,3333,1,4,4,0,0,0,0,0,0,1,0,0,0
+wipe,Wakening Sun's Avatar,3353,1,8,8,0,0,0,0,1,0,0,0,0,0
+wipe,Summon: Leviathan,3356,1,6,6,0,0,0,0,1,0,1,0,0,0
+wipe,"Chandra, Awakened Inferno",3441,0.5,6,6,0,0,0,0,0,0,0,1,1,1
+wipe,Selective Obliteration,3460,1,5,5,0,0,0,1,0,0,0,0,0,0
+wipe,Reckless Endeavor,3506,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Necromantic Selection,3592,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Final Act,3623,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Nibelheim Aflame,3672,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Sunblast Angel,3842,1,6,6,0,0,0,0,1,0,0,0,0,0
+wipe,Hour of Revelation,3879,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Their Name Is Death,3897,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Star of Extinction,3908,1,7,7,0,0,0,1,0,0,0,0,0,0
+wipe,Deadly Tempest,3970,1,6,6,0,0,0,1,0,0,0,0,0,0
+wipe,Divine Reckoning,4052,1,4,4,0,0,0,1,0,0,0,0,0,0
+wipe,Pestilence,4055,0.5,4,4,0,0,0,0,0,0,1,0,0,0
+wipe,Volcanic Torrent,4066,1,5,5,0,0,0,1,0,0,0,0,0,0
+win,Craterhoof Behemoth,291,1,8,8,0,0,0,0,1,0,0,0,0,0
+win,"Etali, Primal Storm",288,1,6,6,0,0,0,0,1,0,0,0,1,0
+win,Gray Merchant of Asphodel,237,1,5,5,0,0,0,0,1,0,0,0,0,0
+win,Hullbreaker Horror,279,1,7,7,0,0,0,0,1,0,0,0,0,1
+win,Avenger of Zendikar,307,1,7,7,0,0,0,0,1,0,0,0,0,0
+win,Goldspan Dragon,363,1,5,5,0,0,0,0,1,0,0,0,0,0
+win,Terror of the Peaks,509,1,5,5,0,0,0,0,1,0,0,0,0,0
+win,"Sheoldred, the Apocalypse",436,1,4,4,0,0,0,0,1,0,0,0,1,0
+win,"Ghalta, Primal Hunger",454,1,12,5,0,0,0,0,1,0,0,0,1,0
+win,Thassa's Oracle,468,1,2,2,0,0,0,0,1,0,0,0,0,0
+win,Consecrated Sphinx,648,1,6,6,0,0,0,0,1,0,0,0,0,0
+win,Ancient Copper Dragon,628,1,6,6,0,0,0,0,1,0,0,0,0,0
+win,Old Gnawbone,952,1,7,7,0,0,0,0,1,0,0,0,1,0
+win,Hellkite Tyrant,726,1,6,6,0,0,0,0,1,0,0,0,0,0
+win,"Sheoldred, Whispering One",735,1,7,7,0,0,0,0,1,0,0,0,1,0
+win,Blightsteel Colossus,936,1,12,12,0,0,0,0,1,1,0,0,0,0
+win,"Moraug, Fury of Akoum",942,1,6,6,0,0,0,0,1,0,0,0,1,0
+win,"Kozilek, Butcher of Truth",1108,1,10,10,0,0,0,0,1,0,0,0,1,0
+win,"Ulamog, the Ceaseless Hunger",1334,1,10,10,0,0,0,0,1,0,0,0,1,0
+win,Moonshaker Cavalry,1169,1,8,8,0,0,0,0,1,0,0,0,0,0
+win,"Kiki-Jiki, Mirror Breaker",1338,1,5,5,0,0,0,0,1,0,0,0,1,0
+win,"Mikaeus, the Unhallowed",1339,1,6,6,0,0,0,0,1,0,0,0,1,0
+win,"Vorinclex, Voice of Hunger",1811,1,8,8,0,0,0,0,1,0,0,0,1,0
+win,"Razaketh, the Foulblooded",1873,1,8,8,0,0,0,0,1,0,0,0,1,0
+win,End-Raze Forerunners,1670,1,8,8,0,0,0,0,1,0,0,0,0,0
+win,"Emrakul, the Promised End",1837,1,13,8,0,0,0,0,1,0,0,0,1,0
+win,Walking Ballista,403,1,0,0,1,0,0,0,1,1,0,0,0,0
+win,Dualcaster Mage,701,1,3,3,0,0,0,0,1,0,0,0,0,0
+win,"Syr Konrad, the Grim",272,1,5,5,0,0,0,0,1,0,0,0,1,0
+win,"Kokusho, the Evening Star",2222,1,6,6,0,0,0,0,1,0,0,0,1,0
+win,"Purphoros, God of the Forge",705,1,4,4,0,0,0,0,1,0,1,0,1,0
+win,Overwhelming Stampede,502,1,5,5,0,0,0,1,0,0,0,0,0,0
+win,Triumph of the Hordes,1183,1,4,4,0,0,0,1,0,0,0,0,0,0
+win,Overrun,1754,1,5,5,0,0,0,1,0,0,0,0,0,0
+win,Akroma's Will,184,1,4,4,0,0,1,0,0,0,0,0,0,0
+win,Doubling Season,187,1,5,5,0,0,0,0,0,0,1,0,0,0
+win,Cathars' Crusade,562,1,5,5,0,0,0,0,0,0,1,0,0,0
+win,Exsanguinate,271,1,2,2,1,0,0,1,0,0,0,0,0,0
+win,Torment of Hailfire,635,1,2,2,1,0,0,1,0,0,0,0,0,0
+win,Bolas's Citadel,281,1,6,6,0,0,0,0,0,1,0,0,1,0
+win,Aetherflux Reservoir,361,1,4,4,0,0,0,0,0,1,0,0,0,0
+win,Underworld Breach,382,1,2,2,0,0,0,0,0,0,1,0,0,0
+win,The One Ring,99,1,4,4,0,0,0,0,0,1,0,0,1,0
+win,The Great Henge,230,1,9,4,0,0,0,0,0,1,0,0,1,0
+win,Finale of Devastation,296,1,2,2,1,0,0,1,0,0,0,0,0,0
+win,Rise of the Dark Realms,477,1,9,9,0,0,0,1,0,0,0,0,0,0
+win,Sanguine Bond,515,1,5,5,0,0,0,0,0,0,1,0,0,0
+win,Exquisite Blood,529,1,5,5,0,0,0,0,0,0,1,0,0,0
+win,Necropotence,520,1,3,3,0,0,0,0,0,0,1,0,0,0
+win,Beastmaster Ascension,581,1,3,3,0,0,0,0,0,0,1,0,0,0
+win,Shared Animosity,684,1,3,3,0,0,0,0,0,0,1,0,0,0
+win,Aggravated Assault,695,1,3,3,0,0,0,0,0,0,1,0,0,0
+win,Warstorm Surge,750,1,6,6,0,0,0,0,0,0,1,0,0,0
+win,Mizzix's Mastery,831,1,4,4,0,0,0,1,0,0,0,0,0,0
+win,Rite of Replication,889,1,4,9,0,0,0,1,0,0,0,0,0,0
+win,Demonic Consultation,938,1,1,1,0,0,1,0,0,0,0,0,0,0
+win,Approach of the Second Sun,941,1,7,7,0,0,0,1,0,0,0,0,0,0
+win,Coat of Arms,983,1,5,5,0,0,0,0,0,1,0,0,0,0
+win,Omniscience,1040,1,10,10,0,0,0,0,0,0,1,0,0,0
+win,Portal to Phyrexia,1059,1,9,9,0,0,0,0,0,1,0,0,0,0
+win,Crackle with Power,1134,1,2,2,1,0,0,1,0,0,0,0,0,0
+win,Revel in Riches,1192,1,5,5,0,0,0,0,0,0,1,0,0,0
+win,Twinflame,1256,1,2,2,0,0,0,1,0,0,0,0,0,0
+win,Peer into the Abyss,1293,1,7,7,0,0,0,1,0,0,0,0,0,0
+win,Defense of the Heart,1295,1,4,4,0,0,0,0,0,0,1,0,0,0
+win,Ad Nauseam,1345,1,5,5,0,0,1,0,0,0,0,0,0,0
+win,Genesis Wave,1371,1,3,3,1,0,0,1,0,0,0,0,0,0
+win,Comet Storm,1467,1,2,2,1,0,1,0,0,0,0,0,0,0
+win,Natural Order,1478,1,4,4,0,0,0,1,0,0,0,0,0,0
+win,Seize the Day,1570,1,4,4,0,0,0,1,0,0,0,0,0,0
+win,Relentless Assault,1598,1,4,4,0,0,0,1,0,0,0,0,0,0
+win,Insurrection,1787,1,8,8,0,0,0,1,0,0,0,0,0,0
+win,Time Warp,2013,1,5,5,0,0,0,1,0,0,0,0,0,0
+win,Expropriate,2570,1,9,9,0,0,0,1,0,0,0,0,0,0
+win,Nexus of Fate,2353,1,7,7,0,0,1,0,0,0,0,0,0,0
+win,Tooth and Nail,2955,1,7,9,0,0,0,1,0,0,0,0,0,0
+win,Unnatural Growth,440,1,5,5,0,0,0,0,0,0,1,0,0,0
+win,"Elspeth, Sun's Champion",755,1,6,6,0,0,0,0,0,0,0,1,1,0
+win,Debt to the Deathless,2554,1,4,4,1,0,0,1,0,0,0,0,0,0
+win,Temporal Mastery,2734,1,7,7,0,0,0,1,0,0,0,0,0,0
+stop,Swords to Plowshares,11,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Path to Exile,14,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Beast Within,25,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Chaos Warp,28,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Generous Gift,67,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Feed the Swarm,94,1,2,2,0,0.6,0,1,0,0,0,0,0,0
+stop,Deadly Rollick,103,1,4,0,0,0.6,1,0,0,0,0,0,0,0
+stop,Assassin's Trophy,120,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Abrade,145,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Anguished Unmaking,147,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Pongify,153,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Lightning Bolt,161,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Sink into Stupor,166,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Boros Charm,181,0.5,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Fell the Profane,197,1,4,4,0,0.6,1,0,0,0,0,0,0,0
+stop,Stroke of Midnight,199,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Rapid Hybridization,205,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Terminate,229,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Infernal Grasp,262,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Withering Torment,265,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Snap,280,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Reality Shift,289,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Putrefy,355,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Go for the Throat,379,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Despark,399,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Bedevil,498,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Saw in Half,564,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Mortify,592,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Darksteel Mutation,593,1,2,2,0,0.6,0,0,0,0,1,0,0,0
+stop,Snuff Out,634,1,4,0,0,0.6,1,0,0,0,0,0,0,0
+stop,Into the Flood Maw,649,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Void Rend,731,1,3,3,0,0.6,1,0,0,0,0,0,0,1
+stop,Imprisoned in the Moon,760,1,3,3,0,0.6,0,0,0,0,1,0,0,0
+stop,Kenrith's Transformation,769,1,2,2,0,0.6,0,0,0,0,1,0,0,0
+stop,Bitter Triumph,773,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Abrupt Decay,776,1,2,2,0,0.6,1,0,0,0,0,0,0,1
+stop,Counterspell,16,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,An Offer You Can't Refuse,32,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Arcane Denial,52,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Negate,57,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Swan Song,62,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Fierce Guardianship,84,1,3,0,0,0.6,1,0,0,0,0,0,0,0
+stop,Mana Drain,121,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Force of Will,203,1,5,0,0,0.6,1,0,0,0,0,0,0,0
+stop,Dovin's Veto,216,1,2,2,0,0.6,1,0,0,0,0,0,0,1
+stop,Force of Negation,274,1,3,0,0,0.6,1,0,0,0,0,0,0,0
+stop,Flusterstorm,306,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Pact of Negation,372,1,0,0,0,0.6,1,0,0,0,0,0,0,0
+stop,Red Elemental Blast,461,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Pyroblast,483,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Tibalt's Trickery,599,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Dispel,987,1,1,1,0,0.6,1,0,0,0,0,0,0,0
+stop,Rewind,1032,1,4,4,0,0.6,1,0,0,0,0,0,0,0
+stop,Mystic Confluence,1486,1,5,5,0,0.6,1,0,0,0,0,0,0,0
+stop,Mana Leak,1791,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Delay,2355,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Essence Scatter,2549,1,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Cancel,2143,1,3,3,0,0.6,1,0,0,0,0,0,0,0
+stop,Teferi's Protection,112,1,3,3,0,1,1,0,0,0,0,0,0,0
+stop,Flawless Maneuver,163,0.5,3,0,0,0.6,1,0,0,0,0,0,0,0
+stop,Clever Concealment,494,0.5,4,4,0,0.6,1,0,0,0,0,0,0,0
+stop,Heroic Intervention,27,0.5,2,2,0,0.6,1,0,0,0,0,0,0,0
+stop,Fog,643,1,1,1,0,1,1,0,0,0,0,0,0,0
+stop,Inkshield,795,1,5,5,0,1,1,0,0,0,0,0,0,0
+stop,Spore Frog,1167,1,1,1,0,0.6,0,0,1,0,0,0,0,0
+stop,Arachnogenesis,1230,1,3,3,0,1,1,0,0,0,0,0,0,0
+stop,Obscuring Haze,1493,1,3,0,0,1,1,0,0,0,0,0,0,0
+stop,Constant Mists,2323,1,2,2,0,1,1,0,0,0,0,0,0,0
+stop,Comeuppance,2960,1,4,4,0,1,1,0,0,0,0,0,0,0
+stop,Moment's Peace,5672,1,2,2,0,1,1,0,0,0,0,0,0,0
+commander,"Syr Konrad, the Grim",272,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Ragavan, Nimble Pilferer",285,1,1,1,0,0,0,0,1,0,0,0,1,0
+commander,"Etali, Primal Storm",288,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Braids, Arisen Nightmare",303,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Loran of the Third Path,327,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Azusa, Lost but Seeking",328,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Selvala, Heart of the Wilds",391,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Toski, Bearer of Secrets",397,1,4,4,0,0,0,0,1,0,0,0,1,1
+commander,"Kutzil, Malamet Exemplar",402,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Lotho, Corrupt Shirriff",405,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Sheoldred, the Apocalypse",436,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Mondrak, Glory Dominus",444,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Sram, Senior Edificer",447,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Ghalta, Primal Hunger",454,1,12,12,0,0,0,0,1,0,0,0,1,0
+commander,"Tatyova, Benthic Druid",486,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Adeline, Resplendent Cathar",490,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Vito, Thorn of the Dusk Rose",491,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Birgi, God of Storytelling",518,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Six,586,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Emry, Lurker of the Loch",597,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Mangara, the Diplomat",610,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Elas il-Kor, Sadistic Pilgrim",622,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Goreclaw, Terror of Qal Sisma",631,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Purphoros, God of the Forge",705,1,4,4,0,0,0,0,1,0,1,0,1,0
+commander,"Veyran, Voice of Duality",720,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Avacyn, Angel of Hope",723,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,"Sheoldred, Whispering One",735,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Sai, Master Thopterist",787,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Urza, Lord High Artificer",796,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Aurelia, the Warleader",806,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,Peregrin Took,810,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Ayara, First of Locthwain",817,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Danitha Capashen, Paragon",822,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Etali, Primal Conqueror",823,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Yawgmoth, Thran Physician",830,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Talrand, Sky Summoner",834,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Niv-Mizzet, Parun",839,1,6,6,0,0,0,0,1,0,0,0,1,1
+commander,"Aesi, Tyrant of Gyre Strait",853,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Ashaya, Soul of the Wild",859,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Loot, Exuberant Explorer",869,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Tataru Taru,873,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Elesh Norn, Grand Cenobite",880,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Delney, Streetwise Lookout",881,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Padeem, Consul of Innovation",886,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Kodama of the West Tree,899,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Bristly Bill, Spine Sower",903,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,The Gitrog Monster,908,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Boromir, Warden of the Tower",911,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Solphim, Mayhem Dominus",917,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Rishkar, Peema Renegade",919,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Omnath, Locus of Rage",921,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Moraug, Fury of Akoum",942,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,Old Gnawbone,952,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Krenko, Tin Street Kingpin",953,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Ojer Taq, Deepest Foundation",974,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Jaheira, Friend of the Forest",981,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Heliod, Sun-Crowned",1006,1,3,3,0,0,0,0,1,0,1,0,1,0
+commander,"Torbran, Thane of Red Fell",1008,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Kardur, Doomscourge",1015,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Vivi Ornitier,1017,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Kodama of the East Tree,1024,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,Arasta of the Endless Web,1031,1,4,4,0,0,0,0,1,0,1,0,1,0
+commander,Sakashima of a Thousand Faces,1038,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"K'rrik, Son of Yawgmoth",1042,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Yahenni, Undying Partisan",1047,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Jhoira, Weatherlight Captain",1058,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Elesh Norn, Mother of Machines",1062,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Lathliss, Dragon Queen",1067,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Sythis, Harvest's Hand",1070,1,2,2,0,0,0,0,1,0,1,0,1,0
+commander,"Karlach, Fury of Avernus",1079,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Chatterfang, Squirrel General",1082,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Ghalta, Stampede Tyrant",1089,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,"Muldrotha, the Gravetide",1099,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Krenko, Mob Boss",1103,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Marvin, Murderous Mimic",1107,1,2,2,0,0,0,0,1,1,0,0,1,0
+commander,"Kozilek, Butcher of Truth",1108,1,10,10,0,0,0,0,1,0,0,0,1,0
+commander,"Lumra, Bellow of the Woods",1110,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,The Reality Chip,1114,1,2,2,0,0,0,0,1,1,0,0,1,0
+commander,"Vilis, Broker of Blood",1122,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,"Gisela, Blade of Goldnight",1128,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Skrelv, Defector Mite",1130,1,1,1,0,0,0,0,1,1,0,0,1,0
+commander,"Shalai, Voice of Plenty",1133,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Drakuseth, Maw of Flames",1136,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Tekuthal, Inquiry Dominus",1145,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Wan Shi Tong, Librarian",1146,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Anim Pakal, Thousandth Moon",1147,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Nezahal, Primal Tide",1154,1,7,7,0,0,0,0,1,0,0,0,1,1
+commander,"Sephiroth, Fabled SOLDIER",1156,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Electro, Assaulting Battery",1170,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Titania, Protector of Argoth",1187,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Magda, Brazen Outlaw",1212,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Kambal, Profiteering Mayor",1217,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Kediss, Emberclaw Familiar",1221,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Junji, the Midnight Sky",1227,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Neheb, the Eternal",1228,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,Captain Lannery Storm,1236,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Marwyn, the Nurturer",1239,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Haliya, Guided by Light",1241,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Zopandrel, Hunger Dominus",1242,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Xenagos, God of Revels",1248,1,5,5,0,0,0,0,1,0,1,0,1,0
+commander,"Kogla, the Titan Ape",1263,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Liberator, Urza's Battlethopter",1269,1,3,3,0,0,0,0,1,1,0,0,1,0
+commander,"Vorinclex, Monstrous Raider",1273,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Kambal, Consul of Allocation",1285,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Valgavoth, Terror Eater",1300,1,9,9,0,0,0,0,1,0,0,0,1,0
+commander,"Jadar, Ghoulcaller of Nephalia",1303,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,Rosie Cotton of South Lane,1306,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Alexios, Deimos of Kosmos",1317,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Thassa, Deep-Dwelling",1322,1,4,4,0,0,0,0,1,0,1,0,1,0
+commander,"Mahadi, Emporium Master",1329,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Elenda, the Dusk Rose",1331,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Ulamog, the Ceaseless Hunger",1334,1,10,10,0,0,0,0,1,0,0,0,1,0
+commander,"Atsushi, the Blazing Sky",1335,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Saryth, the Viper's Fang",1336,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Kiki-Jiki, Mirror Breaker",1338,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Mikaeus, the Unhallowed",1339,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Sephara, Sky's Blade",1356,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Laelia, the Blade Reforged",1359,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Baral, Chief of Compliance",1365,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Kinnan, Bonder Prodigy",1370,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,Teysa Karlov,1373,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Glissa Sunslayer,1384,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Ulamog, the Infinite Gyre",1386,1,11,11,0,0,0,0,1,0,0,0,1,0
+commander,"Atarka, World Render",1407,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Adrix and Nev, Twincasters",1436,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Lae'zel, Vlaakith's Champion",1440,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Cloud, Midgar Mercenary",1446,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Iroas, God of Victory",1449,1,4,4,0,0,0,0,1,0,1,0,1,0
+commander,Beledros Witherbloom,1452,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Isshin, Two Heavens as One",1456,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Rankle, Master of Pranks",1461,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Chameleon, Master of Disguise",1488,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Thalia, Heretic Cathar",1490,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Odric, Lunarch Marshal",1496,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Miirym, Sentinel Wyrm",1506,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Koma, Cosmos Serpent",1507,1,7,7,0,0,0,0,1,0,0,0,1,1
+commander,Meren of Clan Nel Toth,1520,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Surrak and Goreclaw,1521,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Ganax, Astral Hunter",1529,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Mazirek, Kraul Death Priest",1535,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Tannuk, Memorial Ensign",1543,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Myrel, Shield of Argive",1550,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Ojer Axonil, Deepest Might",1555,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Ulamog, the Defiler",1568,1,10,10,0,0,0,0,1,0,0,0,1,0
+commander,"Codsworth, Handy Helper",1569,1,3,3,0,0,0,0,1,1,0,0,1,0
+commander,"Kozilek, the Great Distortion",1577,1,10,10,0,0,0,0,1,0,0,0,1,0
+commander,Maelstrom Wanderer,1578,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,"Phelia, Exuberant Shepherd",1582,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Giada, Font of Hope",1592,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Malcolm, Alluring Scoundrel",1596,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Drana, Liberator of Malakir",1600,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Tergrid, God of Fright",1606,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,The Gaffer,1613,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Ashling, Flame Dancer",1615,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Losheel, Clockwork Scholar",1623,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Feldon of the Third Path,1624,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Uro, Titan of Nature's Wrath",1627,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Zetalpa, Primal Dawn",1630,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,"Morophon, the Boundless",1639,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Alesha, Who Laughs at Fate",1647,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Chainer, Nightmare Adept",1674,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Grenzo, Havoc Raiser",1686,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,Knuckles the Echidna,1687,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,The Walls of Ba Sing Se,1689,1,8,8,0,0,0,0,1,1,0,0,1,0
+commander,Lyra Dawnbringer,1691,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Jin-Gitaxias, Core Augur",1709,1,10,10,0,0,0,0,1,0,0,0,1,0
+commander,"Tetsuko Umezawa, Fugitive",1710,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Gwenna, Eyes of Gaea",1711,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Massacre Girl, Known Killer",1715,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Kami of the Crescent Moon,1723,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Ardenn, Intrepid Archaeologist",1729,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,The Scarab God,1731,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Daxos, Blessed by the Sun",1748,1,2,2,0,0,0,0,1,0,1,0,1,0
+commander,"Jaxis, the Troublemaker",1763,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Jin-Gitaxias, Progress Tyrant",1770,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Jarad, Golgari Lich Lord",1783,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Delina, Wild Mage",1790,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,The Locust God,1793,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Korvold, Fae-Cursed King",1794,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,Ghalta and Mavren,1802,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Vorinclex, Voice of Hunger",1811,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,Grand Arbiter Augustin IV,1821,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Shigeki, Jukai Visionary",1823,1,2,2,0,0,0,0,1,0,1,0,1,0
+commander,"Aurelia, the Law Above",1831,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Emrakul, the Promised End",1837,1,13,13,0,0,0,0,1,0,0,0,1,0
+commander,"Zacama, Primal Calamity",1838,1,9,9,0,0,0,0,1,0,0,0,1,0
+commander,Urabrask the Hidden,1841,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Talion, the Kindly Lord",1842,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Bartolomé del Presidio,1845,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,Massacre Girl,1849,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Breena, the Demagogue",1854,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Juri, Master of the Revue",1859,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Razaketh, the Foulblooded",1873,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,Passionate Archaeologist,1876,1,2,2,0,0,0,0,0,0,1,0,1,0
+commander,"Bennie Bracks, Zoologist",1877,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Arwen, Weaver of Hope",1895,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Dragonlord Dromoka,1899,1,6,6,0,0,0,0,1,0,0,0,1,1
+commander,"Kazuul, Tyrant of the Cliffs",1925,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Ob Nixilis, the Fallen",1927,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Inti, Seneschal of the Sun",1928,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Drivnod, Carnage Dominus",1932,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,Aerith Gainsborough,1934,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Honest Rutstein,1940,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Multani, Yavimaya's Avatar",1946,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Gix, Yawgmoth Praetor",1952,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Lathril, Blade of the Elves",1963,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Thassa, God of the Sea",1966,1,3,3,0,0,0,0,1,0,1,0,1,0
+commander,"Venser, Shaper Savant",1968,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Geist of Saint Thalia,1975,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,The Council of Four,1982,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,Drana and Linvala,1992,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Urabrask,1996,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Maha, Its Feathers Night",1997,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Varragoth, Bloodsky Sire",1999,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Teshar, Ancestor's Apostle",2000,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Magda, the Hoardmaster",2009,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,The Cabbage Merchant,2020,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Sakashima the Impostor,2037,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,The Queen of Dale,2038,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Mikaeus, the Lunarch",2047,1,1,1,0,0,0,0,1,0,0,0,1,0
+commander,"Grazilaxx, Illithid Scholar",2067,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Halana and Alena, Partners",2074,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Nissa, Resurgent Animist",2081,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Bruvac the Grandiloquent,2091,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Sheoldred,2093,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Kwain, Itinerant Meddler",2094,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Selvala, Explorer Returned",2097,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Arixmethes, Slumbering Isle",2110,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Sarkhan, Soul Aflame",2114,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Eladamri, Korvecdal",2121,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Daretti, Scrap Savant",2128,1,4,4,0,0,0,0,0,0,0,1,1,0
+commander,"Grist, the Hunger Tide",2132,1,3,3,0,0,0,0,0,0,0,1,1,0
+commander,"Ojer Kaslem, Deepest Growth",2138,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Pearl-Ear, Imperial Advisor",2141,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Akiri, Fearless Voyager",2144,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Balmor, Battlemage Captain",2147,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Liesa, Forgotten Archangel",2150,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"General Kreat, the Boltbringer",2160,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Prosper, Tome-Bound",2163,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Ruby, Daring Tracker",2176,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Brudiclad, Telchor Engineer",2181,1,6,6,0,0,0,0,1,1,0,0,1,0
+commander,"Gonti, Lord of Luxury",2182,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Klauth, Unrivaled Ancient",2183,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Koma, World-Eater",2190,1,7,7,0,0,0,0,1,0,0,0,1,1
+commander,"Dragonhawk, Fate's Tempest",2192,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Nashi, Moon Sage's Scion",2202,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Kitsa, Otterball Elite",2203,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Lier, Disciple of the Drowned",2220,1,5,5,0,0,0,0,1,0,0,0,1,1
+commander,"Kokusho, the Evening Star",2222,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Bugenhagen, Wise Elder",2225,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Niv-Mizzet, Visionary",2233,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,The Mindskinner,2236,1,3,3,0,0,0,0,1,0,1,0,1,0
+commander,"Lightning, Army of One",2245,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Mina and Denn, Wildborn",2246,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Toxrill, the Corrosive",2251,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Dawnsire, Sunstar Dreadnought",2258,1,5,5,0,0,0,0,0,1,0,0,1,0
+commander,The Regalia,2267,1,4,4,0,0,0,0,0,1,0,0,1,0
+commander,Ghoulcaller Gisa,2275,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Gonti, Night Minister",2301,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Plargg and Nassari,2302,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Alibou, Ancient Witness",2303,1,5,5,0,0,0,0,1,1,0,0,1,0
+commander,Y'shtola Rhul,2304,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Jetmir, Nexus of Revels",2307,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Zul Ashur, Lich Lord",2309,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Shorikai, Genesis Engine",2310,1,4,4,0,0,0,0,0,1,0,0,1,0
+commander,"Rev, Tithe Extractor",2317,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Ioreth of the Healing House,2320,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Atraxa, Praetors' Voice",2325,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Squee, the Immortal",2335,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,The Earth King,2339,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Ureni of the Unwritten,2341,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Yarok, the Desecrated",2342,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Gogo, Mysterious Mime",2350,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Y'shtola, Night's Blessed",2351,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Orthion, Hero of Lavabrink",2356,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Cid, Freeflier Pilot",2357,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Brago, King Eternal",2369,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Ezuri, Renegade Leader",2372,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,God-Eternal Oketra,2377,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Animar, Soul of Elements",2382,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,The Seriema,2383,1,3,3,0,0,0,0,0,1,0,0,1,0
+commander,"Rograkh, Son of Rohgahh",2387,1,0,0,0,0,0,0,1,0,0,0,1,0
+commander,"Valgavoth, Harrower of Souls",2408,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Samwise Gamgee,2410,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,Bruenor Battlehammer,2412,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Bruna, the Fading Light",2419,1,7,7,0,0,0,0,1,0,0,0,1,0
+commander,"Emrakul, the World Anew",2422,1,12,12,0,0,0,0,1,0,0,0,1,0
+commander,"Dionus, Elvish Archdruid",2429,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Agent of the Iron Throne,2431,1,3,3,0,0,0,0,0,0,1,0,1,0
+commander,"Thalia, Guardian of Thraben",2443,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Lord Skitter, Sewer King",2445,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Halvar, God of Battle",2457,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Alandra, Sky Dreamer",2460,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Arabella, Abandoned Doll",2461,1,2,2,0,0,0,0,1,1,0,0,1,0
+commander,The Unagi of Kyoshi Island,2466,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,The Indomitable,2468,1,4,4,0,0,0,0,0,1,0,0,1,0
+commander,"Gishath, Sun's Avatar",2479,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,"Gwenom, Remorseless",2487,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Vega, the Watcher",2494,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Kozilek, the Broken Reality",2496,1,9,9,0,0,0,0,1,0,0,0,1,0
+commander,"Avacyn, Angel of Horror",2500,1,8,8,0,0,0,0,1,0,0,0,1,0
+commander,"Pantlaza, Sun-Favored",2502,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,Smaug the Magnificent,2503,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Glóin, Dwarf Emissary",2508,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,Tifa Lockhart,2511,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,Zack Fair,2512,1,1,1,0,0,0,0,1,0,0,0,1,0
+commander,"Ilharg, the Raze-Boar",2521,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Esika, God of the Tree",2523,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Longshot, Rebel Bowman",2536,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Teval, the Balanced Scale",2540,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Karn, Legacy Reforged",2545,1,5,5,0,0,0,0,1,1,0,0,1,0
+commander,Weatherlight,2548,1,4,4,0,0,0,0,0,1,0,0,1,0
+commander,"Gisela, the Broken Blade",2561,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Shadrix Silverquill,2569,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Odric, Master Tactician",2578,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Doc Aurlock, Grizzled Genius",2580,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Tinybones, Bauble Burglar",2586,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Deadpool, Trading Card",2593,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Inga and Esika,2598,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Tinybones, the Pickpocket",2600,1,1,1,0,0,0,0,1,0,0,0,1,0
+commander,"Thrasios, Triton Hero",2606,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Yuriko, the Tiger's Shadow",2613,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Kellogg, Dangerous Mind",2621,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Krang, Utrom Warlord",2623,1,9,9,0,0,0,0,1,1,0,0,1,0
+commander,"Mogis, God of Slaughter",2629,1,4,4,0,0,0,0,1,0,1,0,1,0
+commander,"Baird, Steward of Argive",2638,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Imoti, Celebrant of Bounty",2653,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,Kogla and Yidaro,2656,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,"Aclazotz, Deepest Betrayal",2657,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Venat, Heart of Hydaelyn",2663,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Kona, Rescue Beastie",2666,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,The Lord of Pain,2669,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,Emiel the Blessed,2670,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Linvala, Keeper of Silence",2675,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Ultima, Origin of Oblivion",2684,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,The Jolly Balloon Man,2686,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Skithiryx, the Blight Dragon",2689,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Iron Spider, Stark Upgrade",2697,1,3,3,0,0,0,0,1,1,0,0,1,0
+commander,Danny Pink,2698,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Mirri, Weatherlight Duelist",2711,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Chulane, Teller of Tales",2714,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Rakdos, Lord of Riots",2715,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Questing Beast,2719,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,Belladonna Took,2721,1,2,2,0,0,0,0,1,0,0,0,1,0
+commander,"Kefka, Court Mage",2723,1,5,5,0,0,0,0,1,0,0,0,1,0
+commander,"Toph, Hardheaded Teacher",2725,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Niv-Mizzet, the Firemind",2726,1,6,6,0,0,0,0,1,0,0,0,1,0
+commander,Pashalik Mons,2732,1,3,3,0,0,0,0,1,0,0,0,1,0
+commander,"Anzrag, the Quake-Mole",2733,1,4,4,0,0,0,0,1,0,0,0,1,0
+commander,"Rionya, Fire Dancer",2737,1,5,5,0,0,0,0,1,0,0,0,1,0
