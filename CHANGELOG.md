@@ -14,7 +14,6 @@ guide for writing primers and from the 118 decks of their profile, all of them r
   and the expensive cards. It also checks a primer: the marks of Moxfield, the names, the count of each package, and what is still open.
 - **For this deck,** [a page](.claude/skills/deck-primer/references/this-deck.md) says where each fact is, what the owner has already answered, and
   what to do with the primer that they started in April 2026.
-- **[An example](.claude/skills/deck-primer/assets/example/primer.md):** the primer of a deck of Krenko, Mob Boss that nobody plays.
 - **The primer of the deck is not written yet.** The skill waits for the owner's order.
 
 ## Two more counterspells in revision 2 (2027-01-01)

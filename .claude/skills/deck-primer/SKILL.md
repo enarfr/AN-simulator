@@ -43,7 +43,7 @@ An error in the text of a card costs more trust than ten good arguments give, so
 
 - **The rulings** that the text will use, each with its source: the ones of Scryfall, the rules, or the announcement.
 - **The numbers:** only if a test of the repository has them, if [odds.py](../video-to-rules/scripts/odds.py) calculates them, or if the owner says them.
-- **The combos:** the brackets ask about them, so the primer cannot say that there are none without looking. The program asks Commander Spellbook for the ones with the commander, and for the ones of two cards in its colours, and compares them with the list here. It does not send the list. In the texts, look for anything that untaps, copies itself or pays for itself. The deck of the example has one that nobody had planned.
+- **The combos:** the brackets ask about them, so the primer cannot say that there are none without looking. The program asks Commander Spellbook for the ones with the commander, and for the ones of two cards in its colours, and compares them with the list here. It does not send the list. In the texts, look for anything that untaps, copies itself or pays for itself. A deck can have one that nobody has planned.
 
 ## 2. Ask what only the pilot knows
 
@@ -72,7 +72,7 @@ Do not wait for the answers: go on with the rest, and write `[ASK: the question]
 
 ## 4. Make the outline
 
-Before the first paragraph, one line for each panel with its argument, which is what the reader will know after reading it. [references/structure.md](references/structure.md) has the job of each panel, how it goes, its usual order and length, and when to leave it out.
+Before the first paragraph, one line for each panel with its argument, which is what the reader will know after reading it. [references/structure.md](references/structure.md) has the job of each panel, how it goes, its usual order and length, and when to leave it out. For a deck of Krenko, Mob Boss:
 
 > - **Early Game:** Krenko by turn 3, because his tap symbol costs us a whole turn
 > - **Card Draw (6*):** it is this low because he is the card advantage
@@ -82,7 +82,7 @@ If a line would be true for any other deck, the panel is not ready. If two lines
 
 ## 5. Write
 
-1. Read [references/voice.md](references/voice.md): the paragraph, the moves, and what does not sound like this. Then [the example](assets/example/primer.md): a whole primer of standard size, made with these steps for a deck that nobody plays. [Its list](assets/example/list.txt) is beside it.
+1. Read [references/voice.md](references/voice.md): the paragraph, the moves, and what does not sound like this.
 2. Copy [the skeleton](assets/skeleton.md) and take out the panels that are not in the outline. [references/moxfield.md](references/moxfield.md) has the marks of Moxfield.
 3. Write the packages first, because their counts say what the deck really is. Then the gameplan, the notable interactions, and the pros and cons. The introduction goes last, when you know what it introduces.
 4. Write each argument without jokes. When it holds on its own, add them.
