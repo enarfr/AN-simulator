@@ -2,7 +2,7 @@
 
 All the tests of the deck, in the order of a game. The number of a test is its step and its place in it. Each step starts with the deck of the one before, changes it, and leaves it for the next one. [Tests and results](../manuals/test-results.md) tells the whole study with its figures, and each folder has the details of its test.
 
-*Plan* is how often the commander and a Bomb are in play by turn 4. *With cards left* also asks for three or more useful cards in hand. Both are the ones of the deck after the step. Step 8 is [revision 2](../manuals/test-results.md#8-revision-2), the list that the owner decided on 30 December 2026. The row after it is that list with the [changes made since then](../manuals/revision-2-changes.md), and the last one is the same list with the mulligan rule that the owner chose on 31 December. The other tests and the manuals use the rule before that one.
+*Plan* is how often the commander and a Bomb are in play by turn 4. *With cards left* also asks for three or more useful cards in hand. Both are the ones of the deck after the step. Step 8 is [revision 2](../manuals/test-results.md#8-revision-2), the list that the owner decided on 30 December 2026. The row after it is that list with the [changes made since then](../manuals/revision-2-changes.md), and the last one is the same list with the mulligan rule that the owner chose on 31 December. Test 7.5 uses that rule too. The other tests and the manuals use the one before it.
 
 | Step | Plan | With cards left | Tests that decide | Tests that support |
 | --- | ---: | ---: | --- | --- |
@@ -12,7 +12,7 @@ All the tests of the deck, in the order of a game. The number of a test is its s
 | 4. Turn 1: the draw cards | 69.7 | 52.9 | [4.1 Ranking of draw cards](4.1_draw_ranking/README.md) | [4.2 Cards that only scry](4.2_scry_cards/README.md) · [4.3 What the five of the deck add](4.3_one_mana_draw/README.md) |
 | 5. Turn 2: the ramp | 76.0 | 59.6 | [5.1 Ranking of ramp pieces](5.1_ramp_ranking/README.md) · [5.2 Landfall, and how many pieces](5.2_landfall_ramp/README.md) | [5.3 Ramp or draw](5.3_ramp_draw_split/README.md) · [5.4 Ramp that makes creatures](5.4_ramp_second_function/README.md) |
 | 6. Turn 4: the Bombs | 81.3 | 63.6 | [6.1 Ranking of Bombs](6.1_bomb_ranking/README.md) · [6.2 Expensive cards](6.2_expensive_cards/README.md) | [6.3 The curve](6.3_mana_curve/README.md) |
-| 7. Turns 5 to 7: the answers | 83.5 | 66.1 | [7.1 How many answers](7.1_templates/README.md) | [7.2 What takes their places](7.2_interaction_swaps/README.md) · [7.3 Cards with two jobs](7.3_overlap_cards/README.md) |
+| 7. Turns 5 to 7: the answers | 83.5 | 66.1 | [7.1 How many answers](7.1_templates/README.md) | [7.2 What takes their places](7.2_interaction_swaps/README.md) · [7.3 Cards with two jobs](7.3_overlap_cards/README.md) · [7.5 How much the deck draws](7.5_card_draw/README.md) |
 | 8. Revision 2 of the deck | 84.8 | 66.1 | [8.1 One more card of each type](8.1_deck_changes/README.md) · [8.2 Spells that are also lands](8.2_new_categories/README.md) | |
 | 8. Revision 2, as it is now | 84.5 | 67.0 | [8.3 Forests and Islands](8.3_basic_lands/README.md) | |
 | 8. The same, with the new mulligan rule | 87.0 | 67.1 | [8.4 Which hands to keep](8.4_mulligan_rule/README.md) | |
@@ -27,7 +27,7 @@ From the main folder of the repository, with the environment of the [README](../
 python tests/3.2_land_count/run.py
 ```
 
-Each program writes its results next to it. Test 2.1 is a notebook. Some tests share code: 5.1 plays the games of the steps (`pieces.py`), 8.1 has the changes of each step, which 8.3 and 8.4 also use, and 5.2 plays until turn 8 (`late_game.py`). The mulligan rule of the last row is in 8.4 (`mulligan.py`).
+Each program writes its results next to it. Test 2.1 is a notebook. Some tests share code: 5.1 plays the games of the steps (`pieces.py`), 8.1 has the changes of each step, which 8.3 and 8.4 also use, and 5.2 plays until turn 8 (`late_game.py`). The mulligan rule of the last row is in 8.4 (`mulligan.py`), and 7.5 plays with it.
 
 ## Add a test
 

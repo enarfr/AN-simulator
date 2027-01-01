@@ -1,5 +1,20 @@
 # Changelog
 
+## How much the deck draws (2027-01-01)
+
+[Test 7.5](tests/7.5_card_draw/README.md) measures what the deck draws until turn 7, as the owner asked. Until now the cards that draw after
+turn 1, such as Rhystic Study or Toski, did nothing in the simulator. No card changes.
+
+- **Three measures.** Extra cards are the ones drawn besides the one of each turn, less the card that is spent to draw. The games out of
+  gas have mana left on turn 5, 6 or 7 and no card to cast. The cards seen say how often a counterspell or a finisher comes.
+- **The deck draws three extra cards by turn 7,** and none in one game of three. It runs out of gas in 22.5% of the games, and would do
+  it in 40.6% with only the five draw cards of 0 and 1 mana.
+- **Garruk, Curse Breaker, Toski, Sicarian Infiltrator and Ohran Frostfang** add the most. Rhystic Study adds nothing by turn 7, because
+  it comes after the plan.
+- **Other lists.** One more card like Toski adds 0.3 cards. A counterspell in the place of Rhystic Study or Idol of Oblivion costs 0.1
+  extra cards or less.
+- **The rivals are assumptions,** and the test repeats the numbers with others. The simulator, the deck and the manuals do not change.
+
 ## A new mulligan rule for the final list (2026-12-31)
 
 The owner has chosen another mulligan rule for revision 2 as it is now. No card changes, and the plan works in 2.4 more games of
