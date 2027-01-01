@@ -30,6 +30,7 @@ When the owner is signed in, that page opens the editor, with the text as it was
 | To know... | Read |
 | --- | --- |
 | The list as it is now, with the tags of the owner | `data/revision-2.txt`. The file `data/decklist.txt` is the deck before the revisions |
+| What the deck wants to do on each turn until turn 4 | [The plan and the types of card](../../../../manuals/test-results.md#the-plan-and-the-types-of-card). The numbers of cards in that table are the ones before the revisions |
 | The last changes, and the two percentages of the list with them | The first entries of [the changelog](../../../../CHANGELOG.md) |
 | Why each card came in or left | [From revision 1 to revision 2](../../../../manuals/revision-2-changes.md), and [section 8 of the tests](../../../../manuals/test-results.md#8-revision-2) |
 | What the owner thinks of the cards and of the way to play | [The owner's answers](../../../../Knowledge_library/README.md#the-owners-answers). Several of them are a Notable Include already |

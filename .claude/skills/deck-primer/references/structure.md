@@ -112,7 +112,7 @@ The rules change several times a year, so read the last announcement before you 
 | 4, High-Power | about 5 | 6, and 3 of them of permanent fast mana | yes | yes | no |
 | 5, Unlimited | | no limit | yes | yes | yes |
 
-`primer.py facts` names the Game Changers of the list, and the combos that are known with its commander or with two cards. Moxfield only estimates the lowest bracket and does not see the combos, so the primer has to say them.
+`primer.py facts` names the Game Changers of the list, and the combos that are known with its commander or with two cards. Moxfield only estimates the lowest bracket and does not see the combos, so the primer has to say them. If there is one of two cards that nobody had planned, tell the owner before you write: for brackets 1 to 3, the announcement asks to replace one of the two.
 
 In Hydrax's primers this panel also has three general ones about the system, the same in all of them. They are their text: link the announcement instead.
 
