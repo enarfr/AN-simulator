@@ -1,0 +1,14 @@
+card,cards drawn in each game,cast by turn 7,"turn, mean","cards drawn if it is cast, mean",median,extra cards that it adds,games out of gas that it saves
+the five cheap draw cards,0.813,,,,,,
+Rhystic Study,0.207,18.17,5.86,1.14,1,-0.013,0.68
+Idol of Oblivion,0.334,18.45,5.53,1.81,2,0.069,0.92
+"Toski, Bearer of Secrets",2.054,17.14,5.75,11.99,9,0.410,2.13
+Ohran Frostfang,1.872,16.51,5.78,11.33,9,0.365,1.87
+"Garruk, Primal Hunter",0.371,6.81,6.16,5.44,5,0.225,1.43
+Season of Weaving,0.337,6.76,6.20,4.99,5,0.272,1.22
+"Garruk, Curse Breaker",1.965,14.51,5.33,13.54,8,0.621,2.57
+Sicarian Infiltrator,0.951,15.05,5.38,6.32,3,0.376,0.88
+Multiple Choice,0.123,17.29,5.53,0.71,1,0.104,0.38
+"Vivien, Monsters' Advocate",0.017,15.19,5.39,0.11,0,0.028,0.31
+Fountainport,0.090,,,,,0.106,1.67
+Waterlogged Grove,0.066,,,,,0.016,1.34

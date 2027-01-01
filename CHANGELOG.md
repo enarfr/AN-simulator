@@ -1,5 +1,23 @@
 # Changelog
 
+## How much the deck draws (2027-01-01)
+
+[Test 7.5](tests/7.5_card_draw/README.md) measures what the deck draws until turn 7, as the owner asked. Until now the cards that draw after
+turn 1, such as Rhystic Study or Toski, did nothing in the simulator.
+
+- **Three measures.** Extra cards are the ones drawn besides the one of each turn, less the card that is spent to draw. The games out of
+  gas have mana left on turn 5, 6 or 7 and no card to cast. The cards seen say how often a counterspell or a finisher comes.
+- **The deck draws three extra cards by turn 7,** and none in one game of three. It runs out of gas in 23.1% of the games, and would do
+  it in 41.1% with only the five draw cards of 0 and 1 mana.
+- **Garruk, Curse Breaker, Toski, Sicarian Infiltrator and Ohran Frostfang** add the most. Rhystic Study adds no cards by turn 7, because
+  it comes after the plan. The owner keeps it, because the simulator does not have what it costs the rivals.
+- **Other lists.** One more card like Toski adds 0.3 cards. In the place of Idol of Oblivion, a counterspell costs 0.1 extra cards, and one
+  comes in 6 more games of every 100 by turn 6. A sixth draw card of 0 or 1 mana there does not bring more counterspells, but the best
+  one, Abundant Harvest, adds 0.56 points to the plan.
+- **The owner has changed two cards after it:** Fierce Guardianship for Idol of Oblivion, and Arcane Denial for Fertile Ground. With them,
+  a counterspell comes by turn 6 in 65% of the games, and before in 54%. The plan goes from 87.0% to 86.0%.
+- **The rivals are assumptions,** and the test repeats the numbers with others. The simulator and the manuals do not change.
+
 ## A ranking of counterspells (2026-12-31)
 
 [Test 7.4](tests/7.4_counterspell_ranking/README.md) looks for the 20 best counterspells for revision 2, as the owner asked. No card
