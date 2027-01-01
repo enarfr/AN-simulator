@@ -48,7 +48,7 @@ STAYS, AT_ONCE = ("Rhystic Study", "Idol of Oblivion", "Toski, Bearer of Secrets
 COUNTERS = ("An Offer You Can't Refuse", "Counterspell", "Mana Leak", "Negate", "Three Steps Ahead")
 # They wait for a play of a rival, so they are not cast in our own turn. The last two are spells with a land on the other face
 ANSWERS = (*COUNTERS, "Beast Within", "Cyclonic Rift", "Heroic Intervention", "Sink into Stupor", "Bridgeworks Battle")
-# The two that the owner added after the test, which are not in data/. The first one is free with the commander in play
+# The two that the owner added after the test. The first one is free with the commander in play
 NEW_COUNTERS = {"Fierce Guardianship": ("O", 3, "U"), "Arcane Denial": ("O", 2, "U")}
 changes.GENERIC |= NEW_COUNTERS
 PRICE = {"Three Steps Ahead": 3, "Sink into Stupor": 3, "Bridgeworks Battle": 3, "Fierce Guardianship": -1, "Arcane Denial": 2}

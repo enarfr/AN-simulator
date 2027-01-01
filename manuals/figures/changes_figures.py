@@ -30,7 +30,7 @@ def what_each_one_adds(name):
     ax.set_yticks(range(1, len(rows)), [f"{k}. {new}, for {old}" if new else f"{k}. The mulligan rule" for k, (old, _, new) in enumerate(names, 1)],
                   color=INK)
     ax.axvline(0, color=SOFT, linewidth=0.8)
-    ax.set(ylim=(len(rows) - 0.45, 0.45), xlim=(-1.35, 1.9), xlabel="Points that it adds to each percentage, on the deck with the changes above it")
+    ax.set(ylim=(len(rows) - 0.45, 0.45), xlim=(-1.6, 1.9), xlabel="Points that it adds to each percentage, on the deck with the changes above it")
     ax.grid(axis="x")
     no_frame(ax)
     ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in (ACCENT, SECOND)], labels=("Plan success", "With cards left"),

@@ -1,5 +1,25 @@
 # Changelog
 
+## Two more counterspells in revision 2 (2027-01-01)
+
+The owner has made two more changes in revision 2. Arcane Denial comes in for Fertile Ground, and Fierce Guardianship for Idol of
+Oblivion. The deck has seven counterspells now, and 12 ramp pieces.
+
+| | Plan success | With cards left | A counterspell by turn 6 | By turn 7 |
+|---|---|---|---|---|
+| Revision 2, 31 December | 87.0 | 67.1 | 54 | 65 |
+| **Revision 2, now** | **86.0** | **66.9** | **65** | **75** |
+
+- **What they cost** is a point of the plan, and all of it comes from the ramp piece. This is with the mulligan rule that the owner chose
+  on 31 December. With the one of the manuals, the plan goes from 84.5 to 83.3, and with cards left from 67.0 to 66.7.
+- **[From revision 1 to revision 2](manuals/revision-2-changes.md)** has the two changes and their reasons, and its PDF too. The question
+  of the hands of seven without green is answered there, because the new mulligan rule sends them back.
+- **The basics are an open question again.** Test 8.4 has played them with the new list. The owner's rule would choose 9 Forests and 11
+  Islands, and there are 12 and 8.
+- **Fierce Guardianship is the third Game Changer,** with Rhystic Study and Cyclonic Rift, and bracket 3 allows three.
+- **Tests 7.4, 8.3 and 8.4** keep the list of 31 December, the one that they were made with. Test 8.1 always has the last one.
+- **Still with the rule before:** the manuals and their PDFs.
+
 ## How much the deck draws (2027-01-01)
 
 [Test 7.5](tests/7.5_card_draw/README.md) measures what the deck draws until turn 7, as the owner asked. Until now the cards that draw after
