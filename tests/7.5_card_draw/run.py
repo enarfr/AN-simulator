@@ -35,6 +35,7 @@ OTHER_CHEAP = ("Abundant Harvest", "Elven Farsight", "Mishra's Bauble", "Urza's 
                "Reach Through Mists", "Commune with Nature")
 HARVEST = with_cards((IDOL, "Abundant Harvest"))
 AS_84 = "the plan in the games of Test 8.4"              # there, only the five cheap cards draw
+FIERCE, DENIAL = (IDOL, "Fierce Guardianship"), ("Fertile Ground", "Arcane Denial")                # what the owner changed after the test
 
 # (part, version, what changes)
 VERSIONS = [
@@ -49,6 +50,8 @@ VERSIONS = [
     *(("a cheap draw card for Idol of Oblivion", name, dict(deck=with_cards((IDOL, name)))) for name in OTHER_CHEAP),
     (AS_84, "revision 2", dict(table=e.Table(plain=True))),
     (AS_84, "Abundant Harvest for Idol of Oblivion", dict(table=e.Table(plain=True), deck=HARVEST)),
+    ("the changes of 1 January 2027", "Fierce Guardianship for Idol of Oblivion", dict(deck=with_cards(FIERCE))),
+    ("the changes of 1 January 2027", "and Arcane Denial for Fertile Ground", dict(deck=with_cards(FIERCE, DENIAL))),
     ("counterspells", "6, one more", dict(swap={PREDATION: COUNTER})),
     ("counterspells", "7, two more", dict(swap={PREDATION: COUNTER, CHRYSALIS: COUNTER})),
     ("counterspells", "8, three more", dict(swap={PREDATION: COUNTER, CHRYSALIS: COUNTER, BEASTMASTER: COUNTER})),

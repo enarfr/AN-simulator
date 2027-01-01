@@ -23,7 +23,8 @@ from mulligan import NEED, RULE
 spec = importlib.util.spec_from_file_location("deck_changes", HERE.parent / "8.1_deck_changes" / "run.py")      # every test has a run.py
 changes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(changes)
-REVISION_2, deck_with = changes.REVISION_2, changes.deck_with
+# The list of 1 January 2027, when the test was made. What has changed in it later is in the last versions of run.py
+REVISION_2, deck_with = [*changes.FINAL.items(), *changes.SINCE[:2]], changes.deck_with
 
 FIRST, LAST = 4, 7                                       # the turns that are written
 NOTHING = ("O", 31, "")                                  # a card that does nothing, for deck_with
@@ -47,6 +48,10 @@ STAYS, AT_ONCE = ("Rhystic Study", "Idol of Oblivion", "Toski, Bearer of Secrets
 COUNTERS = ("An Offer You Can't Refuse", "Counterspell", "Mana Leak", "Negate", "Three Steps Ahead")
 # They wait for a play of a rival, so they are not cast in our own turn. The last two are spells with a land on the other face
 ANSWERS = (*COUNTERS, "Beast Within", "Cyclonic Rift", "Heroic Intervention", "Sink into Stupor", "Bridgeworks Battle")
+# The two that the owner added after the test, which are not in data/. The first one is free with the commander in play
+NEW_COUNTERS = {"Fierce Guardianship": ("O", 3, "U"), "Arcane Denial": ("O", 2, "U")}
+changes.GENERIC |= NEW_COUNTERS
+PRICE = {"Three Steps Ahead": 3, "Sink into Stupor": 3, "Bridgeworks Battle": 3, "Fierce Guardianship": -1, "Arcane Denial": 2}
 FINISHERS = ("Garruk, Curse Breaker", "Nissa, Ascended Animist", "Garruk, Primal Hunter", "Season of Weaving", "Somberwald Beastmaster",
              "Concordant Crossroads", "Craterhoof Behemoth", "Cyclonic Rift", "Koma, Cosmos Serpent")          # the tag that the owner gave them
 
@@ -272,14 +277,15 @@ def text_of(names):
     known = {c["name"]: c for c in load_deck()[0]} | load_candidates()
     board = np.array([BOARD.get(name, (0, 0, -1, e.NOTHING)) for name in names], dtype=np.int64)
     whether = lambda chosen: np.array([name in chosen for name in names])
-    price = lambda name: 3 if name in ("Three Steps Ahead", "Sink into Stupor", "Bridgeworks Battle") else int(known[name]["cmc"])
+    price = lambda name: PRICE[name] if name in PRICE else int(known[name]["cmc"])
     return e.Text(
         source=np.array([e.SOURCES.index(name) if name in e.SOURCES else -1 for name in names]),
         does=board[:, 3], tokens=board[:, 0], power=board[:, 1], body=board[:, 2],
         step=np.array([STEP.get(name, 0) for name in names]),
         engine=2 * whether(STAYS) + whether(AT_ONCE),
-        answer=np.array([99 if not name else price(name) if name in ANSWERS else 0 for name in names]),       # what does nothing is never cast
-        counter=whether(COUNTERS), finisher=whether(FINISHERS),
+        # what does nothing is never cast
+        answer=np.array([99 if not name else price(name) if name in ANSWERS or name in NEW_COUNTERS else 0 for name in names]),
+        counter=whether((*COUNTERS, *NEW_COUNTERS)), finisher=whether(FINISHERS),
         creature=np.array(["Creature" in known.get(name, {"type_line": ""})["type_line"] for name in names]),
         ferocious=np.array([{"Fanatic of Rhonas": 3, "Ilysian Caryatid": 1}.get(name, 0) for name in names]),
         port=names.index("Fountainport"), grove=names.index("Waterlogged Grove"))

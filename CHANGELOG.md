@@ -3,7 +3,7 @@
 ## How much the deck draws (2027-01-01)
 
 [Test 7.5](tests/7.5_card_draw/README.md) measures what the deck draws until turn 7, as the owner asked. Until now the cards that draw after
-turn 1, such as Rhystic Study or Toski, did nothing in the simulator. No card changes.
+turn 1, such as Rhystic Study or Toski, did nothing in the simulator.
 
 - **Three measures.** Extra cards are the ones drawn besides the one of each turn, less the card that is spent to draw. The games out of
   gas have mana left on turn 5, 6 or 7 and no card to cast. The cards seen say how often a counterspell or a finisher comes.
@@ -14,7 +14,9 @@ turn 1, such as Rhystic Study or Toski, did nothing in the simulator. No card ch
 - **Other lists.** One more card like Toski adds 0.3 cards. In the place of Idol of Oblivion, a counterspell costs 0.1 extra cards, and one
   comes in 6 more games of every 100 by turn 6. A sixth draw card of 0 or 1 mana there does not bring more counterspells, but the best
   one, Abundant Harvest, adds 0.56 points to the plan.
-- **The rivals are assumptions,** and the test repeats the numbers with others. The simulator, the deck and the manuals do not change.
+- **The owner has changed two cards after it:** Fierce Guardianship for Idol of Oblivion, and Arcane Denial for Fertile Ground. With them,
+  a counterspell comes by turn 6 in 65% of the games, and before in 54%. The plan goes from 87.0% to 86.0%.
+- **The rivals are assumptions,** and the test repeats the numbers with others. The simulator and the manuals do not change.
 
 ## A new mulligan rule for the final list (2026-12-31)
 
