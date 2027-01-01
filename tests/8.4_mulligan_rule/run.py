@@ -3,15 +3,16 @@
     python tests/8.4_mulligan_rule/run.py                 # all the parts
     python tests/8.4_mulligan_rule/run.py check rules     # only some of them: the rows of the others stay in the table
 
-It writes results.csv here, after each part, and hands.csv. The deck is revision 2 as it is now, the list of data/revision-2.txt, and only the
-mulligan changes. The rule is in mulligan.py. All the versions play the same 2 million games, those of tests/8.1_deck_changes. The parts:
+It writes results.csv here, after each part, and hands.csv. The deck is revision 2 as it was on 31 December 2026, when the owner chose the rule,
+and only the mulligan changes. The rule is in mulligan.py. All the versions play the same 2 million games, those of tests/8.1_deck_changes. The parts:
 
     check       the rule is written again from its words, card by card, and it takes the same mulligans and keeps the same cards
     rules       the rule that there was and the new one, with four shuffles
     changes     the new rule without each one of its changes
     variants    the two versions that the owner did not choose
-    basics      the new rule with other numbers of Forests and Islands
-    lists       both rules with two earlier lists: the one of 30 December, and the deck before the revisions
+    basics      the new rule with other numbers of Forests and Islands, in that deck and in the one of 1 January 2027, which has two more
+                counterspells and one ramp piece fewer
+    lists       both rules with other lists: the one of 1 January 2027, the one of 30 December, and the deck before the revisions
     hands       what some hands are worth if they are kept, and what another mulligan is worth: hands.csv
 """
 import csv
@@ -30,10 +31,11 @@ from lib.mana import GOLDEN, GREEN, OFFERS, bits
 from lib.optimization import B, D, FREE_DRAW, HAND_INDEX, L, O, R, RAMP_LAND, _mix, _open, cheapest_stay
 from mulligan import ASIDE, FIVE, NEED, ORDER, RULE, SEVEN, THREE_MANA, policy
 from pieces import BLUE5, BOMBS4, BOMBS6, COMMANDER, DONE, HAND, LANDS4, SIMULATOR, USEFUL4
-from run import FINAL, N, NEW_RULE, REVISION_2, SEED, deck_with, rates
+from run import DECEMBER_31, FINAL, N, NEW_RULE, SEED, SINCE, deck_with, rates
 
 SEEDS = SEED, 2028, 2029, 2030
 FORESTS, BASICS = 12, 20                                 # the ones of revision 2: tests/8.3_basic_lands
+JANUARY_1 = DECEMBER_31 + SINCE[2:4]                     # Arcane Denial and Fierce Guardianship instead of Fertile Ground and Idol of Oblivion
 BEFORE = {"rule": NEW_RULE, "need": "", "cheapest": False}               # the rule that there was, and that the other tests use
 TWO_LANDS_OR_ONE = [{"L": 2}, {"L": 1, "R": 1}]          # its hands of 5 cards
 # With two lands, the first hand also asks for a draw card or for a ramp piece of one mana
@@ -58,7 +60,7 @@ COLUMNS = ("part", "seed", "rule", "deck", "plan success", "with cards left", "c
 rows = []
 
 
-def games(rule=RULE, need=NEED, cheapest=True, changes=REVISION_2, seed=SEED):
+def games(rule=RULE, need=NEED, cheapest=True, changes=DECEMBER_31, seed=SEED):
     """The games of a deck with a mulligan rule. `need` is what the lands of a hand of 7 have to make, and with `cheapest`, the cheapest ramp piece
     and the cheapest Bomb stay."""
     base, opening, *rest = deck_with(changes)
@@ -123,7 +125,7 @@ def told(seen, back, land):
 def check():
     """The rule in words against the one that is played. The two have to agree on the mulligans of each game, and on the kind and cost of each card
     that stays."""
-    base, opening, *_ = deck_with(REVISION_2)
+    base, opening, *_ = deck_with(DECEMBER_31)
     kinds = {L: "land", R: "ramp", B: "bomb", D: "draw", FREE_DRAW: "draw", O: "other", RAMP_LAND: "either"}
     card = [(kinds[int(t)], c - x / 2 if t in (R, RAMP_LAND, B) else 0, bool(green) and t in (L, RAMP_LAND))     # an X spell for 4 or for 5: 4.5
             for t, c, x, green in zip(*(v.tolist() for v in (opening.types, opening.cost, opening.short, opening.mana[:, OFFERS] & GREEN)))]
@@ -164,16 +166,17 @@ def variants():
 
 
 def basics():
-    new = None
-    for forests in (FORESTS, 9, 10, 11, 13):
-        more = forests - FORESTS
-        plan = test("basics", "the new rule", f"{forests} Forests, {BASICS - forests} Islands", new,
-                    changes=REVISION_2 + [("Island", "Forest")] * more + [("Forest", "Island")] * -more)
-        new = plan if new is None else new
+    for day, cards, others in (("", DECEMBER_31, (9, 10, 11, 13)), ("1 January 2027: ", JANUARY_1, (8, 9, 10, 11, 13))):
+        new = None
+        for forests in (FORESTS, *others):
+            more = forests - FORESTS
+            plan = test("basics", "the new rule", f"{day}{forests} Forests, {BASICS - forests} Islands", new,
+                        changes=cards + [("Island", "Forest")] * more + [("Forest", "Island")] * -more)
+            new = plan if new is None else new
 
 
 def lists():
-    for deck, cards in (("revision 2, 30 December", FINAL), ("before the revisions", {})):
+    for deck, cards in (("revision 2, 1 January 2027", JANUARY_1), ("revision 2, 30 December", FINAL), ("before the revisions", {})):
         test("lists", "the new rule", deck, test("lists", "the rule that there was", deck, changes=cards, **BEFORE), changes=cards)
 
 
@@ -220,7 +223,7 @@ KINDS = (                                                # cards, hand, and whic
 
 def hands():
     """The first hand of each size is kept whatever it has, and then it always goes back. What comes after it follows the new rule."""
-    base, opening, *_ = deck_with(REVISION_2)
+    base, opening, *_ = deck_with(DECEMBER_31)
     table = []
     for size, step in ((7, 0), (5, 3)):
         def forced(rule, value):                         # the hands before this one go back, and this one stays, goes back, or does what the rule says

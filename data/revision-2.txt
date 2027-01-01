@@ -1,5 +1,6 @@
 # Revision 2 of the deck, as it is now. It is today's deck, data/decklist.txt, with the 17 cards that the owner decided on 30 December 2026
-# and what has changed since then: Overlord of the Hauntwoods and one more Forest, in the places of two Islands (31 December).
+# and what has changed since then: Overlord of the Hauntwoods and one more Forest, in the places of two Islands (31 December), and Arcane Denial
+# and Fierce Guardianship, in the places of Fertile Ground and Idol of Oblivion (1 January 2027).
 # One card per line: quantity, name, #tags as set in Moxfield. tests/8.1_deck_changes checks that its changes give this list.
 1 Adrix and Nev, Twincasters #Commander
 1 Access Denied #Bomb #Removal
@@ -27,7 +28,6 @@
 1 Vivien, Monsters' Advocate #Bomb
 1 Garruk, Primal Hunter #Draw #Finisher
 1 Gitaxian Probe #Draw
-1 Idol of Oblivion #Draw
 1 Ohran Frostfang #Draw #Evasion
 1 Ponder #Draw
 1 Portent #Draw
@@ -44,7 +44,9 @@
 1 Cyclonic Rift #Finisher #Removal
 1 Koma, Cosmos Serpent #Finisher
 1 An Offer You Can't Refuse #Protection
+1 Arcane Denial #Protection
 1 Counterspell #Protection
+1 Fierce Guardianship #Protection
 1 Heroic Intervention #Protection
 1 Mana Leak #Protection
 1 Negate #Protection
@@ -52,7 +54,6 @@
 1 Birds of Paradise #Ramp
 1 Fanatic of Rhonas #Ramp
 1 Farseek #Ramp
-1 Fertile Ground #Ramp
 1 Ilysian Caryatid #Ramp
 1 Nature's Lore #Ramp
 1 Rampant Growth #Ramp

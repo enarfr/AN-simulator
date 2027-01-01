@@ -1,6 +1,6 @@
 # Test 7.4. Which are the best counterspells for this deck?
 
-*Step 7, the answers of turns 5 to 7. It supports the step, and the deck has not changed. All the tests are in [their index](../README.md).*
+*Step 7, the answers of turns 5 to 7. It supports the step. Two of its counterspells came into the deck on the next day, and all the tests are in [their index](../README.md).*
 
 **Question.** On 31 December 2026 the owner asked for a ranking of the 20 best counterspells, searched in Scryfall. Access Denied and Spell Swindle are not in it: for the owner they are Bombs, and they are in [Test 6.1](../6.1_bomb_ranking/README.md). Mystic Genesis follows the same rule. Which counterspells stop the most of what matters, with the mana that this deck has left?
 
@@ -8,12 +8,14 @@
 
 > score = the share of the plays that matter that the card stops in the rounds after our turns 4, 5 and 6, plus what else it gives, minus what else it costs. 100 is Counterspell
 
-- **When it can be paid.** Revision 2 plays 200,000 games, with the mulligan rule of [Test 8.4](../8.4_mulligan_rule/README.md), and the program looks at the mana of each turn, with its colours. A counterspell counts whole if it is paid besides the main play of the turn, the commander or a Bomb. If it can only be paid instead of the second Bomb, it counts from 30 to 70%, and more the more mana is left. Instead of the commander or the first Bomb, it counts from 0 to 35%.
+- **When it can be paid.** Revision 2, as it was on that day, plays 200,000 games, with the mulligan rule of [Test 8.4](../8.4_mulligan_rule/README.md), and the program looks at the mana of each turn, with its colours. A counterspell counts whole if it is paid besides the main play of the turn, the commander or a Bomb. If it can only be paid instead of the second Bomb, it counts from 30 to 70%, and more the more mana is left. Instead of the commander or the first Bomb, it counts from 0 to 35%.
 - **What it stops.** 602 cards that the rivals can cast, in four classes: 102 board wipes, 80 that win the game, 350 commanders and 70 that stop our own play, such as removal and counterspells. They weigh 60, 20, 8 and 12%, because the owner wants to counter the board wipes, and beats the creatures in combat. Inside a class, the most played cards in EDHREC weigh more, and those that a rival has the mana for on that turn.
 - **What the rival can pay.** The counterspells with a tax look at the mana that is left to a typical rival, with 37 lands, 10 ramp pieces and Sol Ring.
 - **What else it gives or costs,** counted in cards. A card is worth 15% of stopping an important play, a card for a rival takes half of that, and the commander costs two cards if it is sacrificed. Creatures for a rival cost nothing, as in the ranking of Bombs.
 
 These weights are assumptions. Each one has limits, and the program repeats the ranking 4,000 times with other values between them.
+
+**What the owner did with it.** On 1 January 2027, Fierce Guardianship came in for Idol of Oblivion, and Arcane Denial for Fertile Ground, a ramp piece. The deck has seven counterspells now, and not five. What the two changes cost is in [From revision 1 to revision 2](../../manuals/revision-2-changes.md). The tables are the ones of 31 December, and "in the deck" is the list of that day.
 
 **Result**
 
@@ -59,7 +61,7 @@ How often each cost can be paid besides the commander or a Bomb, in % of the gam
 - **The commander makes some cards much better here than in other decks.** With it in play, Fierce Guardianship is free, Wizard's Retort costs {U}{U} and Mana Sculpt gives the mana back. It can pay for Flare of Denial, and the tokens pay for Artistic Refusal, which costs 0.16 €.
 - **Mana Leak is the first one to leave.** A rival who casts a board wipe can also pay the {3} in 24% of the cases on turn 4, and in 44% on turn 6 (`taxes.csv`). Arcane Denial costs the same, and it is 6th.
 - **From the 14th to the 30th there is little between them.** They are 11 points apart. The first four of them have the effect of Counterspell with a small condition, so the price or the taste of the owner can decide.
-- **Only one more Game Changer fits in bracket 3,** because the deck already has two, Rhystic Study and Cyclonic Rift.
+- **Bracket 3 allows three Game Changers,** and the deck had two, Rhystic Study and Cyclonic Rift. Fierce Guardianship is the third one, so Mana Drain and Force of Will do not fit now.
 
 **If the weights were others**
 

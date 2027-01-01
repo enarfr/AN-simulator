@@ -62,8 +62,11 @@ LAST_LAND = {"Up the Beanstalk": "Misty Rainforest"}
 FINAL = LANDS | DRAW | RAMP | BOMBS | ANSWERS | LAST_LAND
 # What has changed in revision 2 since 30 December, in order. They are pairs, because the same card can leave more than once
 SINCE = [("Island", "Overlord of the Hauntwoods"),       # the owner, on 31 December
-         ("Island", "Forest")]                           # tests/8.3_basic_lands: 12 Forests and 8 Islands
+         ("Island", "Forest"),                           # tests/8.3_basic_lands: 12 Forests and 8 Islands
+         ("Fertile Ground", "Arcane Denial"),            # the owner, on 1 January 2027, with the ranking of tests/7.4_counterspell_ranking
+         ("Idol of Oblivion", "Fierce Guardianship")]    # the same day
 REVISION_2 = [*FINAL.items(), *SINCE]                    # the list of data/revision-2.txt
+DECEMBER_31 = [*FINAL.items(), *SINCE[:2]]               # the list of that day: tests/7.4_counterspell_ranking, 8.3_basic_lands and 8.4_mulligan_rule
 # The proposal of this study before the owner decided, with 18 changes. Three of the Others that left were not chosen: here, the first three of OTHERS
 OTHERS = ["Combine Chrysalis", "Idol of Oblivion", "Rhystic Study", "Toski, Bearer of Secrets"]          # to the simulator, all of them are the same card
 OLD_RAMP = {"Explore": "Wild Growth", "Growth Spiral": "Utopia Sprawl", "Planar Genesis": "Search for Tomorrow", "Lotus Cobra": "Birds of Paradise",
@@ -344,7 +347,6 @@ def decisions():
     """What revision 2, as it is now, gains or loses with each of the next decisions, and with two that the owner has answered with no change."""
     part, other = "decisions", OTHERS[0]
     test(part, 8, "revision 2", REVISION_2)
-    test(part, 8, "7 cards also need a land that makes green", REVISION_2, need="G")
     for new in ("Tyranid Invasion", "Shared Roots", "Utopia Sprawl", "Abundant Harvest"):
         test(part, 8, f"{new} instead of an Other", [*REVISION_2, (other, new)])
     # Crashing Drawbridge, which the owner is considering, is an Other. In the place of another one, nothing changes

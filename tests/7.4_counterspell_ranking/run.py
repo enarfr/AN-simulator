@@ -67,7 +67,7 @@ def main(n=N, samples=VARIANTS):
     score = scores(cases)
     rank, ranks = order(score), variants(cases, samples)
     wipes, same = (order(scores(cases, {**CENTRE, **weights})) for weights in ({k: float(k == "wipe") for k in KINDS}, dict.fromkeys(KINDS, 1.0)))
-    deck = {c["name"] for c in g.pieces.library.load_deck()[0]} | {new for _, new in g.REVISION_2}
+    deck = {c["name"] for c in g.pieces.library.load_deck()[0]} | {new for _, new in g.DECEMBER_31}
     assert set(cards) == set(NAMES), set(cards) ^ set(NAMES)
     rows = []
     for i in np.argsort(rank):

@@ -24,7 +24,7 @@ SEED = 2027                              # the one of run.py
 
 
 def same(n=100_000):
-    base, opening, cards, extra, ramp = g.deck_with(g.REVISION_2)
+    base, opening, cards, extra, ramp = g.deck_with(g.DECEMBER_31)
     theirs = g.pieces._games(n, base, g.cheapest_stay(opening), cards, extra, ramp, *g.RULE, SEED, g.pieces.SIMULATOR._replace(turns=g.LAST), g.bits(g.NEED))
     ours, _ = g.play(n, SEED, held=False)
     assert np.array_equal(theirs, ours)
@@ -32,7 +32,7 @@ def same(n=100_000):
 
 
 def look(n=20_000):
-    base, opening, cards, extra, ramp = g.deck_with(g.REVISION_2)
+    base, opening, cards, extra, ramp = g.deck_with(g.DECEMBER_31)
     names, game, rng = g.names_of(cards), g.engine(), random.Random(5)
     ids = sorted(set(base.tolist()))
     bombs, blues = [c for c in ids if cards.types[c] == g.pieces.B], [c for c in ids if names[c] in g.BLUE_CARDS]

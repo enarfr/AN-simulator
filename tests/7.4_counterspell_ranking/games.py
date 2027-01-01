@@ -1,4 +1,5 @@
 """The games of tests/5.1_ramp_ranking/pieces.py with revision 2 and its mulligan rule, looking at what is left for a counterspell on each turn.
+The list is the one of 31 December 2026, the day of the ranking: two of its counterspells came in on the next day.
 
 `_play` is taken from pieces.py as text, and a few lines are added to it. They only read the hand, the mana and the board, so the games are
 the same ones: check.py compares them. The answers of the deck are never cast in our own turn, so they do not take the mana of anything else.
@@ -15,7 +16,7 @@ import pieces
 from lib.mana import bits
 from lib.optimization import cheapest_stay
 from mulligan import NEED, RULE
-from run import REVISION_2, deck_with
+from run import DECEMBER_31, deck_with
 
 FIRST, LAST = 3, 7                                       # the turns that are written
 # What is written on each of them. After the first three, the bits are those of COSTS
@@ -131,10 +132,10 @@ def engine():
 
 
 def names_of(cards):
-    """The name of each card of `deck_with(REVISION_2)`, in the order of make_deck in pieces.py."""
+    """The name of each card of `deck_with(DECEMBER_31)`, in the order of make_deck in pieces.py."""
     names = [c["name"] for c in pieces.library.load_deck()[0]]
-    ramp = [new for _, new in REVISION_2 if new in pieces.PIECES]
-    rest = [new for _, new in REVISION_2 if new not in pieces.PIECES]
+    ramp = [new for _, new in DECEMBER_31 if new in pieces.PIECES]
+    rest = [new for _, new in DECEMBER_31 if new not in pieces.PIECES]
     inside = len(cards.types) - len(names) - len(ramp) - len(rest)
     return names + ramp + [""] * inside + rest
 
@@ -163,7 +164,7 @@ ANSWERS = ("An Offer You Can't Refuse", "Counterspell", "Mana Leak", "Negate", "
 def play(n, seed, held=True):
     """`n` games of revision 2 with the owner's mulligan: what pieces.py writes of each one, and [game, turn, LOOKS]. With `held` False, the
     answers are cast like any other card, as in pieces.py."""
-    base, opening, cards, extra, ramp = deck_with(REVISION_2)
+    base, opening, cards, extra, ramp = deck_with(DECEMBER_31)
     names = names_of(cards)
     deck = {names[c] for c in set(base.tolist())}
     assert {names[c] for c in set(base.tolist()) if cards.types[c] == pieces.B} == set(BOMBS) and BLUE_CARDS | set(ANSWERS) <= deck
